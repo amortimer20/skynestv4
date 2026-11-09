@@ -41,7 +41,7 @@
 
   /* Cyan, the default accent */
   --sn-accent-dark: #2ee6e6;
-  --sn-accent-light: #007a7e;
+  --sn-accent-light: #007175;
   --sn-partner-dark: #ff4fa3;
   --sn-partner-light: #b8155a;
 
@@ -93,26 +93,26 @@
 
 [data-sn-accent="magenta"] {
   --sn-accent-dark: #ff4fa3; --sn-accent-light: #b8155a;
-  --sn-partner-dark: #2ee6e6; --sn-partner-light: #007a7e;
+  --sn-partner-dark: #2ee6e6; --sn-partner-light: #007175;
 }
 [data-sn-accent="lime"] {
-  --sn-accent-dark: #8cff4f; --sn-accent-light: #2c7a0e;
+  --sn-accent-dark: #8cff4f; --sn-accent-light: #2a740d;
   --sn-partner-dark: #b98cff; --sn-partner-light: #6a3dc2;
 }
 [data-sn-accent="blue"] {
   --sn-accent-dark: #5c9bff; --sn-accent-light: #1e5bcc;
-  --sn-partner-dark: #ffe14d; --sn-partner-light: #806500;
+  --sn-partner-dark: #ffe14d; --sn-partner-light: #7d6200;
 }
 [data-sn-accent="violet"] {
   --sn-accent-dark: #b98cff; --sn-accent-light: #6a3dc2;
-  --sn-partner-dark: #8cff4f; --sn-partner-light: #2c7a0e;
+  --sn-partner-dark: #8cff4f; --sn-partner-light: #2a740d;
 }
 [data-sn-accent="orange"] {
   --sn-accent-dark: #ff9348; --sn-accent-light: #a84500;
   --sn-partner-dark: #5c9bff; --sn-partner-light: #1e5bcc;
 }
 [data-sn-accent="yellow"] {
-  --sn-accent-dark: #ffe14d; --sn-accent-light: #806500;
+  --sn-accent-dark: #ffe14d; --sn-accent-light: #7d6200;
   --sn-partner-dark: #ff4fa3; --sn-partner-light: #b8155a;
 }
 

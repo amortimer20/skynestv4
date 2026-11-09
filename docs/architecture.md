@@ -25,6 +25,7 @@ Don't add any other dependency without asking first.
 
 ```
 astro.config.mjs        integrations, fonts, code highlighting
+build-checks/           checks run after every build (see Build checks)
 src/
   content.config.ts     the collection schemas: what each file must contain
   content/<course>/     all of a course's content (see authoring.md)
@@ -135,17 +136,22 @@ The shared animation framework is designed when this work starts, together with 
 
 ## Build checks
 
-Not built yet. Planned, as an Astro integration hook or a pre-deploy script:
-- broken internal links;
-- placeholder text in pages that aren't drafts;
-- British spellings;
-- `mark=` in code blocks;
-- spaces lost next to inline tags;
-- token contrast.
+`build-checks/` is a small Astro integration, added in `astro.config.mjs`. It uses Astro's `astro:build:done` hook, so it runs after every `npm run build` and `npm run build:samples` and **fails the build** if anything turns up. Each problem names the source file to fix and the page URL. `npm run dev` doesn't run the checks.
 
-Frontmatter is already checked by the schemas, and `npm run check` type-checks every `.astro` and `.ts` file (0 errors, 0 warnings on 2026-11-09).
+Astro has no built-in link checker or content linter, so these are hand-written: plain Node, no extra packages, one file per check.
 
-By hand on 2026-11-09, the sample build was clean for lost spaces (both directions) and for British spellings.
+| Check | File | What fails |
+|---|---|---|
+| Broken links | `links.mjs` | An `href` or `src` inside the site that points at no built page or file, a page link missing its trailing slash, or a `#fragment` with no matching `id` on the target page. Links to other sites aren't checked. |
+| Placeholders | `placeholders.mjs` | `TODO`, `TBD`, `FIXME`, `XXX` or "lorem ipsum" on a page students see. Draft activities (and their decks), code, and MDX comments (`{/* TODO */}`) are skipped. |
+| Spelling | `spelling.mjs` | A British spelling from its list (`colour`, `centre`, `organise`, `travelled`, `grey`, …), with the American form in the message. Add words to the list there. |
+| Code fences | `code-fences.mjs` | `mark=` on a code fence in any MDX file under `src/content/`. Reads the sources, with the line number. |
+| Spacing | `spacing.mjs` | A letter or digit touching the outside of an inline tag (`code`, `a`, `strong`, `em`, `dfn`, …), the space MDX drops across a line break. Also catches `` `str`s ``: write "`str` values". |
+| Contrast | `contrast.mjs` | Any text token in `tokens.css` below 4.5:1 on the colors it sits on (`--sn-page`, `--sn-surface`, `--sn-surface-2`, the accent fills, the warning background), for every background and accent. |
+
+The page checks read what students read: text plus `alt`, `title` (glossary definitions) and `aria-label`, but not code blocks or inline code. `pages.mjs` holds the shared helpers.
+
+Frontmatter is checked by the schemas, and `npm run check` type-checks every `.astro` and `.ts` file.
 
 ## Hosting
 
@@ -163,3 +169,4 @@ To be decided. The site is fully static (`dist/`), so any static host with redir
 | Build modes (`--mode samples`) | An environment-variable package | 2026-11-09 |
 | Scoped `<script>` in components (bundled) | A framework for small behaviors | 2026-11-09 |
 | `astro check` | Finding type errors in the browser | 2026-11-09 |
+| Integration hook `astro:build:done` (`build-checks/`) | A separate pre-deploy script you have to remember to run | 2026-11-09 |

@@ -75,6 +75,8 @@ The title, objectives, deck link, unit list, and previous/next links are all add
 
 If you get a field wrong, the build stops and names the file.
 
+The build also checks every page for broken links, leftover `TODO`s (drafts are allowed them), British spellings, `mark=` on code fences, and words run into inline code or a `<Term>` (write "`str` values", not `` `str`s ``). Each problem names the file. The full list is in [architecture.md](architecture.md#build-checks).
+
 ## Writing the body
 
 The body is Markdown. Use `##` for sections and `###` below that. Fenced code blocks are highlighted:

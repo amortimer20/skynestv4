@@ -1,6 +1,6 @@
 # Handoff
 
-Where Skynest v4 stands, for an agent starting a fresh session. **Last updated 2026-11-09**, at commit `beb9e6e`. Update this file at the end of any session that changes what's below, and update the date.
+Where Skynest v4 stands, for an agent starting a fresh session. **Last updated 2026-11-09**, after the build checks were added. Update this file at the end of any session that changes what's below, and update the date.
 
 Read [`../CLAUDE.md`](../CLAUDE.md) first, then [plan.md](plan.md). This file only covers the current state and what's next; the decisions and reasons are in the other docs.
 
@@ -22,8 +22,10 @@ The instructor (Anthony Mortimer, St. Edward High School) is rebuilding skynest.
 | Slide components | `Slide` (with `morph`), `Fragment`, `Notes` | `src/components/slides/` |
 | Sample course | Python Fundamentals, Unit 1: five activities (tutorial, investigation, build, debug, review), one deck, 12 glossary terms. `sample: true`, so it never ships in `npm run build`. | `src/content/python-fundamentals/` |
 | Type checking | `npm run check`: 0 errors, 0 warnings, 0 hints | `@astrojs/check`, `typescript` (dev only) |
+| Build checks | Run after every build and fail it: links, placeholders, spelling, `mark=`, spacing, token contrast. Each was tested by planting an error. | `build-checks/`, [architecture.md](architecture.md#build-checks) |
+| GitHub | `origin` is https://github.com/amortimer20/skynestv4; `master` tracks `origin/master`. Push only when the instructor asks. | |
 
-Build results as of `beb9e6e`: `npm run build` makes 3 pages (no sample course), `npm run build:samples` makes 11.
+Build results: `npm run build` makes 3 pages (no sample course), `npm run build:samples` makes 11.
 
 ## Running it
 
@@ -42,13 +44,11 @@ npm run build:samples
 
 In rough priority order. None of these has been started.
 
-1. **No GitHub remote.** Nothing has been pushed. Ask the instructor for the remote before pushing.
-2. **Build checks** (planned in [architecture.md](architecture.md#build-checks)): broken internal links, placeholder text, British spellings, `mark=` in code blocks, spaces lost next to inline tags, token contrast. Planned as an Astro integration hook or a pre-deploy script. The sample build was checked by hand on 2026-11-09 for lost spaces and British spellings.
-3. **Testing on hardware:** the classroom projector and a Chromebook. Deck type sizes are waiting on the projector test.
-4. **Click-through of the deck:** the morphs and click-to-reveal steps in `1-1-hello-python.slides.mdx` were only screenshotted, never stepped through.
-5. **Hosting and deploy:** undecided (Firebase Hosting like the old site, or something else).
-6. **Interactive components and Mieru** (`amortimer20/mieru`): **deferred by the instructor.** Don't start them until asked.
-7. **Instructor material (`course-docs`):** out of scope for now.
+1. **Testing on hardware:** the classroom projector and a Chromebook. Deck type sizes are waiting on the projector test.
+2. **Click-through of the deck:** the morphs and click-to-reveal steps in `1-1-hello-python.slides.mdx` were only screenshotted, never stepped through.
+3. **Hosting and deploy:** undecided (Firebase Hosting like the old site, or something else).
+4. **Interactive components and Mieru** (`amortimer20/mieru`): **deferred by the instructor.** Don't start them until asked.
+5. **Instructor material (`course-docs`):** out of scope for now.
 
 The open questions (which courses run in 2027–28, hosting, audience, the AP Cybersecurity framework, which unit to pilot) are listed in [plan.md](plan.md#open-questions). Don't decide them; ask.
 
@@ -59,6 +59,7 @@ The open questions (which courses run in 2027–28, hosting, audience, the AP Cy
 - **`.sn-steps` items can't be `display: flex`.** Flex splits inline text and `<code>` into separate items. The step number is an absolutely positioned `::before` instead.
 - **Reveal slides:** setting `section { height: 100% }` breaks vertical centering. The deck's back link sits at the bottom left so it never covers a heading.
 - **The hero title overflowed at phone width.** It now uses `clamp(2.25rem, 1rem + 6vw, 5.75rem)` with `overflow-wrap: anywhere`. Check 390px width after any heading change.
+- **Check contrast against the surface colors, not just the page.** The first contrast check missed that Projector cyan, lime and yellow were below 4.5:1 on `--sn-surface`, where inline code sits. The build now checks every pair.
 - **`npx` can hang on an interactive install prompt** when a package is missing. Run checks through the `npm run` scripts.
 - **Use Astro's `--mode samples`, not an environment-variable package**, to switch sample content on.
 

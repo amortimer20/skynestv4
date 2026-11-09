@@ -2,11 +2,13 @@
 import { defineConfig, fontProviders } from "astro/config";
 import mdx from "@astrojs/mdx";
 import svelte from "@astrojs/svelte";
+import buildChecks from "./build-checks/index.mjs";
 
 export default defineConfig({
   site: "https://skynest.nexus",
   trailingSlash: "always",
-  integrations: [mdx(), svelte()],
+  // buildChecks() runs after every build and fails it on a problem (build-checks/index.mjs).
+  integrations: [mdx(), svelte(), buildChecks()],
   markdown: {
     shikiConfig: { theme: "github-dark-dimmed" },
   },

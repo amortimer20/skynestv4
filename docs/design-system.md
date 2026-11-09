@@ -56,22 +56,24 @@ A student picks one accent. Each accent comes with a fixed **partner** color, an
 
 | Accent | Dark backgrounds | Projector | Partner |
 |---|---|---|---|
-| Cyan (default) | `#2EE6E6` | `#007A7E` | Magenta |
+| Cyan (default) | `#2EE6E6` | `#007175` | Magenta |
 | Magenta | `#FF4FA3` | `#B8155A` | Cyan |
-| Lime | `#8CFF4F` | `#2C7A0E` | Violet |
+| Lime | `#8CFF4F` | `#2A740D` | Violet |
 | Blue | `#5C9BFF` | `#1E5BCC` | Yellow |
 | Violet | `#B98CFF` | `#6A3DC2` | Lime |
 | Orange | `#FF9348` | `#A84500` | Blue |
-| Yellow | `#FFE14D` | `#806500` | Magenta |
+| Yellow | `#FFE14D` | `#7D6200` | Magenta |
 
-On Projector, the partner uses the Projector version of its color (Magenta's partner is `#007A7E`, and so on).
+On Projector, the partner uses the Projector version of its color (Magenta's partner is `#007175`, and so on).
 
 **Contrast, checked 2026-11-09:**
-- **Dark backgrounds:** every accent is at least 5.75:1 against Midnight, Nebula and the surface color.
-- **Projector:** every accent is at least 4.72:1 against the Projector background.
-- **Text on an accent fill:** `#08070D` on the dark-background accents, and `#FFFFFF` on the Projector accents. Both are at least 5.14:1.
+- **Dark backgrounds:** every accent is at least 5.75:1 against Midnight, Nebula and their surface colors.
+- **Projector:** every accent is at least 5.32:1 against the Projector background and 4.61:1 against its surface (`#E3E5EC`), where inline code and callouts sit.
+- **Text on an accent fill:** `#08070D` on the dark-background accents, and `#FFFFFF` on the Projector accents. Both are at least 5.80:1.
 
-Re-check whenever a value changes. The lowest acceptable ratio is 4.5:1.
+The Projector cyan, lime and yellow were darkened on 2026-11-09 (from `#007A7E`, `#2C7A0E` and `#806500`), because they fell below 4.5:1 on the Projector surface.
+
+The build re-checks every pair whenever `tokens.css` changes, and fails below 4.5:1 (`build-checks/contrast.mjs`).
 
 ### Color roles
 

@@ -43,8 +43,8 @@ The current site (`skynest-nexus`) keeps serving the 2026–27 school year and i
   - **Content model:** five collections and the route files.
   - **Sample course:** Python Fundamentals, Unit 1. Five activities, one per format (tutorial, investigation, build, debug, review), plus a deck and a glossary.
   - **Slides:** Reveal integration with morphs, click-to-reveal steps and speaker notes.
+  - **Build checks:** links, placeholders, spelling, code fences, spacing and token contrast run after every build and fail it (see [architecture.md](architecture.md#build-checks)).
 - **Not done yet:**
-  - build checks;
   - interactive components;
   - testing on a projector and a Chromebook;
   - hosting and deploy.
