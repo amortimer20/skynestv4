@@ -91,8 +91,9 @@ The build re-checks every pair whenever `tokens.css` changes, and fails below 4.
 
 Effects are rationed:
 
-- **Glow:** the line under the top bar, the focused interactive, and the main button of a region. Nothing else.
+- **Glow:** the line under the top bar, the focused interactive, the main button of a region, and the heads of the home page's light trails. Nothing else.
 - **Grid background:** on loud pages only.
+- **Light trails:** on the home page grid only (`GridTrails.astro`, added 2026-11-09). Two to four accent-colored lines race along the grid lines and turn at random corners, fading out behind them. They sit behind the hero text, never above it, and draw nothing when Animations is off.
 - **Two-color title shadow:** once, on the home page.
 - **The blinking cursor** after the logo.
 - **No scanlines, flicker or noise.**

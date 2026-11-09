@@ -17,7 +17,7 @@ The instructor (Anthony Mortimer, St. Edward High School) is rebuilding skynest.
 | Content collections: courses, units, activities, decks, glossary | Working | `src/content.config.ts`, `src/lib/content.ts` |
 | Theme: 7 accents, 3 backgrounds, mono reading text, glow and animation switches | Working, saved in `localStorage` key `sn-theme`, applied before first paint | `src/styles/tokens.css`, `src/lib/theme.ts`, `src/pages/settings.astro` |
 | Bootstrap mapping | Unlayered `--bs-*` overrides; Skynest classes in Bootstrap's `custom` layer | `src/styles/bootstrap-theme.css`, `src/styles/site.css` |
-| Pages | Home, course, unit, activity, deck, settings, gallery | `src/pages/` |
+| Pages | Home (with Tron-style light trails on the grid, `src/components/site/GridTrails.astro`), course, unit, activity, deck, settings, gallery | `src/pages/` |
 | Content components | `Callout`, `Steps`, `Table`, `Term`, `CheckYourself` | `src/components/content/` |
 | Slide components | `Slide` (with `morph`), `Fragment`, `Notes` | `src/components/slides/` |
 | Sample course | Python Fundamentals, Unit 1: five activities (tutorial, investigation, build, debug, review), one deck, 12 glossary terms. `sample: true`, so it never ships in `npm run build`. | `src/content/python-fundamentals/` |

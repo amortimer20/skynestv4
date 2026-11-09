@@ -36,7 +36,7 @@ src/
     BaseLayout.astro    every page except decks: head, theme script, top bar, footer
     DeckLayout.astro    slide decks (Reveal.js, no Bootstrap)
   components/
-    site/               the top bar and the path bar
+    site/               the top bar, the path bar, the home page's grid light trails
     content/            components MDX pages use: Callout, Steps, Term, CheckYourself, Table
     slides/             components decks use: Slide, Fragment, Notes
   pages/                route files only

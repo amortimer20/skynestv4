@@ -1,0 +1,211 @@
+---
+// Tron-style light trails that race along the grid lines behind the home
+// page hero, turning at random corners. Purely decorative: hidden from
+// screen readers, ignores the mouse, and draws nothing when Animations is
+// off (the default under prefers-reduced-motion). The trail heads glow only
+// when Glow is on.
+//
+// Put it as the first child of a `.sn-grid-bg` section. It reads the grid
+// size from that section's background-size and the color from --sn-accent,
+// so the trails always sit on the lines and match the student's accent.
+---
+
+<canvas class="sn-grid-trails" aria-hidden="true"></canvas>
+
+<script>
+  // How the trails behave. Speeds and lengths are in CSS pixels.
+  const SPEED = 150; // per second
+  const TRAIL = 340; // length of the fading tail
+  const TURN_CHANCE = 0.28; // at each grid corner
+  const MAX_ALPHA = 0.85; // brightest part of the tail, so text stays readable
+
+  type Point = { x: number; y: number };
+  type Cycle = {
+    x: number;
+    y: number;
+    dx: number;
+    dy: number;
+    corners: Point[]; // where it turned, oldest first; the head is (x, y)
+    wait: number; // seconds before it sets off
+  };
+
+  const html = document.documentElement;
+
+  for (const canvas of document.querySelectorAll<HTMLCanvasElement>(".sn-grid-trails")) {
+    const host = canvas.parentElement!;
+    const ctx = canvas.getContext("2d")!;
+    let width = 0;
+    let height = 0;
+    let grid = 48;
+    let rgb = "46, 230, 230";
+    let cycles: Cycle[] = [];
+    let onScreen = true;
+    let running = false;
+    let last = 0;
+
+    // Size the canvas to the section, sharp on high-density screens, and
+    // re-read the grid size and accent color.
+    const resize = () => {
+      const dpr = window.devicePixelRatio || 1;
+      width = host.clientWidth;
+      height = host.clientHeight;
+      canvas.width = Math.round(width * dpr);
+      canvas.height = Math.round(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      const style = getComputedStyle(host);
+      grid = parseFloat(style.backgroundSize) || 48;
+      // Let the canvas turn whatever the accent is into "#rrggbb", then into "r, g, b".
+      ctx.fillStyle = style.getPropertyValue("--sn-accent").trim() || "#2ee6e6";
+      const hex = ctx.fillStyle;
+      if (hex.startsWith("#")) {
+        rgb = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)).join(", ");
+      }
+
+      const count = width < 600 ? 2 : 4;
+      while (cycles.length < count) cycles.push(spawn(cycles.length * 1.5));
+      cycles.length = count;
+    };
+
+    // A new cycle on a random grid line just outside one edge, heading in.
+    const spawn = (wait = Math.random() * 3): Cycle => {
+      const lines = (size: number) => Math.max(1, Math.floor(size / grid) - 1);
+      const row = (1 + Math.floor(Math.random() * lines(height))) * grid;
+      const col = (1 + Math.floor(Math.random() * lines(width))) * grid;
+      const left = -grid;
+      const right = (Math.ceil(width / grid) + 1) * grid;
+      const top = -grid;
+      const bottom = (Math.ceil(height / grid) + 1) * grid;
+      const starts = [
+        { x: left, y: row, dx: 1, dy: 0 },
+        { x: right, y: row, dx: -1, dy: 0 },
+        { x: col, y: top, dx: 0, dy: 1 },
+        { x: col, y: bottom, dx: 0, dy: -1 },
+      ];
+      const s = starts[Math.floor(Math.random() * starts.length)];
+      return { ...s, corners: [{ x: s.x, y: s.y }], wait };
+    };
+
+    // Move one cycle forward, turning at grid corners now and then.
+    const move = (c: Cycle, dt: number) => {
+      let left = SPEED * dt;
+      while (left > 0) {
+        const pos = c.dx ? c.x : c.y;
+        const dir = c.dx || c.dy;
+        const k = pos / grid;
+        const corner = dir > 0 ? (Math.floor(k + 1e-6) + 1) * grid : (Math.ceil(k - 1e-6) - 1) * grid;
+        const step = Math.min(left, Math.abs(corner - pos));
+        if (c.dx) c.x += c.dx * step;
+        else c.y += c.dy * step;
+        left -= step;
+
+        if (left > 0 && Math.random() < TURN_CHANCE) {
+          c.corners.push({ x: c.x, y: c.y });
+          const turn = Math.random() < 0.5 ? 1 : -1;
+          [c.dx, c.dy] = c.dx ? [0, turn] : [turn, 0];
+        }
+      }
+      trim(c);
+    };
+
+    // Drop the part of the trail further back than TRAIL.
+    const trim = (c: Cycle) => {
+      let to: Point = { x: c.x, y: c.y };
+      let length = 0;
+      for (let i = c.corners.length - 1; i >= 0; i--) {
+        const from = c.corners[i];
+        const seg = Math.abs(to.x - from.x) + Math.abs(to.y - from.y);
+        if (length + seg >= TRAIL) {
+          const t = (TRAIL - length) / (seg || 1);
+          c.corners.splice(0, i + 1, { x: to.x + (from.x - to.x) * t, y: to.y + (from.y - to.y) * t });
+          return;
+        }
+        length += seg;
+        to = from;
+      }
+    };
+
+    // Gone once the head and every corner are well past an edge (further
+    // out than where spawn() starts, so a new cycle isn't thrown away at once).
+    const outside = (p: Point) => {
+      const m = grid * 2.5;
+      return p.x < -m || p.x > width + m || p.y < -m || p.y > height + m;
+    };
+    const offScreen = (c: Cycle) => outside(c) && c.corners.every(outside);
+
+    // Draw a trail from the head backward, fading to nothing at TRAIL.
+    const draw = (c: Cycle) => {
+      const glow = html.dataset.snGlow === "on" && html.dataset.snGround !== "projector";
+      ctx.lineWidth = 2;
+      ctx.lineCap = "square";
+      // The grid lines are 1px wide starting on each multiple of the grid size.
+      const o = 0.5;
+
+      let to: Point = { x: c.x, y: c.y };
+      let length = 0;
+      for (let i = c.corners.length - 1; i >= 0; i--) {
+        const from = c.corners[i];
+        const seg = Math.abs(to.x - from.x) + Math.abs(to.y - from.y);
+        if (seg > 0) {
+          const g = ctx.createLinearGradient(to.x, to.y, from.x, from.y);
+          g.addColorStop(0, `rgba(${rgb}, ${MAX_ALPHA * (1 - length / TRAIL)})`);
+          g.addColorStop(1, `rgba(${rgb}, ${MAX_ALPHA * (1 - (length + seg) / TRAIL)})`);
+          ctx.strokeStyle = g;
+          ctx.beginPath();
+          ctx.moveTo(to.x + o, to.y + o);
+          ctx.lineTo(from.x + o, from.y + o);
+          ctx.stroke();
+        }
+        length += seg;
+        to = from;
+      }
+
+      // The head: a small bright square.
+      ctx.shadowBlur = glow ? 12 : 0;
+      ctx.shadowColor = `rgb(${rgb})`;
+      ctx.fillStyle = `rgb(${rgb})`;
+      ctx.fillRect(c.x + o - 2.5, c.y + o - 2.5, 5, 5);
+      ctx.shadowBlur = 0;
+    };
+
+    const frame = (now: number) => {
+      if (!running) return;
+      const dt = Math.min((now - (last || now)) / 1000, 0.05);
+      last = now;
+
+      ctx.clearRect(0, 0, width, height);
+      cycles.forEach((c, i) => {
+        if (c.wait > 0) {
+          c.wait -= dt;
+          return;
+        }
+        move(c, dt);
+        if (offScreen(c)) cycles[i] = spawn();
+        else draw(c);
+      });
+      requestAnimationFrame(frame);
+    };
+
+    // Run only while the section is on screen and Animations is on.
+    const update = () => {
+      const should = onScreen && html.dataset.snMotion !== "off";
+      if (should && !running) {
+        running = true;
+        last = 0;
+        requestAnimationFrame(frame);
+      } else if (!should && running) {
+        running = false;
+        ctx.clearRect(0, 0, width, height);
+      }
+    };
+
+    resize();
+    new ResizeObserver(resize).observe(host);
+    new IntersectionObserver(([entry]) => {
+      onScreen = entry.isIntersecting;
+      update();
+    }).observe(host);
+    new MutationObserver(update).observe(html, { attributeFilter: ["data-sn-motion"] });
+    update();
+  }
+</script>

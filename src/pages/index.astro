@@ -2,6 +2,7 @@
 // Home: the loudest page on the site.
 
 import BaseLayout from "../layouts/BaseLayout.astro";
+import GridTrails from "../components/site/GridTrails.astro";
 import { getCourses, courseUrl } from "../lib/content";
 
 const courses = await getCourses();
@@ -9,6 +10,7 @@ const courses = await getCourses();
 
 <BaseLayout title="Skynest">
   <section class="sn-grid-bg">
+    <GridTrails />
     <div class="sn-container sn-hero">
       <div class="sn-label">St. Edward High School // 2027–28</div>
       <h1 class="sn-hero-title sn-shadow">Skynest<br />.Nexus</h1>
