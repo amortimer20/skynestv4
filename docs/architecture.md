@@ -13,12 +13,13 @@ Pinned to exact versions in `package.json`.
 | `bootstrap` | 6.0.0-alpha.1 | Compiled CSS only, no Sass. Themed through its CSS variables. |
 | `reveal.js` | 6.0.2 | Slide decks |
 | `svelte` + `@astrojs/svelte` | 5.57.3 + 9.1.2 | Interactive islands (none built yet) |
+| `@astrojs/check` + `typescript` | 0.9.12 + 6.0.3 | Dev only: type checking with `npm run check` |
 
 Code highlighting uses Astro's built-in Shiki, so there's no extra package for it.
 
 **Check the current docs before using an Astro or Bootstrap API.** Both are newer than Claude's training data. Bootstrap 6 in particular renamed a lot from 5 (see [Bootstrap 6 notes](#bootstrap-6-notes)).
 
-Don't add any other dependency without asking first. Type checking (`astro check`) would need `@astrojs/check` and `typescript`; those haven't been added.
+Don't add any other dependency without asking first.
 
 ## Project layout
 
@@ -142,7 +143,7 @@ Not built yet. Planned, as an Astro integration hook or a pre-deploy script:
 - spaces lost next to inline tags;
 - token contrast.
 
-Frontmatter is already checked by the schemas.
+Frontmatter is already checked by the schemas, and `npm run check` type-checks every `.astro` and `.ts` file (0 errors, 0 warnings on 2026-11-09).
 
 By hand on 2026-11-09, the sample build was clean for lost spaces (both directions) and for British spellings.
 
@@ -161,3 +162,4 @@ To be decided. The site is fully static (`dist/`), so any static host with redir
 | Built-in Shiki highlighting | A code-highlighting package | 2026-11-09 |
 | Build modes (`--mode samples`) | An environment-variable package | 2026-11-09 |
 | Scoped `<script>` in components (bundled) | A framework for small behaviors | 2026-11-09 |
+| `astro check` | Finding type errors in the browser | 2026-11-09 |

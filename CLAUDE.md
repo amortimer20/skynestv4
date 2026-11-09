@@ -18,6 +18,7 @@ npm run dev              # dev server, sample course included
 npm run build            # production build (no samples, no drafts)
 npm run build:samples    # production build that keeps samples, for checking
 npm run preview          # serve dist/
+npm run check            # type-check .astro and .ts files; run before committing code changes
 ```
 
 The old site lives in a separate repository (`skynest-nexus`). **Nothing carries over from it automatically.** The instructor brings content across themselves, deciding piece by piece. Don't copy code, styles or content from the old site unless asked, and don't use it as a style reference.

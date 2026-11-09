@@ -37,7 +37,7 @@ The current site (`skynest-nexus`) keeps serving the 2026–27 school year and i
 
 ### Status (2026-11-09)
 
-- **Phase 0 is done.** The project builds with Astro 7, MDX, Bootstrap 6 alpha, Reveal.js and Svelte.
+- **Phase 0 is done.** The project builds with Astro 7, MDX, Bootstrap 6 alpha, Reveal.js and Svelte, and `npm run check` type-checks it.
 - **First passes of phases 1 to 4:**
   - **Design system:** tokens, the Bootstrap mapping, the settings page and the gallery.
   - **Content model:** five collections and the route files.

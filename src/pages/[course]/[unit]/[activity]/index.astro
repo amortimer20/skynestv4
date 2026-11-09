@@ -26,7 +26,7 @@ export async function getStaticPaths() {
 }
 
 const { activity } = Astro.props as { activity: Activity };
-const [courseId, unitSlug, slug] = parts(activity.id);
+const [courseId, unitSlug] = parts(activity.id);
 const unitId = `${courseId}/${unitSlug}`;
 
 const course = (await getEntry("courses", courseId))!;
