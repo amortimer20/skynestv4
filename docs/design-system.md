@@ -1,0 +1,135 @@
+# Design System
+
+The look of Skynest v4 is one cyberpunk theme that runs at **two volumes**: bold on navigation pages, calm on reading pages. Students choose an accent color and a background; everything else stays the same across the whole site.
+
+This document comes from the mockup canvas "Skynest Cyberpunk Theme Mockups" (the **Unified** page; the **Explorations** page holds the four earlier directions). The mockups are a starting point, not a specification. When this doc and a mockup disagree, this doc wins.
+
+## Volume by page type
+
+| Page type | Volume | What's allowed |
+|---|---|---|
+| Home, course pages, unit pages | **Loud** | Grid background, the large display heading, the two-color title shadow (home page only), cut-corner cards |
+| Activities, readings, deck companion pages | **Calm** | Labels, the path bar, `##` heading markers, bracket frames. No background effects. |
+| Interactives inside a page | **Instrument** | Bracket frame, step readout, progress bar, dot-grid stage. Sits inside a calm page; never replaces it. |
+| Settings | **Calm** | The one place where students change the theme |
+| Slides | **Projected** | See [Slides](#slides) |
+
+## Fonts
+
+There are three font families and no others.
+
+| Role | Font | Used for |
+|---|---|---|
+| Display | Chakra Petch 600/700 | Page titles and section headings |
+| Mono | JetBrains Mono 500/700 | Labels, the logo, paths, code, buttons, readouts, step numbers |
+| Body | IBM Plex Sans 400/500/600 | Everything students read |
+
+Students can switch reading text to mono in settings. Body text is never mono by default.
+
+**Label style** is the thread that ties every page together: mono, 13px, all capitals, letter spacing 0.16em, muted color. For example: `OBJECTIVES`, `STEP 2 / 4`, `RESUME`, `CHECK YOURSELF`.
+
+## Shapes carry meaning
+
+| Shape | Means | Used on |
+|---|---|---|
+| **Cut corner** (one corner clipped at 45°) | "This goes somewhere" | Cards, buttons, previous/next links, swatches |
+| **Bracket corners** (four L-shaped corner marks) | "Look here" | Objectives, interactive frames, key figures, the settings preview |
+| **Square edges** | Everything else | Code blocks, callouts, tables, the unit list |
+
+No rounded corners.
+
+## Color
+
+### Backgrounds
+
+| Name | Page | Surface | Line | Text | Heading | Muted |
+|---|---|---|---|---|---|---|
+| Midnight (default) | `#08070D` | `#0F0D17` | `#2A2639` | `#DAD7E4` | `#FFFFFF` | `#9A96AB` |
+| Nebula (close to the old site) | `#1B1728` | `#0F0C1A` | `#2A2639` | `#DCD8EA` | `#FFFFFF` | `#A49FBA` |
+| Projector (light) | `#F4F5F8` | `#E3E5EC` | `#C9CCD6` | `#22202B` | `#0A0910` | `#5D5A6B` |
+
+The top bar is always `#000000` on the dark backgrounds.
+
+### Accents
+
+A student picks one accent. Each accent comes with a fixed **partner** color, and a darker version used on Projector.
+
+| Accent | Dark backgrounds | Projector | Partner |
+|---|---|---|---|
+| Cyan (default) | `#2EE6E6` | `#007A7E` | Magenta |
+| Magenta | `#FF4FA3` | `#B8155A` | Cyan |
+| Lime | `#8CFF4F` | `#2C7A0E` | Violet |
+| Blue | `#5C9BFF` | `#1E5BCC` | Yellow |
+| Violet | `#B98CFF` | `#6A3DC2` | Lime |
+| Orange | `#FF9348` | `#A84500` | Blue |
+| Yellow | `#FFE14D` | `#806500` | Magenta |
+
+Partner colors on Projector are still to be decided.
+
+**Contrast, checked 2026-11-09:**
+- **Dark backgrounds:** every accent is at least 5.75:1 against Midnight, Nebula and the surface color.
+- **Projector:** every accent is at least 4.72:1 against the Projector background.
+- **Text on an accent fill:** `#08070D` on the dark-background accents, and `#FFFFFF` on the Projector accents. Both are at least 5.14:1.
+
+Re-check whenever a value changes. The lowest acceptable ratio is 4.5:1.
+
+### Color roles
+
+- **Accent:** the nav line, links, the active state, the current item, highlights, the main button.
+- **Partner:** "new" and "needs attention" only. Examples: a new course, the Resume strip.
+- **Status colors** never change with the accent, and always come with a text label (and an icon where there's room). Color alone must never carry the meaning, because a student who picks orange would otherwise mistake decoration for a warning.
+
+| Status | Dark | Projector | Label |
+|---|---|---|---|
+| Warning | `#FFB547` on `#1C1608` | `#8A5300` on `#FFF2DC` | `WARNING` |
+| Error / wrong | `#FF6B6B` | to be decided | `NOT QUITE` |
+| Success / right | `#5BE38C` | to be decided | `CORRECT` |
+
+## Effects
+
+Effects are rationed:
+
+- **Glow:** the line under the top bar, the focused interactive, and the main button of a region. Nothing else.
+- **Grid background:** on loud pages only.
+- **Two-color title shadow:** once, on the home page.
+- **The blinking cursor** after the logo.
+- **No scanlines, flicker or noise.**
+
+Every effect respects the settings: **Glow off** removes all glow, and **Animations off** stops every animation. `prefers-reduced-motion` turns animations off by default.
+
+## Theme settings
+
+| Setting | Options | Default |
+|---|---|---|
+| Accent | The seven above | Cyan |
+| Background | Midnight, Nebula, Projector | Midnight |
+| Reading text | Sans, Mono | Sans |
+| Glow | On, Off | On |
+| Animations | On, Off | On, or Off when `prefers-reduced-motion` is set |
+
+Settings are saved in the browser's `localStorage` only. There are no accounts and no student data. Saved settings are applied before the page first draws, so it never flashes the wrong theme. Every read and write is wrapped so the site still works when storage is blocked.
+
+## Accessibility rules
+
+- Text contrast is at least 4.5:1, labels included.
+- Use real `<button>` and `<a href>` elements, never clickable `<div>`s.
+- Click targets are at least 44px.
+- A visible focus outline: 2px white, offset 2–3px.
+- Meaning is never carried by color alone.
+- Every interactive has a text fallback.
+
+## Slides
+
+Decks use the same tokens, adjusted for projection:
+
+- **Projector is the default background for decks.** A key switches to Midnight.
+- **No glow.** It doesn't show on a projector.
+- **Fonts and type sizes are bigger** (to be decided after testing on the classroom projector).
+- **Bootstrap layout is not used inside slides.** Reveal scales each slide as one fixed-size canvas, so slides get their own small set of layout styles.
+
+## How it's built
+
+- Every value above is a CSS custom property in one tokens file.
+- The theme layer maps those properties onto Bootstrap 6's own variables, so Bootstrap's components pick up the theme.
+- Page content uses the site's own small set of classes and components, not Bootstrap utility classes, so a Bootstrap alpha upgrade touches the theme layer, not the content.
+- The gallery page (phase 1) shows every component under every accent and background. It is the reference for checking the design.
