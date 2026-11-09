@@ -772,6 +772,186 @@
     cursor: help;
   }
 
+  /* ---------- Course page: collapsible units ([course]/index.astro) ---------- */
+
+  .sn-course-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 0.75rem 1.5rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .sn-course-head .sn-section-title {
+    margin-bottom: 0;
+  }
+
+  .sn-course-tools {
+    display: flex;
+    gap: 0.5rem;
+  }
+
+  .sn-course-tools[hidden] {
+    display: none;
+  }
+
+  .sn-course-tools button {
+    min-height: 2.75rem;
+    padding: 0 0.875rem;
+    border: 1px solid var(--sn-line);
+    background: transparent;
+    color: var(--sn-text);
+    font-family: var(--sn-font-mono);
+    font-size: 0.875rem;
+    cursor: pointer;
+  }
+
+  .sn-course-tools button:hover {
+    color: var(--sn-heading);
+    border-color: var(--sn-muted);
+  }
+
+  .sn-unit {
+    border: 1px solid var(--sn-line);
+    background: var(--sn-surface);
+  }
+
+  .sn-unit + .sn-unit {
+    margin-top: -1px;
+  }
+
+  .sn-unit[open] {
+    position: relative;
+    border-color: var(--sn-accent);
+  }
+
+  .sn-unit summary {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.25rem 1rem;
+    min-height: 3.5rem;
+    padding: 0.875rem 3.5rem 0.875rem 1.25rem;
+    position: relative;
+    list-style: none;
+    cursor: pointer;
+  }
+
+  .sn-unit summary::-webkit-details-marker {
+    display: none;
+  }
+
+  /* [+] when closed, [-] when open */
+  .sn-unit summary::after {
+    content: "[+]";
+    position: absolute;
+    right: 1.25rem;
+    top: 0.95rem;
+    font-family: var(--sn-font-mono);
+    font-weight: 700;
+    color: var(--sn-muted);
+  }
+
+  .sn-unit[open] summary::after {
+    content: "[-]";
+    color: var(--sn-accent);
+  }
+
+  .sn-unit summary:hover {
+    background: var(--sn-surface-2);
+  }
+
+  .sn-unit-num {
+    min-width: 4.5rem;
+    font-family: var(--sn-font-mono);
+    font-size: 0.8125rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--sn-muted);
+  }
+
+  .sn-unit[open] .sn-unit-num {
+    color: var(--sn-accent);
+  }
+
+  .sn-unit-title {
+    flex: 1 1 12rem;
+    font-family: var(--sn-font-display);
+    font-weight: 700;
+    font-size: 1.25rem;
+    color: var(--sn-heading);
+  }
+
+  .sn-unit-count {
+    font-family: var(--sn-font-mono);
+    font-size: 0.8125rem;
+    color: var(--sn-muted);
+  }
+
+  .sn-unit-body {
+    padding: 0 1.25rem 1.25rem;
+  }
+
+  .sn-unit-summary {
+    margin: 0 0 0.75rem;
+    color: var(--sn-muted);
+  }
+
+  .sn-activity-rows {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--sn-line);
+  }
+
+  .sn-activity-rows a {
+    display: grid;
+    grid-template-columns: 3.5rem 1fr auto;
+    align-items: baseline;
+    gap: 0.25rem 1rem;
+    min-height: 2.75rem;
+    padding: 0.625rem 0.5rem;
+    border-bottom: 1px solid var(--sn-line);
+    color: var(--sn-text);
+    text-decoration: none;
+  }
+
+  .sn-activity-rows a:hover {
+    background: var(--sn-surface-2);
+    color: var(--sn-heading);
+  }
+
+  .sn-activity-rows .sn-num {
+    font-family: var(--sn-font-mono);
+    color: var(--sn-accent);
+  }
+
+  .sn-activity-row-meta {
+    font-family: var(--sn-font-mono);
+    font-size: 0.8125rem;
+    color: var(--sn-muted);
+  }
+
+  /* On a phone, the kind and minutes drop under the title */
+  @media (max-width: 575.98px) {
+    .sn-activity-rows a {
+      grid-template-columns: 3rem 1fr;
+    }
+    .sn-activity-row-meta {
+      grid-column: 2;
+    }
+  }
+
+  .sn-unit-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    margin-top: 0.5rem;
+    font-family: var(--sn-font-mono);
+    font-size: 0.875rem;
+  }
+
   /* ---------- Footer ---------- */
 
   .sn-footer {

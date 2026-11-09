@@ -1,5 +1,9 @@
 ---
-// A course: its units, each with its activities.
+// A course: its units as collapsible sections, each a compact one-line-per-
+// activity list. Built on <details>, so opening and closing needs no script
+// and works with the keyboard. A small script adds "expand all / collapse
+// all", remembers which units were open (localStorage, per course), and
+// opens the unit named in the URL (/python-fundamentals/#unit-2).
 
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import {
@@ -10,6 +14,7 @@ import {
   activityUrl,
   activityLabel,
   KIND_LABELS,
+  parts,
   type Course,
 } from "../../lib/content";
 
@@ -21,8 +26,9 @@ export async function getStaticPaths() {
 const { course } = Astro.props as { course: Course };
 const units = await getUnits(course.id);
 const unitsWithActivities = await Promise.all(
-  units.map(async (unit) => ({ unit, activities: await getActivities(unit.id) })),
+  units.map(async (unit) => ({ unit, slug: parts(unit.id)[1], activities: await getActivities(unit.id) })),
 );
+const total = unitsWithActivities.reduce((n, u) => n + u.activities.length, 0);
 ---
 
 <BaseLayout title={course.data.title} description={course.data.blurb} path={[{ label: course.id, href: `/${course.id}/` }]}>
@@ -34,29 +40,81 @@ const unitsWithActivities = await Promise.all(
     </div>
   </section>
 
-  <div class="sn-container sn-section">
+  <div class="sn-container sn-section sn-course" data-course={course.id}>
+    <div class="sn-course-head">
+      <div>
+        <div class="sn-label">{units.length} units · {total} activities</div>
+        <h2 class="sn-section-title">Course content</h2>
+      </div>
+      <div class="sn-course-tools" data-course-tools hidden>
+        <button type="button" data-expand="open">expand all</button>
+        <button type="button" data-expand="close">collapse all</button>
+      </div>
+    </div>
+
     {
-      unitsWithActivities.map(({ unit, activities }) => (
-        <section class="mb-5">
-          <div class="sn-label">{unit.id.split("/")[1].replace("-", " ")}</div>
-          <h2 class="sn-section-title">
-            <a href={unitUrl(unit.id)}>{unit.data.title}</a>
-          </h2>
-          <p class="sn-lede mt-0 mb-4">{unit.data.summary}</p>
-          <div class="sn-cards">
-            {activities.map((a) => (
-              <a href={activityUrl(a.id)} class="sn-card sn-cut">
-                <span class="sn-label">
-                  <span class="sn-label-accent">{KIND_LABELS[a.data.kind]}</span> · {activityLabel(a.id)}
-                </span>
-                <span class="sn-card-title">{a.data.title}</span>
-                <span class="sn-card-body">{a.data.summary}</span>
-                <span class="sn-card-go">open &gt;</span>
-              </a>
-            ))}
+      unitsWithActivities.map(({ unit, slug, activities }) => (
+        <details class="sn-unit" id={slug}>
+          <summary>
+            <span class="sn-unit-num">{slug.replace("-", " ")}</span>
+            <span class="sn-unit-title">{unit.data.title}</span>
+            <span class="sn-unit-count">
+              {activities.length} {activities.length === 1 ? "activity" : "activities"}
+            </span>
+          </summary>
+          <div class="sn-unit-body">
+            <p class="sn-unit-summary">{unit.data.summary}</p>
+            <ol class="sn-activity-rows">
+              {activities.map((a) => (
+                <li>
+                  <a href={activityUrl(a.id)}>
+                    <span class="sn-num">{activityLabel(a.id)}</span>
+                    <span class="sn-activity-row-title">{a.data.title}</span>
+                    <span class="sn-activity-row-meta">
+                      {KIND_LABELS[a.data.kind]}
+                      {a.data.minutes && <> · {a.data.minutes} min</>}
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ol>
+            <a class="sn-unit-link" href={unitUrl(unit.id)}>
+              unit page &gt;
+            </a>
           </div>
-        </section>
+        </details>
       ))
     }
   </div>
 </BaseLayout>
+
+<script>
+  const course = document.querySelector<HTMLElement>("[data-course]");
+  if (course) {
+    const units = [...course.querySelectorAll<HTMLDetailsElement>("details.sn-unit")];
+    const key = `sn-course-open:${course.dataset.course}`;
+
+    const save = () => {
+      try {
+        localStorage.setItem(key, JSON.stringify(units.filter((u) => u.open).map((u) => u.id)));
+      } catch {}
+    };
+
+    // Reopen what was open last time, plus the unit named in the URL.
+    let open: string[] = [];
+    try {
+      open = JSON.parse(localStorage.getItem(key) || "[]");
+    } catch {}
+    const fromUrl = decodeURIComponent(location.hash.slice(1));
+    units.forEach((u) => (u.open = open.includes(u.id) || u.id === fromUrl));
+
+    units.forEach((u) => u.addEventListener("toggle", save));
+    course.querySelectorAll<HTMLButtonElement>("[data-expand]").forEach((button) =>
+      button.addEventListener("click", () => {
+        units.forEach((u) => (u.open = button.dataset.expand === "open"));
+        save();
+      }),
+    );
+    course.querySelector<HTMLElement>("[data-course-tools]")!.hidden = false;
+  }
+</script>

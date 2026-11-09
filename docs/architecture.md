@@ -72,6 +72,11 @@ Each course is a folder under `src/content/`. Five collections read from those f
 
 **Generated from the collections, never written by hand:** the home page's course list, course and unit pages, previous/next links, the path bar, the embedded deck on activity pages, the task steps (from the `##` headings), and glossary definitions.
 
+## Course pages
+
+- **Units are collapsible `<details>` sections**, closed at first: unit number, title and activity count, with `[+]` / `[-]`. Inside: the unit summary, then one line per activity (number, title, kind and minutes), then a link to the unit page. This scales to courses with 40–50+ activities.
+- **A small script** adds expand all / collapse all, remembers which units were open in `localStorage` (`sn-course-open:<course>`), and opens the unit named in the URL hash (`/python-fundamentals/#unit-2`). Without JavaScript the sections still open and close.
+
 ## Activity pages
 
 - **One centered column, no sidebar.** The path bar at the top is the way back to the unit and course.
@@ -88,6 +93,7 @@ The URL is the content path, with a trailing slash:
 | Page | URL |
 |---|---|
 | Course | `/python-fundamentals/` |
+| Course, with a unit open | `/python-fundamentals/#unit-2` |
 | Unit | `/python-fundamentals/unit-1/` |
 | Activity | `/python-fundamentals/unit-1/1-3-input-and-f-strings/` |
 | A task in an activity | `/python-fundamentals/unit-1/1-3-input-and-f-strings/#build-tip-calculator` (the `##` heading's id) |
