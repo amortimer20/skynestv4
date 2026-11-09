@@ -8,7 +8,7 @@ This document comes from the mockup canvas "Skynest Cyberpunk Theme Mockups" (th
 
 | Page type | Volume | What's allowed |
 |---|---|---|
-| Home, course pages, unit pages | **Loud** | Grid background, the large display heading, the two-color title shadow (home page only), cut-corner cards |
+| Home, course pages, unit pages | **Loud** | Grid background, the large display heading, the title shadow (home page only), cut-corner cards |
 | Activities, readings, deck companion pages | **Calm** | Labels, the path bar, `##` heading markers, bracket frames. No background effects. One centered column with no sidebar. With tasks on, one task fills the view: just a label line, the progress bar, the task, and back / next. |
 | Interactives inside a page | **Instrument** | Bracket frame, step readout, progress bar, dot-grid stage. Sits inside a calm page; never replaces it. |
 | Settings | **Calm** | The one place where students change the theme |
@@ -20,8 +20,8 @@ There are three font families and no others.
 
 | Role | Font | Used for |
 |---|---|---|
-| Display | Chakra Petch 600/700 | Page titles and section headings |
-| Mono | JetBrains Mono 500/700 | Labels, the logo, paths, code, buttons, readouts, step numbers |
+| Display | Chakra Petch 600/700 | Page titles, section headings, and the logo in the top bar |
+| Mono | JetBrains Mono 500/700 | Labels, paths, code, buttons, readouts, step numbers |
 | Body | IBM Plex Sans 400/500/600 | Everything students read |
 
 Students can switch reading text to mono in settings. Body text is never mono by default.
@@ -32,7 +32,7 @@ Students can switch reading text to mono in settings. Body text is never mono by
 
 | Shape | Means | Used on |
 |---|---|---|
-| **Cut corner** (one corner clipped at 45°) | "This goes somewhere" | Cards, buttons, previous/next links, swatches |
+| **Cut corner** (one corner clipped at 45°) | "This goes somewhere" | Cards, buttons, previous/next links, the accent swatches on /settings |
 | **Bracket corners** (four L-shaped corner marks) | "Look here" | Objectives, interactive frames, key figures, the settings preview |
 | **Square edges** | Everything else | Code blocks, callouts, tables, the embedded deck |
 
@@ -94,7 +94,7 @@ Effects are rationed:
 - **Glow:** the line under the top bar, the focused interactive, the main button of a region, and the heads of the home page's light trails. Nothing else.
 - **Grid background:** on loud pages only.
 - **Light trails:** on the home page grid only (`GridTrails.astro`, added 2026-11-09). Two to four accent-colored lines race along the grid lines and turn at random corners, fading out behind them. They sit behind the hero text, never above it, and draw nothing when Animations is off.
-- **Two-color title shadow:** once, on the home page.
+- **Title shadow:** once, on the home page. One crisp offset copy of the title in the accent at 45%, down and to the right. (Changed 2026-11-09 from accent and partner copies on either side, which looked blurred and doubled and was uncomfortable to look at.)
 - **The blinking cursor** after the logo.
 - **No scanlines, flicker or noise.**
 

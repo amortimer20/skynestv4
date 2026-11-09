@@ -113,9 +113,10 @@
   }
 
   .sn-logo {
-    font-family: var(--sn-font-mono);
+    font-family: var(--sn-font-display);
     font-weight: 700;
-    font-size: 1.375rem;
+    font-size: 1.5rem;
+    letter-spacing: 0.02em;
     color: var(--sn-accent);
     text-decoration: none;
   }
@@ -152,11 +153,7 @@
     color: var(--sn-accent);
   }
 
-  .sn-swatches {
-    display: flex;
-    gap: 0.375rem;
-  }
-
+  /* Accent swatches, used on /settings */
   .sn-swatch {
     --sn-cut: 8px;
     width: 1.625rem;
@@ -229,8 +226,10 @@
     overflow-wrap: anywhere;
   }
 
+  /* One crisp offset shadow in the accent, behind the letters. (Two colored
+     copies on either side looked like a blurred, doubled image.) */
   .sn-hero-title.sn-shadow {
-    text-shadow: -3px 0 var(--sn-accent), 3px 0 var(--sn-partner);
+    text-shadow: 0.06em 0.06em 0 color-mix(in srgb, var(--sn-accent) 45%, transparent);
   }
 
   .sn-lede {

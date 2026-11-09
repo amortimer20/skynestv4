@@ -209,7 +209,7 @@
       onScreen = entry.isIntersecting;
       update();
     }).observe(host);
-    // Follow theme changes made on this page (the accent swatches in the top bar).
+    // Follow theme changes made while the page is open.
     new MutationObserver(() => {
       readColor();
       update();
