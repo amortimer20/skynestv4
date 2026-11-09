@@ -70,5 +70,6 @@ These are in `CLAUDE.md` too; they're the ones most easily missed.
 - Don't spawn subagents unless asked.
 - Commit freely; raise force-pushes and history rewrites first.
 - Bootstrap's own class names and CSS variables, not Tailwind or shadcn. Keep the structure easy for the instructor to edit by hand.
+- **The instructor is new to MDX and content collections** (first used 2026-11-06). When you bring in an Astro feature, say what it replaces and why it saves work, and record it in the "Astro features in use" table in [architecture.md](architecture.md#astro-features-in-use).
 - When a decision changes, update the doc that records it in the same commit.
 - Mockups for the theme are in the artifact "Skynest Cyberpunk Theme Mockups" (https://claude.ai/artifact/39L9tAtXSrHC9KGbUjWp8r). [design-system.md](design-system.md) wins where they disagree.
