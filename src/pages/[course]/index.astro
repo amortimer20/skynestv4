@@ -6,17 +6,8 @@
 // opens the unit named in the URL (/python-fundamentals/#unit-2).
 
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import {
-  getCourses,
-  getUnits,
-  getActivities,
-  unitUrl,
-  activityUrl,
-  activityLabel,
-  KIND_LABELS,
-  parts,
-  type Course,
-} from "../../lib/content";
+import ActivityRows from "../../components/site/ActivityRows.astro";
+import { getCourses, getUnits, getActivities, unitUrl, parts, type Course } from "../../lib/content";
 
 export async function getStaticPaths() {
   const courses = await getCourses();
@@ -64,20 +55,7 @@ const total = unitsWithActivities.reduce((n, u) => n + u.activities.length, 0);
           </summary>
           <div class="sn-unit-body">
             <p class="sn-unit-summary">{unit.data.summary}</p>
-            <ol class="sn-activity-rows">
-              {activities.map((a) => (
-                <li>
-                  <a href={activityUrl(a.id)}>
-                    <span class="sn-num">{activityLabel(a.id)}</span>
-                    <span class="sn-activity-row-title">{a.data.title}</span>
-                    <span class="sn-activity-row-meta">
-                      {KIND_LABELS[a.data.kind]}
-                      {a.data.minutes && <> · {a.data.minutes} min</>}
-                    </span>
-                  </a>
-                </li>
-              ))}
-            </ol>
+            <ActivityRows activities={activities} />
             <a class="sn-unit-link" href={unitUrl(unit.id)}>
               unit page &gt;
             </a>

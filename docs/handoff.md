@@ -18,7 +18,7 @@ The instructor (Anthony Mortimer, St. Edward High School) is rebuilding skynest.
 | Theme: 7 accents, 3 backgrounds, mono reading text, glow and animation switches | Working, saved in `localStorage` key `sn-theme`, applied before first paint | `src/styles/tokens.css`, `src/lib/theme.ts`, `src/pages/settings.astro` |
 | Bootstrap mapping | Unlayered `--bs-*` overrides; Skynest classes in Bootstrap's `custom` layer | `src/styles/bootstrap-theme.css`, `src/styles/site.css` |
 | Pages | Home (with Tron-style light trails on the grid, `src/components/site/GridTrails.astro`), course, unit, activity, deck, settings, gallery | `src/pages/` |
-| Course pages | Units as collapsible sections (closed at first), one line per activity, expand / collapse all, open units remembered, `#unit-2` opens a unit. Tested with 53 activities. | `src/pages/[course]/index.astro`, [architecture.md](architecture.md#course-pages) |
+| Course and unit pages | Course: units as collapsible sections (closed at first), one line per activity, expand / collapse all, open units remembered, `#unit-2` opens a unit; tested with 53 activities. Unit: the same one-line list with summaries. | `src/pages/[course]/index.astro`, `src/pages/[course]/[unit]/index.astro`, `src/components/site/ActivityRows.astro`, [architecture.md](architecture.md#course-pages) |
 | Activity pages | One centered column, no sidebar (the path bar is the way back). The deck plays embedded at the top. With `tasks: true`: an Intro step (title, deck, objectives), then one `##` task at a time in full view, with a clickable progress bar. On in sample 1.1, 1.3 and 1.4. | `src/pages/[course]/[unit]/[activity]/index.astro`, `src/components/site/TaskPager.astro`, `src/components/site/DeckEmbed.astro`, [architecture.md](architecture.md#activity-pages) |
 | Content components | `Callout`, `Steps`, `Table`, `Term`, `CheckYourself` | `src/components/content/` |
 | Slide components | `Slide` (with `morph`), `Fragment`, `Notes` | `src/components/slides/` |
@@ -51,7 +51,7 @@ In rough priority order. None of these has been started.
 3. **Hosting and deploy:** undecided (Firebase Hosting like the old site, or something else).
 4. **Interactive components and Mieru** (`amortimer20/mieru`): **deferred by the instructor.** Don't start them until asked. (The task view and embedded deck are page features the instructor asked for, not this work.)
 5. **Open question on tasks:** `tasks: true` is opt-in. The instructor may want it as the default for every activity, with a way to turn it off.
-6. **Open questions on the course and unit pages:** whether to group units under headings like "Quarter 1: Foundations" (as the old site did; it could be an optional `group:` in `unit.yaml`), and whether the unit page should switch from cards to the course page's compact list.
+6. **Open question on the course page:** whether to group units under headings like "Quarter 1: Foundations" (as the old site did; it could be an optional `group:` in `unit.yaml`).
 7. **Instructor material (`course-docs`):** out of scope for now.
 
 The open questions (which courses run in 2027–28, hosting, audience, the AP Cybersecurity framework, which unit to pilot) are listed in [plan.md](plan.md#open-questions). Don't decide them; ask.

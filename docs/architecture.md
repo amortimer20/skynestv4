@@ -75,6 +75,7 @@ Each course is a folder under `src/content/`. Five collections read from those f
 ## Course pages
 
 - **Units are collapsible `<details>` sections**, closed at first: unit number, title and activity count, with `[+]` / `[-]`. Inside: the unit summary, then one line per activity (number, title, kind and minutes), then a link to the unit page. This scales to courses with 40–50+ activities.
+- **The one-line activity list** is `src/components/site/ActivityRows.astro`, shared with the unit page, which passes `summaries` to show each activity's summary under its title.
 - **A small script** adds expand all / collapse all, remembers which units were open in `localStorage` (`sn-course-open:<course>`), and opens the unit named in the URL hash (`/python-fundamentals/#unit-2`). Without JavaScript the sections still open and close.
 
 ## Activity pages

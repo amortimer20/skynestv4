@@ -1,17 +1,11 @@
 ---
-// A unit: its activities in order.
+// A unit: its activities in order, one line each with its summary (the same
+// compact list the course page uses inside each unit).
 
 import BaseLayout from "../../../layouts/BaseLayout.astro";
+import ActivityRows from "../../../components/site/ActivityRows.astro";
 import { getEntry } from "astro:content";
-import {
-  getUnits,
-  getActivities,
-  activityUrl,
-  activityLabel,
-  KIND_LABELS,
-  parts,
-  type Unit,
-} from "../../../lib/content";
+import { getUnits, getActivities, parts, type Unit } from "../../../lib/content";
 
 export async function getStaticPaths() {
   const units = await getUnits();
@@ -25,6 +19,7 @@ const { unit } = Astro.props as { unit: Unit };
 const [courseId, unitSlug] = parts(unit.id);
 const course = (await getEntry("courses", courseId))!;
 const activities = await getActivities(unit.id);
+const minutes = activities.reduce((n, a) => n + (a.data.minutes ?? 0), 0);
 ---
 
 <BaseLayout
@@ -44,20 +39,11 @@ const activities = await getActivities(unit.id);
   </section>
 
   <div class="sn-container sn-section">
-    <div class="sn-cards">
-      {
-        activities.map((a) => (
-          <a href={activityUrl(a.id)} class="sn-card sn-cut">
-            <span class="sn-label">
-              <span class="sn-label-accent">{KIND_LABELS[a.data.kind]}</span> · {activityLabel(a.id)}
-              {a.data.minutes && <> · {a.data.minutes} min</>}
-            </span>
-            <span class="sn-card-title">{a.data.title}</span>
-            <span class="sn-card-body">{a.data.summary}</span>
-            <span class="sn-card-go">open &gt;</span>
-          </a>
-        ))
-      }
+    <div class="sn-label">
+      {activities.length} {activities.length === 1 ? "activity" : "activities"}
+      {minutes > 0 && <> · about {minutes} min</>}
     </div>
+    <h2 class="sn-section-title">Activities</h2>
+    <ActivityRows activities={activities} summaries />
   </div>
 </BaseLayout>

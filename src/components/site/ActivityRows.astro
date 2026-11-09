@@ -1,0 +1,34 @@
+---
+// A compact list of activities, one line each: number, title, then kind and
+// minutes. Used inside each unit on the course page and on the unit page.
+// With `summaries`, each activity's one-sentence summary shows under its title.
+
+import { activityUrl, activityLabel, KIND_LABELS, type Activity } from "../../lib/content";
+
+interface Props {
+  activities: Activity[];
+  summaries?: boolean;
+}
+
+const { activities, summaries = false } = Astro.props;
+---
+
+<ol class="sn-activity-rows">
+  {
+    activities.map((a) => (
+      <li>
+        <a href={activityUrl(a.id)}>
+          <span class="sn-num">{activityLabel(a.id)}</span>
+          <span class="sn-activity-row-title">
+            {a.data.title}
+            {summaries && <span class="sn-activity-row-summary">{a.data.summary}</span>}
+          </span>
+          <span class="sn-activity-row-meta">
+            {KIND_LABELS[a.data.kind]}
+            {a.data.minutes && <> · {a.data.minutes} min</>}
+          </span>
+        </a>
+      </li>
+    ))
+  }
+</ol>

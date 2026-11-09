@@ -927,6 +927,17 @@
     color: var(--sn-accent);
   }
 
+  .sn-activity-row-title {
+    min-width: 0;
+  }
+
+  .sn-activity-row-summary {
+    display: block;
+    margin-top: 0.125rem;
+    font-size: 0.9375rem;
+    color: var(--sn-muted);
+  }
+
   .sn-activity-row-meta {
     font-family: var(--sn-font-mono);
     font-size: 0.8125rem;
