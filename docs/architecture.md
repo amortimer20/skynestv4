@@ -36,7 +36,8 @@ src/
     BaseLayout.astro    every page except decks: head, theme script, top bar, footer
     DeckLayout.astro    slide decks (Reveal.js, no Bootstrap)
   components/
-    site/               the top bar, the path bar, the home page's grid light trails
+    site/               the top bar, the path bar, the home page's grid light trails,
+                        DeckEmbed (deck inside an activity), TaskPager (one task at a time)
     content/            components MDX pages use: Callout, Steps, Term, CheckYourself, Table
     slides/             components decks use: Slide, Fragment, Notes
   pages/                route files only
@@ -69,7 +70,14 @@ Each course is a folder under `src/content/`. Five collections read from those f
 
 **Folders and file names carry the structure.** An activity's course and unit come from its folders, and its order from the `n-m` at the start of its file name. A deck belongs to the activity with the same name. None of this is repeated in frontmatter, so it can't disagree with itself.
 
-**Generated from the collections, never written by hand:** the home page's course list, course and unit pages, the unit list on activity pages, previous/next links, the path bar, deck links, and glossary definitions.
+**Generated from the collections, never written by hand:** the home page's course list, course and unit pages, previous/next links, the path bar, the embedded deck on activity pages, the task steps (from the `##` headings), and glossary definitions.
+
+## Activity pages
+
+- **One centered column, no sidebar.** The path bar at the top is the way back to the unit and course.
+- **The frame:** the header (kind, title, summary), the embedded deck, the objectives, then the MDX body, then previous/next activity links.
+- **Embedded deck:** `DeckEmbed.astro` loads the deck page in an `<iframe>` with `?embed`. `DeckLayout` then runs Reveal in embedded mode (no URL hash, arrow keys only after the deck is clicked), hides its back link, and uses the student's background instead of Projector.
+- **`tasks: true`:** `TaskPager.astro` wraps the body. Its script splits the body at each `<h2>` into tasks, makes the header plus anything before the first `##` the Intro step, and shows one step at a time. The progress bar moves above the header; each segment is a button. The open task goes in the URL hash (the heading's id) and in `localStorage` (`sn-tasks:<path>`). The activity links show only on the last task. Without JavaScript, and in print, every step shows.
 
 **Sample courses and drafts:** `sample: true` on a course and `draft: true` on an activity show in `npm run dev` and `npm run build:samples` (Astro mode `samples`), never in `npm run build`. The rule lives in `src/lib/content.ts`.
 
@@ -82,7 +90,9 @@ The URL is the content path, with a trailing slash:
 | Course | `/python-fundamentals/` |
 | Unit | `/python-fundamentals/unit-1/` |
 | Activity | `/python-fundamentals/unit-1/1-3-input-and-f-strings/` |
+| A task in an activity | `/python-fundamentals/unit-1/1-3-input-and-f-strings/#build-tip-calculator` (the `##` heading's id) |
 | Deck | `/python-fundamentals/unit-1/1-3-input-and-f-strings/slides/` |
+| Deck, embedded | `…/slides/?embed` (used by the activity page) |
 | Settings | `/settings/` |
 | Gallery | `/gallery/` (not linked) |
 
@@ -116,7 +126,8 @@ Add to this table as more differences come up.
 
 - **One file per deck:** each deck is an `.slides.mdx` file written with `<Slide>`, `<Fragment>` and `<Notes>`.
 - **Morphs:** `<Slide morph>` sets Reveal's `data-auto-animate`.
-- **Settings:** decks open on the Projector background with no glow, and **T** switches to Midnight. They use the student's saved accent and Animations setting.
+- **Settings:** decks open on the Projector background with no glow, and **T** switches to Midnight. They use the student's saved accent and Animations setting. Embedded in an activity page, they use the student's background instead.
+- **Reveal's white frame:** Reveal's stylesheet paints `.reveal-viewport` white; `slides.css` sets it to `--sn-page`, or **T** and embedded decks show light text on white.
 - **Code colors:** code blocks stay dark on both backgrounds, because Shiki's highlighting colors are designed for dark.
 
 ## Interactive content (deferred)
@@ -127,6 +138,8 @@ Svelte islands loaded with `client:visible`. Large applications go in a sandboxe
 - Components must still register clicks in the right place when Reveal scales the slide.
 
 The shared animation framework is designed when this work starts, together with Mieru.
+
+The task view and the embedded deck (see [Activity pages](#activity-pages)) are page features with small scoped scripts, not interactive islands, so they don't wait on this.
 
 ## Assessments and answers
 

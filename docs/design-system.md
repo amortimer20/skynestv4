@@ -9,7 +9,7 @@ This document comes from the mockup canvas "Skynest Cyberpunk Theme Mockups" (th
 | Page type | Volume | What's allowed |
 |---|---|---|
 | Home, course pages, unit pages | **Loud** | Grid background, the large display heading, the two-color title shadow (home page only), cut-corner cards |
-| Activities, readings, deck companion pages | **Calm** | Labels, the path bar, `##` heading markers, bracket frames. No background effects. |
+| Activities, readings, deck companion pages | **Calm** | Labels, the path bar, `##` heading markers, bracket frames. No background effects. One centered column with no sidebar. With tasks on, one task fills the view: just a label line, the progress bar, the task, and back / next. |
 | Interactives inside a page | **Instrument** | Bracket frame, step readout, progress bar, dot-grid stage. Sits inside a calm page; never replaces it. |
 | Settings | **Calm** | The one place where students change the theme |
 | Slides | **Projected** | See [Slides](#slides) |
@@ -34,7 +34,7 @@ Students can switch reading text to mono in settings. Body text is never mono by
 |---|---|---|
 | **Cut corner** (one corner clipped at 45°) | "This goes somewhere" | Cards, buttons, previous/next links, swatches |
 | **Bracket corners** (four L-shaped corner marks) | "Look here" | Objectives, interactive frames, key figures, the settings preview |
-| **Square edges** | Everything else | Code blocks, callouts, tables, the unit list |
+| **Square edges** | Everything else | Code blocks, callouts, tables, the embedded deck |
 
 No rounded corners.
 
@@ -125,7 +125,7 @@ Settings are saved in the browser's `localStorage` only. There are no accounts a
 
 Decks use the same tokens, adjusted for projection:
 
-- **Projector is the default background for decks.** A key switches to Midnight.
+- **Projector is the default background for decks.** A key switches to Midnight. A deck embedded in an activity page uses the student's own background instead, so it matches the page around it.
 - **No glow.** It doesn't show on a projector.
 - **Fonts and type sizes are bigger** (to be decided after testing on the classroom projector).
 - **Bootstrap layout is not used inside slides.** Reveal scales each slide as one fixed-size canvas, so slides get their own small set of layout styles.

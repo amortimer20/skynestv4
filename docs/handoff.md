@@ -18,6 +18,7 @@ The instructor (Anthony Mortimer, St. Edward High School) is rebuilding skynest.
 | Theme: 7 accents, 3 backgrounds, mono reading text, glow and animation switches | Working, saved in `localStorage` key `sn-theme`, applied before first paint | `src/styles/tokens.css`, `src/lib/theme.ts`, `src/pages/settings.astro` |
 | Bootstrap mapping | Unlayered `--bs-*` overrides; Skynest classes in Bootstrap's `custom` layer | `src/styles/bootstrap-theme.css`, `src/styles/site.css` |
 | Pages | Home (with Tron-style light trails on the grid, `src/components/site/GridTrails.astro`), course, unit, activity, deck, settings, gallery | `src/pages/` |
+| Activity pages | One centered column, no sidebar (the path bar is the way back). The deck plays embedded at the top. With `tasks: true`: an Intro step (title, deck, objectives), then one `##` task at a time in full view, with a clickable progress bar. On in sample 1.1, 1.3 and 1.4. | `src/pages/[course]/[unit]/[activity]/index.astro`, `src/components/site/TaskPager.astro`, `src/components/site/DeckEmbed.astro`, [architecture.md](architecture.md#activity-pages) |
 | Content components | `Callout`, `Steps`, `Table`, `Term`, `CheckYourself` | `src/components/content/` |
 | Slide components | `Slide` (with `morph`), `Fragment`, `Notes` | `src/components/slides/` |
 | Sample course | Python Fundamentals, Unit 1: five activities (tutorial, investigation, build, debug, review), one deck, 12 glossary terms. `sample: true`, so it never ships in `npm run build`. | `src/content/python-fundamentals/` |
@@ -47,8 +48,9 @@ In rough priority order. None of these has been started.
 1. **Testing on hardware:** the classroom projector and a Chromebook. Deck type sizes are waiting on the projector test.
 2. **Click-through of the deck:** the morphs and click-to-reveal steps in `1-1-hello-python.slides.mdx` were only screenshotted, never stepped through.
 3. **Hosting and deploy:** undecided (Firebase Hosting like the old site, or something else).
-4. **Interactive components and Mieru** (`amortimer20/mieru`): **deferred by the instructor.** Don't start them until asked.
-5. **Instructor material (`course-docs`):** out of scope for now.
+4. **Interactive components and Mieru** (`amortimer20/mieru`): **deferred by the instructor.** Don't start them until asked. (The task view and embedded deck are page features the instructor asked for, not this work.)
+5. **Open question on tasks:** `tasks: true` is opt-in. The instructor may want it as the default for every activity, with a way to turn it off.
+6. **Instructor material (`course-docs`):** out of scope for now.
 
 The open questions (which courses run in 2027–28, hosting, audience, the AP Cybersecurity framework, which unit to pilot) are listed in [plan.md](plan.md#open-questions). Don't decide them; ask.
 
@@ -60,6 +62,9 @@ The open questions (which courses run in 2027–28, hosting, audience, the AP Cy
 - **Reveal slides:** setting `section { height: 100% }` breaks vertical centering. The deck's back link sits at the bottom left so it never covers a heading.
 - **The hero title overflowed at phone width.** It now uses `clamp(2.25rem, 1rem + 6vw, 5.75rem)` with `overflow-wrap: anywhere`. Check 390px width after any heading change.
 - **Check contrast against the surface colors, not just the page.** The first contrast check missed that Projector cyan, lime and yellow were below 4.5:1 on `--sn-surface`, where inline code sits. The build now checks every pair.
+- **What the instructor means by "steps":** whole tasks (each `##` section) shown one at a time with nothing else on screen, not a stepped box inside a long page. A stepped-block version was built and rejected on 2026-11-09. They also didn't take a "calm pass" of borders and colors on the long page; the task view replaced it. Show mock-ups (screenshots) before committing design changes.
+- **Reveal paints its frame white** (`.reveal-viewport` in `reveal.css`). `slides.css` overrides it; without that, **T** and embedded decks show light text on white.
+- **Moving an `<iframe>` in the DOM reloads it**, so TaskPager hides and shows the intro (with the deck) instead of moving it.
 - **`npx` can hang on an interactive install prompt** when a package is missing. Run checks through the `npm run` scripts.
 - **Use Astro's `--mode samples`, not an environment-variable package**, to switch sample content on.
 

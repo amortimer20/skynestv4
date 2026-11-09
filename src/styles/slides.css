@@ -10,6 +10,12 @@ body {
   background: var(--sn-page);
 }
 
+/* Reveal paints its frame white (body, or .reveal when embedded); use the theme instead */
+.reveal-viewport {
+  background-color: var(--sn-page);
+  color: var(--sn-text);
+}
+
 .reveal {
   font-family: var(--sn-font-body);
   font-size: 34px;
@@ -143,6 +149,15 @@ body {
 
 .sn-deck-back:hover {
   color: var(--sn-accent);
+}
+
+/* Inside an activity page (DeckEmbed.astro), the page is the way back */
+[data-sn-embed="on"] .sn-deck-back {
+  display: none;
+}
+
+[data-sn-embed="on"] .reveal {
+  height: 100%;
 }
 
 .reveal .controls,

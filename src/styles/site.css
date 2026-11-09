@@ -324,61 +324,10 @@
 
   /* ---------- Calm pages: activities ---------- */
 
+  /* One centered reading column; the breadcrumbs are the way back */
   .sn-activity {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 3rem;
-    align-items: flex-start;
+    max-width: 56rem;
     padding-block: 2.75rem 4.5rem;
-  }
-
-  .sn-activity-side {
-    flex: 1 1 14rem;
-    max-width: 17rem;
-  }
-
-  .sn-activity-main {
-    flex: 999 1 35rem;
-    min-width: 0;
-    max-width: 52rem;
-  }
-
-  .sn-unit-list {
-    list-style: none;
-    margin: 0.75rem 0 0;
-    padding: 0;
-    border-left: 1px solid var(--sn-line);
-    font-size: 0.9375rem;
-  }
-
-  .sn-unit-list a {
-    display: flex;
-    gap: 0.625rem;
-    padding: 0.5rem 0.875rem;
-    color: var(--sn-text);
-  }
-
-  .sn-unit-list a:hover {
-    color: var(--sn-heading);
-    text-decoration: none;
-    background: var(--sn-surface);
-  }
-
-  .sn-unit-list .sn-num {
-    font-family: var(--sn-font-mono);
-    color: var(--sn-muted);
-  }
-
-  .sn-unit-list a[aria-current="page"] {
-    margin-left: -1px;
-    border-left: 2px solid var(--sn-accent);
-    background: var(--sn-accent-soft);
-    color: var(--sn-heading);
-    font-weight: 600;
-  }
-
-  .sn-unit-list a[aria-current="page"] .sn-num {
-    color: var(--sn-accent);
   }
 
   .sn-activity-title {
@@ -394,14 +343,6 @@
   .sn-objectives ul {
     margin: 0.375rem 0 0;
     padding-left: 1.25rem;
-  }
-
-  .sn-deck-link {
-    display: inline-flex;
-    gap: 0.5rem;
-    margin-top: 0.25rem;
-    font-family: var(--sn-font-mono);
-    font-size: 0.875rem;
   }
 
   /* Previous / next */
@@ -579,6 +520,183 @@
 
   .sn-steps li > * + * {
     margin-top: 0.75rem;
+  }
+
+  /* Tasks: an intro step, then one ## section at a time (TaskPager.astro).
+     Without JavaScript every task shows; .is-paged is added by its script. */
+
+  .sn-tasks-top {
+    margin-bottom: 2rem;
+  }
+
+  .sn-tasks-top[hidden] {
+    display: none;
+  }
+
+  .sn-tasks-readout {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.25rem 1rem;
+  }
+
+  /* The progress bar: one button per step, a thin line inside a 44px target */
+  .sn-tasks-bar {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
+    gap: 4px;
+  }
+
+  .sn-tasks-bar button {
+    position: relative;
+    height: 2.75rem;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+  }
+
+  .sn-tasks-bar button::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 1.25rem;
+    height: 4px;
+    background: var(--sn-line);
+  }
+
+  .sn-tasks-bar button:hover::after {
+    background: var(--sn-muted);
+  }
+
+  .sn-tasks-bar button.is-on::after {
+    background: var(--sn-accent);
+  }
+
+  .sn-tasks-bar button[aria-current="step"]::after {
+    height: 6px;
+    margin-bottom: -1px;
+  }
+
+  /* Each task starts with its ## heading; no extra space above it */
+  .sn-tasks.is-paged .sn-task > h2:first-child {
+    margin-top: 0;
+  }
+
+  .sn-tasks.is-paged .sn-task:focus,
+  .sn-activity-intro:focus {
+    outline: none;
+  }
+
+  .sn-activity-intro[hidden] {
+    display: none;
+  }
+
+  .sn-task > * + * {
+    margin-top: 1.125rem;
+  }
+
+  .sn-task p,
+  .sn-task ul,
+  .sn-task ol {
+    margin-bottom: 0;
+  }
+
+  .sn-task-pager {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 2.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--sn-line);
+  }
+
+  .sn-task-pager[hidden],
+  .sn-task-pager button[hidden],
+  .sn-pager[hidden] {
+    display: none;
+  }
+
+  .sn-task-pager button {
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+    min-height: 3.5rem;
+    padding: 0.625rem 1.125rem;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .sn-task-back {
+    border: 1px solid var(--sn-line);
+    background: transparent;
+    color: var(--sn-text);
+  }
+
+  .sn-task-next {
+    margin-left: auto;
+    border: 0;
+    background: var(--sn-accent);
+    color: var(--sn-on-accent);
+    box-shadow: var(--sn-glow);
+    text-align: right;
+  }
+
+  .sn-task-next .sn-label {
+    color: inherit;
+  }
+
+  .sn-task-pager-title {
+    font-weight: 600;
+  }
+
+  @media print {
+    .sn-task[hidden],
+    .sn-activity-intro[hidden] {
+      display: block !important;
+    }
+    .sn-tasks-top,
+    .sn-task-pager {
+      display: none !important;
+    }
+  }
+
+  /* Deck embedded at the top of an activity */
+
+  .sn-deck-embed {
+    margin-block: 0.5rem 2rem;
+  }
+
+  .sn-deck-embed iframe {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border: 1px solid var(--sn-line);
+    background: var(--sn-surface);
+  }
+
+  .sn-deck-embed-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem 1rem;
+    margin-top: 0.5rem;
+  }
+
+  .sn-deck-embed-bar button,
+  .sn-deck-embed-bar a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: 0 0.875rem;
+    border: 1px solid var(--sn-line);
+    background: transparent;
+    color: var(--sn-text);
+    font-family: var(--sn-font-mono);
+    font-size: 0.875rem;
+    cursor: pointer;
   }
 
   .sn-check {

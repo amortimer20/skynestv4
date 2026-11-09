@@ -67,11 +67,23 @@ summary: One sentence. Shown under the title and on cards.
 minutes: 50             # optional
 objectives:             # optional
   - Read text from the user with input()
+tasks: true             # optional: show one task at a time (see below)
 draft: true             # optional: shown in dev only
 ---
 ```
 
-The title, objectives, deck link, unit list, and previous/next links are all added for you. The body starts with your first paragraph.
+The title, objectives, deck, and previous/next links are all added for you. The body starts with your first paragraph. There's no list of the unit's activities on the page: the path at the top (`~/course/unit-1/1.3`) is the way back.
+
+### One task at a time
+
+With `tasks: true`, the activity is shown in steps instead of one long page:
+
+1. **Intro:** the title, the deck, the objectives, and anything you write before the first `##`.
+2. **One step per `##` section.** Each `##` heading starts a task, which runs to the next `##`. Only the current task shows, with nothing else on the page.
+
+A progress bar at the top moves between steps (click a segment to jump), with back and next buttons under each task. The previous/next activity links show on the last task. The open task is in the address bar (`…/1-3-input-and-f-strings/#build-tip-calculator`), so you can link straight to a task from Google Classroom.
+
+You don't write anything extra in the body: the `##` headings you already have become the tasks. Without `tasks: true`, the activity is one page, which suits readings and reviews.
 
 If you get a field wrong, the build stops and names the file.
 
@@ -129,7 +141,7 @@ When the question itself contains double quotes, wrap it in braces and single qu
 
 ## Add a deck
 
-Put `<same-name>.slides.mdx` next to the activity. The activity page links to it automatically.
+Put `<same-name>.slides.mdx` next to the activity. The deck plays inside the activity page, at the top (in the Intro step when the activity uses `tasks: true`), with a full-screen button. On the page it uses the student's own background; opened on its own at `…/slides/`, it starts on Projector for the classroom.
 
 ````mdx
 ---

@@ -3,6 +3,10 @@
 // canvas, so decks don't load Bootstrap: they get src/styles/slides.css.
 //
 // Decks open on the Projector background. Press T to switch to Midnight.
+//
+// With ?embed in the URL (DeckEmbed.astro puts the deck inside an activity
+// page), Reveal runs in embedded mode, the back link is hidden, and the deck
+// uses the student's own background instead of Projector.
 
 import { Font } from "astro:assets";
 
@@ -33,6 +37,10 @@ const { title, backHref } = Astro.props;
         } catch {}
         const d = document.documentElement.dataset;
         d.snAccent = saved.accent || "cyan";
+        if (new URLSearchParams(location.search).has("embed")) {
+          d.snEmbed = "on";
+          d.snGround = saved.ground || "midnight";
+        }
         if (saved.motion === "off" || matchMedia("(prefers-reduced-motion: reduce)").matches) {
           d.snMotion = "off";
         }
@@ -55,8 +63,13 @@ const { title, backHref } = Astro.props;
       import Notes from "reveal.js/plugin/notes";
 
       const motion = document.documentElement.dataset.snMotion !== "off";
+      const embedded = document.documentElement.dataset.snEmbed === "on";
       const deck = new Reveal({
-        hash: true,
+        // Inside an activity page: don't touch the URL, and only take the
+        // arrow keys once the student has clicked the deck.
+        embedded,
+        hash: !embedded,
+        keyboardCondition: embedded ? "focused" : null,
         width: 1280,
         height: 720,
         margin: 0.06,

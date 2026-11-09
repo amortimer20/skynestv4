@@ -1,0 +1,31 @@
+---
+// An activity's slide deck, playing inside the activity page above the
+// content. It loads the deck page in an <iframe> with ?embed, which tells
+// DeckLayout to run Reveal in embedded mode, hide its back link and use the
+// student's own background. The button takes the deck full screen.
+
+interface Props {
+  src: string;
+  title: string;
+}
+
+const { src, title } = Astro.props;
+---
+
+<section class="sn-deck-embed" aria-label={`Slides: ${title}`} data-deck-embed>
+  <iframe src={`${src}?embed`} title={`Slides: ${title}`} loading="lazy" allow="fullscreen"></iframe>
+  <div class="sn-deck-embed-bar">
+    <span class="sn-label">Slides // click the deck, then use the arrow keys</span>
+    <button type="button" data-deck-full>full screen</button>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLElement>("[data-deck-embed]").forEach((embed) => {
+    const frame = embed.querySelector("iframe")!;
+    embed.querySelector("[data-deck-full]")!.addEventListener("click", () => {
+      frame.requestFullscreen?.();
+      frame.focus();
+    });
+  });
+</script>
