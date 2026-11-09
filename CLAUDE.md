@@ -21,7 +21,7 @@ npm run preview          # serve dist/
 npm run check            # type-check .astro and .ts files; run before committing code changes
 ```
 
-The old site lives in a separate repository (`skynest-nexus`). **Nothing carries over from it automatically.** The instructor brings content across themselves, deciding piece by piece. Don't copy code, styles or content from the old site unless asked, and don't use it as a style reference.
+The old site lives in a separate repository, `skynest-nexus`: on this machine at `C:\Users\agm20\Workspace\skynest-nexus`, on GitHub at https://github.com/amortimer20/skynest-nexus. It keeps serving 2026–27, so never change it from a v4 session. **Nothing carries over from it automatically.** The instructor brings content across themselves, deciding piece by piece. Don't copy code, styles or content from the old site unless asked, and don't use it as a style reference.
 
 ## Working rules
 
