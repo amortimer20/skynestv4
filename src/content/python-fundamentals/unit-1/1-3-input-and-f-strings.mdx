@@ -1,0 +1,113 @@
+---
+title: Input and f-strings
+kind: build
+summary: Ask the user for values, convert them to numbers, and build a tip calculator.
+minutes: 50
+objectives:
+  - Read text from the user with input()
+  - Convert text to numbers with int() and float()
+  - Format output with f-strings
+---
+
+So far your programs print the same thing every time. `input()` lets the person running the program type something in.
+
+```python
+name = input("What's your name? ")
+print("Hello,", name)
+```
+
+```text
+What's your name? Ada
+Hello, Ada
+```
+
+`input()` shows its message, waits for the user to type and press Enter, and gives back what they typed.
+
+## input() always gives back a string
+
+Even if the user types a number, `input()` hands it back as text:
+
+```python
+age = input("How old are you? ")
+print(age + 1)
+```
+
+```text
+How old are you? 15
+TypeError: can only concatenate str (not "int") to str
+```
+
+`age` holds the string `"15"`, and Python can't add a string and a number. Convert it first with `int()` for whole numbers, or `float()` for decimals:
+
+```python
+age = int(input("How old are you? "))
+print(age + 1)
+```
+
+<Callout type="warning">
+`int("15.5")` crashes with a `ValueError`. If the user might type a decimal, use `float()`.
+</Callout>
+
+## f-strings put values inside text
+
+An <Term id="f-string">f-string</Term> has an `f` before the opening quote. Anything inside curly braces is replaced with its value:
+
+```python
+name = "Ada"
+age = 15
+print(f"{name} will be {age + 1} next year.")
+```
+
+```text
+Ada will be 16 next year.
+```
+
+Add `:.2f` after a value to show exactly two decimal places, which is what you want for money:
+
+```python
+price = 4.5
+print(f"Total: ${price:.2f}")
+```
+
+```text
+Total: $4.50
+```
+
+## Build: tip calculator
+
+Write `tips.py`. It asks for the bill and the tip percentage, then prints the tip and the total, both to two decimal places. A run should look like this:
+
+```text
+Bill amount: 42.50
+Tip percent: 18
+Tip: $7.65
+Total: $50.15
+```
+
+<Steps>
+
+1. Ask for the bill with `input()`, and convert it with `float()`.
+2. Ask for the tip percentage, and convert it the same way.
+3. Work out the tip: the bill times the percentage, divided by 100.
+4. Work out the total: the bill plus the tip.
+5. Print both with f-strings and `:.2f`.
+
+</Steps>
+
+<Callout type="tip">
+Test with numbers you can check in your head first. A $10 bill with a 20 percent tip should give a $2.00 tip and a $12.00 total.
+</Callout>
+
+### Extend it
+
+- Ask how many people are splitting the bill, and print what each person pays.
+- Print the tip for 15, 18, and 20 percent, so the user can choose.
+
+<CheckYourself
+  question={'The user types 3 at this prompt: n = input("Number: "). What does print(n * 2) display?'}
+  choices={[
+    { text: "6", why: "That's what would happen if n were the integer 3. But input() gives back a string." },
+    { text: "33", correct: true, why: "Right. n is the string \"3\", and * 2 on a string repeats it: \"33\"." },
+    { text: "A TypeError", why: "A string times a whole number is allowed: it repeats the string. A string plus a number is the one that crashes." },
+  ]}
+/>

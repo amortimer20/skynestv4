@@ -1,0 +1,128 @@
+---
+// Every component on one page, for checking the design under each accent and
+// background. Not linked from the site.
+
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Callout from "../components/content/Callout.astro";
+import CheckYourself from "../components/content/CheckYourself.astro";
+import Steps from "../components/content/Steps.astro";
+import { ACCENTS } from "../lib/theme";
+
+const swatches = [
+  ["--sn-page", "page"],
+  ["--sn-surface", "surface"],
+  ["--sn-line", "line"],
+  ["--sn-text", "text"],
+  ["--sn-muted", "muted"],
+  ["--sn-accent", "accent"],
+  ["--sn-partner", "partner"],
+  ["--sn-warning", "warning"],
+  ["--sn-error", "error"],
+  ["--sn-success", "success"],
+];
+---
+
+<BaseLayout title="Gallery" path={[{ label: "gallery", href: "/gallery/" }]}>
+  <div class="sn-container sn-section sn-prose">
+    <div class="sn-label">Design system</div>
+    <h1 class="sn-section-title">Gallery</h1>
+    <p>Change the accent in the top bar and the background in <a href="/settings/">settings</a> to check every combination.</p>
+
+    <h2>Colors</h2>
+    <div class="sn-cards" style="--min: 8rem">
+      {
+        swatches.map(([v, name]) => (
+          <div>
+            <div style={`height: 3rem; background: var(${v}); border: 1px solid var(--sn-line)`} />
+            <div class="sn-label mt-1">{name}</div>
+          </div>
+        ))
+      }
+    </div>
+
+    <h2>Type</h2>
+    <div class="sn-label">Label · mono caps</div>
+    <h3>Display heading, Chakra Petch</h3>
+    <p>Reading text in IBM Plex Sans, with <code>inline_code()</code>, a <a href="#">link</a>, and <strong>bold</strong>.</p>
+
+    <h2>Shapes</h2>
+    <div class="sn-cards">
+      <a href="#" class="sn-card sn-cut">
+        <span class="sn-label">Cut corner</span>
+        <span class="sn-card-title">This goes somewhere</span>
+        <span class="sn-card-body">Cards, buttons, previous and next links.</span>
+        <span class="sn-card-go">open &gt;</span>
+      </a>
+      <a href="#" class="sn-card sn-cut is-new">
+        <span class="sn-label sn-label-partner">New</span>
+        <span class="sn-card-title">Partner color</span>
+        <span class="sn-card-body">For "new" and "needs attention" only.</span>
+        <span class="sn-card-go">open &gt;</span>
+      </a>
+      <div class="sn-brackets">
+        <div class="sn-label">Bracket corners</div>
+        <p class="mb-0">Look here: objectives, interactive frames, key figures.</p>
+      </div>
+    </div>
+
+    <h2>Callouts</h2>
+    <Callout type="note">A note, for context that helps but isn't essential.</Callout>
+    <Callout type="tip">A tip, for a shortcut or a better way.</Callout>
+    <Callout type="warning">A warning, for something that will go wrong. It never takes the accent color.</Callout>
+
+    <h2>Steps</h2>
+    <Steps>
+      <ol>
+        <li>Open the editor.</li>
+        <li>Type the program.</li>
+        <li>Press Run.</li>
+      </ol>
+    </Steps>
+
+    <h2>Code</h2>
+    <pre><code>name = input("What's your name? ")
+print(f"Hello, &#123;name&#125;!")</code></pre>
+
+    <h2>Table</h2>
+    <div class="sn-table-wrap">
+      <table>
+        <thead><tr><th>Type</th><th>Example</th><th>Holds</th></tr></thead>
+        <tbody>
+          <tr><td><code>int</code></td><td><code>42</code></td><td>Whole numbers</td></tr>
+          <tr><td><code>float</code></td><td><code>3.5</code></td><td>Numbers with a decimal point</td></tr>
+          <tr><td><code>str</code></td><td><code>"hi"</code></td><td>Text</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Check yourself</h2>
+    <CheckYourself
+      question="What does print(2 + 3) display?"
+      choices={[
+        { text: "2 + 3", why: "Without quotes, Python does the math before printing." },
+        { text: "5", correct: true, why: "Python adds the numbers, then prints the result." },
+        { text: "23", why: "That would be joining two strings, \"2\" + \"3\"." },
+      ]}
+    />
+
+    <h2>Bootstrap 6 components, themed</h2>
+    <div class="d-flex flex-wrap gap-2">
+      <button type="button" class="btn-solid theme-primary sn-cut">Solid primary</button>
+      <button type="button" class="btn-outline theme-primary">Outline primary</button>
+      <button type="button" class="btn-subtle theme-secondary">Subtle secondary</button>
+    </div>
+    <div class="row g-3">
+      <div class="col-12 md:col-6">
+        <label class="form-label sn-label" for="g-name">Text input</label>
+        <input id="g-name" class="form-control" placeholder="Type here" />
+      </div>
+      <div class="col-12 md:col-6">
+        <label class="form-label sn-label" for="g-pick">Select</label>
+        <select id="g-pick" class="form-control"><option>Midnight</option><option>Nebula</option></select>
+      </div>
+    </div>
+
+    <h2>Accents</h2>
+    <p>{ACCENTS.map((a) => a.label).join(" · ")}</p>
+  </div>
+</BaseLayout>

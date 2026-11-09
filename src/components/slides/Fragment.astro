@@ -1,0 +1,13 @@
+---
+// Content that arrives on the next click instead of being there already.
+//
+//   <Fragment>The output: `Hello, world!`</Fragment>
+
+interface Props {
+  as?: "div" | "span" | "p";
+}
+
+const { as: Tag = "div" } = Astro.props;
+---
+
+<Tag class="fragment"><slot /></Tag>

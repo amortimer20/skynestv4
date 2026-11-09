@@ -1,0 +1,83 @@
+---
+title: Hello, Python
+kind: tutorial
+summary: Write and run your first program, and learn what a print statement does.
+minutes: 40
+objectives:
+  - Run a Python program and read its output
+  - Use print() to display text and numbers
+  - Explain the difference between "5" and 5
+---
+
+A <Term id="program">program</Term> is a list of instructions. Python carries them out one at a time, from the top of the file to the bottom.
+
+## Your first program
+
+<Steps>
+
+1. Open your Python editor and create a new file named `hello.py`.
+2. Type this line exactly, quotes and all:
+
+   ```python
+   print("Hello, world!")
+   ```
+
+3. Run the program. The output appears below your code:
+
+   ```text
+   Hello, world!
+   ```
+
+</Steps>
+
+That one line is a <Term id="statement">statement</Term>. It's also a <Term id="function-call">function call</Term>: `print` is the function's name, and whatever goes between the parentheses is what it prints.
+
+## Text goes in quotes
+
+The quotes tell Python that `Hello, world!` is text, not code. A piece of text in quotes is called a <Term id="string">string</Term>.
+
+Numbers don't need quotes, and Python does the math before printing:
+
+```python
+print("2 + 3")   # prints the text: 2 + 3
+print(2 + 3)     # prints the answer: 5
+```
+
+Everything after a `#` is a <Term id="comment">comment</Term>. Python skips it, so comments are for people reading the code.
+
+<Callout type="warning">
+Every opening quote needs a closing quote. `print("Hello)` stops the program with a `SyntaxError` before it prints anything.
+</Callout>
+
+## One line at a time
+
+Each `print()` starts a new line of output, in the order the statements appear:
+
+```python
+print("Ready")
+print("Set")
+print("Go!")
+```
+
+```text
+Ready
+Set
+Go!
+```
+
+<Callout type="tip">
+`print()` with nothing inside prints an empty line. Use it to space out your output.
+</Callout>
+
+## Try it
+
+Write a program that prints three lines: your first name, your favorite food, and the result of `7 * 6`, calculated by Python, not typed in by you.
+
+<CheckYourself
+  question={'What does print("7 * 6") display?'}
+  choices={[
+    { text: "42", why: "The quotes make it a string, so Python prints the characters as written instead of doing the math." },
+    { text: "7 * 6", correct: true, why: "Right. Inside quotes, 7 * 6 is just text, so print() shows it exactly as written." },
+    { text: "An error", why: "It runs fine. A string can contain any characters, including * and numbers." },
+  ]}
+/>

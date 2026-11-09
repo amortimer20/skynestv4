@@ -1,0 +1,110 @@
+---
+title: Variables and Types
+kind: investigation
+summary: Predict what each program prints, then run it and find out where your predictions went wrong.
+minutes: 45
+objectives:
+  - Store and update values in variables
+  - Identify int, float, and str values
+  - Use type() to check what kind of value you have
+---
+
+A <Term id="variable">variable</Term> is a name for a value. You create one with an <Term id="assignment">assignment</Term>: the name, an `=`, and the value.
+
+```python
+score = 10
+print(score)
+```
+
+```text
+10
+```
+
+Read `=` as "gets," not "equals": *score gets 10*. Python works out the right side first, then stores the result under the name on the left.
+
+## Investigate: predict, then run
+
+For each program below, write down what you think it prints **before** you run it. Then run it and compare. Where you were wrong is where the learning is.
+
+### Program A
+
+```python
+score = 10
+score = score + 5
+print(score)
+```
+
+### Program B
+
+```python
+a = 3
+b = a
+a = 7
+print(a, b)
+```
+
+### Program C
+
+```python
+print(7 / 2)
+print(7 // 2)
+print(6 / 2)
+```
+
+### Program D
+
+```python
+print("7" + "2")
+print(7 + 2)
+```
+
+<Callout type="note">
+`print()` can take several values separated by commas. It prints them on one line with a space between each.
+</Callout>
+
+## Every value has a type
+
+Program C and Program D surprise most people, and the reason is **type**. Every value in Python has a <Term id="data-type">data type</Term>, and the type decides what operations do.
+
+| Type | Example | Holds |
+|---|---|---|
+| `int` | `42` | An <Term id="integer">integer</Term>: a whole number |
+| `float` | `3.5` | A <Term id="float">float</Term>: a number with a decimal point |
+| `str` | `"hi"` | A string: text in quotes |
+
+Some things worth noticing from your investigation:
+
+- `/` always gives a `float`, even when the answer is whole: `6 / 2` is `3.0`.
+- `//` divides and drops everything after the decimal point: `7 // 2` is `3`.
+- `+` adds two numbers but **joins** two strings: `"7" + "2"` is `"72"`.
+
+## Check a value's type
+
+`type()` tells you what type a value is:
+
+```python
+print(type(42))
+print(type(3.5))
+print(type("42"))
+```
+
+```text
+<class 'int'>
+<class 'float'>
+<class 'str'>
+```
+
+Notice the last one: `"42"` looks like a number, but the quotes make it a string.
+
+## Write it up
+
+In two or three sentences, explain the result of Program B. Why didn't changing `a` change `b`?
+
+<CheckYourself
+  question="After x = 5 and then x = x * 2, what is the value of x?"
+  choices={[
+    { text: "5", why: "The second line replaces x's value. Python works out x * 2 using the old value, 5, then stores the answer in x." },
+    { text: "10", correct: true, why: "Right. Python works out the right side first (5 * 2 is 10), then stores 10 in x." },
+    { text: "An error, because x can't equal x * 2", why: "= isn't a claim that two things are equal. It's an instruction: work out the right side, store it in the name on the left." },
+  ]}
+/>

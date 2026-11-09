@@ -1,0 +1,72 @@
+/*
+  Points Bootstrap's own CSS variables at the Skynest tokens, so every
+  Bootstrap component picks up the theme with no extra classes.
+
+  Bootstrap 6 declares these variables on :root outside any cascade layer, so
+  this file stays outside a layer too and loads after bootstrap.css.
+*/
+
+:root {
+  /* Type */
+  --bs-body-font-family: var(--sn-font-reading);
+  --bs-body-font-size: 1.0625rem;
+  --bs-body-line-height: 1.65;
+  --bs-font-mono: var(--sn-font-mono);
+  --bs-heading-color: var(--sn-heading);
+  --bs-code-color: var(--sn-accent);
+
+  /* Surfaces and text */
+  --bs-bg-body: var(--sn-page);
+  --bs-bg-1: var(--sn-surface);
+  --bs-bg-2: var(--sn-surface-2);
+  --bs-fg-body: var(--sn-text);
+  --bs-fg-3: var(--sn-muted);
+  --bs-border-body: var(--sn-line);
+  --bs-border-muted: var(--sn-line);
+  --bs-border-subtle: var(--sn-line);
+  --bs-border-color: var(--sn-line);
+
+  /* The student's accent is Bootstrap's primary; the partner is its accent */
+  --bs-primary-base: var(--sn-accent);
+  --bs-primary-bg: var(--sn-accent);
+  --bs-primary-fg: var(--sn-accent);
+  --bs-primary-fg-emphasis: var(--sn-accent);
+  --bs-primary-border: var(--sn-accent);
+  --bs-primary-bg-subtle: var(--sn-accent-soft);
+  --bs-primary-bg-muted: var(--sn-accent-soft);
+  --bs-primary-contrast: var(--sn-on-accent);
+  --bs-primary-focus-ring: color-mix(in srgb, var(--sn-accent) 60%, transparent);
+
+  --bs-accent-base: var(--sn-partner);
+  --bs-accent-bg: var(--sn-partner);
+  --bs-accent-fg: var(--sn-partner);
+  --bs-accent-border: var(--sn-partner);
+  --bs-accent-bg-subtle: var(--sn-partner-soft);
+  --bs-accent-contrast: var(--sn-on-accent);
+
+  --bs-warning-fg: var(--sn-warning);
+  --bs-warning-border: var(--sn-warning);
+  --bs-warning-bg-subtle: var(--sn-warning-bg);
+  --bs-danger-fg: var(--sn-error);
+  --bs-danger-border: var(--sn-error);
+  --bs-success-fg: var(--sn-success);
+  --bs-success-border: var(--sn-success);
+
+  /* Links */
+  --bs-link-color: var(--sn-accent);
+  --bs-link-hover-color: var(--sn-heading);
+  --bs-link-decoration: none;
+  --bs-link-hover-decoration: underline;
+
+  /* No rounded corners anywhere */
+  --bs-radius-1: 0;
+  --bs-radius-2: 0;
+  --bs-radius-3: 0;
+  --bs-radius-4: 0;
+  --bs-radius-5: 0;
+  --bs-radius-6: 0;
+  --bs-radius-7: 0;
+  --bs-radius-8: 0;
+  --bs-radius-9: 0;
+  --bs-radius-pill: 0;
+}

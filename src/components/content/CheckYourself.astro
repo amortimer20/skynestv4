@@ -1,0 +1,67 @@
+---
+// A practice question with feedback for every choice. Answers ship to the
+// browser, so use this for practice only, never for anything graded.
+//
+//   <CheckYourself
+//     question="What does print(2 + 3) display?"
+//     choices={[
+//       { text: "2 + 3", why: "Without quotes, Python does the math first." },
+//       { text: "5", correct: true, why: "Python adds the numbers, then prints the result." },
+//     ]}
+//   />
+
+interface Choice {
+  text: string;
+  correct?: boolean;
+  why: string;
+}
+
+interface Props {
+  question: string;
+  choices: Choice[];
+}
+
+const { question, choices } = Astro.props;
+const letters = "ABCDEFGH";
+---
+
+<section class="sn-check" data-check aria-label="Check yourself">
+  <div class="sn-label">Check yourself</div>
+  <p class="sn-check-question">{question}</p>
+  <div class="sn-check-choices">
+    {
+      choices.map((c, i) => (
+        <button
+          type="button"
+          class={`sn-check-choice ${c.correct ? "is-right" : "is-wrong"}`}
+          aria-pressed="false"
+          data-why={c.why}
+        >
+          {letters[i]}) {c.text}
+        </button>
+      ))
+    }
+  </div>
+  <div class="sn-check-feedback" aria-live="polite" hidden>
+    <div class="sn-label"></div>
+    <div class="sn-check-why"></div>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLElement>("[data-check]").forEach((check) => {
+    const choices = check.querySelectorAll<HTMLButtonElement>(".sn-check-choice");
+    const feedback = check.querySelector<HTMLElement>(".sn-check-feedback")!;
+
+    choices.forEach((choice) =>
+      choice.addEventListener("click", () => {
+        const right = choice.classList.contains("is-right");
+        choices.forEach((c) => c.setAttribute("aria-pressed", String(c === choice)));
+        feedback.hidden = false;
+        feedback.className = `sn-check-feedback ${right ? "is-right" : "is-wrong"}`;
+        feedback.querySelector(".sn-label")!.textContent = right ? "Correct" : "Not quite";
+        feedback.querySelector(".sn-check-why")!.textContent = choice.dataset.why ?? "";
+      }),
+    );
+  });
+</script>

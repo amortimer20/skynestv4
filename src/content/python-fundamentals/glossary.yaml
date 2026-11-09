@@ -1,0 +1,37 @@
+terms:
+  - id: program
+    term: program
+    definition: A list of instructions the computer carries out in order, top to bottom.
+  - id: statement
+    term: statement
+    definition: One complete instruction in a program, usually one line.
+  - id: function-call
+    term: function call
+    definition: Running a named piece of code, like print(), by writing its name followed by parentheses.
+  - id: string
+    term: string
+    definition: A piece of text in quotes, like "hello". Python's type for text is str.
+  - id: comment
+    term: comment
+    definition: A note for people reading the code. Python ignores everything after a # on a line.
+  - id: variable
+    term: variable
+    definition: A name that refers to a value, so the program can use the value later.
+  - id: assignment
+    term: assignment
+    definition: Giving a variable a value with =, as in score = 10.
+  - id: data-type
+    term: data type
+    definition: The kind of value something is, such as int, float, or str. The type decides what you can do with it.
+  - id: integer
+    term: integer
+    definition: A whole number with no decimal point. Python's type is int.
+  - id: float
+    term: float
+    definition: A number with a decimal point, like 3.5. Python's type is float.
+  - id: f-string
+    term: f-string
+    definition: A string with an f before the quotes. Anything in curly braces inside it is replaced with its value.
+  - id: traceback
+    term: traceback
+    definition: The error report Python prints when a program crashes. Its last line names the error.

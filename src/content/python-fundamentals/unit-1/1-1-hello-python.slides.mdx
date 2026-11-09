@@ -1,0 +1,125 @@
+---
+title: Hello, Python
+---
+
+<Slide>
+
+<div class="sn-label">Python Fundamentals · 1.1</div>
+
+# Hello, Python
+
+Your first program is one line long.
+
+</Slide>
+
+<Slide>
+
+## A program is a list of instructions
+
+Python runs them **one at a time, top to bottom**, and stops at the end of the file.
+
+<Fragment>
+
+It does exactly what the lines say, nothing more. If the output is wrong, the lines are wrong.
+
+</Fragment>
+
+</Slide>
+
+<Slide morph>
+
+## print() shows a value
+
+```python
+print("Hello, world!")
+```
+
+</Slide>
+
+<Slide morph>
+
+## print() shows a value
+
+```python
+print("Hello, world!")
+```
+
+<Fragment>
+
+<div class="sn-output">Hello, world!</div>
+
+</Fragment>
+
+<Fragment>
+
+`print` is the function. What's between the parentheses is what it prints.
+
+</Fragment>
+
+</Slide>
+
+<Slide morph>
+
+## Quotes change everything
+
+```python
+print("2 + 3")
+print(2 + 3)
+```
+
+</Slide>
+
+<Slide morph>
+
+## Quotes change everything
+
+```python
+print("2 + 3")
+print(2 + 3)
+```
+
+<Fragment>
+
+<div class="sn-output">2 + 3<br />5</div>
+
+</Fragment>
+
+<Fragment>
+
+In quotes, it's text: a **string**. Without quotes, Python works it out first.
+
+</Fragment>
+
+<Notes>Ask for a prediction before each click. Most students expect both lines to print 5.</Notes>
+
+</Slide>
+
+<Slide>
+
+## A missing quote stops everything
+
+```python
+print("Hello)
+```
+
+<Fragment>
+
+<Callout type="warning">
+`SyntaxError: unterminated string literal`. Python won't run a single line of a file it can't read.
+</Callout>
+
+</Fragment>
+
+</Slide>
+
+<Slide>
+
+## Your turn
+
+Print three lines:
+
+1. Your first name
+2. Your favorite food
+3. The answer to `7 * 6`, worked out by Python
+
+</Slide>

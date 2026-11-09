@@ -1,0 +1,101 @@
+---
+title: Bug Hunt
+kind: debug
+summary: Read error messages like a programmer, then find and fix four broken programs.
+minutes: 40
+objectives:
+  - Find the error type and line number in a traceback
+  - Tell a crash from a logic error
+  - Fix the four most common beginner errors
+---
+
+When Python can't run a line, it stops and prints a <Term id="traceback">traceback</Term>. It looks alarming, but you only need two parts of it.
+
+```text
+Traceback (most recent call last):
+  File "greet.py", line 2, in <module>
+    print("Hello, " + nmae)
+                      ^^^^
+NameError: name 'nmae' is not defined. Did you mean: 'name'?
+```
+
+- **The line number** (`line 2`) tells you where Python gave up.
+- **The last line** names the error and usually explains it.
+
+<Callout type="tip">
+Read tracebacks from the bottom up. The last line is the most useful one.
+</Callout>
+
+## The hunt
+
+Each program below is broken. For each one:
+
+1. Predict what goes wrong before you run it.
+2. Run it and read the traceback, or the wrong output.
+3. Fix it, and write one sentence on what the bug was.
+
+### Bug 1
+
+```python
+print("Welcome to the arcade!)
+print("Insert coin")
+```
+
+### Bug 2
+
+```python
+high_score = 9500
+print("High score:", high_scroe)
+```
+
+### Bug 3
+
+```python
+lives = 3
+print("Lives left: " + lives)
+```
+
+### Bug 4
+
+This one doesn't crash. It runs, but the answer is wrong.
+
+```python
+level = input("Current level: ")
+next_level = level + "1"
+print("Next level:", next_level)
+```
+
+```text
+Current level: 4
+Next level: 41
+```
+
+<details>
+<summary>Hints, if you're stuck</summary>
+
+- **Bug 1:** count the quotes on the first line.
+- **Bug 2:** compare the two variable names letter by letter.
+- **Bug 3:** `"Lives left: "` is a string and `lives` is an int. Look back at 1.3 for two ways to fix it.
+- **Bug 4:** what type does `input()` give back? What does `+` do with that type?
+
+</details>
+
+## Crashes and logic errors
+
+Bugs 1 to 3 are **crashes**: Python stops and tells you. Bug 4 is a **logic error**: the program runs to the end, and the output is wrong. Logic errors are harder to find because nothing tells you they're there. The only defense is to check the output against an answer you already know.
+
+| Error | Usually means |
+|---|---|
+| `SyntaxError` | Python can't read the line: a missing quote, parenthesis, or colon |
+| `NameError` | A name was misspelled, or used before it was assigned |
+| `TypeError` | An operation got the wrong type, like a string plus a number |
+| `ValueError` | The type was right but the value wasn't, like `int("hello")` |
+
+<CheckYourself
+  question="A program runs without any error message, but prints the wrong total. What kind of bug is it?"
+  choices={[
+    { text: "A SyntaxError", why: "A SyntaxError stops the program before it runs at all, so you'd see a traceback." },
+    { text: "A logic error", correct: true, why: "Right. The code is valid Python and runs to the end, but it doesn't do what you meant." },
+    { text: "A NameError", why: "A NameError crashes the program with a traceback when it reaches the misspelled name." },
+  ]}
+/>

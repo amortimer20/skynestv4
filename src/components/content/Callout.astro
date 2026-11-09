@@ -1,0 +1,38 @@
+---
+// A boxed aside. Warnings use the fixed warning color, never the accent,
+// and every callout carries a text label so color is never the only signal.
+//
+//   <Callout type="warning">Never name a variable `print`.</Callout>
+
+interface Props {
+  type?: "note" | "tip" | "warning";
+  label?: string;
+}
+
+const { type = "note", label } = Astro.props;
+const LABELS = { note: "Note", tip: "Tip", warning: "Warning" };
+---
+
+<aside class={`sn-callout is-${type}`}>
+  {
+    type === "warning" ? (
+      <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--sn-warning)" stroke-width="2" stroke-linejoin="round">
+        <path d="M12 3 2 21h20L12 3z" />
+        <path d="M12 10v5M12 18v.5" />
+      </svg>
+    ) : type === "tip" ? (
+      <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--sn-accent)" stroke-width="2" stroke-linecap="round">
+        <path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.7 1-2.5A6 6 0 0 0 12 3z" />
+      </svg>
+    ) : (
+      <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--sn-muted)" stroke-width="2" stroke-linecap="round">
+        <circle cx="12" cy="12" r="9" />
+        <path d="M12 11v6M12 7.5v.5" />
+      </svg>
+    )
+  }
+  <div class="sn-callout-body">
+    <div class="sn-label">{label ?? LABELS[type]}</div>
+    <slot />
+  </div>
+</aside>

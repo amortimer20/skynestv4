@@ -1,0 +1,63 @@
+---
+// A unit: its activities in order.
+
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import { getEntry } from "astro:content";
+import {
+  getUnits,
+  getActivities,
+  activityUrl,
+  activityLabel,
+  KIND_LABELS,
+  parts,
+  type Unit,
+} from "../../../lib/content";
+
+export async function getStaticPaths() {
+  const units = await getUnits();
+  return units.map((unit) => {
+    const [course, slug] = parts(unit.id);
+    return { params: { course, unit: slug }, props: { unit } };
+  });
+}
+
+const { unit } = Astro.props as { unit: Unit };
+const [courseId, unitSlug] = parts(unit.id);
+const course = (await getEntry("courses", courseId))!;
+const activities = await getActivities(unit.id);
+---
+
+<BaseLayout
+  title={unit.data.title}
+  description={unit.data.summary}
+  path={[
+    { label: courseId, href: `/${courseId}/` },
+    { label: unitSlug, href: `/${unit.id}/` },
+  ]}
+>
+  <section class="sn-grid-bg">
+    <div class="sn-container sn-hero">
+      <div class="sn-label">{course.data.code} · {unitSlug.replace("-", " ")}</div>
+      <h1 class="sn-hero-title">{unit.data.title}</h1>
+      <p class="sn-lede">{unit.data.summary}</p>
+    </div>
+  </section>
+
+  <div class="sn-container sn-section">
+    <div class="sn-cards">
+      {
+        activities.map((a) => (
+          <a href={activityUrl(a.id)} class="sn-card sn-cut">
+            <span class="sn-label">
+              <span class="sn-label-accent">{KIND_LABELS[a.data.kind]}</span> · {activityLabel(a.id)}
+              {a.data.minutes && <> · {a.data.minutes} min</>}
+            </span>
+            <span class="sn-card-title">{a.data.title}</span>
+            <span class="sn-card-body">{a.data.summary}</span>
+            <span class="sn-card-go">open &gt;</span>
+          </a>
+        ))
+      }
+    </div>
+  </div>
+</BaseLayout>

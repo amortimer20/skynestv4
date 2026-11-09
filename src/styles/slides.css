@@ -1,0 +1,155 @@
+/*
+  The slide theme, built from the same tokens as the site (docs/design-system.md,
+  Slides). Decks open on Projector, with no glow, and larger type.
+*/
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  background: var(--sn-page);
+}
+
+.reveal {
+  font-family: var(--sn-font-body);
+  font-size: 34px;
+  line-height: 1.45;
+  color: var(--sn-text);
+}
+
+.reveal .slides {
+  text-align: left;
+}
+
+.reveal h1,
+.reveal h2,
+.reveal h3 {
+  margin: 0 0 0.6em;
+  font-family: var(--sn-font-display);
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--sn-heading);
+}
+
+.reveal h1 {
+  font-size: 2.6em;
+  text-transform: uppercase;
+}
+
+.reveal h2 {
+  font-size: 1.7em;
+}
+
+.reveal h2::before {
+  content: "## ";
+  font-family: var(--sn-font-mono);
+  color: var(--sn-accent);
+}
+
+.reveal p,
+.reveal ul,
+.reveal ol {
+  margin: 0 0 0.6em;
+}
+
+.reveal ul,
+.reveal ol {
+  padding-left: 1.2em;
+}
+
+.reveal a {
+  color: var(--sn-accent);
+}
+
+.reveal strong {
+  color: var(--sn-heading);
+}
+
+.reveal :not(pre) > code {
+  padding: 0.05em 0.25em;
+  font-family: var(--sn-font-mono);
+  font-size: 0.9em;
+  background: var(--sn-surface);
+  color: var(--sn-accent);
+}
+
+.reveal pre {
+  margin: 0 0 0.6em;
+  padding: 0.6em 0.8em;
+  font-family: var(--sn-font-mono);
+  font-size: 0.8em;
+  line-height: 1.5;
+  /* Code stays dark on both backgrounds: the highlighting colors are for dark. */
+  background-color: #1c1b24 !important;
+  border-left: 4px solid var(--sn-accent);
+}
+
+.reveal pre code {
+  font-family: inherit;
+}
+
+.sn-label {
+  font-family: var(--sn-font-mono);
+  font-weight: 500;
+  font-size: 0.55em;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--sn-muted);
+}
+
+.reveal .sn-output {
+  padding: 0.4em 0.8em;
+  font-family: var(--sn-font-mono);
+  font-size: 0.8em;
+  background: var(--sn-surface);
+  border-left: 4px solid var(--sn-partner);
+}
+
+.reveal .sn-callout {
+  display: flex;
+  gap: 0.6em;
+  padding: 0.5em 0.7em;
+  font-size: 0.8em;
+  border: 2px solid var(--sn-line);
+}
+
+.reveal .sn-callout.is-warning {
+  border-color: var(--sn-warning);
+  background: var(--sn-warning-bg);
+}
+
+.reveal .sn-callout .sn-label {
+  font-size: 0.7em;
+}
+
+.reveal .sn-callout.is-warning .sn-label {
+  color: var(--sn-warning);
+}
+
+.reveal .sn-callout p {
+  margin: 0.2em 0 0;
+}
+
+.sn-deck-back {
+  position: fixed;
+  bottom: 0.75rem;
+  left: 1rem;
+  z-index: 40;
+  font-family: var(--sn-font-mono);
+  font-size: 0.875rem;
+  color: var(--sn-muted);
+  text-decoration: none;
+}
+
+.sn-deck-back:hover {
+  color: var(--sn-accent);
+}
+
+.reveal .controls,
+.reveal .progress {
+  color: var(--sn-accent);
+}
+
+[data-sn-motion="off"] .reveal * {
+  transition: none !important;
+}

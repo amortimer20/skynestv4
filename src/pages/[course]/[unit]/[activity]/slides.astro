@@ -1,0 +1,28 @@
+---
+// An activity's slide deck, presented with Reveal.js.
+
+import { render } from "astro:content";
+import DeckLayout from "../../../../layouts/DeckLayout.astro";
+import { slideComponents } from "../../../../components/slides";
+import { contentComponents } from "../../../../components/content";
+import { getActivities, getDeckFor, activityUrl, parts, type Activity, type Deck } from "../../../../lib/content";
+
+export async function getStaticPaths() {
+  const activities = await getActivities();
+  const paths = [];
+  for (const activity of activities) {
+    const deck = await getDeckFor(activity.id);
+    if (!deck) continue;
+    const [course, unit, slug] = parts(activity.id);
+    paths.push({ params: { course, unit, activity: slug }, props: { activity, deck } });
+  }
+  return paths;
+}
+
+const { activity, deck } = Astro.props as { activity: Activity; deck: Deck };
+const { Content } = await render(deck);
+---
+
+<DeckLayout title={deck.data.title} backHref={activityUrl(activity.id)}>
+  <Content components={{ ...contentComponents, ...slideComponents }} />
+</DeckLayout>

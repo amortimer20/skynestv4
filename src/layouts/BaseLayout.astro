@@ -1,0 +1,73 @@
+---
+// The frame around every page except slide decks: <head>, theme, top bar,
+// footer. Pages pass a title and, optionally, the path shown in the path bar.
+
+import { Font } from "astro:assets";
+import SiteHeader from "../components/site/SiteHeader.astro";
+import PathBar, { type Crumb } from "../components/site/PathBar.astro";
+
+import "bootstrap/dist/css/bootstrap.css";
+import "../styles/tokens.css";
+import "../styles/bootstrap-theme.css";
+import "../styles/site.css";
+
+interface Props {
+  title: string;
+  description?: string;
+  path?: Crumb[];
+}
+
+const { title, description, path } = Astro.props;
+const fullTitle = title === "Skynest" ? title : `${title} · Skynest`;
+---
+
+<!doctype html>
+<html
+  lang="en"
+  data-bs-theme="dark"
+  data-sn-accent="cyan"
+  data-sn-ground="midnight"
+  data-sn-font="sans"
+  data-sn-glow="on"
+  data-sn-motion="on"
+>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    {description && <meta name="description" content={description} />}
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- Apply the saved theme before the page draws. Mirrors applyTheme() in src/lib/theme.ts. -->
+    <script is:inline>
+      (() => {
+        let saved = {};
+        try {
+          saved = JSON.parse(localStorage.getItem("sn-theme") || "{}");
+        } catch {}
+        const d = document.documentElement.dataset;
+        const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+        d.snAccent = saved.accent || "cyan";
+        d.snGround = saved.ground || "midnight";
+        d.snFont = saved.font || "sans";
+        d.snGlow = saved.glow || "on";
+        d.snMotion = saved.motion || (reduce ? "off" : "on");
+        d.bsTheme = d.snGround === "projector" ? "light" : "dark";
+      })();
+    </script>
+
+    <Font cssVariable="--font-display" preload />
+    <Font cssVariable="--font-mono" preload />
+    <Font cssVariable="--font-body" preload />
+  </head>
+  <body>
+    <SiteHeader />
+    {path && <PathBar crumbs={path} />}
+    <main class="sn-main" id="main">
+      <slot />
+    </main>
+    <footer class="sn-footer">
+      <div class="sn-container">Skynest · St. Edward High School</div>
+    </footer>
+  </body>
+</html>

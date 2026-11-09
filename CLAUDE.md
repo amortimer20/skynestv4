@@ -4,12 +4,28 @@ Project instructions for Claude Code in this repository.
 
 ## What this is
 
-Skynest v4 rebuilds skynest.nexus from scratch for the 2027–28 school year. Read [docs/plan.md](docs/plan.md) first, then [docs/design-system.md](docs/design-system.md) and [docs/architecture.md](docs/architecture.md) before working on anything they cover.
+Skynest v4 rebuilds skynest.nexus from scratch for the 2027–28 school year. Read [docs/plan.md](docs/plan.md) first. Then, before working on anything they cover, read:
+- [docs/architecture.md](docs/architecture.md): how the code is laid out;
+- [docs/authoring.md](docs/authoring.md): how content is written;
+- [docs/design-system.md](docs/design-system.md): the theme.
+
+`src/content/python-fundamentals/` is a **sample course** for building and testing. It isn't taught, and it never ships in a production build.
+
+## Commands
+
+```
+npm run dev              # dev server, sample course included
+npm run build            # production build (no samples, no drafts)
+npm run build:samples    # production build that keeps samples, for checking
+npm run preview          # serve dist/
+```
 
 The old site lives in a separate repository (`skynest-nexus`). **Nothing carries over from it automatically.** The instructor brings content across themselves, deciding piece by piece. Don't copy code, styles or content from the old site unless asked, and don't use it as a style reference.
 
 ## Working rules
 
+- **Keep the structure easy to navigate.** The instructor edits content and code by hand. Prefer plain `.astro` components and small scoped `<script>`s. Avoid clever abstractions, and comment each file's purpose at its top.
+- **Use Bootstrap 6 class names, not Bootstrap 5's.** See the table in architecture.md. Theme through CSS variables only; there's no Sass.
 - **Check the current docs before using an Astro or Bootstrap API.** Astro 7 and Bootstrap 6 are newer than Claude's training data. Before hand-building something, check whether Astro already does it, and say so either way.
 - **Don't add a dependency without asking.** The instructor prefers to own the code. Bootstrap's CSS, not Tailwind or shadcn.
 - **Don't spawn subagents** unless asked.

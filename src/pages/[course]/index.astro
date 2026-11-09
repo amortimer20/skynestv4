@@ -1,0 +1,62 @@
+---
+// A course: its units, each with its activities.
+
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import {
+  getCourses,
+  getUnits,
+  getActivities,
+  unitUrl,
+  activityUrl,
+  activityLabel,
+  KIND_LABELS,
+  type Course,
+} from "../../lib/content";
+
+export async function getStaticPaths() {
+  const courses = await getCourses();
+  return courses.map((course) => ({ params: { course: course.id }, props: { course } }));
+}
+
+const { course } = Astro.props as { course: Course };
+const units = await getUnits(course.id);
+const unitsWithActivities = await Promise.all(
+  units.map(async (unit) => ({ unit, activities: await getActivities(unit.id) })),
+);
+---
+
+<BaseLayout title={course.data.title} description={course.data.blurb} path={[{ label: course.id, href: `/${course.id}/` }]}>
+  <section class="sn-grid-bg">
+    <div class="sn-container sn-hero">
+      <div class="sn-label">{course.data.code}{course.data.sample && <span class="sn-label-partner"> · Sample course</span>}</div>
+      <h1 class="sn-hero-title">{course.data.title}</h1>
+      <p class="sn-lede">{course.data.blurb}</p>
+    </div>
+  </section>
+
+  <div class="sn-container sn-section">
+    {
+      unitsWithActivities.map(({ unit, activities }) => (
+        <section class="mb-5">
+          <div class="sn-label">{unit.id.split("/")[1].replace("-", " ")}</div>
+          <h2 class="sn-section-title">
+            <a href={unitUrl(unit.id)}>{unit.data.title}</a>
+          </h2>
+          <p class="sn-lede mt-0 mb-4">{unit.data.summary}</p>
+          <div class="sn-cards">
+            {activities.map((a) => (
+              <a href={activityUrl(a.id)} class="sn-card sn-cut">
+                <span class="sn-label">
+                  <span class="sn-label-accent">{KIND_LABELS[a.data.kind]}</span> · {activityLabel(a.id)}
+                </span>
+                <span class="sn-card-title">{a.data.title}</span>
+                <span class="sn-card-body">{a.data.summary}</span>
+                <span class="sn-card-go">open &gt;</span>
+              </a>
+            ))}
+          </div>
+        </section>
+      ))
+    }
+  </div>
+</BaseLayout>

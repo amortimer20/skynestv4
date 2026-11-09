@@ -1,0 +1,23 @@
+---
+// A glossary term. The definition comes from the course's glossary.yaml,
+// found from the page's URL, and shows on hover and to screen readers.
+//
+//   A <Term id="variable">variable</Term> stores a value.
+
+import { getEntry } from "astro:content";
+
+interface Props {
+  id: string;
+}
+
+const { id } = Astro.props;
+const course = Astro.url.pathname.split("/")[1];
+const glossary = await getEntry("glossary", course);
+const entry = glossary?.data.terms.find((t) => t.id === id);
+
+if (!entry) {
+  throw new Error(`<Term id="${id}">: no such term in src/content/${course}/glossary.yaml`);
+}
+---
+
+<dfn class="sn-term" title={entry.definition}><slot /></dfn>

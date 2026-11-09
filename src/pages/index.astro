@@ -1,0 +1,38 @@
+---
+// Home: the loudest page on the site.
+
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { getCourses, courseUrl } from "../lib/content";
+
+const courses = await getCourses();
+---
+
+<BaseLayout title="Skynest">
+  <section class="sn-grid-bg">
+    <div class="sn-container sn-hero">
+      <div class="sn-label">St. Edward High School // 2027–28</div>
+      <h1 class="sn-hero-title sn-shadow">Skynest<br />.Nexus</h1>
+      <p class="sn-lede">Course content for computer science, engineering, and game design.</p>
+    </div>
+  </section>
+
+  <section class="sn-container sn-section" id="courses">
+    <div class="sn-label">Select a course</div>
+    <h2 class="sn-section-title">Courses</h2>
+    <div class="sn-cards">
+      {
+        courses.map((c) => (
+          <a href={courseUrl(c.id)} class:list={["sn-card sn-cut", { "is-new": c.data.new }]}>
+            <span class="sn-label">
+              {c.data.code}
+              {c.data.sample && <span class="sn-label-partner"> · Sample</span>}
+            </span>
+            <span class="sn-card-title">{c.data.title}</span>
+            <span class="sn-card-body">{c.data.blurb}</span>
+            <span class="sn-card-go">enter &gt;</span>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+</BaseLayout>

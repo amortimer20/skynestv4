@@ -1,0 +1,57 @@
+---
+// The black top bar: logo, main links, and the accent swatches.
+
+import { ACCENTS } from "../../lib/theme";
+
+const here = Astro.url.pathname;
+const links = [
+  { href: "/", label: "/courses" },
+  { href: "/settings/", label: "/settings" },
+];
+---
+
+<header class="sn-header">
+  <div class="sn-container sn-header-inner">
+    <a href="/" class="sn-logo">skynest<span class="sn-cursor" aria-hidden="true">_</span></a>
+    <nav class="sn-nav" aria-label="Main">
+      {
+        links.map((l) => (
+          <a href={l.href} aria-current={here === l.href ? "page" : undefined}>
+            {l.label}
+          </a>
+        ))
+      }
+    </nav>
+    <div class="sn-swatches" role="group" aria-label="Accent color">
+      {
+        ACCENTS.map((a) => (
+          <button
+            type="button"
+            class="sn-swatch sn-cut"
+            style={`--swatch: ${a.color}`}
+            data-accent={a.id}
+            aria-label={`${a.label} accent`}
+            aria-pressed="false"
+          />
+        ))
+      }
+    </div>
+  </div>
+</header>
+
+<script>
+  import { currentTheme, updateTheme } from "../../lib/theme";
+
+  const swatches = document.querySelectorAll<HTMLButtonElement>(".sn-header [data-accent]");
+
+  function mark() {
+    const accent = currentTheme().accent;
+    swatches.forEach((s) => s.setAttribute("aria-pressed", String(s.dataset.accent === accent)));
+  }
+
+  swatches.forEach((s) =>
+    s.addEventListener("click", () => updateTheme({ accent: s.dataset.accent })),
+  );
+  document.addEventListener("sn-theme-change", mark);
+  mark();
+</script>

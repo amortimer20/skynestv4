@@ -1,0 +1,120 @@
+---
+// An activity: the calm reading page. The frame (unit list, title,
+// objectives, deck link, previous/next) comes from the collections; the body
+// is the activity's MDX.
+
+import BaseLayout from "../../../../layouts/BaseLayout.astro";
+import { getEntry, render } from "astro:content";
+import { contentComponents } from "../../../../components/content";
+import {
+  getActivities,
+  getDeckFor,
+  activityUrl,
+  deckUrl,
+  activityLabel,
+  KIND_LABELS,
+  parts,
+  type Activity,
+} from "../../../../lib/content";
+
+export async function getStaticPaths() {
+  const activities = await getActivities();
+  return activities.map((activity) => {
+    const [course, unit, slug] = parts(activity.id);
+    return { params: { course, unit, activity: slug }, props: { activity } };
+  });
+}
+
+const { activity } = Astro.props as { activity: Activity };
+const [courseId, unitSlug, slug] = parts(activity.id);
+const unitId = `${courseId}/${unitSlug}`;
+
+const course = (await getEntry("courses", courseId))!;
+const unit = (await getEntry("units", unitId))!;
+const siblings = await getActivities(unitId);
+const index = siblings.findIndex((a) => a.id === activity.id);
+const prev = siblings[index - 1];
+const next = siblings[index + 1];
+const deck = await getDeckFor(activity.id);
+
+const { Content } = await render(activity);
+const { title, kind, summary, minutes, objectives } = activity.data;
+---
+
+<BaseLayout
+  title={title}
+  description={summary}
+  path={[
+    { label: courseId, href: `/${courseId}/` },
+    { label: unitSlug, href: `/${unitId}/` },
+    { label: activityLabel(activity.id), href: activityUrl(activity.id) },
+  ]}
+>
+  <div class="sn-container sn-activity">
+    <aside class="sn-activity-side" aria-label="Activities in this unit">
+      <a href={`/${unitId}/`} class="sn-label">{unitSlug.replace("-", " ")} // {unit.data.title}</a>
+      <ol class="sn-unit-list">
+        {
+          siblings.map((a) => (
+            <li>
+              <a href={activityUrl(a.id)} aria-current={a.id === activity.id ? "page" : undefined}>
+                <span class="sn-num">{activityLabel(a.id)}</span>
+                {a.data.title}
+              </a>
+            </li>
+          ))
+        }
+      </ol>
+    </aside>
+
+    <article class="sn-activity-main">
+      <div class="sn-label">
+        <span class="sn-label-accent">{KIND_LABELS[kind]}</span> · {course.data.code} · Activity {activityLabel(activity.id)}
+        {minutes && <> · {minutes} min</>}
+      </div>
+      <h1 class="sn-activity-title">{title}</h1>
+      <p class="sn-lede mt-0">{summary}</p>
+      {
+        deck && (
+          <a class="sn-deck-link" href={deckUrl(activity.id)}>
+            [slides] {deck.data.title} &gt;
+          </a>
+        )
+      }
+
+      {
+        objectives.length > 0 && (
+          <section class="sn-objectives sn-brackets" aria-label="Objectives">
+            <div class="sn-label">Objectives</div>
+            <ul>
+              {objectives.map((o) => (
+                <li>{o}</li>
+              ))}
+            </ul>
+          </section>
+        )
+      }
+
+      <div class="sn-prose">
+        <Content components={contentComponents} />
+      </div>
+
+      <nav class="sn-pager" aria-label="Previous and next activity">
+        {
+          prev && (
+            <a href={activityUrl(prev.id)} class="sn-cut-back">
+              &lt; {activityLabel(prev.id)} {prev.data.title}
+            </a>
+          )
+        }
+        {
+          next && (
+            <a href={activityUrl(next.id)} class="sn-next sn-cut">
+              {activityLabel(next.id)} {next.data.title} &gt;
+            </a>
+          )
+        }
+      </nav>
+    </article>
+  </div>
+</BaseLayout>

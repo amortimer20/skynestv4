@@ -64,7 +64,7 @@ A student picks one accent. Each accent comes with a fixed **partner** color, an
 | Orange | `#FF9348` | `#A84500` | Blue |
 | Yellow | `#FFE14D` | `#806500` | Magenta |
 
-Partner colors on Projector are still to be decided.
+On Projector, the partner uses the Projector version of its color (Magenta's partner is `#007A7E`, and so on).
 
 **Contrast, checked 2026-11-09:**
 - **Dark backgrounds:** every accent is at least 5.75:1 against Midnight, Nebula and the surface color.
@@ -82,8 +82,8 @@ Re-check whenever a value changes. The lowest acceptable ratio is 4.5:1.
 | Status | Dark | Projector | Label |
 |---|---|---|---|
 | Warning | `#FFB547` on `#1C1608` | `#8A5300` on `#FFF2DC` | `WARNING` |
-| Error / wrong | `#FF6B6B` | to be decided | `NOT QUITE` |
-| Success / right | `#5BE38C` | to be decided | `CORRECT` |
+| Error / wrong | `#FF6B6B` | `#B3261E` | `NOT QUITE` |
+| Success / right | `#5BE38C` | `#146530` | `CORRECT` |
 
 ## Effects
 
@@ -129,7 +129,7 @@ Decks use the same tokens, adjusted for projection:
 
 ## How it's built
 
-- Every value above is a CSS custom property in one tokens file.
+- Every value above is a CSS custom property in `src/styles/tokens.css`.
 - The theme layer maps those properties onto Bootstrap 6's own variables, so Bootstrap's components pick up the theme.
 - Page content uses the site's own small set of classes and components, not Bootstrap utility classes, so a Bootstrap alpha upgrade touches the theme layer, not the content.
 - The gallery page (phase 1) shows every component under every accent and background. It is the reference for checking the design.

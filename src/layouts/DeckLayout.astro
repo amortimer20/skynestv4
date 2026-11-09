@@ -1,0 +1,76 @@
+---
+// The frame for a slide deck. Reveal scales each slide as one fixed-size
+// canvas, so decks don't load Bootstrap: they get src/styles/slides.css.
+//
+// Decks open on the Projector background. Press T to switch to Midnight.
+
+import { Font } from "astro:assets";
+
+import "reveal.js/reveal.css";
+import "../styles/tokens.css";
+import "../styles/slides.css";
+
+interface Props {
+  title: string;
+  backHref: string;
+}
+
+const { title, backHref } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en" data-sn-accent="cyan" data-sn-ground="projector" data-sn-glow="off" data-sn-motion="on">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title} · Slides · Skynest</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script is:inline>
+      (() => {
+        let saved = {};
+        try {
+          saved = JSON.parse(localStorage.getItem("sn-theme") || "{}");
+        } catch {}
+        const d = document.documentElement.dataset;
+        d.snAccent = saved.accent || "cyan";
+        if (saved.motion === "off" || matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          d.snMotion = "off";
+        }
+      })();
+    </script>
+    <Font cssVariable="--font-display" preload />
+    <Font cssVariable="--font-mono" preload />
+    <Font cssVariable="--font-body" preload />
+  </head>
+  <body>
+    <a class="sn-deck-back" href={backHref}>&lt; back to the activity</a>
+    <div class="reveal">
+      <div class="slides">
+        <slot />
+      </div>
+    </div>
+
+    <script>
+      import Reveal from "reveal.js";
+      import Notes from "reveal.js/plugin/notes";
+
+      const motion = document.documentElement.dataset.snMotion !== "off";
+      const deck = new Reveal({
+        hash: true,
+        width: 1280,
+        height: 720,
+        margin: 0.06,
+        transition: motion ? "fade" : "none",
+        autoAnimate: motion,
+        plugins: [Notes],
+      });
+
+      deck.addKeyBinding({ keyCode: 84, key: "T", description: "Switch background" }, () => {
+        const d = document.documentElement.dataset;
+        d.snGround = d.snGround === "projector" ? "midnight" : "projector";
+      });
+
+      deck.initialize();
+    </script>
+  </body>
+</html>

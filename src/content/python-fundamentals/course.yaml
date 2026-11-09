@@ -1,0 +1,7 @@
+# A sample course for building and testing the site. It isn't taught.
+# `sample: true` keeps it out of production builds.
+title: Python Fundamentals
+code: PY
+blurb: Write real programs in Python, from your first print statement to your own functions.
+order: 99
+sample: true

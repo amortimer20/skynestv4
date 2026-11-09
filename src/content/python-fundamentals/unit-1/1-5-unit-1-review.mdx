@@ -1,0 +1,61 @@
+---
+title: Unit 1 Review
+kind: review
+summary: Check yourself on everything from Unit 1 before the quiz.
+minutes: 30
+objectives:
+  - Review print(), variables, types, input(), and f-strings
+  - Find the topics you need to practice before the quiz
+---
+
+Work through each question. Where you get one wrong, read the explanation, then reread the activity it points to.
+
+## The unit on one page
+
+| Idea | Example | Activity |
+|---|---|---|
+| Print a value | `print("Hi")` | 1.1 |
+| Store a value | `score = 10` | 1.2 |
+| Check a type | `type(3.5)` | 1.2 |
+| Read input | `name = input("Name? ")` | 1.3 |
+| Convert text to a number | `int("15")`, `float("4.5")` | 1.3 |
+| Put values in text | `f"Total: {total:.2f}"` | 1.3 |
+| Read a traceback | Bottom line first | 1.4 |
+
+## Questions
+
+<CheckYourself
+  question="What does print(10 / 4) display?"
+  choices={[
+    { text: "2", why: "That's what 10 // 4 gives. A single / always gives a float." },
+    { text: "2.5", correct: true, why: "Right. / gives the exact answer as a float." },
+    { text: "2.0", why: "/ doesn't round. It keeps the decimal part: 2.5." },
+  ]}
+/>
+
+<CheckYourself
+  question={'Which line crashes with a TypeError?'}
+  choices={[
+    { text: 'print("5" + "5")', why: "Two strings can be joined with +. This prints 55." },
+    { text: 'print("5" + 5)', correct: true, why: "Right. Python won't add a string and an int; convert one of them first." },
+    { text: 'print(5 + 5)', why: "Two ints add normally. This prints 10." },
+  ]}
+/>
+
+<CheckYourself
+  question="Which line stores the user's age as a number you can do math with?"
+  choices={[
+    { text: 'age = input("Age? ")', why: "input() always gives back a string, so this stores text." },
+    { text: 'age = int(input("Age? "))', correct: true, why: "Right. int() converts the string from input() into a whole number." },
+    { text: 'age = "int(input())"', why: "The quotes make the whole thing a string. Nothing inside it runs." },
+  ]}
+/>
+
+<CheckYourself
+  question="A traceback's last line reads: NameError: name 'totl' is not defined. What's the most likely fix?"
+  choices={[
+    { text: "Convert totl with int()", why: "A NameError is about the name, not the type of its value." },
+    { text: "Correct the spelling to match the variable you assigned", correct: true, why: "Right. Python has no variable called totl, most likely because it's a typo of total." },
+    { text: "Put quotes around totl", why: "That would turn it into the text \"totl\" instead of the variable's value." },
+  ]}
+/>

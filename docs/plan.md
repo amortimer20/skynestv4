@@ -35,6 +35,20 @@ The current site (`skynest-nexus`) keeps serving the 2026–27 school year and i
 | **5. Courses** | The rest of each course, plus whatever the instructor brings over from the old site. | Ongoing. |
 | **6. Launch** | The domain switched to the new site, redirects from old URLs, and the old site retired. | Students on the first day of 2027–28 land on v4. |
 
+### Status (2026-11-09)
+
+- **Phase 0 is done.** The project builds with Astro 7, MDX, Bootstrap 6 alpha, Reveal.js and Svelte.
+- **First passes of phases 1 to 4:**
+  - **Design system:** tokens, the Bootstrap mapping, the settings page and the gallery.
+  - **Content model:** five collections and the route files.
+  - **Sample course:** Python Fundamentals, Unit 1. Five activities, one per format (tutorial, investigation, build, debug, review), plus a deck and a glossary.
+  - **Slides:** Reveal integration with morphs, click-to-reveal steps and speaker notes.
+- **Not done yet:**
+  - build checks;
+  - interactive components;
+  - testing on a projector and a Chromebook;
+  - hosting and deploy.
+
 Phases 1 and 2 can overlap. Phase 3 is the real test of both: run it early, and expect it to change both.
 
 ### Timing anchors
@@ -50,15 +64,12 @@ Phases 1 and 2 can overlap. Phase 3 is the real test of both: run it early, and 
 | New repository, fresh history | The old repo's `.git` carries about 37.5 MB of republished workspace ZIPs. Don't repeat that: generate large downloads at deploy time instead of committing them. |
 | Astro, with MDX for content and `.astro` for layouts and components | See [architecture.md](architecture.md). |
 | Bootstrap 6 (currently `6.0.0-alpha.1`) | Pin the exact version. The site's own styling sits in its own layer on top. |
+| Bootstrap is used as compiled CSS, themed only through CSS variables | No Sass build. See [architecture.md](architecture.md#theme). |
+| Reveal.js for slides | Confirmed 2026-11-09. Its morphs and click-to-reveal steps are central to how the decks teach. |
+| Svelte for interactive islands | Confirmed 2026-11-09. |
+| A sample course, Python Fundamentals, to build and test against | Not taught. Shows in dev only, never in a production build. |
 | Interactive components and Mieru are deferred | Design the shared animation framework when that work starts. |
 | Instructor material (`course-docs`) is out of scope for now | |
-
-### Proposed, not yet confirmed
-
-| Proposal | Why |
-|---|---|
-| Reveal.js for slides | Its auto-animate morphs and click-to-reveal fragments are central to how the decks teach. |
-| Svelte for interactive islands | The old site already uses it, and it avoids adding a second framework. |
 
 ## Open questions
 

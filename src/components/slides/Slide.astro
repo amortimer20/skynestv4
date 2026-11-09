@@ -1,0 +1,21 @@
+---
+// One slide. Give consecutive slides `morph` and Reveal animates what they
+// share (matching headings, code, elements with the same data-id) from one
+// to the next: a concept slide turning into its own demo.
+//
+//   <Slide morph>
+//
+//   ## Variables hold values
+//
+//   </Slide>
+
+interface Props {
+  morph?: boolean;
+}
+
+const { morph = false } = Astro.props;
+---
+
+<section data-auto-animate={morph ? "" : undefined}>
+  <slot />
+</section>

@@ -1,155 +1,163 @@
 # Architecture
 
-How Skynest v4 is built. This is a draft: settle each section when its phase starts, and record changes here.
+How Skynest v4 is built. For writing content, see [authoring.md](authoring.md).
 
 ## Stack
 
-Latest versions as of 2026-11-09. Pin exact versions when the project is set up.
+Pinned to exact versions in `package.json`.
 
 | Package | Version | Role |
 |---|---|---|
 | `astro` | 7.4.7 | Site framework, static output |
 | `@astrojs/mdx` | 8.1.3 | MDX content |
-| `bootstrap` | 6.0.0-alpha.1 (`next` tag) | Base CSS and components |
-| `reveal.js` | 6.0.2 | Slide decks (proposed) |
-| `svelte` + `@astrojs/svelte` | to be decided | Interactive islands (proposed) |
-| `astro-expressive-code` | to be decided | Code blocks |
+| `bootstrap` | 6.0.0-alpha.1 | Compiled CSS only, no Sass. Themed through its CSS variables. |
+| `reveal.js` | 6.0.2 | Slide decks |
+| `svelte` + `@astrojs/svelte` | 5.57.3 + 9.1.2 | Interactive islands (none built yet) |
 
-**Check the current docs before writing any code.** Astro 7 is newer than Claude's training data. Read the Astro docs and upgrade notes for whatever version is current when phase 0 starts, and don't assume older APIs still work. The same goes for Bootstrap 6. Record each Astro feature the site relies on in [Astro features in use](#astro-features-in-use).
+Code highlighting uses Astro's built-in Shiki, so there's no extra package for it.
 
-Don't add any other runtime dependency without asking first.
+**Check the current docs before using an Astro or Bootstrap API.** Both are newer than Claude's training data. Bootstrap 6 in particular renamed a lot from 5 (see [Bootstrap 6 notes](#bootstrap-6-notes)).
+
+Don't add any other dependency without asking first. Type checking (`astro check`) would need `@astrojs/check` and `typescript`; those haven't been added.
+
+## Project layout
+
+```
+astro.config.mjs        integrations, fonts, code highlighting
+src/
+  content.config.ts     the collection schemas: what each file must contain
+  content/<course>/     all of a course's content (see authoring.md)
+  lib/
+    content.ts          reads the collections: ordering, URLs, hiding samples and drafts
+    theme.ts            theme settings: options, save, apply
+  layouts/
+    BaseLayout.astro    every page except decks: head, theme script, top bar, footer
+    DeckLayout.astro    slide decks (Reveal.js, no Bootstrap)
+  components/
+    site/               the top bar and the path bar
+    content/            components MDX pages use: Callout, Steps, Term, CheckYourself, Table
+    slides/             components decks use: Slide, Fragment, Notes
+  pages/                route files only
+    index.astro                               home
+    [course]/index.astro                      course
+    [course]/[unit]/index.astro               unit
+    [course]/[unit]/[activity]/index.astro    activity
+    [course]/[unit]/[activity]/slides.astro   deck
+    settings.astro                            theme settings
+    gallery.astro                             every component, for design checks
+  styles/
+    tokens.css          every color, font and effect (docs/design-system.md)
+    bootstrap-theme.css points Bootstrap's variables at the tokens
+    site.css            Skynest's own classes (sn-*), in Bootstrap's "custom" layer
+    slides.css          the deck theme
+public/                 files served as-is
+```
 
 ## Content model
 
-Content is stored in content collections. Each collection has a schema in `src/content.config.ts`, and the build fails if any file doesn't match its schema.
+Each course is a folder under `src/content/`. Five collections read from those folders; their schemas are in `src/content.config.ts`.
 
-| Collection | Format | One entry per | Becomes a page |
-|---|---|---|---|
-| `courses` | YAML | course | yes (course home) |
-| `units` | YAML | unit | yes (unit page) |
-| `activities` | MDX | activity | yes |
-| `decks` | MDX | slide deck | yes (presented with Reveal) |
-| `glossary` | YAML | term | no; shown by a `<Term>` component wherever the word is used |
+| Collection | Files | Entry id |
+|---|---|---|
+| `courses` | `<course>/course.yaml` | `python-fundamentals` |
+| `units` | `<course>/<unit>/unit.yaml` | `python-fundamentals/unit-1` |
+| `activities` | `<course>/<unit>/<n-m-name>.mdx` | `python-fundamentals/unit-1/1-3-input-and-f-strings` |
+| `decks` | `<course>/<unit>/<n-m-name>.slides.mdx` | the same id as its activity |
+| `glossary` | `<course>/glossary.yaml` | `python-fundamentals` |
 
-### Activity frontmatter (draft)
+**Folders and file names carry the structure.** An activity's course and unit come from its folders, and its order from the `n-m` at the start of its file name. A deck belongs to the activity with the same name. None of this is repeated in frontmatter, so it can't disagree with itself.
 
-```yaml
-title: Reaction Timer
-course: foce            # reference to courses
-unit: foce-2            # reference to units
-order: 7                # position within the unit
-kind: build             # tutorial | investigation | build | debug | challenge | project | review | reading
-minutes: 50             # optional
-objectives:
-  - Read a button with a pull-down resistor
-deck: foce-2-7          # optional reference to decks
-prerequisites: []       # optional references to activities
-draft: false            # drafts are built locally but never deployed
-```
+**Generated from the collections, never written by hand:** the home page's course list, course and unit pages, the unit list on activity pages, previous/next links, the path bar, deck links, and glossary definitions.
 
-These fields are all that's required. The body is free-form MDX built from content components. The `kind` field labels the activity and gives authors a starting pattern; it never forces a layout.
+**Sample courses and drafts:** `sample: true` on a course and `draft: true` on an activity show in `npm run dev` and `npm run build:samples` (Astro mode `samples`), never in `npm run build`. The rule lives in `src/lib/content.ts`.
 
-### What gets generated rather than written
+## URLs
 
-These come from the collections, never written by hand:
-- course and unit index pages;
-- previous/next links;
-- breadcrumbs and the path bar;
-- the unit list on activity pages;
-- the deck link on activity pages;
-- the glossary.
-
-## Folder layout (draft)
-
-```
-src/
-  content.config.ts
-  content/
-    courses/          ap-cyber.yaml, ap-csp.yaml, …
-    units/            ap-cyber-1.yaml, …
-    activities/       <course>/<unit>/<slug>.mdx
-    decks/            <course>/<unit>/<slug>.mdx
-    glossary/         <course>.yaml
-  components/         content components used in MDX: Callout, Figure, Objectives, CheckYourself, Steps, Term, …
-  components/slides/  Slide, Fragment, Morph, …
-  islands/            interactive Svelte components
-  layouts/            Base, Loud, Calm, Deck
-  pages/              route files only (one per content type), plus home, settings, gallery
-  styles/             tokens.css, theme.css (tokens mapped onto Bootstrap), content.css, slides.css
-scripts/              build checks and deploy-time generators
-docs/                 these documents
-```
-
-## URLs (draft)
+The URL is the content path, with a trailing slash:
 
 | Page | URL |
 |---|---|
-| Home | `/` |
-| Course | `/<course>/` |
-| Unit | `/<course>/<unit>/` |
-| Activity | `/<course>/<unit>/<activity>/` |
-| Deck | `/<course>/<unit>/<activity>/slides/` |
+| Course | `/python-fundamentals/` |
+| Unit | `/python-fundamentals/unit-1/` |
+| Activity | `/python-fundamentals/unit-1/1-3-input-and-f-strings/` |
+| Deck | `/python-fundamentals/unit-1/1-3-input-and-f-strings/slides/` |
 | Settings | `/settings/` |
-| Component gallery | `/gallery/` (not linked from the site) |
+| Gallery | `/gallery/` (not linked) |
 
-Short course slugs: `ap-csp`, `ap-cyber`, and so on. Once a URL has been given to students, it never changes; a moved page gets a redirect.
+Renaming or renumbering a file changes its URL. Before launch that's free. Once students have a URL, a moved page needs a redirect in `astro.config.mjs`.
 
-## Pages, MDX and components
+## Theme
 
-- **Content pages are MDX.** Prose is Markdown. Components appear where the content needs them.
-- **Layouts, components and route files are `.astro`.**
-- **Plain Markdown elements are mapped to the site's components.** Tables, images, code and blockquotes get the theme without any per-page markup, so changing the theme never means editing content.
-- **Content uses the site's own components and classes**, not Bootstrap utility classes. That keeps Bootstrap alpha upgrades away from content files.
-- **Writing MDX:** a bare `{` or `<` outside backticks is read as code. Always put code in backticks.
+- **Tokens:** `tokens.css` defines every value as a `--sn-*` variable. The student's settings are `data-sn-*` attributes on `<html>`, and the tokens switch on those attributes.
+- **Bootstrap mapping:** `bootstrap-theme.css` sets Bootstrap's `--bs-*` variables from the tokens. Bootstrap 6 declares those variables on `:root` outside any cascade layer, so this file stays unlayered and loads after Bootstrap.
+- **Skynest's own classes:** `site.css` is in Bootstrap's `custom` layer, which comes after Bootstrap's components and before its utilities. A Bootstrap utility class can still override a Skynest style.
+- **Settings:** `src/lib/theme.ts` holds the settings logic. An inline script in `BaseLayout` applies saved settings before the page draws, so there's no flash. The two must use the same names.
+- **Decks:** they load the tokens and `slides.css`, but not Bootstrap.
+
+## Bootstrap 6 notes
+
+Changes from Bootstrap 5 found so far, as of `6.0.0-alpha.1`:
+
+| Bootstrap 5 | Bootstrap 6 |
+|---|---|
+| `col-lg-5` | `lg:col-5` |
+| `btn btn-primary` | `btn-solid theme-primary` (also `btn-outline`, `btn-subtle`, `btn-text`) |
+| `text-body-secondary` | `fg-3` (also `fg-1` … `fg-4`) |
+| Spacing scale 0–5 | Spacing scale 0–12, smaller steps (`mb-4` is 0.75rem) |
+| `--bs-body-bg`, `--bs-body-color` | `--bs-bg-body`, `--bs-fg-body` |
+| — | Colors use `light-dark()`, switched by `data-bs-theme` |
+| — | CSS is split into cascade layers: `colors, config, root, reboot, layout, content, forms, components, custom, helpers, utilities` |
+
+Add to this table as more differences come up.
+
+## Slides
+
+- **One file per deck:** each deck is an `.slides.mdx` file written with `<Slide>`, `<Fragment>` and `<Notes>`.
+- **Morphs:** `<Slide morph>` sets Reveal's `data-auto-animate`.
+- **Settings:** decks open on the Projector background with no glow, and **T** switches to Midnight. They use the student's saved accent and Animations setting.
+- **Code colors:** code blocks stay dark on both backgrounds, because Shiki's highlighting colors are designed for dark.
 
 ## Interactive content (deferred)
 
-The shared framework for animated and interactive content gets designed when that work starts, together with Mieru. Constraints already known:
+Svelte islands loaded with `client:visible`. Large applications go in a sandboxed `<iframe>`. Constraints already known:
+- Every interactive needs a text fallback and keyboard support.
+- Progress is saved in `localStorage` only.
+- Components must still register clicks in the right place when Reveal scales the slide.
 
-- **Svelte islands, loaded with `client:visible`,** so each interactive loads only when it scrolls into view.
-- **Large applications** (Godot exports, code runners) run in a sandboxed `<iframe>`.
-- **Every interactive has a text fallback** and works with the keyboard.
-- **Progress is saved in `localStorage` only.**
-- **Components must still work inside a scaled Reveal slide.** Mouse coordinates have to account for the slide's scale.
-- **Test on a Chromebook and through the school's web filter.**
-
-## Slides (proposed: Reveal.js)
-
-- **Decks are entries in the `decks` collection,** written in MDX with slide components (`<Slide>`, `<Fragment>`, `<Morph>`).
-- **The reveal choreography lives in those components,** so decks don't hand-write Reveal's markup.
-- **Decks share content components with activity pages** where the components fit a slide.
-- **The slides theme is built from the same tokens,** with Projector as the default background. See [design-system.md](design-system.md#slides).
+The shared animation framework is designed when this work starts, together with Mieru.
 
 ## Assessments and answers
 
-- **Graded assessments live in Google Drive.** Pages link to them; the site never copies them.
-- **Self-check answers ship to every student's browser.** Use them only for practice, never for anything graded.
-- **Instructor-only material never goes in this repository.**
+- Graded assessments live in Google Drive; pages link to them.
+- `<CheckYourself>` answers ship to the browser, so it's for practice only.
+- Instructor-only material never goes in this repository.
 
 ## Build checks
 
-Conventions that can be checked automatically are checked during the build, by an Astro integration hook or a script run before deploy. A failure names the file. Planned checks:
+Not built yet. Planned, as an Astro integration hook or a pre-deploy script:
+- broken internal links;
+- placeholder text in pages that aren't drafts;
+- British spellings;
+- `mark=` in code blocks;
+- spaces lost next to inline tags;
+- token contrast.
 
-- **Frontmatter:** checked by the collection schemas.
-- **Internal links and references:** none broken.
-- **Placeholders:** no `[PLACEHOLDER]` or `TODO` text in pages that aren't drafts.
-- **American spelling:** a list of British spellings to reject (`colour`, `grey`, `behaviour`, `centre`, …).
-- **Code-block line highlights:** use `{ range: "…" }`, not `mark=`.
-- **Lost spaces next to inline tags:** check the built output for spaces dropped beside inline tags, if MDX still causes it.
-- **Theme contrast:** design tokens still meet the contrast minimums.
+Frontmatter is already checked by the schemas.
 
-## Large files
-
-Never commit generated downloads (workspace ZIPs, game exports). Generate them at deploy time.
+By hand on 2026-11-09, the sample build was clean for lost spaces (both directions) and for British spellings.
 
 ## Hosting
 
-To be decided: Firebase Hosting as the old site uses, or something else. Requirements: static hosting, redirects, and a custom domain.
+To be decided. The site is fully static (`dist/`), so any static host with redirects and a custom domain works.
 
 ## Astro features in use
 
-Record each feature the site relies on, and what it replaces, as it's adopted.
-
 | Feature | Replaces | Adopted |
 |---|---|---|
-| | | |
+| Content collections, `glob()` loader with `generateId` | Hand-built page lists and indexes | 2026-11-09 |
+| Collection schemas (`astro/zod`) | Checking frontmatter by eye | 2026-11-09 |
+| `render()` with a `components` map | Importing components in every MDX file | 2026-11-09 |
+| Fonts API (`fonts` in config, `<Font />`) | Google Fonts links | 2026-11-09 |
+| Built-in Shiki highlighting | A code-highlighting package | 2026-11-09 |
+| Build modes (`--mode samples`) | An environment-variable package | 2026-11-09 |
+| Scoped `<script>` in components (bundled) | A framework for small behaviors | 2026-11-09 |

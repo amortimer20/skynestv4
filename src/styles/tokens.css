@@ -1,0 +1,127 @@
+/*
+  Skynest design tokens. Every color, font and effect the site uses is
+  defined here and nowhere else. docs/design-system.md explains each one.
+
+  The theme script in BaseLayout sets these attributes on <html> from the
+  student's saved settings:
+    data-sn-accent   cyan | magenta | lime | blue | violet | orange | yellow
+    data-sn-ground   midnight | nebula | projector
+    data-sn-font     sans | mono
+    data-sn-glow     on | off
+    data-sn-motion   on | off
+*/
+
+:root {
+  /* Fonts (the font files come from astro.config.mjs) */
+  --sn-font-display: var(--font-display), "Segoe UI", sans-serif;
+  --sn-font-mono: var(--font-mono), ui-monospace, Consolas, monospace;
+  --sn-font-body: var(--font-body), "Segoe UI", system-ui, sans-serif;
+  --sn-font-reading: var(--sn-font-body);
+
+  /* Shapes */
+  --sn-cut: 14px;
+  --sn-bracket: 14px;
+
+  /* Midnight, the default background */
+  --sn-page: #08070d;
+  --sn-surface: #0f0d17;
+  --sn-surface-2: #15131f;
+  --sn-line: #2a2639;
+  --sn-text: #dad7e4;
+  --sn-heading: #ffffff;
+  --sn-muted: #9a96ab;
+  --sn-bar: #000000;
+  --sn-grid: #17142a;
+
+  /* Status colors never follow the accent */
+  --sn-warning: #ffb547;
+  --sn-warning-bg: #1c1608;
+  --sn-error: #ff6b6b;
+  --sn-success: #5be38c;
+
+  /* Cyan, the default accent */
+  --sn-accent-dark: #2ee6e6;
+  --sn-accent-light: #007a7e;
+  --sn-partner-dark: #ff4fa3;
+  --sn-partner-light: #b8155a;
+
+  --sn-accent: var(--sn-accent-dark);
+  --sn-partner: var(--sn-partner-dark);
+  --sn-on-accent: #08070d;
+  --sn-accent-soft: color-mix(in srgb, var(--sn-accent) 14%, transparent);
+  --sn-partner-soft: color-mix(in srgb, var(--sn-partner) 12%, transparent);
+
+  /* Effects */
+  --sn-glow: 0 0 22px color-mix(in srgb, var(--sn-accent) 30%, transparent);
+}
+
+/* Backgrounds */
+
+[data-sn-ground="nebula"] {
+  --sn-page: #1b1728;
+  --sn-surface: #0f0c1a;
+  --sn-surface-2: #0f0c1a;
+  --sn-text: #dcd8ea;
+  --sn-muted: #a49fba;
+  --sn-grid: #262038;
+  --sn-warning-bg: #2a2112;
+}
+
+[data-sn-ground="projector"] {
+  --sn-page: #f4f5f8;
+  --sn-surface: #e3e5ec;
+  --sn-surface-2: #e3e5ec;
+  --sn-line: #c9ccd6;
+  --sn-text: #22202b;
+  --sn-heading: #0a0910;
+  --sn-muted: #5d5a6b;
+  --sn-bar: #ffffff;
+  --sn-grid: #e3e5ec;
+
+  --sn-warning: #8a5300;
+  --sn-warning-bg: #fff2dc;
+  --sn-error: #b3261e;
+  --sn-success: #146530;
+
+  --sn-accent: var(--sn-accent-light);
+  --sn-partner: var(--sn-partner-light);
+  --sn-on-accent: #ffffff;
+  --sn-glow: none;
+}
+
+/* Accents: the dark-background color, the Projector color, and the partner */
+
+[data-sn-accent="magenta"] {
+  --sn-accent-dark: #ff4fa3; --sn-accent-light: #b8155a;
+  --sn-partner-dark: #2ee6e6; --sn-partner-light: #007a7e;
+}
+[data-sn-accent="lime"] {
+  --sn-accent-dark: #8cff4f; --sn-accent-light: #2c7a0e;
+  --sn-partner-dark: #b98cff; --sn-partner-light: #6a3dc2;
+}
+[data-sn-accent="blue"] {
+  --sn-accent-dark: #5c9bff; --sn-accent-light: #1e5bcc;
+  --sn-partner-dark: #ffe14d; --sn-partner-light: #806500;
+}
+[data-sn-accent="violet"] {
+  --sn-accent-dark: #b98cff; --sn-accent-light: #6a3dc2;
+  --sn-partner-dark: #8cff4f; --sn-partner-light: #2c7a0e;
+}
+[data-sn-accent="orange"] {
+  --sn-accent-dark: #ff9348; --sn-accent-light: #a84500;
+  --sn-partner-dark: #5c9bff; --sn-partner-light: #1e5bcc;
+}
+[data-sn-accent="yellow"] {
+  --sn-accent-dark: #ffe14d; --sn-accent-light: #806500;
+  --sn-partner-dark: #ff4fa3; --sn-partner-light: #b8155a;
+}
+
+/* Settings */
+
+[data-sn-font="mono"] {
+  --sn-font-reading: var(--sn-font-mono);
+}
+
+[data-sn-glow="off"] {
+  --sn-glow: none;
+}
