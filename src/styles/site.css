@@ -409,7 +409,11 @@
     font-size: 0.9em;
   }
 
-  .sn-prose pre {
+  /* Simple snippets from Astro's built-in <Code /> (class astro-code). Fenced
+     blocks are drawn by Expressive Code instead (ec.config.mjs), so these
+     rules must not reach its <pre>. */
+  .sn-prose pre.astro-code {
+    margin-bottom: 0;
     padding: 1rem 1.125rem;
     border: 1px solid var(--sn-line);
     background-color: var(--sn-surface) !important;
@@ -418,8 +422,13 @@
     overflow-x: auto;
   }
 
-  [data-sn-ground="projector"] .sn-prose pre {
+  [data-sn-ground="projector"] .sn-prose pre.astro-code {
     background-color: #1c1b24 !important;
+  }
+
+  /* Expressive Code blocks: match the size of the prose's own code */
+  .sn-prose .expressive-code {
+    font-size: 0.9375rem;
   }
 
   .sn-prose table {

@@ -79,7 +79,19 @@ body {
   color: var(--sn-accent);
 }
 
-.reveal pre {
+/* Expressive Code blocks (fenced code in a deck) */
+.reveal .expressive-code {
+  margin: 0 0 0.6em;
+  line-height: 1.5;
+  /* Expressive Code sizes its text in rem, which is tiny on a slide. Slides
+     are a fixed 1280x720 canvas that Reveal scales as a whole, so pixel sizes
+     are safe: 27px is 0.8 of the slide's 34px text, like other code here. */
+  --ec-codeFontSize: 27px;
+  --ec-uiFontSize: 20px;
+}
+
+/* Simple snippets from Astro's built-in <Code /> */
+.reveal pre.astro-code {
   margin: 0 0 0.6em;
   padding: 0.6em 0.8em;
   font-family: var(--sn-font-mono);
@@ -90,7 +102,7 @@ body {
   border-left: 4px solid var(--sn-accent);
 }
 
-.reveal pre code {
+.reveal pre.astro-code code {
   font-family: inherit;
 }
 

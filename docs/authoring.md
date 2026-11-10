@@ -87,17 +87,52 @@ You don't write anything extra in the body: the `##` headings you already have b
 
 If you get a field wrong, the build stops and names the file.
 
-The build also checks every page for broken links, leftover `TODO`s (drafts are allowed them), British spellings, `mark=` on code fences, and words run into inline code or a `<Term>` (write "`str` values", not `` `str`s ``). Each problem names the file. The full list is in [architecture.md](architecture.md#build-checks).
+The build also checks every page for broken links, leftover `TODO`s (drafts are allowed them), British spellings, line ranges written as `mark={8-13}` in a component prop (see "Code" below), and words run into inline code or a `<Term>` (write "`str` values", not `` `str`s ``). Each problem names the file. The full list is in [architecture.md](architecture.md#build-checks).
 
 ## Writing the body
 
-The body is Markdown. Use `##` for sections and `###` below that. Fenced code blocks are highlighted:
+The body is Markdown. Use `##` for sections and `###` below that.
+
+### Code
+
+There are two ways to show code.
+
+**Fenced code blocks** are drawn by [Expressive Code](https://expressive-code.com), for longer code and code students work from in a task. Options go after the language:
 
 ````md
-```python
-print("Hello, world!")
+```python title="tips.py" {3-4}
+bill = float(input("Bill amount: "))
+percent = float(input("Tip percent: "))
+tip = bill * percent / 100
+total = bill + tip
+```
+
+```text frame="terminal" title="Output"
+Bill amount: 42.50
 ```
 ````
+
+| Option | Does |
+|---|---|
+| `title="tips.py"` | A file tab above the code |
+| `{3-4}` or `mark={3-4}` | Highlights lines 3 to 4 (also `{2, 5-7}`) |
+| `ins={5}` / `del={2}` | Marks lines as added / removed |
+| `frame="terminal"` | Draws a terminal window, for output (shell languages get one automatically) |
+| `showLineNumbers={false}` | Hides line numbers (they're on by default, and off for `text` and shell blocks) |
+| `collapse={1-20}` | Folds lines 1 to 20 behind a "show more" bar |
+
+The settings are in `ec.config.mjs`. There's no copy button: students type the code.
+
+**Astro's built-in `<Code />`** is for simple snippets: no frame, no line numbers. It works in any activity or deck with no import:
+
+```mdx
+<Code lang="python" code={`price = 4.5
+print(f"Total: \${price:.2f}")`} />
+```
+
+Inside the backtick string, write `\${` for a literal `${`.
+
+**Line ranges in a component prop** use `mark={{ range: "8-13" }}`. A bare `mark={8-13}` is JavaScript arithmetic (8 minus 13), so it marks nothing; the build catches it. In a fence, `{8-13}` is correct.
 
 **Watch for `{` and `<` in prose.** MDX reads them as code. Inside backticks they're fine: write `` `{name}` ``, never a bare `{name}`.
 

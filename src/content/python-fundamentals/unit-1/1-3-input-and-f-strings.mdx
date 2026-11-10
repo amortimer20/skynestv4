@@ -53,26 +53,22 @@ print(age + 1)
 
 An <Term id="f-string">f-string</Term> has an `f` before the opening quote. Anything inside curly braces is replaced with its value:
 
-```python
+```python title="birthday.py" {3}
 name = "Ada"
 age = 15
 print(f"{name} will be {age + 1} next year.")
 ```
 
-```text
+```text frame="terminal" title="Output"
 Ada will be 16 next year.
 ```
 
 Add `:.2f` after a value to show exactly two decimal places, which is what you want for money:
 
-```python
-price = 4.5
-print(f"Total: ${price:.2f}")
-```
+<Code lang="python" code={`price = 4.5
+print(f"Total: \${price:.2f}")`} />
 
-```text
-Total: $4.50
-```
+<Code lang="text" code="Total: $4.50" />
 
 ## Build: tip calculator
 

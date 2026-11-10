@@ -20,11 +20,12 @@ The instructor (Anthony Mortimer, St. Edward High School) is rebuilding skynest.
 | Pages | Home (with Tron-style light trails on the grid, `src/components/site/GridTrails.astro`), course, unit, activity, deck, settings, gallery | `src/pages/` |
 | Course and unit pages | Course: units as collapsible sections (closed at first), one line per activity, expand / collapse all, open units remembered, `#unit-2` opens a unit; tested with 53 activities. Unit: the same one-line list with summaries. | `src/pages/[course]/index.astro`, `src/pages/[course]/[unit]/index.astro`, `src/components/site/ActivityRows.astro`, [architecture.md](architecture.md#course-pages) |
 | Activity pages | One centered column, no sidebar (the path bar is the way back). The deck plays embedded at the top. With `tasks: true`: an Intro step (title, deck, objectives), then one `##` task at a time in full view, with a clickable progress bar. On in sample 1.1, 1.3 and 1.4. | `src/pages/[course]/[unit]/[activity]/index.astro`, `src/components/site/TaskPager.astro`, `src/components/site/DeckEmbed.astro`, [architecture.md](architecture.md#activity-pages) |
-| Content components | `Callout`, `Steps`, `Table`, `Term`, `CheckYourself` | `src/components/content/` |
+| Code | Fenced blocks go through Expressive Code 0.44.3 (titles, terminal frames, line numbers, collapsible sections, colorized brackets, `github-dark-dimmed`, no copy button). Astro's built-in `<Code />` is for simple snippets. Sample 1.3 shows both. | `ec.config.mjs`, [authoring.md](authoring.md#code) |
+| Content components | `Code` (Astro's built-in), `Callout`, `Steps`, `Table`, `Term`, `CheckYourself` | `src/components/content/` |
 | Slide components | `Slide` (with `morph`), `Fragment`, `Notes` | `src/components/slides/` |
 | Sample course | Python Fundamentals, Unit 1: five activities (tutorial, investigation, build, debug, review), one deck, 12 glossary terms. `sample: true`, so it never ships in `npm run build`. | `src/content/python-fundamentals/` |
 | Type checking | `npm run check`: 0 errors, 0 warnings, 0 hints | `@astrojs/check`, `typescript` (dev only) |
-| Build checks | Run after every build and fail it: links, placeholders, spelling, `mark=`, spacing, token contrast. Each was tested by planting an error. | `build-checks/`, [architecture.md](architecture.md#build-checks) |
+| Build checks | Run after every build and fail it: links, placeholders, spelling, line ranges written as JSX arithmetic (`mark={8-13}`), spacing, token contrast. Each was tested by planting an error. | `build-checks/`, [architecture.md](architecture.md#build-checks) |
 | GitHub | `origin` is https://github.com/amortimer20/skynestv4; `master` tracks `origin/master`. Push only when the instructor asks. | |
 
 Build results: `npm run build` makes 3 pages (no sample course), `npm run build:samples` makes 11.
@@ -66,6 +67,8 @@ The open questions (which courses run in 2027–28, hosting, audience, the AP Cy
 - **Check contrast against the surface colors, not just the page.** The first contrast check missed that Projector cyan, lime and yellow were below 4.5:1 on `--sn-surface`, where inline code sits. The build now checks every pair.
 - **What the instructor means by "steps":** whole tasks (each `##` section) shown one at a time with nothing else on screen, not a stepped box inside a long page. A stepped-block version was built and rejected on 2026-11-09. They also didn't take a "calm pass" of borders and colors on the long page; the task view replaced it. Show mock-ups (screenshots) before committing design changes.
 - **Reveal paints its frame white** (`.reveal-viewport` in `reveal.css`). `slides.css` overrides it; without that, **T** and embedded decks show light text on white.
+- **The dev server doesn't pick up `astro.config.mjs` or `ec.config.mjs` changes.** Restart it (stop and start the `dev` preview) before judging a config change in the browser.
+- **Expressive Code's styles are unlayered**, so they beat `site.css` (which is in a layer) except where `site.css` uses `!important`. Scope code-block rules to `pre.astro-code` so they never hit Expressive Code's `<pre>`.
 - **Moving an `<iframe>` in the DOM reloads it**, so TaskPager hides and shows the intro (with the deck) instead of moving it.
 - **`npx` can hang on an interactive install prompt** when a package is missing. Run checks through the `npm run` scripts.
 - **Use Astro's `--mode samples`, not an environment-variable package**, to switch sample content on.

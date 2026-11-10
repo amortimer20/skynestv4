@@ -13,9 +13,12 @@ Pinned to exact versions in `package.json`.
 | `bootstrap` | 6.0.0-alpha.1 | Compiled CSS only, no Sass. Themed through its CSS variables. |
 | `reveal.js` | 6.0.2 | Slide decks |
 | `svelte` + `@astrojs/svelte` | 5.57.3 + 9.1.2 | Interactive islands (none built yet) |
+| `astro-expressive-code` | 0.44.3 | Draws fenced code blocks: frames, titles, terminal windows, line markers. Settings in `ec.config.mjs`. Added 2026-11-09 at the instructor's request. |
+| `@expressive-code/plugin-line-numbers` + `plugin-collapsible-sections` | 0.44.3 | Line numbers; folding long stretches of code |
+| `@shikijs/colorized-brackets` | 4.6.0 | Colors matching brackets by depth. Pinned to the Shiki version Astro already installs, so there's one copy of Shiki. |
 | `@astrojs/check` + `typescript` | 0.9.12 + 6.0.3 | Dev only: type checking with `npm run check` |
 
-Code highlighting uses Astro's built-in Shiki, so there's no extra package for it.
+**Code:** fenced blocks in MDX go through Expressive Code, which must come before `mdx()` in the integrations list. Astro's built-in `<Code />` (Shiki, using `markdown.shikiConfig`) is for simple snippets and is in the MDX components map. Both use the `github-dark-dimmed` theme. Site and slide CSS style `pre.astro-code` only, so they don't fight Expressive Code's own styles. **Changing `astro.config.mjs` or `ec.config.mjs` needs a dev server restart.**
 
 **Check the current docs before using an Astro or Bootstrap API.** Both are newer than Claude's training data. Bootstrap 6 in particular renamed a lot from 5 (see [Bootstrap 6 notes](#bootstrap-6-notes)).
 
@@ -24,7 +27,8 @@ Don't add any other dependency without asking first.
 ## Project layout
 
 ```
-astro.config.mjs        integrations, fonts, code highlighting
+astro.config.mjs        integrations, fonts, the theme for <Code /> snippets
+ec.config.mjs           Expressive Code: how fenced code blocks look
 build-checks/           checks run after every build (see Build checks)
 src/
   content.config.ts     the collection schemas: what each file must contain
@@ -135,7 +139,8 @@ Add to this table as more differences come up.
 - **Morphs:** `<Slide morph>` sets Reveal's `data-auto-animate`.
 - **Settings:** decks open on the Projector background with no glow, and **T** switches to Midnight. They use the student's saved accent and Animations setting. Embedded in an activity page, they use the student's background instead.
 - **Reveal's white frame:** Reveal's stylesheet paints `.reveal-viewport` white; `slides.css` sets it to `--sn-page`, or **T** and embedded decks show light text on white.
-- **Code colors:** code blocks stay dark on both backgrounds, because Shiki's highlighting colors are designed for dark.
+- **Code colors:** code blocks stay dark on both backgrounds, because the highlighting colors are designed for dark.
+- **Code size:** Expressive Code sizes text in rem, which is tiny on a slide; `slides.css` sets `--ec-codeFontSize: 27px` (0.8 of the slide's 34px text) on the fixed 1280×720 canvas.
 
 ## Interactive content (deferred)
 
@@ -165,7 +170,7 @@ Astro has no built-in link checker or content linter, so these are hand-written:
 | Broken links | `links.mjs` | An `href` or `src` inside the site that points at no built page or file, a page link missing its trailing slash, or a `#fragment` with no matching `id` on the target page. Links to other sites aren't checked. |
 | Placeholders | `placeholders.mjs` | `TODO`, `TBD`, `FIXME`, `XXX` or "lorem ipsum" on a page students see. Draft activities (and their decks), code, and MDX comments (`{/* TODO */}`) are skipped. |
 | Spelling | `spelling.mjs` | A British spelling from its list (`colour`, `centre`, `organise`, `travelled`, `grey`, …), with the American form in the message. Add words to the list there. |
-| Code fences | `code-fences.mjs` | `mark=` on a code fence in any MDX file under `src/content/`. Reads the sources, with the line number. |
+| Line ranges | `code-fences.mjs` | A line range written as JSX arithmetic, `mark={8-13}` (also `ins=`, `del=`), outside a code fence in any MDX file under `src/content/`. It's 8 − 13 = −5, so nothing gets marked; write `mark={{ range: "8-13" }}`. Inside a fence, `{8-13}` is Expressive Code's own syntax and is allowed. Reads the sources, with the line number. |
 | Spacing | `spacing.mjs` | A letter or digit touching the outside of an inline tag (`code`, `a`, `strong`, `em`, `dfn`, …), the space MDX drops across a line break. Also catches `` `str`s ``: write "`str` values". |
 | Contrast | `contrast.mjs` | Any text token in `tokens.css` below 4.5:1 on the colors it sits on (`--sn-page`, `--sn-surface`, `--sn-surface-2`, the accent fills, the warning background), for every background and accent. |
 
@@ -185,7 +190,7 @@ To be decided. The site is fully static (`dist/`), so any static host with redir
 | Collection schemas (`astro/zod`) | Checking frontmatter by eye | 2026-11-09 |
 | `render()` with a `components` map | Importing components in every MDX file | 2026-11-09 |
 | Fonts API (`fonts` in config, `<Font />`) | Google Fonts links | 2026-11-09 |
-| Built-in Shiki highlighting | A code-highlighting package | 2026-11-09 |
+| Built-in `<Code />` component (Shiki) | A highlighting package, for simple snippets | 2026-11-09 |
 | Build modes (`--mode samples`) | An environment-variable package | 2026-11-09 |
 | Scoped `<script>` in components (bundled) | A framework for small behaviors | 2026-11-09 |
 | `astro check` | Finding type errors in the browser | 2026-11-09 |

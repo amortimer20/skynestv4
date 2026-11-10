@@ -7,7 +7,7 @@
 //   links.mjs         broken internal links and #fragments
 //   placeholders.mjs  TODO, TBD, FIXME, XXX, lorem ipsum outside drafts
 //   spelling.mjs      British spellings
-//   code-fences.mjs   `mark=` on a code fence (reads the MDX sources)
+//   code-fences.mjs   line ranges written as JSX arithmetic, mark={8-13} (reads the MDX sources)
 //   spacing.mjs       spaces lost next to inline tags
 //   contrast.mjs      token contrast in src/styles/tokens.css
 //
@@ -26,7 +26,7 @@ const CHECKS = {
   "broken link": checkLinks,
   placeholder: checkPlaceholders,
   spelling: checkSpelling,
-  "code fence": checkCodeFences,
+  "line range": checkCodeFences,
   spacing: checkSpacing,
   contrast: checkContrast,
 };
