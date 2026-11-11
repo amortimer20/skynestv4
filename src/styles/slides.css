@@ -90,6 +90,14 @@ body {
   --ec-uiFontSize: 20px;
 }
 
+/* Output (a plain-text block) is labeled OUTPUT, as on activity pages (site.css) */
+.reveal .expressive-code .frame.is-terminal:has(> pre[data-language="text"], > pre[data-language="txt"], > pre[data-language="plaintext"], > pre[data-language="output"], > pre[data-language="ansi"]) .header .title:empty::before {
+  content: "OUTPUT";
+  font-family: var(--sn-font-mono);
+  letter-spacing: 0.16em;
+  color: var(--sn-muted);
+}
+
 /* Simple snippets from Astro's built-in <Code /> */
 .reveal pre.astro-code {
   margin: 0 0 0.6em;

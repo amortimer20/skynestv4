@@ -34,7 +34,9 @@ Students can switch reading text to mono in settings. Body text is never mono by
 |---|---|---|
 | **Cut corner** (one corner clipped at 45°) | "This goes somewhere" | Cards, buttons, previous/next links, the accent swatches on /settings |
 | **Bracket corners** (four L-shaped corner marks) | "Look here" | Objectives, interactive frames, key figures, the settings preview |
-| **Square edges** | Everything else | Code blocks, callouts, tables, the embedded deck |
+| **Square edges** | Everything else | Code blocks, tables, the embedded deck |
+| **Left edge only** (a 3px colored bar) | An aside | Callouts (tip: accent; warning: amber) |
+| **No box** | Lists | Numbered steps: accent numbers, no border, so a code block in a step is never a box inside a box |
 
 No rounded corners.
 
@@ -77,7 +79,7 @@ The build re-checks every pair whenever `tokens.css` changes, and fails below 4.
 
 ### Color roles
 
-- **Accent:** the nav line, links, the active state, the current item, highlights, the main button.
+- **Accent:** the nav line, links, the active state, the current item, highlights, the main button, step numbers, the progress bar. **Not** inline code (bright text on a faint background) or the `##` heading markers (gray): decoration in every paragraph would drown out what students act on. (Decided 2026-11-11 after a student walkthrough found activities cluttered.)
 - **Partner:** "new" and "needs attention" only. Examples: a new course, the Resume strip.
 - **Status colors** never change with the accent, and always come with a text label (and an icon where there's room). Color alone must never carry the meaning, because a student who picks orange would otherwise mistake decoration for a warning.
 

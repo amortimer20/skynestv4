@@ -81,7 +81,9 @@ const { title, kind, summary, minutes, objectives, tasks } = activity.data;
 
     {
       tasks ? (
-        <TaskPager>
+        <TaskPager
+          nextActivity={next && { href: activityUrl(next.id), title: `${activityLabel(next.id)} ${next.data.title}` }}
+        >
           <Content components={contentComponents} />
         </TaskPager>
       ) : (

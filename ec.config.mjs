@@ -34,9 +34,14 @@ export default defineEcConfig({
 
   defaultProps: {
     collapseStyle: "collapsible-auto",
-    // Program output and plain text don't need line numbers.
+    // Line numbers are opt-in: add showLineNumbers to a block that a task
+    // refers to by line ("change line 14"). On short snippets they're noise.
+    showLineNumbers: false,
+    // Plain-text blocks are program output: draw them as a terminal window,
+    // which site.css labels OUTPUT, so they never look like code to type.
+    // (Shell languages get a terminal frame automatically.)
     overridesByLang: {
-      "text,txt,plaintext,output,ansi,sh,bash,shell,powershell,ps,cmd": { showLineNumbers: false },
+      "text,txt,plaintext,output,ansi": { frame: "terminal" },
     },
   },
 
@@ -51,6 +56,8 @@ export default defineEcConfig({
     },
     frames: {
       frameBoxShadowCssValue: "none",
+      // Output sits on a darker background than code, so the two read differently.
+      terminalBackground: "#0b0a12",
       editorActiveTabIndicatorTopColor: "var(--sn-accent)",
     },
   },

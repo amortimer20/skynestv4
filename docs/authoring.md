@@ -107,18 +107,20 @@ tip = bill * percent / 100
 total = bill + tip
 ```
 
-```text frame="terminal" title="Output"
+```text
 Bill amount: 42.50
 ```
 ````
+
+**Program output goes in a `text` block.** It's drawn as a terminal window labeled OUTPUT, on a darker background than code, so students can tell what they type from what they'll see. Give it a `title="…"` to use another label.
 
 | Option | Does |
 |---|---|
 | `title="tips.py"` | A file tab above the code |
 | `{3-4}` or `mark={3-4}` | Highlights lines 3 to 4 (also `{2, 5-7}`) |
 | `ins={5}` / `del={2}` | Marks lines as added / removed |
-| `frame="terminal"` | Draws a terminal window, for output (shell languages get one automatically) |
-| `showLineNumbers={false}` | Hides line numbers (they're on by default, and off for `text` and shell blocks) |
+| `showLineNumbers` | Shows line numbers. They're off by default; turn them on when the task refers to lines ("change line 14"). |
+| `frame="terminal"` | A terminal window. `text` blocks and shell languages get one automatically. |
 | `collapse={1-20}` | Folds lines 1 to 20 behind a "show more" bar |
 
 The settings are in `ec.config.mjs`. There's no copy button: students type the code.
