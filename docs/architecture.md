@@ -18,7 +18,7 @@ Pinned to exact versions in `package.json`.
 | `@shikijs/colorized-brackets` | 4.6.0 | Colors matching brackets by depth. Pinned to the Shiki version Astro already installs, so there's one copy of Shiki. |
 | `@astrojs/check` + `typescript` | 0.9.12 + 6.0.3 | Dev only: type checking with `npm run check` |
 
-**Code:** fenced blocks in MDX go through Expressive Code, which must come before `mdx()` in the integrations list. Astro's built-in `<Code />` (Shiki, using `markdown.shikiConfig`) is for simple snippets and is in the MDX components map. Both use the `github-dark-dimmed` theme. Site and slide CSS style `pre.astro-code` only, so they don't fight Expressive Code's own styles. **Changing `astro.config.mjs` or `ec.config.mjs` needs a dev server restart.**
+**Code:** fenced blocks in MDX go through Expressive Code, which must come before `mdx()` in the integrations list. Astro's built-in `<Code />` (Shiki, using `markdown.shikiConfig`) is for simple snippets and is in the MDX components map. Both use the `github-dark-dimmed` theme for syntax colors, on the site's dark surface `#0f0d17` instead of the theme's gray, so every code element (blocks, output, snippets, slides) has the same background; tab and title bars are `#15131f`. Site and slide CSS style `pre.astro-code` only, so they don't fight Expressive Code's own styles. **Changing `astro.config.mjs` or `ec.config.mjs` needs a dev server restart.**
 
 **Check the current docs before using an Astro or Bootstrap API.** Both are newer than Claude's training data. Bootstrap 6 in particular renamed a lot from 5 (see [Bootstrap 6 notes](#bootstrap-6-notes)).
 
@@ -47,7 +47,6 @@ src/
   pages/                route files only
     index.astro                               home
     [course]/index.astro                      course
-    [course]/[unit]/index.astro               unit
     [course]/[unit]/[activity]/index.astro    activity
     [course]/[unit]/[activity]/slides.astro   deck
     settings.astro                            theme settings
@@ -74,20 +73,21 @@ Each course is a folder under `src/content/`. Five collections read from those f
 
 **Folders and file names carry the structure.** An activity's course and unit come from its folders, and its order from the `n-m` at the start of its file name. A deck belongs to the activity with the same name. None of this is repeated in frontmatter, so it can't disagree with itself.
 
-**Generated from the collections, never written by hand:** the home page's course list, course and unit pages, previous/next links, the path bar, the embedded deck on activity pages, the task steps (from the `##` headings), and glossary definitions.
+**Generated from the collections, never written by hand:** the home page's course list, course pages, the path bar, the embedded deck on activity pages, the task steps (from the `##` headings), and glossary definitions.
 
 ## Course pages
 
-- **Units are collapsible `<details>` sections**, closed at first: unit number, title and activity count, with `[+]` / `[-]`. Inside: the unit summary, then one line per activity (number, title, kind and minutes), then a link to the unit page. This scales to courses with 40–50+ activities.
-- **The one-line activity list** is `src/components/site/ActivityRows.astro`, shared with the unit page, which passes `summaries` to show each activity's summary under its title.
+- **Units are collapsible `<details>` sections**, closed at first: unit number, title and activity count, with `[+]` / `[-]`. Inside: the unit summary, then one line per activity (number, title, kind and minutes). This scales to courses with 40–50+ activities.
+- **There are no unit pages** (removed 2026-11-11: an extra level of navigation that confused more than it helped). A unit is a section of its course page; `unitUrl()` in `src/lib/content.ts` returns `/<course>/#<unit>`, which is where the activity page's `unit-1` breadcrumb goes.
+- **The one-line activity list** is `src/components/site/ActivityRows.astro`.
 - **A small script** adds expand all / collapse all, remembers which units were open in `localStorage` (`sn-course-open:<course>`), and opens the unit named in the URL hash (`/python-fundamentals/#unit-2`). Without JavaScript the sections still open and close.
 
 ## Activity pages
 
-- **One centered column, no sidebar.** The path bar at the top is the way back to the unit and course.
-- **The frame:** the header (kind, title, summary), the embedded deck, the objectives, then the MDX body, then previous/next activity links.
+- **One centered column, no sidebar, no previous/next activity links.** Students pick activities from the course page; the path bar is the way back (its unit crumb opens that unit on the course page).
+- **The frame:** the header (kind, title, summary), the embedded deck, the objectives, then the MDX body.
 - **Embedded deck:** `DeckEmbed.astro` loads the deck page in an `<iframe>` with `?embed`. `DeckLayout` then runs Reveal in embedded mode (no URL hash, arrow keys only after the deck is clicked), hides its back link, and uses the student's background instead of Projector.
-- **`tasks: true`:** `TaskPager.astro` wraps the body. Its script splits the body at each `<h2>` into tasks, makes the header plus anything before the first `##` the Intro step, and shows one step at a time. The progress bar moves above the header; each segment is a button. The open task goes in the URL hash (the heading's id) and in `localStorage` (`sn-tasks:<path>`). There is one row of navigation: on the last task, the next button becomes a link to the next activity (the `nextActivity` prop), and the page's own previous/next activity links are hidden while tasks are on. Without JavaScript, and in print, every step shows, along with the activity links.
+- **`tasks: true`:** `TaskPager.astro` wraps the body. Its script splits the body at each `<h2>` into tasks, makes the header plus anything before the first `##` the Intro step, and shows one step at a time. The progress bar moves above the header; each segment is a button. The open task goes in the URL hash (the heading's id) and in `localStorage` (`sn-tasks:<path>`). Steps have short names, used on the back / next buttons (`< Intro`, `Task 2 >`) and in the readout: "Intro", then "Task 1", "Task 2"…, except that a `##` heading in the `NAMED_STEPS` list at the top of the script (Reflection, Wrap up, Review, Extension, Challenge) keeps its own name. The last step has no next button: there is no "next activity". Without JavaScript, and in print, every step shows.
 
 **Sample courses and drafts:** `sample: true` on a course and `draft: true` on an activity show in `npm run dev` and `npm run build:samples` (Astro mode `samples`), never in `npm run build`. The rule lives in `src/lib/content.ts`.
 
@@ -99,7 +99,6 @@ The URL is the content path, with a trailing slash:
 |---|---|
 | Course | `/python-fundamentals/` |
 | Course, with a unit open | `/python-fundamentals/#unit-2` |
-| Unit | `/python-fundamentals/unit-1/` |
 | Activity | `/python-fundamentals/unit-1/1-3-input-and-f-strings/` |
 | A task in an activity | `/python-fundamentals/unit-1/1-3-input-and-f-strings/#build-tip-calculator` (the `##` heading's id) |
 | Deck | `/python-fundamentals/unit-1/1-3-input-and-f-strings/slides/` |

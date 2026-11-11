@@ -72,7 +72,7 @@ draft: true             # optional: shown in dev only
 ---
 ```
 
-The title, objectives, deck, and previous/next links are all added for you. The body starts with your first paragraph. There's no list of the unit's activities on the page: the path at the top (`~/course/unit-1/1.3`) is the way back.
+The title, objectives and deck are added for you. The body starts with your first paragraph. There are no links to the previous or next activity: students choose activities on the course page, and the path at the top (`~/course/unit-1/1.3`) is the way back. Its `unit-1` link opens that unit on the course page. (There are no separate unit pages.)
 
 ### One task at a time
 
@@ -81,7 +81,11 @@ With `tasks: true`, the activity is shown in steps instead of one long page:
 1. **Intro:** the title, the deck, the objectives, and anything you write before the first `##`.
 2. **One step per `##` section.** Each `##` heading starts a task, which runs to the next `##`. Only the current task shows, with nothing else on the page.
 
-A progress bar at the top moves between steps (click a segment to jump), with back and next buttons under each task. The previous/next activity links show on the last task. The open task is in the address bar (`…/1-3-input-and-f-strings/#build-tip-calculator`), so you can link straight to a task from Google Classroom.
+A progress bar at the top moves between steps (click a segment to jump), with back and next buttons under each task. The buttons say just where they go: `< Intro`, `Task 2 >`. The last step has no next button.
+
+Steps are named **Intro**, then **Task 1**, **Task 2** and so on. A `##` heading that's one of these keeps its own name instead of a number: **Reflection**, **Wrap up**, **Review**, **Extension**, **Challenge**. So `## Reflection` at the end shows as `Reflection >`. The list is at the top of the script in `src/components/site/TaskPager.astro`.
+
+The open task is in the address bar (`…/1-3-input-and-f-strings/#build-tip-calculator`), so you can link straight to a task from Google Classroom.
 
 You don't write anything extra in the body: the `##` headings you already have become the tasks. Without `tasks: true`, the activity is one page, which suits readings and reviews.
 

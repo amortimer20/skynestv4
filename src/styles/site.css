@@ -344,36 +344,6 @@
     padding-left: 1.25rem;
   }
 
-  /* Previous / next */
-
-  .sn-pager {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 0.75rem;
-    margin-top: 3.5rem;
-    font-family: var(--sn-font-mono);
-    font-size: 0.9375rem;
-  }
-
-  .sn-pager a {
-    padding: 0.75rem 1.25rem;
-    background: var(--sn-surface);
-    border: 1px solid var(--sn-line);
-    color: var(--sn-text);
-  }
-
-  .sn-pager a.sn-next {
-    margin-left: auto;
-    border-color: var(--sn-accent);
-    color: var(--sn-accent);
-  }
-
-  .sn-pager a:hover {
-    text-decoration: none;
-    color: var(--sn-heading);
-  }
-
   /* ---------- Prose: the body of an MDX page ---------- */
 
   .sn-prose > * + * {
@@ -419,14 +389,12 @@
     margin-bottom: 0;
     padding: 1rem 1.125rem;
     border: 1px solid var(--sn-line);
-    background-color: var(--sn-surface) !important;
+    /* The same dark surface as Expressive Code blocks (ec.config.mjs), on
+       every background, so all code looks alike. */
+    background-color: #0f0d17 !important;
     font-size: 0.9375rem;
     line-height: 1.7;
     overflow-x: auto;
-  }
-
-  [data-sn-ground="projector"] .sn-prose pre.astro-code {
-    background-color: #1c1b24 !important;
   }
 
   /* Output (a plain-text block, drawn as a terminal by ec.config.mjs) is
@@ -637,22 +605,17 @@
   }
 
   .sn-task-pager[hidden],
-  .sn-task-pager button[hidden],
-  .sn-task-pager a[hidden],
-  .sn-pager[hidden] {
+  .sn-task-pager button[hidden] {
     display: none;
   }
 
-  /* The buttons, and the link to the next activity shown on the last task */
-  .sn-task-pager button,
-  .sn-task-pager a {
-    display: flex;
-    flex-direction: column;
-    gap: 0.125rem;
-    min-height: 3.5rem;
-    padding: 0.625rem 1.125rem;
-    font: inherit;
-    text-align: left;
+  /* Back and next: one line of plain text, "< Intro" and "Task 2 >" */
+  .sn-task-pager button {
+    min-height: 2.75rem;
+    padding: 0 1.25rem;
+    font-family: var(--sn-font-mono);
+    font-weight: 700;
+    font-size: 0.9375rem;
     cursor: pointer;
   }
 
@@ -662,27 +625,17 @@
     color: var(--sn-text);
   }
 
+  .sn-task-back:hover {
+    color: var(--sn-heading);
+    border-color: var(--sn-muted);
+  }
+
   .sn-task-next {
     margin-left: auto;
     border: 0;
     background: var(--sn-accent);
     color: var(--sn-on-accent);
     box-shadow: var(--sn-glow);
-    text-align: right;
-  }
-
-  a.sn-task-next,
-  a.sn-task-next:hover {
-    color: var(--sn-on-accent);
-    text-decoration: none;
-  }
-
-  .sn-task-next .sn-label {
-    color: inherit;
-  }
-
-  .sn-task-pager-title {
-    font-weight: 600;
   }
 
   @media print {
@@ -966,13 +919,6 @@
     min-width: 0;
   }
 
-  .sn-activity-row-summary {
-    display: block;
-    margin-top: 0.125rem;
-    font-size: 0.9375rem;
-    color: var(--sn-muted);
-  }
-
   .sn-activity-row-meta {
     font-family: var(--sn-font-mono);
     font-size: 0.8125rem;
@@ -987,15 +933,6 @@
     .sn-activity-row-meta {
       grid-column: 2;
     }
-  }
-
-  .sn-unit-link {
-    display: inline-flex;
-    align-items: center;
-    min-height: 2.75rem;
-    margin-top: 0.5rem;
-    font-family: var(--sn-font-mono);
-    font-size: 0.875rem;
   }
 
   /* ---------- Footer ---------- */

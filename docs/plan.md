@@ -71,7 +71,8 @@ Phases 1 and 2 can overlap. Phase 3 is the real test of both: run it early, and 
 | Interactive components and Mieru are deferred | Design the shared animation framework when that work starts. |
 | Activities can show one task at a time | Decided 2026-11-09. `tasks: true` turns it on: an Intro step (title, deck, objectives), then each `##` section alone. Opt-in for now. |
 | The deck plays inside the activity page | Decided 2026-11-09, at the top of the page (the Intro step with tasks on), with a full-screen button. |
-| No sidebar on activity pages | Decided 2026-11-09. The path bar is the way back to the unit. |
+| No sidebar on activity pages | Decided 2026-11-09. The path bar is the way back. |
+| No unit pages; no previous/next activity links | Decided 2026-11-11. Unit pages added a confusing extra level; the course page lists everything. Students choose activities there, and an activity ends without a "next activity" button. |
 | Instructor material (`course-docs`) is out of scope for now | |
 
 ## Open questions

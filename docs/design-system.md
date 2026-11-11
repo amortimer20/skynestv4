@@ -8,7 +8,7 @@ This document comes from the mockup canvas "Skynest Cyberpunk Theme Mockups" (th
 
 | Page type | Volume | What's allowed |
 |---|---|---|
-| Home, course pages, unit pages | **Loud** | Grid background, the large display heading, the title shadow (home page only), cut-corner cards. Course pages list units as collapsible square-edged sections with one line per activity, not cards, so long courses stay short. Unit pages use the same one-line list, with each activity's summary under its title. Cards remain on the home page's course list. |
+| Home, course pages | **Loud** | Grid background, the large display heading, the title shadow (home page only), cut-corner cards. Course pages list units as collapsible square-edged sections with one line per activity, not cards, so long courses stay short. Cards remain on the home page's course list. There are no unit pages. |
 | Activities, readings, deck companion pages | **Calm** | Labels, the path bar, `##` heading markers, bracket frames. No background effects. One centered column with no sidebar. With tasks on, one task fills the view: just a label line, the progress bar, the task, and back / next. |
 | Interactives inside a page | **Instrument** | Bracket frame, step readout, progress bar, dot-grid stage. Sits inside a calm page; never replaces it. |
 | Settings | **Calm** | The one place where students change the theme |
@@ -32,7 +32,7 @@ Students can switch reading text to mono in settings. Body text is never mono by
 
 | Shape | Means | Used on |
 |---|---|---|
-| **Cut corner** (one corner clipped at 45°) | "This goes somewhere" | Cards, buttons, previous/next links, the accent swatches on /settings |
+| **Cut corner** (one corner clipped at 45°) | "This goes somewhere" | Cards, buttons, the back / next task buttons, the accent swatches on /settings |
 | **Bracket corners** (four L-shaped corner marks) | "Look here" | Objectives, interactive frames, key figures, the settings preview |
 | **Square edges** | Everything else | Code blocks, tables, the embedded deck |
 | **Left edge only** (a 3px colored bar) | An aside | Callouts (tip: accent; warning: amber) |
@@ -88,6 +88,10 @@ The build re-checks every pair whenever `tokens.css` changes, and fails below 4.
 | Warning | `#FFB547` on `#1C1608` | `#8A5300` on `#FFF2DC` | `WARNING` |
 | Error / wrong | `#FF6B6B` | `#B3261E` | `NOT QUITE` |
 | Success / right | `#5BE38C` | `#146530` | `CORRECT` |
+
+### Code
+
+Every code element has the same background: the Midnight surface, `#0f0d17`, with tab and title bars in `#15131f` and borders in the line color. That covers code blocks, output windows, `<Code />` snippets and code on slides. It stays dark on every background, Projector included, because the syntax colors (`github-dark-dimmed`) are designed for dark. Output is told apart by its OUTPUT title bar, not by a different color. (Decided 2026-11-11: the theme's own gray, `#22272e`, didn't match the site.)
 
 ## Effects
 

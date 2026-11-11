@@ -56,7 +56,11 @@ export async function getActivities(unitId?: string): Promise<Activity[]> {
 }
 
 export const courseUrl = (courseId: string) => `/${courseId}/`;
-export const unitUrl = (unitId: string) => `/${unitId}/`;
+/** There are no unit pages: a unit is a section of its course page, opened by the hash. */
+export const unitUrl = (unitId: string) => {
+  const [course, unit] = parts(unitId);
+  return `/${course}/#${unit}`;
+};
 export const activityUrl = (activityId: string) => `/${activityId}/`;
 export const deckUrl = (activityId: string) => `/${activityId}/slides/`;
 

@@ -7,7 +7,7 @@
 
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import ActivityRows from "../../components/site/ActivityRows.astro";
-import { getCourses, getUnits, getActivities, unitUrl, parts, type Course } from "../../lib/content";
+import { getCourses, getUnits, getActivities, parts, type Course } from "../../lib/content";
 
 export async function getStaticPaths() {
   const courses = await getCourses();
@@ -56,9 +56,6 @@ const total = unitsWithActivities.reduce((n, u) => n + u.activities.length, 0);
           <div class="sn-unit-body">
             <p class="sn-unit-summary">{unit.data.summary}</p>
             <ActivityRows activities={activities} />
-            <a class="sn-unit-link" href={unitUrl(unit.id)}>
-              unit page &gt;
-            </a>
           </div>
         </details>
       ))

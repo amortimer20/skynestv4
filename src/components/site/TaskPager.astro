@@ -2,28 +2,24 @@
 // Shows an activity one step at a time. The first step is the intro: the
 // page's header ([data-task-intro]: title, embedded deck, objectives) plus
 // anything written before the first `##`. After that, each `##` section of
-// the MDX is a task, shown on its own with nothing else on the page.
+// the MDX is a step, shown on its own with nothing else on the page.
+//
+// Steps have short names: "Intro", then "Task 1", "Task 2" and so on. A `##`
+// heading that is one of the NAMED_STEPS below (like "## Reflection") keeps
+// its own name instead of a number. The names appear on the back / next
+// buttons and in the readout above the progress bar; the full heading is
+// still the title of the step itself.
 //
 // A progress bar sits at the top (each segment is a button that jumps to
-// that step), with one row of back / next under the task. On the last task
-// the next button is a link to the next activity (the `nextActivity` prop),
-// so there is never a second row of navigation. The page's own previous /
-// next activity links ([data-activity-pager]) are hidden while tasks are on;
-// they still show without JavaScript.
+// that step), with back / next under the step. There is no "next activity":
+// the last step simply has no next button.
 //
 // Turned on per activity with `tasks: true` in its frontmatter. The route
 // wraps the activity's <Content /> in this component.
 //
-// The open task is in the URL (#the-heading-id), so a link can point at a
-// task, and it's remembered in the browser for the next visit. Without
+// The open step is in the URL (#the-heading-id), so a link can point at a
+// step, and it's remembered in the browser for the next visit. Without
 // JavaScript, and when printing, everything shows, as on a normal page.
-
-interface Props {
-  /** The activity after this one, if there is one: where "next" goes on the last task. */
-  nextActivity?: { href: string; title: string };
-}
-
-const { nextActivity } = Astro.props;
 ---
 
 <div class="sn-tasks" data-tasks>
@@ -39,27 +35,17 @@ const { nextActivity } = Astro.props;
     <slot />
   </div>
 
-  <nav class="sn-task-pager" aria-label="Previous and next task" data-task-pager hidden>
-    <button type="button" class="sn-task-back sn-cut-back" data-task-back>
-      <span class="sn-label">&lt; back</span>
-      <span class="sn-task-pager-title"></span>
-    </button>
-    <button type="button" class="sn-task-next sn-cut" data-task-next>
-      <span class="sn-label">next &gt;</span>
-      <span class="sn-task-pager-title"></span>
-    </button>
-    {
-      nextActivity && (
-        <a class="sn-task-next sn-cut" href={nextActivity.href} data-task-next-activity hidden>
-          <span class="sn-label">next activity &gt;</span>
-          <span class="sn-task-pager-title">{nextActivity.title}</span>
-        </a>
-      )
-    }
+  <nav class="sn-task-pager" aria-label="Previous and next step" data-task-pager hidden>
+    <button type="button" class="sn-task-back sn-cut-back" data-task-back></button>
+    <button type="button" class="sn-task-next sn-cut" data-task-next></button>
   </nav>
 </div>
 
 <script>
+  // `##` headings that keep their own name instead of becoming "Task N".
+  // Compared ignoring case. Add to this list as needed.
+  const NAMED_STEPS = ["Reflection", "Wrap up", "Review", "Extension", "Challenge"];
+
   const root = document.querySelector<HTMLElement>("[data-tasks]");
   if (root) {
     const prose = root.querySelector<HTMLElement>(".sn-prose")!;
@@ -70,37 +56,37 @@ const { nextActivity } = Astro.props;
     const back = root.querySelector<HTMLButtonElement>("[data-task-back]")!;
     const next = root.querySelector<HTMLButtonElement>("[data-task-next]")!;
     const intro = document.querySelector<HTMLElement>("[data-task-intro]");
-    const nextActivity = root.querySelector<HTMLElement>("[data-task-next-activity]");
-    const activityPager = document.querySelector<HTMLElement>("[data-activity-pager]");
     const activity = root.closest<HTMLElement>("[data-activity-title]");
 
     // Step 0 is the intro: the header plus everything before the first <h2>.
-    // Then a new task starts at every <h2>.
-    type Task = { title: string; id: string; section: HTMLElement };
+    // Then a new step starts at every <h2>.
+    type Step = { name: string; heading: string; id: string; section: HTMLElement };
     const introSection = document.createElement("section");
     introSection.className = "sn-task";
     prose.prepend(introSection);
-    const tasks: Task[] = [{ title: "Intro", id: "", section: introSection }];
+    const steps: Step[] = [{ name: "Intro", heading: "Intro", id: "", section: introSection }];
+    let taskNumber = 0;
     for (const el of [...prose.children].slice(1) as HTMLElement[]) {
       if (el.tagName === "H2") {
+        const heading = el.textContent!.trim();
+        const named = NAMED_STEPS.find((n) => n.toLowerCase() === heading.toLowerCase());
         const section = document.createElement("section");
         section.className = "sn-task";
         el.before(section);
-        tasks.push({ title: el.textContent!.trim(), id: el.id, section });
+        steps.push({ name: named ?? `Task ${++taskNumber}`, heading, id: el.id, section });
       }
-      tasks[tasks.length - 1].section.append(el);
+      steps[steps.length - 1].section.append(el);
     }
-    const taskCount = tasks.length - 1;
 
     // The progress bar sits above the header, so it stays put from step to step.
     intro?.before(top);
     top.querySelector("[data-task-activity]")!.textContent = activity?.dataset.activityTitle ?? "";
 
-    const segments = tasks.map((task, i) => {
+    const segments = steps.map((step, i) => {
       const button = document.createElement("button");
       button.type = "button";
-      button.setAttribute("aria-label", i === 0 ? "Intro" : `Task ${i} of ${taskCount}: ${task.title}`);
-      button.title = task.title;
+      button.setAttribute("aria-label", step.name === step.heading ? step.name : `${step.name}: ${step.heading}`);
+      button.title = step.name;
       button.addEventListener("click", () => show(i, true));
       return bar.appendChild(button);
     });
@@ -110,27 +96,27 @@ const { nextActivity } = Astro.props;
 
     function show(index: number, moveFocus = false) {
       current = index;
-      const last = current === tasks.length - 1;
-      tasks.forEach((t, i) => (t.section.hidden = i !== current));
+      steps.forEach((s, i) => (s.section.hidden = i !== current));
       if (intro) intro.hidden = current !== 0;
-      if (nextActivity) nextActivity.hidden = !last;
 
       segments.forEach((s, i) => {
         s.classList.toggle("is-on", i <= current);
         if (i === current) s.setAttribute("aria-current", "step");
         else s.removeAttribute("aria-current");
       });
-      readout.textContent = current === 0 ? "Intro" : `Task ${current} / ${taskCount}`;
+      const step = steps[current];
+      readout.textContent = step.name.startsWith("Task ") ? `${step.name} / ${taskNumber}` : step.name;
 
-      const prev = tasks[current - 1];
-      const upNext = tasks[current + 1];
+      // Back and next say just where they go: "< Intro", "Task 2 >".
+      const prev = steps[current - 1];
+      const upNext = steps[current + 1];
       back.hidden = !prev;
       next.hidden = !upNext;
-      back.querySelector(".sn-task-pager-title")!.textContent = prev?.title ?? "";
-      next.querySelector(".sn-task-pager-title")!.textContent = upNext?.title ?? "";
+      back.textContent = prev ? `< ${prev.name}` : "";
+      next.textContent = upNext ? `${upNext.name} >` : "";
 
-      // Put the task in the URL, and remember it for next time.
-      const hash = tasks[current].id ? `#${tasks[current].id}` : "";
+      // Put the step in the URL, and remember it for next time.
+      const hash = step.id ? `#${step.id}` : "";
       history.replaceState(null, "", location.pathname + location.search + hash);
       try {
         localStorage.setItem(key, String(current));
@@ -139,27 +125,27 @@ const { nextActivity } = Astro.props;
       if (moveFocus) {
         // Start the new step at the top, and move focus to it for screen readers.
         window.scrollTo({ top: 0, behavior: document.documentElement.dataset.snMotion !== "off" ? "smooth" : "auto" });
-        const section = current === 0 && intro ? intro : tasks[current].section;
+        const section = current === 0 && intro ? intro : step.section;
         section.tabIndex = -1;
         section.focus({ preventScroll: true });
       }
     }
 
     // Which step holds the element a #link points at, if any.
-    const taskFor = (hash: string) => {
+    const stepFor = (hash: string) => {
       const target = hash.length > 1 ? document.getElementById(decodeURIComponent(hash.slice(1))) : null;
-      return target ? tasks.findIndex((t) => t.section.contains(target)) : -1;
+      return target ? steps.findIndex((s) => s.section.contains(target)) : -1;
     };
 
     back.addEventListener("click", () => show(Math.max(0, current - 1), true));
-    next.addEventListener("click", () => show(Math.min(tasks.length - 1, current + 1), true));
+    next.addEventListener("click", () => show(Math.min(steps.length - 1, current + 1), true));
     window.addEventListener("hashchange", () => {
-      const i = taskFor(location.hash);
+      const i = stepFor(location.hash);
       if (i >= 0 && i !== current) show(i);
     });
 
-    // Open the task in the URL, else the one from last visit, else the intro.
-    let start = taskFor(location.hash);
+    // Open the step in the URL, else the one from last visit, else the intro.
+    let start = stepFor(location.hash);
     if (start < 0) {
       try {
         start = Number(localStorage.getItem(key)) || 0;
@@ -168,11 +154,9 @@ const { nextActivity } = Astro.props;
       }
     }
 
-    // One row of navigation: the page's own activity links step aside.
-    if (activityPager) activityPager.hidden = true;
     root.classList.add("is-paged");
     top.hidden = false;
     pager.hidden = false;
-    show(Math.min(Math.max(start, 0), tasks.length - 1));
+    show(Math.min(Math.max(start, 0), steps.length - 1));
   }
 </script>

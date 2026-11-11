@@ -46,9 +46,16 @@ export default defineEcConfig({
   },
 
   // Fit the Skynest theme: square edges, theme lines and fonts, no shadow.
+  // Every code element uses the site's dark surface instead of the color
+  // theme's own gray, so code, output and <Code /> snippets all match:
+  //   #0f0d17  code and output (--sn-surface on Midnight)
+  //   #15131f  file tabs and terminal title bars (--sn-surface-2 on Midnight)
+  // These are hex, not var(), because Expressive Code checks text contrast
+  // against them. Code stays dark on every background, Projector included.
   styleOverrides: {
     borderRadius: "0",
     borderColor: "var(--sn-line)",
+    codeBackground: "#0f0d17",
     codeFontFamily: "var(--sn-font-mono)",
     uiFontFamily: "var(--sn-font-mono)",
     textMarkers: {
@@ -56,9 +63,13 @@ export default defineEcConfig({
     },
     frames: {
       frameBoxShadowCssValue: "none",
-      // Output sits on a darker background than code, so the two read differently.
-      terminalBackground: "#0b0a12",
+      editorTabBarBackground: "#15131f",
+      editorActiveTabBackground: "#0f0d17",
+      editorTabBarBorderBottomColor: "var(--sn-line)",
       editorActiveTabIndicatorTopColor: "var(--sn-accent)",
+      terminalBackground: "#0f0d17",
+      terminalTitlebarBackground: "#15131f",
+      terminalTitlebarBorderBottomColor: "var(--sn-line)",
     },
   },
 });
