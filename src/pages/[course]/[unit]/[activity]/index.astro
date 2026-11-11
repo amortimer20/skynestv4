@@ -42,12 +42,11 @@ const course = (await getEntry("courses", courseId))!;
 const deck = await getDeckFor(activity.id);
 
 const { Content } = await render(activity);
-const { title, kind, summary, minutes, objectives, tasks } = activity.data;
+const { title, kind, minutes, objectives, tasks } = activity.data;
 ---
 
 <BaseLayout
   title={title}
-  description={summary}
   path={[
     { label: courseId, href: `/${courseId}/` },
     { label: unitSlug, href: unitUrl(unitId) },
@@ -57,11 +56,10 @@ const { title, kind, summary, minutes, objectives, tasks } = activity.data;
   <article class="sn-container sn-activity" data-activity-title={`${activityLabel(activity.id)} ${title}`}>
     <header class="sn-activity-intro" data-task-intro>
       <div class="sn-label">
-        <span class="sn-label-accent">{KIND_LABELS[kind]}</span> · {course.data.code} · Activity {activityLabel(activity.id)}
+        <span class="sn-label-accent">{KIND_LABELS[kind]}</span> · Activity {activityLabel(activity.id)}
         {minutes && <> · {minutes} min</>}
       </div>
       <h1 class="sn-activity-title">{title}</h1>
-      <p class="sn-lede mt-0">{summary}</p>
       {deck && <DeckEmbed src={deckUrl(activity.id)} title={deck.data.title} />}
 
       {

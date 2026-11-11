@@ -63,7 +63,6 @@ Create `src/content/<course>/unit-<n>/<n>-<m>-<name>.mdx`. Only these frontmatte
 ---
 title: Input and f-strings
 kind: build             # tutorial | investigation | build | debug | challenge | project | review | reading
-summary: One sentence. Shown under the title and on cards.
 minutes: 50             # optional
 objectives:             # optional
   - Read text from the user with input()

@@ -86,7 +86,7 @@ Each course is a folder under `src/content/`. Five collections read from those f
 ## Activity pages
 
 - **One centered column, no sidebar, no previous/next activity links.** Students pick activities from the course page; the path bar is the way back (its unit crumb opens that unit on the course page).
-- **The frame:** the header (kind, title, summary), the embedded deck, the objectives, then the MDX body.
+- **The frame:** the header (kind, title), the embedded deck, the objectives, then the MDX body.
 - **Embedded deck:** `DeckEmbed.astro` loads the deck page in an `<iframe>` with `?embed`. `DeckLayout` then runs Reveal in embedded mode (no URL hash, arrow keys only after the deck is clicked), hides its back link, and uses the student's background instead of Projector.
 - **`tasks: true`:** `TaskPager.astro` wraps the body. Its script splits the body at each `<h2>` into tasks, makes the header plus anything before the first `##` the Intro step, and shows one step at a time. The progress bar moves above the header; each segment is a button. The open task goes in the URL hash (the heading's id) and in `localStorage` (`sn-tasks:<path>`). Steps have short names, used on the back / next buttons (`< Intro`, `Task 2 >`) and in the readout: "Intro", then "Task 1", "Task 2"…, except that a `##` heading in the `NAMED_STEPS` list at the top of the script (Reflection, Wrap up, Review, Extension, Challenge) keeps its own name. The last step has no next button: there is no "next activity". Without JavaScript, and in print, every step shows.
 
