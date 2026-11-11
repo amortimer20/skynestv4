@@ -153,7 +153,61 @@
     color: var(--sn-accent);
   }
 
-  /* Accent swatches, used on /settings */
+  /* ---------- Settings dialog (SettingsDialog.astro) ----------
+     Bootstrap 6's .dialog, themed through its variables. The backdrop is
+     light and unblurred so the page behind shows each change. */
+
+  .sn-settings-dialog {
+    --bs-dialog-width: 30rem;
+    --bs-dialog-padding: 1.5rem;
+    --bs-dialog-header-padding: 0.75rem 0.75rem 0.75rem 1.5rem;
+    --bs-dialog-bg: var(--sn-page);
+    --bs-dialog-color: var(--sn-text);
+    --bs-dialog-border-color: var(--sn-accent);
+    --bs-dialog-border-width: 1px;
+    --bs-dialog-border-radius: 0;
+    --bs-dialog-box-shadow: var(--sn-glow);
+    --bs-dialog-header-border-color: var(--sn-line);
+    --bs-dialog-backdrop-bg: rgb(0 0 0 / 0.35);
+    --bs-dialog-backdrop-blur: 0;
+    max-height: calc(100dvh - 2rem);
+  }
+
+  .sn-settings-dialog .dialog-title {
+    font-family: var(--sn-font-mono);
+    font-weight: 500;
+    font-size: 0.8125rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--sn-muted);
+  }
+
+  .sn-settings-dialog .dialog-body {
+    overflow-y: auto;
+  }
+
+  .sn-dialog-close {
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    margin-left: auto;
+    border: 0;
+    background: transparent;
+    color: var(--sn-text);
+    font-family: var(--sn-font-mono);
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .sn-dialog-close:hover {
+    color: var(--sn-accent);
+  }
+
+  /* The page behind doesn't scroll while the dialog is open */
+  html:has(.sn-settings-dialog[open]) {
+    overflow: hidden;
+  }
+
+  /* Accent swatches, used in the settings controls */
   .sn-swatch {
     --sn-cut: 8px;
     width: 1.625rem;

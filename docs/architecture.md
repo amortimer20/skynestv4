@@ -41,7 +41,8 @@ src/
     DeckLayout.astro    slide decks (Reveal.js, no Bootstrap)
   components/
     site/               the top bar, the path bar, the home page's grid light trails,
-                        DeckEmbed (deck inside an activity), TaskPager (one task at a time)
+                        DeckEmbed (deck inside an activity), TaskPager (one task at a time),
+                        SettingsDialog + ThemeSettings (the theme controls, in a dialog)
     content/            components MDX pages use: Callout, Steps, Term, CheckYourself, Table
     slides/             components decks use: Slide, Fragment, Notes
   pages/                route files only
@@ -49,7 +50,7 @@ src/
     [course]/index.astro                      course
     [course]/[unit]/[activity]/index.astro    activity
     [course]/[unit]/[activity]/slides.astro   deck
-    settings.astro                            theme settings
+    settings.astro                            theme settings as a page (the dialog's no-JavaScript fallback)
     gallery.astro                             every component, for design checks
   styles/
     tokens.css          every color, font and effect (docs/design-system.md)
@@ -113,6 +114,7 @@ Renaming or renumbering a file changes its URL. Before launch that's free. Once 
 - **Tokens:** `tokens.css` defines every value as a `--sn-*` variable. The student's settings are `data-sn-*` attributes on `<html>`, and the tokens switch on those attributes.
 - **Bootstrap mapping:** `bootstrap-theme.css` sets Bootstrap's `--bs-*` variables from the tokens. Bootstrap 6 declares those variables on `:root` outside any cascade layer, so this file stays unlayered and loads after Bootstrap.
 - **Skynest's own classes:** `site.css` is in Bootstrap's `custom` layer, which comes after Bootstrap's components and before its utilities. A Bootstrap utility class can still override a Skynest style.
+- **Settings dialog:** the top bar's `/settings` link opens `SettingsDialog.astro` (on every page, inside `SiteHeader`) instead of navigating; without JavaScript it goes to `/settings`. It's a native `<dialog>` with Bootstrap 6's `.dialog` classes and no Bootstrap JavaScript: `showModal()` handles Esc, keeping focus inside, the inert page behind and returning focus. Because Bootstrap's dialog fades in from `visibility: hidden`, the script moves focus to the close button once it's visible. The controls are `ThemeSettings.astro`, also used on the `/settings` page; its script keeps every copy in sync.
 - **Settings:** `src/lib/theme.ts` holds the settings logic. An inline script in `BaseLayout` applies saved settings before the page draws, so there's no flash. The two must use the same names.
 - **Decks:** they load the tokens and `slides.css`, but not Bootstrap.
 

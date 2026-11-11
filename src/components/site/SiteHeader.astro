@@ -1,25 +1,27 @@
 ---
-// The black top bar: the logo and the main links. Students change the
-// accent and the rest of the theme on /settings.
+// The black top bar: the logo and the main links. /settings opens the
+// settings dialog (SettingsDialog.astro) on the current page; without
+// JavaScript it goes to the /settings page.
+
+import SettingsDialog from "./SettingsDialog.astro";
 
 const here = Astro.url.pathname;
-const links = [
-  { href: "/", label: "/courses" },
-  { href: "/settings/", label: "/settings" },
-];
 ---
 
 <header class="sn-header">
   <div class="sn-container sn-header-inner">
     <a href="/" class="sn-logo">skynest<span class="sn-cursor" aria-hidden="true">_</span></a>
     <nav class="sn-nav" aria-label="Main">
-      {
-        links.map((l) => (
-          <a href={l.href} aria-current={here === l.href ? "page" : undefined}>
-            {l.label}
-          </a>
-        ))
-      }
+      <a href="/" aria-current={here === "/" ? "page" : undefined}>/courses</a>
+      <a
+        href="/settings/"
+        aria-current={here === "/settings/" ? "page" : undefined}
+        aria-haspopup="dialog"
+        data-settings-open
+      >
+        /settings
+      </a>
     </nav>
   </div>
 </header>
+<SettingsDialog />

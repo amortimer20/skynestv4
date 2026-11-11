@@ -15,7 +15,7 @@ The instructor (Anthony Mortimer, St. Edward High School) is rebuilding skynest.
 | Plan, design system, architecture, authoring docs | Written and current | `docs/` |
 | Astro 7 project with MDX, Svelte, Reveal.js, Bootstrap 6 alpha (CSS only) | Builds cleanly | `astro.config.mjs`, `package.json` |
 | Content collections: courses, units, activities, decks, glossary | Working | `src/content.config.ts`, `src/lib/content.ts` |
-| Theme: 7 accents, 3 backgrounds, mono reading text, glow and animation switches | Working, saved in `localStorage` key `sn-theme`, applied before first paint | `src/styles/tokens.css`, `src/lib/theme.ts`, `src/pages/settings.astro` |
+| Theme: 7 accents, 3 backgrounds, mono reading text, glow and animation switches. Changed in a dialog from the top bar on any page (`SettingsDialog.astro`, `ThemeSettings.astro`); `/settings` is the no-JavaScript fallback. | Working, saved in `localStorage` key `sn-theme`, applied before first paint | `src/styles/tokens.css`, `src/lib/theme.ts`, `src/pages/settings.astro` |
 | Bootstrap mapping | Unlayered `--bs-*` overrides; Skynest classes in Bootstrap's `custom` layer | `src/styles/bootstrap-theme.css`, `src/styles/site.css` |
 | Pages | Home (with Tron-style light trails on the grid, `src/components/site/GridTrails.astro`), course, activity, deck, settings, gallery. No unit pages (removed 2026-11-11). | `src/pages/` |
 | Course pages | Units as collapsible sections (closed at first), one line per activity, expand / collapse all, open units remembered, `#unit-2` opens a unit; tested with 53 activities. The activity breadcrumb's unit link goes here. | `src/pages/[course]/index.astro`, `src/components/site/ActivityRows.astro`, [architecture.md](architecture.md#course-pages) |

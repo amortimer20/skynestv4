@@ -11,7 +11,7 @@ This document comes from the mockup canvas "Skynest Cyberpunk Theme Mockups" (th
 | Home, course pages | **Loud** | Grid background, the large display heading, the title shadow (home page only), cut-corner cards. Course pages list units as collapsible square-edged sections with one line per activity, not cards, so long courses stay short. Cards remain on the home page's course list. There are no unit pages. |
 | Activities, readings, deck companion pages | **Calm** | Labels, the path bar, `##` heading markers, bracket frames. No background effects. One centered column with no sidebar. With tasks on, one task fills the view: just a label line, the progress bar, the task, and back / next. |
 | Interactives inside a page | **Instrument** | Bracket frame, step readout, progress bar, dot-grid stage. Sits inside a calm page; never replaces it. |
-| Settings | **Calm** | The one place where students change the theme |
+| Settings | **Calm** | Where students change the theme: a dialog opened from the top bar's `/settings` on any page, so they never leave what they're reading. The light, unblurred backdrop lets them see each change on the page behind. `/settings` also exists as a page. |
 | Slides | **Projected** | See [Slides](#slides) |
 
 ## Fonts

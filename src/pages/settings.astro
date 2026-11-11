@@ -1,76 +1,21 @@
 ---
-// Theme settings. Everything is saved in this browser only.
+// Theme settings as a page, with a preview. Students usually change settings
+// in the dialog the top bar opens (SettingsDialog.astro); this page is where
+// the /settings link goes without JavaScript, and it can be linked to.
+// Everything is saved in this browser only.
 
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { ACCENTS, GROUNDS, FONTS } from "../lib/theme";
+import ThemeSettings from "../components/site/ThemeSettings.astro";
 ---
 
 <BaseLayout title="Settings" path={[{ label: "settings", href: "/settings/" }]}>
-  <div class="sn-container sn-section sn-settings">
+  <div class="sn-container sn-section">
     <div class="sn-label">Settings</div>
     <h1 class="sn-section-title">Theme</h1>
 
     <div class="row g-5">
       <div class="col-12 lg:col-5">
-        <fieldset>
-          <legend class="sn-label mb-2">Accent</legend>
-          <div class="d-flex flex-wrap gap-2">
-            {
-              ACCENTS.map((a) => (
-                <button
-                  type="button"
-                  class="sn-swatch sn-swatch-lg sn-cut"
-                  style={`--swatch: ${a.color}`}
-                  data-set="accent"
-                  data-value={a.id}
-                  aria-label={a.label}
-                  aria-pressed="false"
-                />
-              ))
-            }
-          </div>
-        </fieldset>
-
-        <fieldset>
-          <legend class="sn-label mb-2">Background</legend>
-          <div class="sn-options">
-            {
-              GROUNDS.map((g) => (
-                <button type="button" class="sn-option sn-cut" data-set="ground" data-value={g.id} aria-pressed="false">
-                  <span class="sn-option-chip" style={`background: ${g.color}`} />
-                  {g.label}
-                </button>
-              ))
-            }
-          </div>
-        </fieldset>
-
-        <fieldset>
-          <legend class="sn-label mb-2">Reading text</legend>
-          <div class="sn-options">
-            {
-              FONTS.map((f) => (
-                <button type="button" class="sn-option sn-cut" data-set="font" data-value={f.id} aria-pressed="false">
-                  {f.label}
-                </button>
-              ))
-            }
-          </div>
-        </fieldset>
-
-        <fieldset>
-          <legend class="sn-label mb-2">Effects</legend>
-          <div class="d-flex flex-column gap-2">
-            <button type="button" class="sn-switch" role="switch" data-toggle="glow" aria-checked="true">
-              Glow <span class="sn-switch-state"></span>
-            </button>
-            <button type="button" class="sn-switch" role="switch" data-toggle="motion" aria-checked="true">
-              Animations <span class="sn-switch-state"></span>
-            </button>
-          </div>
-        </fieldset>
-
-        <p class="fg-3 small">Saved in this browser only. No account needed.</p>
+        <ThemeSettings />
       </div>
 
       <div class="col-12 lg:col-7">
@@ -91,108 +36,3 @@ import { ACCENTS, GROUNDS, FONTS } from "../lib/theme";
     </div>
   </div>
 </BaseLayout>
-
-<style>
-  .sn-swatch-lg {
-    width: 2.75rem;
-    height: 2.75rem;
-    border-width: 3px;
-    border-color: var(--sn-page);
-  }
-
-  fieldset {
-    border: 0;
-    padding: 0;
-    margin: 0 0 1.75rem;
-  }
-
-  .sn-options {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(7rem, 1fr));
-    gap: 0.5rem;
-  }
-
-  .sn-option,
-  .sn-switch {
-    --sn-cut: 10px;
-    min-height: 2.75rem;
-    padding: 0.5rem 0.75rem;
-    border: 1px solid var(--sn-line);
-    background: transparent;
-    color: var(--sn-text);
-    font: inherit;
-    text-align: left;
-    cursor: pointer;
-  }
-
-  .sn-option[aria-pressed="true"] {
-    border-color: var(--sn-heading);
-    background: var(--sn-surface);
-  }
-
-  .sn-option-chip {
-    display: block;
-    height: 1.25rem;
-    margin-bottom: 0.375rem;
-    border: 1px solid var(--sn-line);
-  }
-
-  .sn-switch {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
-
-  .sn-switch-state {
-    padding: 0.125rem 0.625rem;
-    border: 1px solid var(--sn-line);
-    font-family: var(--sn-font-mono);
-    font-weight: 700;
-    font-size: 0.8125rem;
-    color: var(--sn-muted);
-  }
-
-  .sn-switch[aria-checked="true"] .sn-switch-state {
-    background: var(--sn-heading);
-    color: var(--sn-page);
-  }
-
-  .sn-switch[aria-checked="true"] .sn-switch-state::after {
-    content: "ON";
-  }
-
-  .sn-switch[aria-checked="false"] .sn-switch-state::after {
-    content: "OFF";
-  }
-</style>
-
-<script>
-  import { currentTheme, updateTheme, type Theme } from "../lib/theme";
-
-  const options = document.querySelectorAll<HTMLButtonElement>(".sn-settings [data-set]");
-  const toggles = document.querySelectorAll<HTMLButtonElement>(".sn-settings [data-toggle]");
-
-  function mark() {
-    const theme = currentTheme();
-    options.forEach((b) => {
-      const key = b.dataset.set as keyof Theme;
-      b.setAttribute("aria-pressed", String(theme[key] === b.dataset.value));
-    });
-    toggles.forEach((b) => {
-      const key = b.dataset.toggle as "glow" | "motion";
-      b.setAttribute("aria-checked", String(theme[key] === "on"));
-    });
-  }
-
-  options.forEach((b) =>
-    b.addEventListener("click", () => updateTheme({ [b.dataset.set!]: b.dataset.value })),
-  );
-  toggles.forEach((b) =>
-    b.addEventListener("click", () => {
-      const key = b.dataset.toggle as "glow" | "motion";
-      updateTheme({ [key]: currentTheme()[key] === "on" ? "off" : "on" });
-    }),
-  );
-  document.addEventListener("sn-theme-change", mark);
-  mark();
-</script>

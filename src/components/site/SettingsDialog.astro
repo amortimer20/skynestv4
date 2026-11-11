@@ -1,0 +1,62 @@
+---
+// The settings dialog, on every page (SiteHeader includes it). The top bar's
+// /settings link opens it instead of leaving the page; without JavaScript
+// the link still goes to /settings.
+//
+// Built on the native <dialog> element, styled with Bootstrap 6's .dialog
+// classes (Bootstrap's own JavaScript isn't used). showModal() gives
+// keyboard and screen-reader behavior for free: Esc closes it, focus stays
+// inside while it's open, the page behind can't be clicked, and focus goes
+// back to the link when it closes. Clicking outside the dialog closes it too.
+//
+// The backdrop is light and unblurred, so the page behind shows each change
+// as the student makes it.
+
+import ThemeSettings from "./ThemeSettings.astro";
+---
+
+<dialog class="dialog sn-settings-dialog" aria-labelledby="sn-settings-title" data-settings-dialog>
+  <div class="dialog-header">
+    <h2 class="dialog-title" id="sn-settings-title">Settings</h2>
+    <button type="button" class="sn-dialog-close" data-settings-close aria-label="Close settings">[x]</button>
+  </div>
+  <div class="dialog-body">
+    <ThemeSettings />
+  </div>
+</dialog>
+
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>("[data-settings-dialog]");
+  if (dialog) {
+    const close = dialog.querySelector<HTMLButtonElement>("[data-settings-close]")!;
+
+    // Bootstrap's .dialog starts invisible and fades in, so at the moment
+    // showModal() runs the browser can't move focus into it (Bootstrap's own
+    // JavaScript, which we don't use, would). Move focus to the close button
+    // as soon as the dialog is visible, so the keyboard stays inside it.
+    const focusWhenVisible = (framesLeft = 60) => {
+      if (getComputedStyle(dialog).visibility === "visible") close.focus();
+      else if (framesLeft > 0) requestAnimationFrame(() => focusWhenVisible(framesLeft - 1));
+    };
+
+    // Any link marked data-settings-open opens the dialog instead of navigating.
+    document.querySelectorAll<HTMLAnchorElement>("[data-settings-open]").forEach((link) =>
+      link.addEventListener("click", (event) => {
+        event.preventDefault();
+        dialog.showModal();
+        focusWhenVisible();
+      }),
+    );
+
+    close.addEventListener("click", () => dialog.close());
+
+    // A click on the backdrop lands on the <dialog> itself, outside its box.
+    dialog.addEventListener("click", (event) => {
+      if (event.target !== dialog) return;
+      const box = dialog.getBoundingClientRect();
+      const inside =
+        event.clientX >= box.left && event.clientX <= box.right && event.clientY >= box.top && event.clientY <= box.bottom;
+      if (!inside) dialog.close();
+    });
+  }
+</script>
