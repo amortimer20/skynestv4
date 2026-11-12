@@ -16,7 +16,7 @@ export default defineEcConfig({
   // The same theme as Astro's own highlighting (markdown.shikiConfig), so
   // fenced blocks and <Code /> snippets match. Code stays dark on every
   // background, because the highlighting colors are designed for dark.
-  themes: ["github-dark-dimmed"],
+  themes: ["tokyo-night"],
   // No light/dark switching by the student's background: one dark theme.
   useDarkModeMediaQuery: false,
 

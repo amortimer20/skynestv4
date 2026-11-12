@@ -13,7 +13,7 @@ export default defineConfig({
   integrations: [expressiveCode(), mdx(), svelte(), buildChecks()],
   markdown: {
     // Used by Astro's built-in <Code /> for simple snippets; fenced blocks go through Expressive Code.
-    shikiConfig: { theme: "github-dark-dimmed" },
+    shikiConfig: { theme: "tokyo-night" },
   },
   fonts: [
     {
