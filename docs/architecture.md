@@ -88,7 +88,7 @@ Each course is a folder under `src/content/`. Five collections read from those f
 - **One centered column, no sidebar, no previous/next activity links.** Students pick activities from the course page; the path bar is the way back (its unit crumb opens that unit on the course page).
 - **The frame:** the header (kind, title), the embedded deck, the objectives, then the MDX body.
 - **Embedded deck:** `DeckEmbed.astro` loads the deck page in an `<iframe>` with `?embed`. `DeckLayout` then runs Reveal in embedded mode (no URL hash, arrow keys only after the deck is clicked), hides its back link, and uses the student's background instead of Projector.
-- **`tasks: true`:** `TaskPager.astro` wraps the body. Its script splits the body at each `<h2>` into tasks, makes the header plus anything before the first `##` the Intro step, and shows one step at a time. The progress bar moves above the header; each segment is a button. The open task goes in the URL hash (the heading's id) and in `localStorage` (`sn-tasks:<path>`). Steps have short names, used on the back / next buttons (`< Intro`, `Task 2 >`) and in the readout: "Intro", then "Task 1", "Task 2"…, except that a `##` heading in the `NAMED_STEPS` list at the top of the script (Reflection, Wrap up, Review, Extension, Challenge) keeps its own name. The last step has no next button: there is no "next activity". Without JavaScript, and in print, every step shows.
+- **Tasks (on unless `tasks: false`):** `TaskPager.astro` wraps the body. If the body has no `<h2>`, it leaves the page whole. Its script splits the body at each `<h2>` into tasks, makes the header plus anything before the first `##` the Intro step, and shows one step at a time. The progress bar moves above the header; each segment is a button. The open task goes in the URL hash (the heading's id) and in `localStorage` (`sn-tasks:<path>`). Steps have short names, used on the back / next buttons (`< Intro`, `Task 2 >`) and in the readout: "Intro", then "Task 1", "Task 2"…, except that a `##` heading in the `NAMED_STEPS` list at the top of the script (Reflection, Wrap up, Review, Extension, Challenge) keeps its own name. The last step has no next button: there is no "next activity". Without JavaScript, and in print, every step shows.
 
 **Sample courses and drafts:** `sample: true` on a course and `draft: true` on an activity show in `npm run dev` and `npm run build:samples` (Astro mode `samples`), never in `npm run build`. The rule lives in `src/lib/content.ts`.
 
@@ -181,7 +181,7 @@ Frontmatter is checked by the schemas, and `npm run check` type-checks every `.a
 
 ## Hosting
 
-To be decided. The site is fully static (`dist/`), so any static host with redirects and a custom domain works.
+Firebase Hosting, project `skynestv4` (`.firebaserc`), set up by the instructor on 2026-11-13. `firebase.json` serves `dist/`, runs `npm run build` before every deploy (so samples and drafts never ship), keeps trailing slashes to match Astro's `trailingSlash: "always"`, and caches the hashed files in `/_astro/` for a year. `dist/404.html` is Firebase's not-found page automatically. Deploy with `npm run deploy` (`firebase deploy --only hosting`), which needs the Firebase CLI installed globally and a `firebase login`; it isn't a project dependency.
 
 ## Astro features in use
 

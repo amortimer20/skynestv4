@@ -14,8 +14,9 @@
 // that step), with back / next under the step. There is no "next activity":
 // the last step simply has no next button.
 //
-// Turned on per activity with `tasks: true` in its frontmatter. The route
-// wraps the activity's <Content /> in this component.
+// On for every activity unless its frontmatter says `tasks: false`. The
+// route wraps the activity's <Content /> in this component. An activity
+// with no `##` headings has nothing to split, so it shows as one page.
 //
 // The open step is in the URL (#the-heading-id), so a link can point at a
 // step, and it's remembered in the browser for the next visit. Without
@@ -47,7 +48,8 @@
   const NAMED_STEPS = ["Reflection", "Wrap up", "Review", "Extension", "Challenge"];
 
   const root = document.querySelector<HTMLElement>("[data-tasks]");
-  if (root) {
+  // Only split the page when there is at least one `##` task.
+  if (root?.querySelector(".sn-prose > h2")) {
     const prose = root.querySelector<HTMLElement>(".sn-prose")!;
     const top = root.querySelector<HTMLElement>("[data-task-top]")!;
     const readout = root.querySelector<HTMLElement>("[data-task-readout]")!;

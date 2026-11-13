@@ -2,11 +2,14 @@
 // A practice question with feedback for every choice. Answers ship to the
 // browser, so use this for practice only, never for anything graded.
 //
+// Backticks mark code, as in Markdown, in the question, the choices and the
+// explanations: `print(n * 2)` shows as code.
+//
 //   <CheckYourself
-//     question="What does print(2 + 3) display?"
+//     question="What does `print(2 + 3)` display?"
 //     choices={[
-//       { text: "2 + 3", why: "Without quotes, Python does the math first." },
-//       { text: "5", correct: true, why: "Python adds the numbers, then prints the result." },
+//       { text: "`2 + 3`", why: "Without quotes, Python does the math first." },
+//       { text: "`5`", correct: true, why: "Python adds the numbers, then prints the result." },
 //     ]}
 //   />
 
@@ -23,28 +26,32 @@ interface Props {
 
 const { question, choices } = Astro.props;
 const letters = "ABCDEFGH";
+
+// Split text at backticks: every second piece is code.
+const pieces = (text: string) => text.split("`").map((t, i) => ({ t, code: i % 2 === 1 }));
 ---
 
 <section class="sn-check" data-check aria-label="Check yourself">
   <div class="sn-label">Check yourself</div>
-  <p class="sn-check-question">{question}</p>
+  <p class="sn-check-question">{pieces(question).map((p) => (p.code ? <code>{p.t}</code> : p.t))}</p>
   <div class="sn-check-choices">
     {
       choices.map((c, i) => (
-        <button
-          type="button"
-          class={`sn-check-choice ${c.correct ? "is-right" : "is-wrong"}`}
-          aria-pressed="false"
-          data-why={c.why}
-        >
-          {letters[i]}) {c.text}
+        <button type="button" class={`sn-check-choice ${c.correct ? "is-right" : "is-wrong"}`} aria-pressed="false">
+          {letters[i]}) {pieces(c.text).map((p) => (p.code ? <code>{p.t}</code> : p.t))}
         </button>
       ))
     }
   </div>
   <div class="sn-check-feedback" aria-live="polite" hidden>
     <div class="sn-label"></div>
-    <div class="sn-check-why"></div>
+    {
+      choices.map((c) => (
+        <div class="sn-check-why" hidden>
+          {pieces(c.why).map((p) => (p.code ? <code>{p.t}</code> : p.t))}
+        </div>
+      ))
+    }
   </div>
 </section>
 
@@ -52,15 +59,16 @@ const letters = "ABCDEFGH";
   document.querySelectorAll<HTMLElement>("[data-check]").forEach((check) => {
     const choices = check.querySelectorAll<HTMLButtonElement>(".sn-check-choice");
     const feedback = check.querySelector<HTMLElement>(".sn-check-feedback")!;
+    const whys = feedback.querySelectorAll<HTMLElement>(".sn-check-why");
 
-    choices.forEach((choice) =>
+    choices.forEach((choice, i) =>
       choice.addEventListener("click", () => {
         const right = choice.classList.contains("is-right");
         choices.forEach((c) => c.setAttribute("aria-pressed", String(c === choice)));
         feedback.hidden = false;
         feedback.className = `sn-check-feedback ${right ? "is-right" : "is-wrong"}`;
         feedback.querySelector(".sn-label")!.textContent = right ? "Correct" : "Not quite";
-        feedback.querySelector(".sn-check-why")!.textContent = choice.dataset.why ?? "";
+        whys.forEach((why, j) => (why.hidden = j !== i));
       }),
     );
   });

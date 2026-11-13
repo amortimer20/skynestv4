@@ -1,7 +1,6 @@
 ---
 title: Input and f-strings
 kind: build
-tasks: true
 minutes: 50
 objectives:
   - Read text from the user with input()
@@ -100,10 +99,10 @@ Test with numbers you can check in your head first. A $10 bill with a 20 percent
 - Print the tip for 15, 18, and 20 percent, so the user can choose.
 
 <CheckYourself
-  question={'The user types 3 at this prompt: n = input("Number: "). What does print(n * 2) display?'}
+  question={'The user types 3 at this prompt: `n = input("Number: ")`. What does `print(n * 2)` display?'}
   choices={[
-    { text: "6", why: "That's what would happen if n were the integer 3. But input() gives back a string." },
-    { text: "33", correct: true, why: "Right. n is the string \"3\", and * 2 on a string repeats it: \"33\"." },
-    { text: "A TypeError", why: "A string times a whole number is allowed: it repeats the string. A string plus a number is the one that crashes." },
+    { text: "`6`", why: "That's what would happen if `n` were the integer 3. But `input()` gives back a string." },
+    { text: "`33`", correct: true, why: "Right. `n` is the string `\"3\"`, and `* 2` on a string repeats it: `\"33\"`." },
+    { text: "A `TypeError`", why: "A string times a whole number is allowed: it repeats the string. A string plus a number is the one that crashes." },
   ]}
 />

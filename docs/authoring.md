@@ -66,7 +66,7 @@ kind: build             # tutorial | investigation | build | debug | challenge |
 minutes: 50             # optional
 objectives:             # optional
   - Read text from the user with input()
-tasks: true             # optional: show one task at a time (see below)
+tasks: false            # optional: show the whole activity as one page (see below)
 draft: true             # optional: shown in dev only
 ---
 ```
@@ -75,7 +75,7 @@ The title, objectives and deck are added for you. The body starts with your firs
 
 ### One task at a time
 
-With `tasks: true`, the activity is shown in steps instead of one long page:
+Every activity is shown in steps instead of one long page:
 
 1. **Intro:** the title, the deck, the objectives, and anything you write before the first `##`.
 2. **One step per `##` section.** Each `##` heading starts a task, which runs to the next `##`. Only the current task shows, with nothing else on the page.
@@ -86,7 +86,9 @@ Steps are named **Intro**, then **Task 1**, **Task 2** and so on. A `##` heading
 
 The open task is in the address bar (`…/1-3-input-and-f-strings/#build-tip-calculator`), so you can link straight to a task from Google Classroom.
 
-You don't write anything extra in the body: the `##` headings you already have become the tasks. Without `tasks: true`, the activity is one page, which suits readings and reviews.
+You don't write anything extra in the body: the `##` headings you already have become the tasks. An activity with no `##` headings shows as one page.
+
+To show an activity as one long page anyway, for a reading, say, add `tasks: false` to its frontmatter. (Tasks became the default on 2026-11-13; before that, `tasks: true` turned them on, and it still works but isn't needed.)
 
 If you get a field wrong, the build stops and names the file.
 
@@ -167,21 +169,23 @@ A `<CheckYourself>` question:
 
 ```mdx
 <CheckYourself
-  question="What does print(2 + 3) display?"
+  question="What does `print(2 + 3)` display?"
   choices={[
-    { text: "2 + 3", why: "Without quotes, Python does the math first." },
-    { text: "5", correct: true, why: "Python adds the numbers, then prints the result." },
+    { text: "`2 + 3`", why: "Without quotes, Python does the math first." },
+    { text: "`5`", correct: true, why: "Python adds the numbers, then prints the result." },
   ]}
 />
 ```
 
-When the question itself contains double quotes, wrap it in braces and single quotes: `question={'What does print("hi") display?'}`.
+**Backticks mark code**, as in Markdown, in the question, the choices and the explanations.
+
+When the question itself contains double quotes, wrap it in braces and single quotes: ``question={'What does `print("hi")` display?'}``.
 
 **Answers ship to every student's browser.** Use `<CheckYourself>` for practice only.
 
 ## Add a deck
 
-Put `<same-name>.slides.mdx` next to the activity. The deck plays inside the activity page, at the top (in the Intro step when the activity uses `tasks: true`), with a full-screen button. On the page it uses the student's own background; opened on its own at `…/slides/`, it starts on Projector for the classroom.
+Put `<same-name>.slides.mdx` next to the activity. The deck plays inside the activity page, at the top (in the Intro step), with a full-screen button. On the page it uses the student's own background; opened on its own at `…/slides/`, it starts on Projector for the classroom.
 
 ````mdx
 ---

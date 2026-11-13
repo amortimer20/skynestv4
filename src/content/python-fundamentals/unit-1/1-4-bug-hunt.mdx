@@ -1,7 +1,6 @@
 ---
 title: Bug Hunt
 kind: debug
-tasks: true
 minutes: 40
 objectives:
   - Find the error type and line number in a traceback
@@ -94,8 +93,8 @@ Bugs 1 to 3 are **crashes**: Python stops and tells you. Bug 4 is a **logic erro
 <CheckYourself
   question="A program runs without any error message, but prints the wrong total. What kind of bug is it?"
   choices={[
-    { text: "A SyntaxError", why: "A SyntaxError stops the program before it runs at all, so you'd see a traceback." },
+    { text: "A `SyntaxError`", why: "A `SyntaxError` stops the program before it runs at all, so you'd see a traceback." },
     { text: "A logic error", correct: true, why: "Right. The code is valid Python and runs to the end, but it doesn't do what you meant." },
-    { text: "A NameError", why: "A NameError crashes the program with a traceback when it reaches the misspelled name." },
+    { text: "A `NameError`", why: "A `NameError` crashes the program with a traceback when it reaches the misspelled name." },
   ]}
 />

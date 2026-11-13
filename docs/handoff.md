@@ -19,12 +19,13 @@ The instructor (Anthony Mortimer, St. Edward High School) is rebuilding skynest.
 | Bootstrap mapping | Unlayered `--bs-*` overrides; Skynest classes in Bootstrap's `custom` layer | `src/styles/bootstrap-theme.css`, `src/styles/site.css` |
 | Pages | Home (with Tron-style light trails on the grid, `src/components/site/GridTrails.astro`), course, activity, deck, settings, gallery. No unit pages (removed 2026-11-11). | `src/pages/` |
 | Course pages | Units as collapsible sections (closed at first), one line per activity, expand / collapse all, open units remembered, `#unit-2` opens a unit; tested with 53 activities. The activity breadcrumb's unit link goes here. | `src/pages/[course]/index.astro`, `src/components/site/ActivityRows.astro`, [architecture.md](architecture.md#course-pages) |
-| Activity pages | One centered column, no sidebar, no previous/next activity links (the path bar is the way back). The deck plays embedded at the top. With `tasks: true`: an Intro step (title, deck, objectives), then one `##` task at a time in full view, with a clickable progress bar. Buttons say `< Intro`, `Task 2 >`; `## Reflection` and a few other headings keep their own names. On in sample 1.1, 1.3 and 1.4. | `src/pages/[course]/[unit]/[activity]/index.astro`, `src/components/site/TaskPager.astro`, `src/components/site/DeckEmbed.astro`, [architecture.md](architecture.md#activity-pages) |
+| Activity pages | One centered column, no sidebar, no previous/next activity links (the path bar is the way back). The deck plays embedded at the top. Tasks on by default (`tasks: false` turns them off): an Intro step (title, deck, objectives), then one `##` task at a time in full view, with a clickable progress bar. Buttons say `< Intro`, `Task 2 >`; `## Reflection` and a few other headings keep their own names. An activity with no `##` stays one page. | `src/pages/[course]/[unit]/[activity]/index.astro`, `src/components/site/TaskPager.astro`, `src/components/site/DeckEmbed.astro`, [architecture.md](architecture.md#activity-pages) |
 | Code | Fenced blocks go through Expressive Code 0.44.3 (titles, collapsible sections, colorized brackets, `tokyo-night`, no copy button). Line numbers are opt-in (`showLineNumbers`). `text` blocks are output: a terminal window labeled OUTPUT. Every code element has the site's `#0f0d17` background. Astro's built-in `<Code />` is for simple snippets. Sample 1.3 shows both. | `ec.config.mjs`, [authoring.md](authoring.md#code) |
 | Content components | `Code` (Astro's built-in), `Callout`, `Steps`, `Table`, `Term`, `CheckYourself` | `src/components/content/` |
 | Slide components | `Slide` (with `morph`), `Fragment`, `Notes` | `src/components/slides/` |
 | Sample course | Python Fundamentals, Unit 1: five activities (tutorial, investigation, build, debug, review), one deck, 12 glossary terms. `sample: true`, so it never ships in `npm run build`. | `src/content/python-fundamentals/` |
-| Type checking | `npm run check`: 0 errors, 0 warnings, 0 hints | `@astrojs/check`, `typescript` (dev only) |
+| Type checking | `npm run check`: 0 errors, 0 warnings, 0 hints |
+| Hosting | Firebase Hosting, project `skynestv4`. `npm run deploy` builds production and deploys. Not deployed from a session yet; deploy only when the instructor asks. | `firebase.json`, [architecture.md](architecture.md#hosting) | `@astrojs/check`, `typescript` (dev only) |
 | Build checks | Run after every build and fail it: links, placeholders, spelling, line ranges written as JSX arithmetic (`mark={8-13}`), spacing, token contrast. Each was tested by planting an error. | `build-checks/`, [architecture.md](architecture.md#build-checks) |
 | GitHub | `origin` is https://github.com/amortimer20/skynestv4; `master` tracks `origin/master`. Push only when the instructor asks. | |
 
@@ -45,16 +46,11 @@ npm run build:samples
 
 ## Not done yet
 
-In rough priority order. None of these has been started.
+In rough priority order.
 
-1. **Testing on hardware:** the classroom projector and a Chromebook. Deck type sizes are waiting on the projector test.
-2. **Click-through of the deck:** the morphs and click-to-reveal steps in `1-1-hello-python.slides.mdx` were only screenshotted, never stepped through.
-3. **Hosting and deploy:** undecided (Firebase Hosting like the old site, or something else).
-4. **Interactive components and Mieru** (`amortimer20/mieru`): **deferred by the instructor.** Don't start them until asked. (The task view and embedded deck are page features the instructor asked for, not this work.)
-5. **Open question on tasks:** `tasks: true` is opt-in. The instructor may want it as the default for every activity, with a way to turn it off. (The 2026-11-11 student walkthrough found the untasked page, 1.2, the most cluttered.)
-   - **Also from that walkthrough, not done:** code in `<CheckYourself>` questions shows as bold prose; questions should accept backticks for code.
-6. **Open question on the course page:** whether to group units under headings like "Quarter 1: Foundations" (as the old site did; it could be an optional `group:` in `unit.yaml`).
-7. **Instructor material (`course-docs`):** out of scope for now.
+1. **Testing on hardware:** the classroom projector and a Chromebook. Deck type sizes are waiting on the projector test. Easiest once the site is deployed.
+2. **Interactive components and Mieru** (`amortimer20/mieru`): **deferred by the instructor.** Don't start them until asked. (The task view and embedded deck are page features the instructor asked for, not this work.)
+3. **Instructor material (`course-docs`):** out of scope for now.
 
 The open questions (which courses run in 2027–28, hosting, audience, the AP Cybersecurity framework, which unit to pilot) are listed in [plan.md](plan.md#open-questions). Don't decide them; ask.
 
@@ -72,6 +68,7 @@ The open questions (which courses run in 2027–28, hosting, audience, the AP Cy
 - **Expressive Code's styles are unlayered**, so they beat `site.css` (which is in a layer) except where `site.css` uses `!important`. Scope code-block rules to `pre.astro-code` so they never hit Expressive Code's `<pre>`.
 - **Moving an `<iframe>` in the DOM reloads it**, so TaskPager hides and shows the intro (with the deck) instead of moving it.
 - **`npx` can hang on an interactive install prompt** when a package is missing. Run checks through the `npm run` scripts.
+- **Reveal isn't on `window`** in decks, so to step through one in the browser pane, dispatch `keydown` events with `keyCode` 39 on `document` and read `section.present` and `.fragment.visible`. The sample deck was stepped through this way on 2026-11-13: every fragment and morph works (the morph matches the heading and Expressive Code's `<pre>`).
 - **Use Astro's `--mode samples`, not an environment-variable package**, to switch sample content on.
 
 ## Working agreements with the instructor

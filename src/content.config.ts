@@ -71,7 +71,7 @@ const activities = defineCollection({
     minutes: z.number().optional(),
     objectives: z.array(z.string()).default([]),
     // Show one task (one ## section) at a time, with next and back (TaskPager.astro).
-    tasks: z.boolean().default(false),
+    tasks: z.boolean().default(true),
     draft: z.boolean().default(false),
   }),
 });

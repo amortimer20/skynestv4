@@ -9,7 +9,8 @@
     "build:samples": "astro build --mode samples",
     "preview": "astro preview",
     "astro": "astro",
-    "check": "astro check"
+    "check": "astro check",
+    "deploy": "firebase deploy --only hosting"
   },
   "dependencies": {
     "@astrojs/mdx": "8.1.3",

@@ -100,10 +100,10 @@ Notice the last one: `"42"` looks like a number, but the quotes make it a string
 In two or three sentences, explain the result of Program B. Why didn't changing `a` change `b`?
 
 <CheckYourself
-  question="After x = 5 and then x = x * 2, what is the value of x?"
+  question="After `x = 5` and then `x = x * 2`, what is the value of `x`?"
   choices={[
-    { text: "5", why: "The second line replaces x's value. Python works out x * 2 using the old value, 5, then stores the answer in x." },
-    { text: "10", correct: true, why: "Right. Python works out the right side first (5 * 2 is 10), then stores 10 in x." },
-    { text: "An error, because x can't equal x * 2", why: "= isn't a claim that two things are equal. It's an instruction: work out the right side, store it in the name on the left." },
+    { text: "`5`", why: "The second line replaces `x`'s value. Python works out `x * 2` using the old value, 5, then stores the answer in `x`." },
+    { text: "`10`", correct: true, why: "Right. Python works out the right side first (`5 * 2` is 10), then stores 10 in `x`." },
+    { text: "An error, because `x` can't equal `x * 2`", why: "`=` isn't a claim that two things are equal. It's an instruction: work out the right side, store it in the name on the left." },
   ]}
 />

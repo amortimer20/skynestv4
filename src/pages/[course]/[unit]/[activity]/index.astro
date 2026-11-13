@@ -5,14 +5,14 @@
 // activities from the course page, and the breadcrumbs are the way back
 // (the unit crumb opens that unit on the course page).
 //
-// With `tasks: true` in the frontmatter, TaskPager shows the intro (the
+// Unless the frontmatter says `tasks: false`, TaskPager shows the intro (the
 // header below, plus anything before the first ##) as the first step, then
 // one ## task at a time.
 
 import BaseLayout from "../../../../layouts/BaseLayout.astro";
 import DeckEmbed from "../../../../components/site/DeckEmbed.astro";
 import TaskPager from "../../../../components/site/TaskPager.astro";
-import { getEntry, render } from "astro:content";
+import { render } from "astro:content";
 import { contentComponents } from "../../../../components/content";
 import {
   getActivities,
@@ -38,7 +38,6 @@ const { activity } = Astro.props as { activity: Activity };
 const [courseId, unitSlug] = parts(activity.id);
 const unitId = `${courseId}/${unitSlug}`;
 
-const course = (await getEntry("courses", courseId))!;
 const deck = await getDeckFor(activity.id);
 
 const { Content } = await render(activity);

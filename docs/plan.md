@@ -47,7 +47,6 @@ The current site (`skynest-nexus`) keeps serving the 2026–27 school year and i
 - **Not done yet:**
   - interactive components;
   - testing on a projector and a Chromebook;
-  - hosting and deploy.
 
 Phases 1 and 2 can overlap. Phase 3 is the real test of both: run it early, and expect it to change both.
 
@@ -69,16 +68,17 @@ Phases 1 and 2 can overlap. Phase 3 is the real test of both: run it early, and 
 | Svelte for interactive islands | Confirmed 2026-11-09. |
 | A sample course, Python Fundamentals, to build and test against | Not taught. Shows in dev only, never in a production build. |
 | Interactive components and Mieru are deferred | Design the shared animation framework when that work starts. |
-| Activities can show one task at a time | Decided 2026-11-09. `tasks: true` turns it on: an Intro step (title, deck, objectives), then each `##` section alone. Opt-in for now. |
+| Activities can show one task at a time | Decided 2026-11-09. An Intro step (title, deck, objectives), then each `##` section alone. On by default since 2026-11-13; `tasks: false` turns it off. |
 | The deck plays inside the activity page | Decided 2026-11-09, at the top of the page (the Intro step with tasks on), with a full-screen button. |
 | No sidebar on activity pages | Decided 2026-11-09. The path bar is the way back. |
 | No unit pages; no previous/next activity links | Decided 2026-11-11. Unit pages added a confusing extra level; the course page lists everything. Students choose activities there, and an activity ends without a "next activity" button. |
 | Instructor material (`course-docs`) is out of scope for now | |
+| Hosting: Firebase Hosting | Decided 2026-11-13, project `skynestv4`. Deploy with `npm run deploy`. See [architecture.md](architecture.md#hosting). |
+| Course pages stay one list of units | Decided 2026-11-13: no quarter headings for now. |
 
 ## Open questions
 
 - **Which courses run in 2027–28?** AP CSP and AP Cybersecurity are certain. AP CSA, FoCE, Engineering, Game Design and the Lua course are still to be confirmed.
-- **Hosting:** stay on Firebase Hosting as the old site does, or move?
 - **Audience:** is the site only for St. Edward students, or could other teachers use it? This affects licensing, how much the site assumes about the school, and whether AP Cybersecurity material is written for outside readers.
 - **The AP Cybersecurity course framework:** read the College Board's course and exam description before designing that course's units.
 - **Bootstrap 6 alpha:** track each alpha release and re-check the design-system layer against it.

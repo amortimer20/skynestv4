@@ -24,37 +24,37 @@ Work through each question. Where you get one wrong, read the explanation, then 
 ## Questions
 
 <CheckYourself
-  question="What does print(10 / 4) display?"
+  question="What does `print(10 / 4)` display?"
   choices={[
-    { text: "2", why: "That's what 10 // 4 gives. A single / always gives a float." },
-    { text: "2.5", correct: true, why: "Right. / gives the exact answer as a float." },
-    { text: "2.0", why: "/ doesn't round. It keeps the decimal part: 2.5." },
+    { text: "`2`", why: "That's what `10 // 4` gives. A single `/` always gives a float." },
+    { text: "`2.5`", correct: true, why: "Right. `/` gives the exact answer as a float." },
+    { text: "`2.0`", why: "`/` doesn't round. It keeps the decimal part: 2.5." },
   ]}
 />
 
 <CheckYourself
-  question={'Which line crashes with a TypeError?'}
+  question="Which line crashes with a `TypeError`?"
   choices={[
-    { text: 'print("5" + "5")', why: "Two strings can be joined with +. This prints 55." },
-    { text: 'print("5" + 5)', correct: true, why: "Right. Python won't add a string and an int; convert one of them first." },
-    { text: 'print(5 + 5)', why: "Two ints add normally. This prints 10." },
+    { text: '`print("5" + "5")`', why: "Two strings can be joined with `+`. This prints `55`." },
+    { text: '`print("5" + 5)`', correct: true, why: "Right. Python won't add a string and an int; convert one of them first." },
+    { text: '`print(5 + 5)`', why: "Two ints add normally. This prints `10`." },
   ]}
 />
 
 <CheckYourself
   question="Which line stores the user's age as a number you can do math with?"
   choices={[
-    { text: 'age = input("Age? ")', why: "input() always gives back a string, so this stores text." },
-    { text: 'age = int(input("Age? "))', correct: true, why: "Right. int() converts the string from input() into a whole number." },
-    { text: 'age = "int(input())"', why: "The quotes make the whole thing a string. Nothing inside it runs." },
+    { text: '`age = input("Age? ")`', why: "`input()` always gives back a string, so this stores text." },
+    { text: '`age = int(input("Age? "))`', correct: true, why: "Right. `int()` converts the string from `input()` into a whole number." },
+    { text: '`age = "int(input())"`', why: "The quotes make the whole thing a string. Nothing inside it runs." },
   ]}
 />
 
 <CheckYourself
-  question="A traceback's last line reads: NameError: name 'totl' is not defined. What's the most likely fix?"
+  question="A traceback's last line reads: `NameError: name 'totl' is not defined`. What's the most likely fix?"
   choices={[
-    { text: "Convert totl with int()", why: "A NameError is about the name, not the type of its value." },
-    { text: "Correct the spelling to match the variable you assigned", correct: true, why: "Right. Python has no variable called totl, most likely because it's a typo of total." },
-    { text: "Put quotes around totl", why: "That would turn it into the text \"totl\" instead of the variable's value." },
+    { text: "Convert `totl` with `int()`", why: "A `NameError` is about the name, not the type of its value." },
+    { text: "Correct the spelling to match the variable you assigned", correct: true, why: "Right. Python has no variable called `totl`, most likely because it's a typo of `total`." },
+    { text: "Put quotes around `totl`", why: "That would turn it into the text `\"totl\"` instead of the variable's value." },
   ]}
 />
