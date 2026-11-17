@@ -52,7 +52,7 @@ In rough priority order.
 2. **Interactive components and Mieru** (`amortimer20/mieru`): **deferred by the instructor.** Don't start them until asked. (The task view and embedded deck are page features the instructor asked for, not this work.)
 3. **Instructor material (`course-docs`):** out of scope for now.
 
-The open questions (which courses run in 2027–28, hosting, audience, the AP Cybersecurity framework, which unit to pilot) are listed in [plan.md](plan.md#open-questions). Don't decide them; ask.
+The open questions (which courses run in 2027–28, audience, the AP Cybersecurity framework, which unit to pilot) are listed in [plan.md](plan.md#open-questions). Don't decide them; ask.
 
 ## Things learned the hard way
 
