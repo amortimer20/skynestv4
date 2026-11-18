@@ -41,7 +41,7 @@ src/
     DeckLayout.astro    slide decks (Reveal.js, no Bootstrap)
   components/
     site/               the top bar, the path bar, the home page's grid light trails
-                        and ASCII banner (AsciiBanner),
+                        terminal window and ASCII banner (TerminalWindow, AsciiBanner),
                         DeckEmbed (deck inside an activity), TaskPager (one task at a time),
                         SettingsDialog + ThemeSettings (the theme controls, in a dialog)
     content/            components MDX pages use: Callout, Steps, Term, CheckYourself, Table

@@ -1,11 +1,23 @@
 ---
-// The home page's big ASCII-art title, in a "$$" figlet-style font. The $
-// strokes are drawn in the heading color and the / | \ _ edges in the accent,
-// which glows when Glow is on.
+// The home page's big text-art title, in Skynest's own font. Each letter is
+// drawn on a 5 × 7 grid of "pixels", and every pixel is two characters wide,
+// so the pixels come out roughly square:
+//
+//   #  a full pixel              ##
+//   a  top-left corner cut       /#
+//   b  top-right corner cut      #\
+//   c  bottom-left corner cut    \#
+//   d  bottom-right corner cut   #/
+//   .  empty
+//
+// The cut corners echo the site's cut-corner shape. # is drawn in white and
+// the cuts in the accent, which glows when Glow is on.
+//
+// Only plain ASCII: block characters like █ aren't in the site's mono font,
+// so browsers would draw them from another font at the wrong width.
 //
 // It's decoration: screen readers skip it and read the real <h1> instead.
-//
-// To add a letter, copy one below: eight rows, every row the same width.
+// To add a letter, copy one below: seven rows of five pixels.
 
 interface Props {
   text: string;
@@ -13,29 +25,30 @@ interface Props {
 
 const { text } = Astro.props;
 
-const GLYPHS: Record<string, string[]> = {
-  S: ["  /$$$$$$ ", " /$$__  $$", "| $$  \\__/", "|  $$$$$$ ", " \\____  $$", " /$$  \\ $$", "|  $$$$$$/", " \\______/ "],
-  K: [" /$$   /$$", "| $$  /$$/", "| $$ /$$/ ", "| $$$$$/  ", "| $$  $$  ", "| $$\\  $$ ", "| $$ \\  $$", "|__/  \\__/"],
-  Y: [" /$$     /$$", "|  $$   /$$/", " \\  $$ /$$/ ", "  \\  $$$$/  ", "   \\  $$/   ", "    | $$    ", "    | $$    ", "    |__/    "],
-  N: [" /$$   /$$", "| $$$ | $$", "| $$$$| $$", "| $$ $$ $$", "| $$  $$$$", "| $$\\  $$$", "| $$ \\  $$", "|__/  \\__/"],
-  E: [" /$$$$$$$$", "| $$_____/", "| $$      ", "| $$$$$   ", "| $$__/   ", "| $$      ", "| $$$$$$$$", "|________/"],
-  T: [" /$$$$$$$$", "|__  $$__/", "   | $$   ", "   | $$   ", "   | $$   ", "   | $$   ", "   | $$   ", "   |__/   "],
+const FONT: Record<string, string[]> = {
+  S: ["a###b", "#....", "#....", "c###b", "....#", "....#", "c###d"],
+  K: ["#...#", "#..ad", "#.ad.", "##d..", "#.cb.", "#..cb", "#...#"],
+  Y: ["#...#", "#...#", "cb.ad", ".c#d.", "..#..", "..#..", "..#.."],
+  N: ["#...#", "#b..#", "##b.#", "#c#b#", "#.c##", "#..c#", "#...#"],
+  E: ["a####", "#....", "#....", "####.", "#....", "#....", "c####"],
+  T: ["#####", "..#..", "..#..", "..#..", "..#..", "..#..", "..#.."],
 };
 
-// One string per row, letters side by side with a space between.
-const letters = [...text.toUpperCase()].map((ch) => GLYPHS[ch]).filter(Boolean);
-const rows = Array.from({ length: 8 }, (_, r) => letters.map((g) => g[r]).join(" "));
+const PIXEL: Record<string, string> = { "#": "##", a: "/#", b: "#\\", c: "\\#", d: "#/", ".": "  " };
 
-// Build the banner as one HTML string, so no stray whitespace gets into
-// the <pre>: $ runs become .sn-ascii-fill, edge runs .sn-ascii-edge.
-const html = rows
-  .map((row) =>
-    (row.match(/\$+|[^$ ]+| +/g) ?? [])
-      .map((run) => (run[0] === "$" ? `<span class="sn-ascii-fill">${run}</span>` : run[0] === " " ? run : `<span class="sn-ascii-edge">${run}</span>`))
-      .join(""),
+// The letters as rows of characters, two spaces between letters.
+const letters = [...text.toUpperCase()].map((ch) => FONT[ch]).filter(Boolean);
+const lines = Array.from({ length: 7 }, (_, r) => letters.map((g) => [...g[r]].map((p) => PIXEL[p]).join("")).join("  "));
+
+// Wrap each run of # in .sn-ascii-fill and each cut in .sn-ascii-edge.
+const html = lines
+  .map((line) =>
+    line.replace(/#+|[/\\]/g, (run) =>
+      run[0] === "#" ? `<span class="sn-ascii-fill">${run}</span>` : `<span class="sn-ascii-edge">${run === "\\" ? "&#92;" : run}</span>`,
+    ),
   )
   .join("\n");
-const width = rows[0]?.length ?? 0;
+const width = lines[0].length;
 ---
 
 <h1 class="sn-visually-hidden">{text}</h1>
