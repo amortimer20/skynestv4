@@ -354,12 +354,6 @@
     overflow-wrap: anywhere;
   }
 
-  /* One crisp offset shadow in the accent, behind the letters. (Two colored
-     copies on either side looked like a blurred, doubled image.) */
-  .sn-hero-title.sn-shadow {
-    text-shadow: 0.06em 0.06em 0 color-mix(in srgb, var(--sn-accent) 45%, transparent);
-  }
-
   .sn-lede {
     max-width: 36rem;
     margin: 1.25rem 0 0;

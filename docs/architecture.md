@@ -40,7 +40,8 @@ src/
     BaseLayout.astro    every page except decks: head, theme script, top bar, footer
     DeckLayout.astro    slide decks (Reveal.js, no Bootstrap)
   components/
-    site/               the top bar, the path bar, the home page's grid light trails,
+    site/               the top bar, the path bar, the home page's grid light trails
+                        and ASCII banner (AsciiBanner),
                         DeckEmbed (deck inside an activity), TaskPager (one task at a time),
                         SettingsDialog + ThemeSettings (the theme controls, in a dialog)
     content/            components MDX pages use: Callout, Steps, Term, CheckYourself, Table
@@ -78,7 +79,7 @@ Each course is a folder under `src/content/`. Five collections read from those f
 
 ## Course pages
 
-- **Units are collapsible `<details>` sections**, closed at first: unit number, title and activity count, with `[+]` / `[-]`. Inside: the unit summary, then one line per activity (number, title, kind and minutes). This scales to courses with 40–50+ activities.
+- **Units are collapsible `<details>` sections**, closed at first: unit number, title and activity count, with `[+]` / `[-]`. Inside: the unit summary, then one line per activity (a tree line, number, title, kind and minutes). This scales to courses with 40–50+ activities.
 - **There are no unit pages** (removed 2026-11-11: an extra level of navigation that confused more than it helped). A unit is a section of its course page; `unitUrl()` in `src/lib/content.ts` returns `/<course>/#<unit>`, which is where the activity page's `unit-1` breadcrumb goes.
 - **The one-line activity list** is `src/components/site/ActivityRows.astro`.
 - **A small script** adds expand all / collapse all, remembers which units were open in `localStorage` (`sn-course-open:<course>`), and opens the unit named in the URL hash (`/python-fundamentals/#unit-2`). Without JavaScript the sections still open and close.
@@ -88,7 +89,7 @@ Each course is a folder under `src/content/`. Five collections read from those f
 - **One centered column, no sidebar, no previous/next activity links.** Students pick activities from the course page; the path bar is the way back (its unit crumb opens that unit on the course page).
 - **The frame:** the header (kind, title), the embedded deck, the objectives, then the MDX body.
 - **Embedded deck:** `DeckEmbed.astro` loads the deck page in an `<iframe>` with `?embed`. `DeckLayout` then runs Reveal in embedded mode (no URL hash, arrow keys only after the deck is clicked), hides its back link, and uses the student's background instead of Projector.
-- **Tasks (on unless `tasks: false`):** `TaskPager.astro` wraps the body. If the body has no `<h2>`, it leaves the page whole. Its script splits the body at each `<h2>` into tasks, makes the header plus anything before the first `##` the Intro step, and shows one step at a time. The progress bar moves above the header; each segment is a button. The open task goes in the URL hash (the heading's id) and in `localStorage` (`sn-tasks:<path>`). Steps have short names, used on the back / next buttons (`< Intro`, `Task 2 >`) and in the readout: "Intro", then "Task 1", "Task 2"…, except that a `##` heading in the `NAMED_STEPS` list at the top of the script (Reflection, Wrap up, Review, Extension, Challenge) keeps its own name. The last step has no next button: there is no "next activity". Without JavaScript, and in print, every step shows.
+- **Tasks (on unless `tasks: false`):** `TaskPager.astro` wraps the body. If the body has no `<h2>`, it leaves the page whole. Its script splits the body at each `<h2>` into tasks, makes the header plus anything before the first `##` the Intro step, and shows one step at a time. The progress bar moves above the header; each segment is a button. The open task goes in the URL hash (the heading's id) and in `localStorage` (`sn-tasks:<path>`). Steps have short names, used on the back / next buttons (`[ < Intro ]`, `[ Task 2 > ]`) and in the readout: "Intro", then "Task 1", "Task 2"…, except that a `##` heading in the `NAMED_STEPS` list at the top of the script (Reflection, Wrap up, Review, Extension, Challenge) keeps its own name. The last step has no next button: there is no "next activity". Without JavaScript, and in print, every step shows.
 
 **Sample courses and drafts:** `sample: true` on a course and `draft: true` on an activity show in `npm run dev` and `npm run build:samples` (Astro mode `samples`), never in `npm run build`. The rule lives in `src/lib/content.ts`.
 
