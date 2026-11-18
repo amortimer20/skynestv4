@@ -1,0 +1,41 @@
+---
+// The big ASCII "SKYNEST" logo on the home page. Students pick which one in
+// Settings (LOGOS in src/lib/theme.ts); "banner" is the default. The art and
+// how to add a logo are in src/lib/logos.ts; .sn-ascii in site.css colors it.
+//
+// Every logo is drawn here and CSS shows the one that matches data-sn-logo
+// on <html>, so the right one is there on first paint with no script.
+
+import { LOGO_ART } from "../../lib/logos";
+---
+
+<div class="sn-hero-logo sn-ascii-box" aria-hidden="true">
+  {
+    Object.entries(LOGO_ART).map(([id, art]) => (
+      <pre
+        class="sn-ascii sn-logo-art"
+        data-logo={id}
+        style={`--cols: ${art.cols}`}
+        set:html={art.html + `<span class="sn-cursor">_</span>`}
+      />
+    ))
+  }
+</div>
+
+<style>
+  .sn-hero-logo {
+    margin-top: 1rem;
+    --sn-ascii-max: 1.25rem;
+  }
+
+  .sn-logo-art {
+    display: none;
+  }
+
+  /* Show the student's logo. */
+  :global([data-sn-logo="banner"]) [data-logo="banner"],
+  :global([data-sn-logo="banner-mirror"]) [data-logo="banner-mirror"],
+  :global([data-sn-logo="stars"]) [data-logo="stars"] {
+    display: block;
+  }
+</style>

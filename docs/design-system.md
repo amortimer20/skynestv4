@@ -8,7 +8,7 @@ This document comes from the mockup canvas "Skynest Cyberpunk Theme Mockups" (th
 
 | Page type | Volume | What's allowed |
 |---|---|---|
-| Home, course pages | **Loud** | Grid background, the large display heading, the title shadow (home page only), cut-corner cards. Course pages list units as collapsible square-edged sections with one line per activity, not cards, so long courses stay short. Cards remain on the home page's course list. There are no unit pages. |
+| Home, course pages | **Loud** | Grid background, the ASCII logo (home page only) or the large display heading, cut-corner cards. Course pages list units as collapsible square-edged sections with one line per activity, not cards, so long courses stay short. Cards remain on the home page's course list. There are no unit pages. |
 | Activities, readings, deck companion pages | **Calm** | Labels, the path bar, `##` heading markers, bracket frames. No background effects. One centered column with no sidebar. With tasks on, one task fills the view: just a label line, the progress bar, the task, and back / next. |
 | Interactives inside a page | **Instrument** | Bracket frame, step readout, progress bar, dot-grid stage. Sits inside a calm page; never replaces it. |
 | Settings | **Calm** | Where students change the theme: a dialog opened from the top bar's `/settings` on any page, so they never leave what they're reading. The light, unblurred backdrop lets them see each change on the page behind. `/settings` also exists as a page. |
@@ -97,10 +97,10 @@ Every code element has the same background: the Midnight surface, `#0f0d17`, wit
 
 Effects are rationed:
 
-- **Glow:** the line under the top bar, the focused interactive, the main button of a region, and the heads of the home page's light trails. Nothing else.
+- **Glow:** the line under the top bar, the focused interactive, the main button of a region, the heads of the home page's light trails, and the letter faces of the home page's ASCII logo. Nothing else.
 - **Grid background:** on loud pages only.
 - **Light trails:** on the home page grid only (`GridTrails.astro`, added 2026-11-09). Two to four accent-colored lines race along the grid lines and turn at random corners, fading out behind them. They sit behind the hero text, never above it, and draw nothing when Animations is off.
-- **Title shadow:** once, on the home page. One crisp offset copy of the title in the accent at 45%, down and to the right. (Changed 2026-11-09 from accent and partner copies on either side, which looked blurred and doubled and was uncomfortable to look at.)
+- **ASCII logo:** once, on the home page, in place of a Skynest.Nexus title (added 2026-11-18; the title is still there for screen readers). "SKYNEST" in text art, in the mono font. The letter faces are the accent; the depth around them is the accent mixed 40% into the page, so the letters stand out. It scales down to fit its column, so on a phone it's small but whole. Students pick one of three in Settings. The art is plain keyboard characters only, because the mono font has no block characters. (Replaced the title shadow, one offset copy of the title in the accent.)
 - **The blinking cursor** after the logo.
 - **No scanlines, flicker or noise.**
 
@@ -112,6 +112,7 @@ Every effect respects the settings: **Glow off** removes all glow, and **Animati
 |---|---|---|
 | Accent | The seven above | Cyan |
 | Background | Midnight, Nebula, Projector | Midnight |
+| Logo (home page) | Banner, Mirrored, Stars | Banner |
 | Reading text | Sans, Mono | Sans |
 | Glow | On, Off | On |
 | Animations | On, Off | On, or Off when `prefers-reduced-motion` is set |

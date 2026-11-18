@@ -42,7 +42,8 @@ src/
   components/
     site/               the top bar, the path bar, the home page's grid light trails,
                         DeckEmbed (deck inside an activity), TaskPager (one task at a time),
-                        SettingsDialog + ThemeSettings (the theme controls, in a dialog)
+                        SettingsDialog + ThemeSettings (the theme controls, in a dialog),
+                        AsciiLogo (the home page logo; its art is in site/logos/)
     content/            components MDX pages use: Callout, Steps, Term, CheckYourself, Table
     slides/             components decks use: Slide, Fragment, Notes
   pages/                route files only
@@ -116,6 +117,7 @@ Renaming or renumbering a file changes its URL. Before launch that's free. Once 
 - **Skynest's own classes:** `site.css` is in Bootstrap's `custom` layer, which comes after Bootstrap's components and before its utilities. A Bootstrap utility class can still override a Skynest style.
 - **Settings dialog:** the top bar's `/settings` link opens `SettingsDialog.astro` (on every page, inside `SiteHeader`) instead of navigating; without JavaScript it goes to `/settings`. It's a native `<dialog>` with Bootstrap 6's `.dialog` classes and no Bootstrap JavaScript: `showModal()` handles Esc, keeping focus inside, the inert page behind and returning focus. Because Bootstrap's dialog fades in from `visibility: hidden`, the script moves focus to the close button once it's visible. The controls are `ThemeSettings.astro`, also used on the `/settings` page; its script keeps every copy in sync.
 - **Settings:** `src/lib/theme.ts` holds the settings logic. An inline script in `BaseLayout` applies saved settings before the page draws, so there's no flash. The two must use the same names.
+- **Home page logo:** `AsciiLogo.astro` draws every logo and CSS shows the one matching `data-sn-logo`, so the right one is there on first paint. The art is plain text in `src/components/site/logos/<id>.txt`, loaded by `src/lib/logos.ts` (which also explains how to add one); the names are `LOGOS` in `theme.ts`. The art was made once with FIGlet (Big Money and 3-D fonts); FIGlet is not a dependency. `.sn-ascii` in `site.css` sizes and colors the art, for the home page and the Settings previews.
 - **Decks:** they load the tokens and `slides.css`, but not Bootstrap.
 
 ## Bootstrap 6 notes
@@ -195,4 +197,5 @@ Firebase Hosting, project `skynestv4` (`.firebaserc`), set up by the instructor 
 | Build modes (`--mode samples`) | An environment-variable package | 2026-11-09 |
 | Scoped `<script>` in components (bundled) | A framework for small behaviors | 2026-11-09 |
 | `astro check` | Finding type errors in the browser | 2026-11-09 |
+| `?raw` imports (from Vite, which Astro builds on) | Pasting text art into code, where `\` and `$` need escaping | 2026-11-18 |
 | Integration hook `astro:build:done` (`build-checks/`) | A separate pre-deploy script you have to remember to run | 2026-11-09 |

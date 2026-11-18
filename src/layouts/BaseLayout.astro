@@ -28,6 +28,7 @@ const fullTitle = title === "Skynest" ? title : `${title} · Skynest`;
   data-sn-accent="cyan"
   data-sn-ground="midnight"
   data-sn-font="sans"
+  data-sn-logo="banner"
   data-sn-glow="on"
   data-sn-motion="on"
 >
@@ -50,6 +51,7 @@ const fullTitle = title === "Skynest" ? title : `${title} · Skynest`;
         d.snAccent = saved.accent || "cyan";
         d.snGround = saved.ground || "midnight";
         d.snFont = saved.font || "sans";
+        d.snLogo = saved.logo || "banner";
         d.snGlow = saved.glow || "on";
         d.snMotion = saved.motion || (reduce ? "off" : "on");
         d.bsTheme = d.snGround === "projector" ? "light" : "dark";

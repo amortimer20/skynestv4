@@ -1,5 +1,6 @@
 ---
-// The theme controls: accent, background, reading text, glow, animations.
+// The theme controls: accent, background, home page logo, reading text, glow,
+// animations.
 // Used in the settings dialog (SettingsDialog.astro, opened from the top
 // bar on every page) and on the /settings page. Every change applies at once
 // and is saved in this browser only (src/lib/theme.ts).
@@ -7,7 +8,8 @@
 // The script below works for every copy on the page, so the dialog and the
 // /settings page can both hold one.
 
-import { ACCENTS, GROUNDS, FONTS } from "../../lib/theme";
+import { ACCENTS, GROUNDS, FONTS, LOGOS } from "../../lib/theme";
+import { LOGO_ART } from "../../lib/logos";
 ---
 
 <div class="sn-theme-settings" data-theme-settings>
@@ -38,6 +40,22 @@ import { ACCENTS, GROUNDS, FONTS } from "../../lib/theme";
           <button type="button" class="sn-option sn-cut" data-set="ground" data-value={g.id} aria-pressed="false">
             <span class="sn-option-chip" style={`background: ${g.color}`} />
             {g.label}
+          </button>
+        ))
+      }
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend class="sn-label mb-2">Logo</legend>
+    <div class="sn-logo-options">
+      {
+        LOGOS.map((l) => (
+          <button type="button" class="sn-option sn-cut" data-set="logo" data-value={l.id} aria-pressed="false">
+            <span class="sn-ascii-box d-block mb-1" aria-hidden="true">
+              <pre class="sn-ascii" style={`--cols: ${LOGO_ART[l.id].cols}`} set:html={LOGO_ART[l.id].html} />
+            </span>
+            {l.label}
           </button>
         ))
       }
@@ -112,6 +130,13 @@ import { ACCENTS, GROUNDS, FONTS } from "../../lib/theme";
   .sn-option[aria-pressed="true"] {
     border-color: var(--sn-heading);
     background: var(--sn-surface);
+  }
+
+  /* Logo previews: one per row, so the art is wide enough to make out. */
+  .sn-logo-options {
+    display: grid;
+    gap: 0.5rem;
+    --sn-ascii-max: 0.5rem;
   }
 
   .sn-option-chip {
