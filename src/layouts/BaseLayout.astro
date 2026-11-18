@@ -30,7 +30,6 @@ const fullTitle = title === "Skynest" ? title : `${title} · Skynest`;
   data-sn-font="sans"
   data-sn-glow="on"
   data-sn-motion="on"
-  data-sn-scanlines="on"
 >
   <head>
     <meta charset="utf-8" />
@@ -53,7 +52,6 @@ const fullTitle = title === "Skynest" ? title : `${title} · Skynest`;
         d.snFont = saved.font || "sans";
         d.snGlow = saved.glow || "on";
         d.snMotion = saved.motion || (reduce ? "off" : "on");
-        d.snScanlines = saved.scanlines || "on";
         d.bsTheme = d.snGround === "projector" ? "light" : "dark";
       })();
     </script>

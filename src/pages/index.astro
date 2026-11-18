@@ -3,7 +3,6 @@
 
 import BaseLayout from "../layouts/BaseLayout.astro";
 import GridTrails from "../components/site/GridTrails.astro";
-import AsciiBanner from "../components/site/AsciiBanner.astro";
 import { getCourses, courseUrl } from "../lib/content";
 
 const courses = await getCourses();
@@ -13,11 +12,9 @@ const courses = await getCourses();
   <section class="sn-grid-bg">
     <GridTrails />
     <div class="sn-container sn-hero">
-      <p class="sn-prompt">[uptime: ∞, <span class="sn-prompt-user">student@skynest</span>:<span class="sn-prompt-path">~</span>]$ ./skynest</p>
-      <p class="sn-loading" aria-hidden="true">Loading <span>.</span> <span>.</span> <span>.</span> <span>.</span> <span>.</span></p>
-      <AsciiBanner text="Skynest" />
+      <div class="sn-label">St. Edward High School // 2027–28</div>
+      <h1 class="sn-hero-title sn-shadow">Skynest<br />.Nexus</h1>
       <p class="sn-lede">Course content for computer science, engineering, and game design.</p>
-      <div class="sn-label mt-3">St. Edward High School // 2027–28</div>
     </div>
   </section>
 

@@ -1,7 +1,6 @@
 ---
 // A compact list of activities, one line each: number, title, then kind and
-// minutes. Used inside each unit on the course page. Each row starts with a
-// tree line (├── or └── on the last), as in the output of `tree`.
+// minutes. Used inside each unit on the course page.
 
 import { activityUrl, activityLabel, KIND_LABELS, type Activity } from "../../lib/content";
 
@@ -14,10 +13,9 @@ const { activities } = Astro.props;
 
 <ol class="sn-activity-rows">
   {
-    activities.map((a, i) => (
+    activities.map((a) => (
       <li>
         <a href={activityUrl(a.id)}>
-          <span class="sn-tree" aria-hidden="true">{i === activities.length - 1 ? "└──" : "├──"}</span>
           <span class="sn-num">{activityLabel(a.id)}</span>
           <span class="sn-activity-row-title">{a.data.title}</span>
           <span class="sn-activity-row-meta">

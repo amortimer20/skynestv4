@@ -71,80 +71,7 @@ draft: true             # optional: shown in dev only
 ---
 ```
 
-The title, objectives and deck are added for you. The body starts with your first paragraph. There are no links to the previous or next activity: students choose activities on the course page, and the path at the top (`student@skynest:~/course/unit-1/1.3# Writing Content
-
-How to add and edit courses, units, activities, and decks. The sample course in `src/content/python-fundamentals/` shows every piece in use.
-
-## Where everything lives
-
-Each course is one folder. Everything about that course is inside it.
-
-```
-src/content/python-fundamentals/
-  course.yaml                       the course: title, code, blurb
-  glossary.yaml                     the course's terms
-  unit-1/
-    unit.yaml                       the unit: title, summary
-    1-1-hello-python.mdx            an activity
-    1-1-hello-python.slides.mdx     that activity's deck (optional)
-    1-2-variables-and-types.mdx
-    …
-```
-
-The folders say which course and unit a file belongs to, and the number at the start of an activity's file name sets its order. You never write the course, unit, or order in frontmatter.
-
-The URL is the path: `1-1-hello-python.mdx` in `python-fundamentals/unit-1/` is served at `/python-fundamentals/unit-1/1-1-hello-python/`, and its deck at `…/1-1-hello-python/slides/`.
-
-## Run the site
-
-```
-npm run dev              # http://localhost:4321, sample course included
-npm run build            # production build: no sample courses, no drafts
-npm run build:samples    # production build that keeps sample courses, for checking
-npm run preview          # serve the last build
-```
-
-## Add a course
-
-Create `src/content/<course>/course.yaml`:
-
-```yaml
-title: AP Cybersecurity
-code: AP CYBER          # the short label on cards
-blurb: Defending systems, networks, and data.
-order: 2                # position on the home page
-new: true               # optional: marks it as new, in the partner color
-sample: false           # optional: true keeps it out of production builds
-```
-
-And `src/content/<course>/glossary.yaml`, even if it starts empty (`terms: []`).
-
-## Add a unit
-
-Create `src/content/<course>/unit-<n>/unit.yaml`:
-
-```yaml
-title: First Programs
-summary: Print output, store values in variables, take input, and fix your first errors.
-```
-
-## Add an activity
-
-Create `src/content/<course>/unit-<n>/<n>-<m>-<name>.mdx`. Only these frontmatter fields exist:
-
-```yaml
----
-title: Input and f-strings
-kind: build             # tutorial | investigation | build | debug | challenge | project | review | reading
-minutes: 50             # optional
-objectives:             # optional
-  - Read text from the user with input()
-tasks: false            # optional: show the whole activity as one page (see below)
-draft: true             # optional: shown in dev only
----
-```
-
-The title, objectives and deck are added for you. The body starts with your first paragraph. There are no links to the previous or next activity: students choose activities on the course page, ) is the way back. Its `unit-1` link opens that unit on the course page. (There are no separate unit pages.)
+The title, objectives and deck are added for you. The body starts with your first paragraph. There are no links to the previous or next activity: students choose activities on the course page, and the path at the top (`~/course/unit-1/1.3`) is the way back. Its `unit-1` link opens that unit on the course page. (There are no separate unit pages.)
 
 ### One task at a time
 
@@ -153,7 +80,7 @@ Every activity is shown in steps instead of one long page:
 1. **Intro:** the title, the deck, the objectives, and anything you write before the first `##`.
 2. **One step per `##` section.** Each `##` heading starts a task, which runs to the next `##`. Only the current task shows, with nothing else on the page.
 
-A progress bar at the top moves between steps (click a segment to jump), with back and next buttons under each task. The buttons say just where they go: `[ < Intro ]`, `[ Task 2 > ]`. The last step has no next button.
+A progress bar at the top moves between steps (click a segment to jump), with back and next buttons under each task. The buttons say just where they go: `< Intro`, `Task 2 >`. The last step has no next button.
 
 Steps are named **Intro**, then **Task 1**, **Task 2** and so on. A `##` heading that's one of these keeps its own name instead of a number: **Reflection**, **Wrap up**, **Review**, **Extension**, **Challenge**. So `## Reflection` at the end shows as `Reflection >`. The list is at the top of the script in `src/components/site/TaskPager.astro`.
 
