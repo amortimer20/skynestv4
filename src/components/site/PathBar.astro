@@ -1,5 +1,6 @@
 ---
-// The path under the top bar, e.g. ~/python-fundamentals/unit-1/1-3.
+// The path under the top bar, written as a shell prompt:
+// student@skynest:~/python-fundamentals/unit-1/1-3$ _
 // The last crumb is the current page.
 
 export type Crumb = { label: string; href: string };
@@ -13,7 +14,7 @@ const { crumbs } = Astro.props;
 
 <nav class="sn-pathbar" aria-label="Breadcrumb">
   <div class="sn-container">
-    <a href="/">~</a>{
+    <span class="sn-prompt-user">student@skynest</span>:<a href="/">~</a>{
       crumbs.map((c, i) =>
         i === crumbs.length - 1 ? (
           <>/<span aria-current="page">{c.label}</span></>
@@ -21,6 +22,6 @@ const { crumbs } = Astro.props;
           <>/<a href={c.href}>{c.label}</a></>
         ),
       )
-    }
+    }<span class="sn-pathbar-end" aria-hidden="true">$ <span class="sn-cursor">_</span></span>
   </div>
 </nav>

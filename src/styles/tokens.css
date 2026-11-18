@@ -53,6 +53,7 @@
 
   /* Effects */
   --sn-glow: 0 0 22px color-mix(in srgb, var(--sn-accent) 30%, transparent);
+  --sn-text-glow: 0 0 6px color-mix(in srgb, var(--sn-accent) 60%, transparent), 0 0 18px color-mix(in srgb, var(--sn-accent) 35%, transparent);
 }
 
 /* Backgrounds */
@@ -87,6 +88,7 @@
   --sn-partner: var(--sn-partner-light);
   --sn-on-accent: #ffffff;
   --sn-glow: none;
+  --sn-text-glow: none;
 }
 
 /* Accents: the dark-background color, the Projector color, and the partner */
@@ -124,4 +126,5 @@
 
 [data-sn-glow="off"] {
   --sn-glow: none;
+  --sn-text-glow: none;
 }

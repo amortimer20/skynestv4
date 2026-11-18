@@ -34,6 +34,7 @@ export type Theme = {
   font: string;
   glow: "on" | "off";
   motion: "on" | "off";
+  scanlines: "on" | "off";
 };
 
 export function readTheme(): Partial<Theme> {
@@ -53,6 +54,7 @@ export function currentTheme(): Theme {
     font: d.snFont ?? "sans",
     glow: (d.snGlow as Theme["glow"]) ?? "on",
     motion: (d.snMotion as Theme["motion"]) ?? "on",
+    scanlines: (d.snScanlines as Theme["scanlines"]) ?? "on",
   };
 }
 
@@ -63,6 +65,7 @@ export function applyTheme(theme: Theme) {
   d.snFont = theme.font;
   d.snGlow = theme.glow;
   d.snMotion = theme.motion;
+  d.snScanlines = theme.scanlines;
   d.bsTheme = theme.ground === "projector" ? "light" : "dark";
 }
 

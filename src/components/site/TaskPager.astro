@@ -114,8 +114,8 @@
       const upNext = steps[current + 1];
       back.hidden = !prev;
       next.hidden = !upNext;
-      back.textContent = prev ? `< ${prev.name}` : "";
-      next.textContent = upNext ? `${upNext.name} >` : "";
+      back.textContent = prev ? `[ < ${prev.name} ]` : "";
+      next.textContent = upNext ? `[ ${upNext.name} > ]` : "";
 
       // Put the step in the URL, and remember it for next time.
       const hash = step.id ? `#${step.id}` : "";

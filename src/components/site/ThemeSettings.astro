@@ -66,6 +66,9 @@ import { ACCENTS, GROUNDS, FONTS } from "../../lib/theme";
       <button type="button" class="sn-switch" role="switch" data-toggle="motion" aria-checked="true">
         Animations <span class="sn-switch-state"></span>
       </button>
+      <button type="button" class="sn-switch" role="switch" data-toggle="scanlines" aria-checked="true">
+        Scanlines <span class="sn-switch-state"></span>
+      </button>
     </div>
   </fieldset>
 </div>
@@ -170,7 +173,7 @@ import { ACCENTS, GROUNDS, FONTS } from "../../lib/theme";
       b.setAttribute("aria-pressed", String(theme[key] === b.dataset.value));
     });
     toggles.forEach((b) => {
-      const key = b.dataset.toggle as "glow" | "motion";
+      const key = b.dataset.toggle as "glow" | "motion" | "scanlines";
       b.setAttribute("aria-checked", String(theme[key] === "on"));
     });
   }
@@ -178,7 +181,7 @@ import { ACCENTS, GROUNDS, FONTS } from "../../lib/theme";
   options.forEach((b) => b.addEventListener("click", () => updateTheme({ [b.dataset.set!]: b.dataset.value })));
   toggles.forEach((b) =>
     b.addEventListener("click", () => {
-      const key = b.dataset.toggle as "glow" | "motion";
+      const key = b.dataset.toggle as "glow" | "motion" | "scanlines";
       updateTheme({ [key]: currentTheme()[key] === "on" ? "off" : "on" });
     }),
   );
