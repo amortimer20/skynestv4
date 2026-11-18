@@ -15,11 +15,12 @@ import stars from "../components/site/logos/stars.txt?raw";
 
 // face: the character the letter faces are drawn with. Everything else is the
 // letters' depth, which the CSS draws in a dimmer shade of the accent.
+// (Line endings are normalized, since Git may check the files out with CRLF.)
 const ART = [
   { id: "banner", text: banner, face: "$" },
   { id: "banner-mirror", text: bannerMirror, face: "$" },
   { id: "stars", text: stars, face: "*" },
-];
+].map((a) => ({ ...a, text: a.text.replace(/\r\n/g, "\n") }));
 
 const escape = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
