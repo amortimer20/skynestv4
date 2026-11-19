@@ -139,7 +139,8 @@
 
     // Draw a trail from the head backward, fading to nothing at TRAIL.
     const draw = (c: Cycle) => {
-      const glow = html.dataset.snGlow === "on" && html.dataset.snGround !== "projector";
+      // The home hero is always Midnight (.sn-midnight), so glow on any background.
+      const glow = html.dataset.snGlow === "on";
       ctx.lineWidth = 2;
       ctx.lineCap = "square";
       // The grid lines are 1px wide starting on each multiple of the grid size.

@@ -89,6 +89,26 @@
   --sn-glow: none;
 }
 
+/* Always Midnight, whatever background the student picked. Used on the home
+   page hero (the ASCII banner and its grid), which only looks right on
+   Midnight. The accent follows the student's choice in its dark-background
+   color. */
+.sn-midnight {
+  --sn-page: #08070d;
+  --sn-surface: #0f0d17;
+  --sn-surface-2: #15131f;
+  --sn-line: #2a2639;
+  --sn-text: #dad7e4;
+  --sn-heading: #ffffff;
+  --sn-muted: #9a96ab;
+  --sn-grid: #17142a;
+
+  --sn-accent: var(--sn-accent-dark);
+  --sn-partner: var(--sn-partner-dark);
+  --sn-on-accent: #08070d;
+  color-scheme: dark;
+}
+
 /* Accents: the dark-background color, the Projector color, and the partner */
 
 [data-sn-accent="magenta"] {
