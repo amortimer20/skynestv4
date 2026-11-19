@@ -28,18 +28,10 @@ export const FONTS = [
   { id: "mono", label: "Mono" },
 ] as const;
 
-// The home page logo. Each one's art is in src/components/site/logos/<id>.txt.
-export const LOGOS = [
-  { id: "banner", label: "Banner" },
-  { id: "banner-mirror", label: "Mirrored" },
-  { id: "stars", label: "Stars" },
-] as const;
-
 export type Theme = {
   accent: string;
   ground: string;
   font: string;
-  logo: string;
   glow: "on" | "off";
   motion: "on" | "off";
 };
@@ -58,9 +50,7 @@ export function currentTheme(): Theme {
   return {
     accent: d.snAccent ?? "cyan",
     ground: d.snGround ?? "midnight",
-    font: d.snFont ?? "sans",
-    logo: d.snLogo ?? "banner",
-    glow: (d.snGlow as Theme["glow"]) ?? "on",
+    font: d.snFont ?? "sans",    glow: (d.snGlow as Theme["glow"]) ?? "on",
     motion: (d.snMotion as Theme["motion"]) ?? "on",
   };
 }
@@ -69,9 +59,7 @@ export function applyTheme(theme: Theme) {
   const d = document.documentElement.dataset;
   d.snAccent = theme.accent;
   d.snGround = theme.ground;
-  d.snFont = theme.font;
-  d.snLogo = theme.logo;
-  d.snGlow = theme.glow;
+  d.snFont = theme.font;  d.snGlow = theme.glow;
   d.snMotion = theme.motion;
   d.bsTheme = theme.ground === "projector" ? "light" : "dark";
 }

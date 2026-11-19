@@ -1,41 +1,57 @@
 ---
-// The big ASCII "SKYNEST" logo on the home page. Students pick which one in
-// Settings (LOGOS in src/lib/theme.ts); "banner" is the default. The art and
-// how to add a logo are in src/lib/logos.ts; .sn-ascii in site.css colors it.
+// The big ASCII "SKYNEST" banner on the home page, in place of a title.
 //
-// Every logo is drawn here and CSS shows the one that matches data-sn-logo
-// on <html>, so the right one is there on first paint with no script.
+// The art is plain text in ./logos/banner.txt, made once with FIGlet's
+// Big Money-ne font. FIGlet is not a dependency. Keep the art to plain
+// keyboard characters: the mono font has no block characters.
+//
+// Two tones: the letter faces (the $ characters) are always white (the
+// heading color), and the depth around them is the student's accent.
 
-import { LOGO_ART } from "../../lib/logos";
+import banner from "./logos/banner.txt?raw";
+
+const escape = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
+// Git may check the file out with CRLF line endings.
+const text = banner.replace(/\r\n/g, "\n").trimEnd();
+const cols = Math.max(...text.split("\n").map((line) => line.length));
+
+// Wrap each run of $ in <b> so the CSS can color the faces apart from the depth.
+const html = text
+  .split(/(\$+)/)
+  .map((run) => (run.startsWith("$") ? `<b>${escape(run)}</b>` : escape(run)))
+  .join("");
 ---
 
-<div class="sn-hero-logo sn-ascii-box" aria-hidden="true">
-  {
-    Object.entries(LOGO_ART).map(([id, art]) => (
-      <pre
-        class="sn-ascii sn-logo-art"
-        data-logo={id}
-        style={`--cols: ${art.cols}`}
-        set:html={art.html + `<span class="sn-cursor">_</span>`}
-      />
-    ))
-  }
+<div class="sn-banner" aria-hidden="true">
+  <pre style={`--cols: ${cols}`} set:html={html + `<span class="sn-cursor">_</span>`} />
 </div>
 
 <style>
-  .sn-hero-logo {
+  /* The banner scales down to fit its column, up to 1.25rem on wide screens.
+     JetBrains Mono letters are 0.6em wide. */
+  .sn-banner {
+    container-type: inline-size;
     margin-top: 1rem;
-    --sn-ascii-max: 1.25rem;
   }
 
-  .sn-logo-art {
-    display: none;
+  pre {
+    margin: 0;
+    font-family: var(--sn-font-mono);
+    font-weight: 500;
+    font-size: min(1.25rem, 100cqi / (var(--cols) * 0.6));
+    line-height: 1.15;
+    white-space: pre;
+    overflow: hidden;
+    color: var(--sn-accent);
   }
 
-  /* Show the student's logo. */
-  :global([data-sn-logo="banner"]) [data-logo="banner"],
-  :global([data-sn-logo="banner-mirror"]) [data-logo="banner-mirror"],
-  :global([data-sn-logo="stars"]) [data-logo="stars"] {
-    display: block;
+  pre :global(b) {
+    font-weight: 700;
+    color: var(--sn-heading);
+  }
+
+  pre :global(.sn-cursor) {
+    color: var(--sn-accent);
   }
 </style>

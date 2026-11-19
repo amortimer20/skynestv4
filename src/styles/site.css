@@ -280,35 +280,6 @@
     overflow-wrap: anywhere;
   }
 
-  /* ASCII art (the home page logo and its previews in Settings). The art
-     scales to fit the box it's in, up to --sn-ascii-max; JetBrains Mono
-     letters are 0.6em wide. Letter faces (<b>) are the accent; the depth
-     around them is a dimmer shade of it. See src/lib/logos.ts. */
-  .sn-ascii-box {
-    container-type: inline-size;
-  }
-
-  .sn-ascii {
-    margin: 0;
-    font-family: var(--sn-font-mono);
-    font-weight: 500;
-    font-size: min(var(--sn-ascii-max, 1rem), 100cqi / (var(--cols) * 0.6));
-    line-height: 1.15;
-    white-space: pre;
-    overflow: hidden;
-    color: color-mix(in srgb, var(--sn-accent) 40%, var(--sn-page));
-  }
-
-  .sn-ascii b {
-    font-weight: 700;
-    color: var(--sn-accent);
-    text-shadow: var(--sn-glow);
-  }
-
-  .sn-ascii .sn-cursor {
-    color: var(--sn-accent);
-  }
-
   .sn-lede {
     max-width: 36rem;
     margin: 1.25rem 0 0;

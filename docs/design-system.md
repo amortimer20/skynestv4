@@ -97,10 +97,10 @@ Every code element has the same background: the Midnight surface, `#0f0d17`, wit
 
 Effects are rationed:
 
-- **Glow:** the line under the top bar, the focused interactive, the main button of a region, the heads of the home page's light trails, and the letter faces of the home page's ASCII logo. Nothing else.
+- **Glow:** the line under the top bar, the focused interactive, the main button of a region, and the heads of the home page's light trails. Nothing else.
 - **Grid background:** on loud pages only.
 - **Light trails:** on the home page grid only (`GridTrails.astro`, added 2026-11-09). Two to four accent-colored lines race along the grid lines and turn at random corners, fading out behind them. They sit behind the hero text, never above it, and draw nothing when Animations is off.
-- **ASCII logo:** once, on the home page, in place of a Skynest.Nexus title (added 2026-11-18; the title is still there for screen readers). "SKYNEST" in text art, in the mono font. The letter faces are the accent; the depth around them is the accent mixed 40% into the page, so the letters stand out. It scales down to fit its column, so on a phone it's small but whole. Students pick one of three in Settings. The art is plain keyboard characters only, because the mono font has no block characters. (Replaced the title shadow, one offset copy of the title in the accent.)
+- **ASCII logo:** once, on the home page, in place of a Skynest.Nexus title (added 2026-11-18; the title is still there for screen readers). "SKYNEST" in text art, in the mono font. Two tones, and only one follows the accent: the letter faces are the heading color (white, or near-black on Projector) and the depth around them is the accent. It scales down to fit its column, so on a phone it's small but whole. There is one banner and it isn't a setting (a choice of three was tried and removed the same day; it crowded the settings dialog). The art is plain keyboard characters only, because the mono font has no block characters. (Replaced the title shadow, one offset copy of the title in the accent.)
 - **The blinking cursor** after the logo.
 - **No scanlines, flicker or noise.**
 
@@ -112,7 +112,6 @@ Every effect respects the settings: **Glow off** removes all glow, and **Animati
 |---|---|---|
 | Accent | The seven above | Cyan |
 | Background | Midnight, Nebula, Projector | Midnight |
-| Logo (home page) | Banner, Mirrored, Stars | Banner |
 | Reading text | Sans, Mono | Sans |
 | Glow | On, Off | On |
 | Animations | On, Off | On, or Off when `prefers-reduced-motion` is set |
