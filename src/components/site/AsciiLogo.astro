@@ -95,7 +95,10 @@ const html = lines
     animation-delay: calc(var(--c) * 14ms);
   }
 
-  pre:global(.is-live) :global(.f) {
+  /* span.f, not just .f: it has to be as specific as the rule above (and
+     come after it), or the faces get the depth's animation and lose their
+     white. */
+  pre:global(.is-live) :global(span.f) {
     animation-name: sn-sweep-face;
   }
 
