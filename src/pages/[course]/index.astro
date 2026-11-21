@@ -7,6 +7,7 @@
 
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import ActivityRows from "../../components/site/ActivityRows.astro";
+import GridTrails from "../../components/site/GridTrails.astro";
 import { getCourses, getUnits, getActivities, parts, type Course } from "../../lib/content";
 
 export async function getStaticPaths() {
@@ -24,6 +25,7 @@ const total = unitsWithActivities.reduce((n, u) => n + u.activities.length, 0);
 
 <BaseLayout title={course.data.title} description={course.data.blurb} path={[{ label: course.id, href: `/${course.id}/` }]}>
   <section class="sn-grid-bg">
+    <GridTrails />
     <div class="sn-container sn-hero">
       <div class="sn-label">{course.data.code}{course.data.sample && <span class="sn-label-partner"> · Sample course</span>}</div>
       <h1 class="sn-hero-title">{course.data.title}</h1>

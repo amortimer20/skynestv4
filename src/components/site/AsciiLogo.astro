@@ -5,26 +5,43 @@
 // Big Money-ne font. FIGlet is not a dependency. Keep the art to plain
 // keyboard characters: the mono font has no block characters.
 //
-// Two tones: the letter faces (the $ characters) are always white (the
-// heading color), and the depth around them is the student's accent.
+// Colors: the letter faces (the $ characters) are white, and the depth
+// around them blends from the accent into its partner color, left to right.
+//
+// Motion, in the style of Omarchy's screensaver (chosen from a mock-up on
+// 2026-11-20):
+//   - Decrypt: on load, the characters start scrambled and lock in over about
+//     1.5 seconds, roughly left to right. Plays once. (The script below.)
+//   - Sweep: then a bright band crosses the letters every 12 seconds. (CSS,
+//     started by the script adding .is-live.)
+// With Animations off (or reduced motion), the banner just appears, still.
+//
+// Each character is its own <span>, with its column (--c) and its place
+// across the banner from 0 to 1 (--p) for the gradient and the sweep.
 
 import banner from "./logos/banner.txt?raw";
 
+// Git may check the file out with CRLF line endings.
+const lines = banner.replace(/\r\n/g, "\n").trimEnd().split("\n");
+const cols = Math.max(...lines.map((line) => line.length));
+
 const escape = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
-// Git may check the file out with CRLF line endings.
-const text = banner.replace(/\r\n/g, "\n").trimEnd();
-const cols = Math.max(...text.split("\n").map((line) => line.length));
-
-// Wrap each run of $ in <b> so the CSS can color the faces apart from the depth.
-const html = text
-  .split(/(\$+)/)
-  .map((run) => (run.startsWith("$") ? `<b>${escape(run)}</b>` : escape(run)))
-  .join("");
+const html = lines
+  .map((line) =>
+    [...line]
+      .map((ch, c) => {
+        if (ch === " ") return " ";
+        const face = ch === "$" ? ` class="f"` : "";
+        return `<span${face} style="--c:${c};--p:${(c / (cols - 1)).toFixed(3)}">${escape(ch)}</span>`;
+      })
+      .join(""),
+  )
+  .join("\n");
 ---
 
 <div class="sn-banner" aria-hidden="true">
-  <pre style={`--cols: ${cols}`} set:html={html + `<span class="sn-cursor">_</span>`} />
+  <pre style={`--cols: ${cols}`} data-banner set:html={html + `<span class="sn-cursor">_</span>`} />
 </div>
 
 <style>
@@ -33,6 +50,11 @@ const html = text
   .sn-banner {
     container-type: inline-size;
     margin-top: 1rem;
+    --sweep-glow: 0 0 10px var(--sn-accent), 0 0 2px var(--sn-heading);
+  }
+
+  :global([data-sn-glow="off"]) .sn-banner {
+    --sweep-glow: none;
   }
 
   pre {
@@ -43,10 +65,15 @@ const html = text
     line-height: 1.15;
     white-space: pre;
     overflow: hidden;
-    color: var(--sn-accent);
   }
 
-  pre :global(b) {
+  /* Depth: the accent blending into the partner color across the banner. */
+  pre :global(span) {
+    --depth: color-mix(in oklch, var(--sn-partner) calc(var(--p) * 100%), var(--sn-accent));
+    color: var(--depth);
+  }
+
+  pre :global(.f) {
     font-weight: 700;
     color: var(--sn-heading);
   }
@@ -54,4 +81,102 @@ const html = text
   pre :global(.sn-cursor) {
     color: var(--sn-accent);
   }
+
+  /* Decrypt: a scrambled character, dim until it locks in. */
+  pre :global(.scr) {
+    font-weight: 500;
+    color: color-mix(in srgb, var(--sn-accent) 45%, var(--sn-page));
+  }
+
+  /* Sweep: each column lights up in turn, delayed by its column number.
+     The site-wide Animations-off rule stops it. */
+  pre:global(.is-live) :global(span:not(.sn-cursor)) {
+    animation: sn-sweep 12s linear infinite;
+    animation-delay: calc(var(--c) * 14ms);
+  }
+
+  pre:global(.is-live) :global(.f) {
+    animation-name: sn-sweep-face;
+  }
+
+  /* Each keyframe names the resting color too; leaving it out would fade the
+     flash back over the whole 12 seconds. */
+  @keyframes sn-sweep {
+    0% {
+      color: var(--sn-heading);
+      text-shadow: var(--sweep-glow);
+    }
+    3%,
+    100% {
+      color: var(--depth);
+      text-shadow: none;
+    }
+  }
+
+  @keyframes sn-sweep-face {
+    0% {
+      color: var(--sn-accent);
+      text-shadow: var(--sweep-glow);
+    }
+    3%,
+    100% {
+      color: var(--sn-heading);
+      text-shadow: none;
+    }
+  }
 </style>
+
+<script>
+  // Decrypt, then start the sweep. Skipped when Animations is off, which the
+  // theme script also sets when the device asks for reduced motion.
+  const pre = document.querySelector<HTMLPreElement>("[data-banner]");
+  const motion = document.documentElement.dataset.snMotion !== "off";
+
+  if (pre && motion) {
+    const GLYPHS = "#%@&*+=<>/\\|01$?!";
+    const random = () => GLYPHS[Math.floor(Math.random() * GLYPHS.length)];
+    const cols = Number(pre.style.getPropertyValue("--cols")) || 72;
+
+    // Each character locks in at a time that runs left to right, with scatter.
+    const cells = [...pre.querySelectorAll<HTMLSpanElement>("span:not(.sn-cursor)")].map((span) => {
+      const cell = {
+        span,
+        text: span.textContent ?? "",
+        face: span.classList.contains("f"),
+        at: (Number(span.style.getPropertyValue("--c")) / cols) * 1000 + Math.random() * 500,
+        locked: false,
+      };
+      span.classList.remove("f");
+      span.classList.add("scr");
+      span.textContent = random();
+      return cell;
+    });
+
+    // A timer, not requestAnimationFrame, so it still finishes in a tab that
+    // opened in the background (where animation frames are paused).
+    const start = performance.now();
+
+    const timer = setInterval(() => {
+      const elapsed = performance.now() - start;
+      let waiting = 0;
+
+      for (const cell of cells) {
+        if (cell.locked) continue;
+        if (elapsed >= cell.at) {
+          cell.locked = true;
+          cell.span.textContent = cell.text;
+          cell.span.classList.remove("scr");
+          if (cell.face) cell.span.classList.add("f");
+        } else {
+          waiting++;
+          cell.span.textContent = random();
+        }
+      }
+
+      if (!waiting) {
+        clearInterval(timer);
+        pre.classList.add("is-live");
+      }
+    }, 50);
+  }
+</script>
