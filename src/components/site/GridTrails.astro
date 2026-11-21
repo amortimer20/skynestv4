@@ -1,6 +1,7 @@
 ---
-// Tron-style light trails that race along the grid lines behind the home
-// page hero and the course page headers, turning at random corners. Purely decorative: hidden from
+// Tron-style light trails that race along the grid lines behind the course
+// page headers, turning at random corners. (Not on the home page: its ASCII
+// banner is animation enough.) Purely decorative: hidden from
 // screen readers, ignores the mouse, and draws nothing when Animations is
 // off (the default under prefers-reduced-motion). The trail heads glow only
 // when Glow is on.
@@ -139,10 +140,8 @@
 
     // Draw a trail from the head backward, fading to nothing at TRAIL.
     const draw = (c: Cycle) => {
-      // No glow on the light Projector background, except in a section that
-      // stays Midnight (.sn-midnight, the home page hero).
-      const dark = html.dataset.snGround !== "projector" || host.classList.contains("sn-midnight");
-      const glow = html.dataset.snGlow === "on" && dark;
+      // No glow on the light Projector background.
+      const glow = html.dataset.snGlow === "on" && html.dataset.snGround !== "projector";
       ctx.lineWidth = 2;
       ctx.lineCap = "square";
       // The grid lines are 1px wide starting on each multiple of the grid size.

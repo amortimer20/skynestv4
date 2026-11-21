@@ -40,7 +40,7 @@ src/
     BaseLayout.astro    every page except decks: head, theme script, top bar, footer
     DeckLayout.astro    slide decks (Reveal.js, no Bootstrap)
   components/
-    site/               the top bar, the path bar, the home page's grid light trails,
+    site/               the top bar, the path bar, the course pages' grid light trails,
                         DeckEmbed (deck inside an activity), TaskPager (one task at a time),
                         SettingsDialog + ThemeSettings (the theme controls, in a dialog),
                         AsciiLogo (the home page logo; its art is in site/logos/)
@@ -117,7 +117,7 @@ Renaming or renumbering a file changes its URL. Before launch that's free. Once 
 - **Skynest's own classes:** `site.css` is in Bootstrap's `custom` layer, which comes after Bootstrap's components and before its utilities. A Bootstrap utility class can still override a Skynest style.
 - **Settings dialog:** the top bar's `/settings` link opens `SettingsDialog.astro` (on every page, inside `SiteHeader`) instead of navigating; without JavaScript it goes to `/settings`. It's a native `<dialog>` with Bootstrap 6's `.dialog` classes and no Bootstrap JavaScript: `showModal()` handles Esc, keeping focus inside, the inert page behind and returning focus. Because Bootstrap's dialog fades in from `visibility: hidden`, the script moves focus to the close button once it's visible. The controls are `ThemeSettings.astro`, also used on the `/settings` page; its script keeps every copy in sync.
 - **Settings:** `src/lib/theme.ts` holds the settings logic. An inline script in `BaseLayout` applies saved settings before the page draws, so there's no flash. The two must use the same names.
-- **Home page banner:** `AsciiLogo.astro` draws the art one `<span>` per character (for the gradient, the decrypt intro and the sweep) in `src/components/site/logos/banner.txt`, made once with FIGlet's Big Money-ne font; FIGlet is not a dependency. Edit the text file to change the art. It's not a setting. The hero section has the `.sn-midnight` class (`tokens.css`), which redefines the background tokens to Midnight for that section only; the trails read `--sn-accent` from the section, so they follow.
+- **Home page banner:** `AsciiLogo.astro` draws the art one `<span>` per character (for the gradient, the decrypt intro and the sweep) in `src/components/site/logos/banner.txt`, made once with FIGlet's Big Money-ne font; FIGlet is not a dependency. Edit the text file to change the art. It's not a setting. The hero section has the `.sn-midnight` class (`tokens.css`), which redefines the background tokens to Midnight for that section only.
 - **Decks:** they load the tokens and `slides.css`, but not Bootstrap.
 
 ## Bootstrap 6 notes
