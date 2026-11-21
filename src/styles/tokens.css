@@ -89,11 +89,12 @@
   --sn-glow: none;
 }
 
-/* Always Midnight, whatever background the student picked. Used on the home
-   page hero (the ASCII banner and its grid), which only looks right on
-   Midnight. The accent follows the student's choice in its dark-background
-   color. */
-.sn-midnight {
+/* Midnight even on Projector. Used on the home page hero (the ASCII banner
+   and its grid): its glow and white sweep need a dark background, so on the
+   light Projector page it stays a Midnight band. (Nebula is dark already and
+   keeps its own colors.) The accent follows the student's choice in its
+   dark-background color. */
+[data-sn-ground="projector"] .sn-dark-on-projector {
   --sn-page: #08070d;
   --sn-surface: #0f0d17;
   --sn-surface-2: #15131f;
