@@ -1,6 +1,6 @@
 # Handoff
 
-Where Skynest v4 stands, for an agent starting a fresh session. **Last updated 2026-11-21**, after the first deploy. Update this file at the end of any session that changes what's below, and update the date.
+Where Skynest v4 stands, for an agent starting a fresh session. **Last updated 2026-11-23**, after the second deploy. Update this file at the end of any session that changes what's below, and update the date.
 
 Read [`../CLAUDE.md`](../CLAUDE.md) first, then [plan.md](plan.md). This file only covers the current state and what's next; the decisions and reasons are in the other docs.
 
@@ -25,7 +25,7 @@ The instructor (Anthony Mortimer, St. Edward High School) is rebuilding skynest.
 | Slide components | `Slide` (with `morph`), `Fragment`, `Notes` | `src/components/slides/` |
 | Sample course | Python Fundamentals, Unit 1: five activities (tutorial, investigation, build, debug, review), one deck, 12 glossary terms. `sample: true`, so it never ships in `npm run build`. | `src/content/python-fundamentals/` |
 | Type checking | `npm run check`: 0 errors, 0 warnings, 0 hints | `@astrojs/check`, `typescript` (dev only) |
-| Hosting | Firebase Hosting, project `skynestv4`, live at https://skynestv4.web.app. First deployed 2026-11-21 (commit a230a0f plus the instructor's uncommitted Computer Engineering content): home, settings, gallery, and Computer Engineering Unit 1 (activity 1.1). `npm run deploy` builds production and deploys; it ships the working folder, committed or not. Deploy only when the instructor asks. | `firebase.json`, [architecture.md](architecture.md#hosting) |
+| Hosting | Firebase Hosting, project `skynestv4`, live at https://skynestv4.web.app. First deployed 2026-11-21 (commit a230a0f). **Last deployed 2026-11-23** (commit 71bf4e5: the `$ skynest_` wordmark and `/courses` linking to `/#courses`), each time with the instructor's uncommitted Computer Engineering content: home, settings, gallery, and Computer Engineering Unit 1 (activity 1.1). `npm run deploy` builds production and deploys; it ships the working folder, committed or not. Deploy only when the instructor asks. | `firebase.json`, [architecture.md](architecture.md#hosting) |
 | Build checks | Run after every build and fail it: links, placeholders, spelling, line ranges written as JSX arithmetic (`mark={8-13}`), spacing, token contrast. Each was tested by planting an error. | `build-checks/`, [architecture.md](architecture.md#build-checks) |
 | GitHub | `origin` is https://github.com/amortimer20/skynestv4; `master` tracks `origin/master`. Push only when the instructor asks. | |
 
