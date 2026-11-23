@@ -50,7 +50,7 @@ No rounded corners.
 | Nebula (close to the old site) | `#1B1728` | `#0F0C1A` | `#2A2639` | `#DCD8EA` | `#FFFFFF` | `#A49FBA` |
 | Projector (light) | `#F4F5F8` | `#E3E5EC` | `#C9CCD6` | `#22202B` | `#0A0910` | `#5D5A6B` |
 
-The top bar is always `#000000` on the dark backgrounds.
+The top bar is always `#000000` on the dark backgrounds. Its wordmark is `$ skynest_`: a shell-prompt `$` in the muted gray (the character the home banner is drawn with), `skynest` in the accent, and the blinking cursor. Chosen 2026-11-23 from a mock-up (https://claude.ai/artifact/57RGA3sViot97JsYiNVj7u); a longer prompt like `skynest:~$` wrapped the bar to two lines on phones.
 
 ### Accents
 

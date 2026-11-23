@@ -10,7 +10,9 @@ const here = Astro.url.pathname;
 
 <header class="sn-header">
   <div class="sn-container sn-header-inner">
-    <a href="/" class="sn-logo">skynest<span class="sn-cursor" aria-hidden="true">_</span></a>
+    <a href="/" class="sn-logo"
+      ><span class="sn-logo-prompt" aria-hidden="true">$ </span>skynest<span class="sn-cursor" aria-hidden="true">_</span></a
+    >
     <nav class="sn-nav" aria-label="Main">
       <a href="/#courses" aria-current={here === "/" ? "page" : undefined}>/courses</a>
       <a

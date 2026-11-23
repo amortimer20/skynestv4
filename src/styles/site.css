@@ -126,6 +126,13 @@
     text-decoration: none;
   }
 
+  /* The dim shell prompt before the wordmark: "$ skynest_". $ is also the
+     character the home page banner is drawn with. */
+  .sn-logo-prompt {
+    color: var(--sn-muted);
+    font-weight: 600;
+  }
+
   .sn-cursor {
     animation: sn-blink 1s steps(1) infinite;
   }
