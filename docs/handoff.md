@@ -48,10 +48,9 @@ npm run build:samples
 
 In rough priority order.
 
-1. **Production builds stop on Computer Engineering 1.1** (the instructor's uncommitted course) until its `## Task 1: Write a program` heading loses the number: the new conventions check catches it. The instructor was told on 2026-11-24; it's their content, so don't edit it unless asked. (Its `kind: tutorial` was changed to `lesson` on 2026-11-24 when the kinds changed, with the instructor told.)
-2. **Testing on hardware:** the classroom projector and a Chromebook. Deck type sizes are waiting on the projector test. The site is live now (https://skynestv4.web.app), so this can happen any time; Computer Engineering has no deck yet, so decks need a deploy that includes one.
-3. **Interactive components and Mieru** (`amortimer20/mieru`): **deferred by the instructor.** Don't start them until asked. (The task view and embedded deck are page features the instructor asked for, not this work.)
-4. **Instructor material (`course-docs`):** out of scope for now.
+1. **Testing on hardware:** the classroom projector and a Chromebook. Deck type sizes are waiting on the projector test. The site is live now (https://skynestv4.web.app), so this can happen any time; Computer Engineering has no deck yet, so decks need a deploy that includes one.
+2. **Interactive components and Mieru** (`amortimer20/mieru`): **deferred by the instructor.** Don't start them until asked. (The task view and embedded deck are page features the instructor asked for, not this work.)
+3. **Instructor material (`course-docs`):** out of scope for now.
 
 The open questions (which courses run in 2027–28, audience, the AP Cybersecurity framework, which unit to pilot) are listed in [plan.md](plan.md#open-questions). Don't decide them; ask.
 
