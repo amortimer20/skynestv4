@@ -37,6 +37,8 @@ The old site lives in a separate repository, `skynest-nexus`: on this machine at
 
 ## Content conventions
 
+**Before writing or editing any activity or deck, read [docs/conventions.md](docs/conventions.md) and start new activities from [`templates/`](templates/README.md).** It sets the step order, the activity kinds, how tasks and code are written, deck choreography and voice, project names and images. The build enforces some of it (see "Build checks" in architecture.md), not all. The rules below are the ones most often missed.
+
 - **American spelling:** `color`, `gray`, `center`, `behavior`.
 - **Allman braces** in every brace-language example taught. Inline one-liners and empty `{}` stay on one line.
 - **Expressive Code line ranges in a component prop** use `mark={{ range: "8-13" }}`. A bare `mark={8-13}` is JavaScript arithmetic (−5) and marks nothing; the build catches it. Inside a code fence, Expressive Code's own ```` ```python {8-13} ```` or `mark={8-13}` is fine.
