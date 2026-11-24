@@ -49,8 +49,9 @@ const total = unitsWithActivities.reduce((n, u) => n + u.activities.length, 0);
       unitsWithActivities.map(({ unit, slug, activities }) => (
         <details class="sn-unit" id={slug}>
           <summary>
-            <span class="sn-unit-num">{slug.replace("-", " ")}</span>
-            <span class="sn-unit-title">{unit.data.title}</span>
+            <span class="sn-unit-title">
+              <span class="sn-unit-num">Unit {slug.replace("unit-", "")}:</span> {unit.data.title}
+            </span>
             <span class="sn-unit-count">
               {activities.length} {activities.length === 1 ? "activity" : "activities"}
             </span>

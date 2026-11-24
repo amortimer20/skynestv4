@@ -80,7 +80,7 @@ Each course is a folder under `src/content/`. Five collections read from those f
 
 ## Course pages
 
-- **Units are collapsible `<details>` sections**, closed at first: unit number, title and activity count, with `[+]` / `[-]`. Inside: the unit summary, then one line per activity (number, title, kind and minutes). This scales to courses with 40–50+ activities.
+- **Units are collapsible `<details>` sections**, closed at first: the title with a "Unit N:" prefix ("Unit 1: First Programs") and the activity count, with `[+]` / `[-]`. Inside: the unit summary, then one line per activity (number, title, kind and minutes; the optional kinds, Foundation, Challenge and Enrichment, are labeled in the partner color). This scales to courses with 40–50+ activities.
 - **There are no unit pages** (removed 2026-11-11: an extra level of navigation that confused more than it helped). A unit is a section of its course page; `unitUrl()` in `src/lib/content.ts` returns `/<course>/#<unit>`, which is where the activity page's `unit-1` breadcrumb goes.
 - **The one-line activity list** is `src/components/site/ActivityRows.astro`.
 - **A small script** adds expand all / collapse all, remembers which units were open in `localStorage` (`sn-course-open:<course>`), and opens the unit named in the URL hash (`/python-fundamentals/#unit-2`). Without JavaScript the sections still open and close.
@@ -88,7 +88,7 @@ Each course is a folder under `src/content/`. Five collections read from those f
 ## Activity pages
 
 - **One centered column, no sidebar, no previous/next activity links.** Students pick activities from the course page; the path bar is the way back (its unit crumb opens that unit on the course page).
-- **The frame:** the header (kind, title), the embedded deck, the objectives, then the MDX body.
+- **The frame:** the header (kind, title), the objectives, the embedded deck, then the MDX body, then the Key terms step (`KeyTerms.astro`, built from the `<Term id>`s in the MDX source and the course glossary).
 - **Embedded deck:** `DeckEmbed.astro` loads the deck page in an `<iframe>` with `?embed`. `DeckLayout` then runs Reveal in embedded mode (no URL hash, arrow keys only after the deck is clicked), hides its back link, and uses the student's background instead of Projector.
 - **Tasks (on unless `tasks: false`):** `TaskPager.astro` wraps the body. If the body has no `<h2>`, it leaves the page whole. Its script splits the body at each `<h2>` into tasks, makes the header plus anything before the first `##` the Intro step, and shows one step at a time. The progress bar moves above the header; each segment is a button. The open task goes in the URL hash (the heading's id) and in `localStorage` (`sn-tasks:<path>`). Steps have short names, used on the back / next buttons (`< Intro`, `Task 2 >`) and in the readout: "Intro", then "Task 1", "Task 2"…, except that a `##` heading in the `NAMED_STEPS` list at the top of the script (Reflection, Wrap up, Review, Extension, Challenge) keeps its own name. The last step has no next button: there is no "next activity". Without JavaScript, and in print, every step shows.
 
@@ -176,6 +176,7 @@ Astro has no built-in link checker or content linter, so these are hand-written:
 | Spelling | `spelling.mjs` | A British spelling from its list (`colour`, `centre`, `organise`, `travelled`, `grey`, …), with the American form in the message. Add words to the list there. |
 | Line ranges | `code-fences.mjs` | A line range written as JSX arithmetic, `mark={8-13}` (also `ins=`, `del=`), outside a code fence in any MDX file under `src/content/`. It's 8 − 13 = −5, so nothing gets marked; write `mark={{ range: "8-13" }}`. Inside a fence, `{8-13}` is Expressive Code's own syntax and is allowed. Reads the sources, with the line number. |
 | Spacing | `spacing.mjs` | A letter or digit touching the outside of an inline tag (`code`, `a`, `strong`, `em`, `dfn`, …), the space MDX drops across a line break. Also catches `` `str`s ``: write "`str` values". |
+| Conventions | `conventions.mjs` | A numbered task heading (`## Task 1: …`; the pager numbers tasks), or an image without alt text. See conventions.md. |
 | Contrast | `contrast.mjs` | Any text token in `tokens.css` below 4.5:1 on the colors it sits on (`--sn-page`, `--sn-surface`, `--sn-surface-2`, the accent fills, the warning background), for every background and accent. |
 
 The page checks read what students read: text plus `alt`, `title` (glossary definitions) and `aria-label`, but not code blocks or inline code. `pages.mjs` holds the shared helpers.

@@ -8,15 +8,15 @@ Agreed with the instructor on 2026-11-24, after reviewing the old site's convent
 
 ## Status
 
-Some of these conventions need site changes that aren't built yet. Until they are, write activities with today's kinds and headings.
+Everything here is built as of 2026-11-24.
 
-| Convention | State |
+| Convention | Where it lives |
 |---|---|
-| Step order, task writing, code, decks, project names, images | Ready to use now |
-| The seven activity kinds | Agreed, not built: `content.config.ts` still has the old eight |
-| Key terms step, built from the glossary | Agreed, not built |
-| Course page tabs titled "Unit 1: First Programs" | Agreed, not built (today: a small `UNIT 1` label beside the title) |
-| Build checks: `## Task 1:` headings, missing alt text | Agreed, not built |
+| The seven activity kinds | `content.config.ts`, `KIND_LABELS` in `src/lib/content.ts` |
+| Intro order (objectives, then deck) | The activity page |
+| Key terms step, built from the glossary | `src/components/site/KeyTerms.astro` |
+| Course page tabs titled "Unit 1: First Programs" | `src/pages/[course]/index.astro` |
+| Build checks: numbered task headings, missing alt text | `build-checks/conventions.mjs` |
 
 ## Activity kinds
 

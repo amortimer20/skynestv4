@@ -428,6 +428,20 @@
     font-size: 1.375rem;
   }
 
+  /* The automatic Key terms step (KeyTerms.astro): each term as a small
+     heading with its one-sentence definition under it. */
+  .sn-key-terms dt {
+    margin-top: 1.25rem;
+    font-family: var(--sn-font-display);
+    font-weight: 700;
+    font-size: 1.125rem;
+    color: var(--sn-heading);
+  }
+
+  .sn-key-terms dd {
+    margin: 0.125rem 0 0;
+  }
+
   /* Inline code: bright text on a faint background, not the accent, so a
      paragraph with several bits of code doesn't fill with color. */
   .sn-prose :not(pre) > code {
@@ -905,12 +919,8 @@
     background: var(--sn-surface-2);
   }
 
+  /* "Unit 1:" at the start of the tab's title: gray, the accent when open */
   .sn-unit-num {
-    min-width: 4.5rem;
-    font-family: var(--sn-font-mono);
-    font-size: 0.8125rem;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
     color: var(--sn-muted);
   }
 

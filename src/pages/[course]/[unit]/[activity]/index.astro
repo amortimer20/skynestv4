@@ -1,7 +1,7 @@
 ---
 // An activity: the calm reading page, one centered column. The frame (title,
-// the embedded deck, objectives) comes from the collections; the body is the
-// activity's MDX. There are no previous/next activity links: students pick
+// objectives, the embedded deck) comes from the collections; the body is the
+// activity's MDX, followed by the automatic Key terms step (KeyTerms.astro). There are no previous/next activity links: students pick
 // activities from the course page, and the breadcrumbs are the way back
 // (the unit crumb opens that unit on the course page).
 //
@@ -12,6 +12,7 @@
 import BaseLayout from "../../../../layouts/BaseLayout.astro";
 import DeckEmbed from "../../../../components/site/DeckEmbed.astro";
 import TaskPager from "../../../../components/site/TaskPager.astro";
+import KeyTerms from "../../../../components/site/KeyTerms.astro";
 import { render } from "astro:content";
 import { contentComponents } from "../../../../components/content";
 import {
@@ -59,7 +60,6 @@ const { title, kind, minutes, objectives, tasks } = activity.data;
         {minutes && <> · {minutes} min</>}
       </div>
       <h1 class="sn-activity-title">{title}</h1>
-      {deck && <DeckEmbed src={deckUrl(activity.id)} title={deck.data.title} />}
 
       {
         objectives.length > 0 && (
@@ -73,16 +73,20 @@ const { title, kind, minutes, objectives, tasks } = activity.data;
           </section>
         )
       }
+
+      {deck && <DeckEmbed src={deckUrl(activity.id)} title={deck.data.title} />}
     </header>
 
     {
       tasks ? (
         <TaskPager>
           <Content components={contentComponents} />
+          <KeyTerms body={activity.body ?? ""} course={courseId} />
         </TaskPager>
       ) : (
         <div class="sn-prose">
           <Content components={contentComponents} />
+          <KeyTerms body={activity.body ?? ""} course={courseId} />
         </div>
       )
     }

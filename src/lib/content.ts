@@ -71,12 +71,14 @@ export async function getDeckFor(activityId: string): Promise<Deck | undefined> 
 }
 
 export const KIND_LABELS: Record<Activity["data"]["kind"], string> = {
-  tutorial: "Tutorial",
-  investigation: "Investigation",
-  build: "Build",
-  debug: "Debug",
-  challenge: "Challenge",
+  lesson: "Lesson",
+  lab: "Lab",
   project: "Project",
   review: "Review",
-  reading: "Reading",
+  foundation: "Foundation",
+  challenge: "Challenge",
+  enrichment: "Enrichment",
 };
+
+/** Kinds that aren't on the required path. The course page labels them in the partner color. */
+export const OPTIONAL_KINDS = new Set<Activity["data"]["kind"]>(["foundation", "challenge", "enrichment"]);

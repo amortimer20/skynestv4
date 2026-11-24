@@ -2,7 +2,7 @@
 // A compact list of activities, one line each: number, title, then kind and
 // minutes. Used inside each unit on the course page.
 
-import { activityUrl, activityLabel, KIND_LABELS, type Activity } from "../../lib/content";
+import { activityUrl, activityLabel, KIND_LABELS, OPTIONAL_KINDS, type Activity } from "../../lib/content";
 
 interface Props {
   activities: Activity[];
@@ -19,7 +19,7 @@ const { activities } = Astro.props;
           <span class="sn-num">{activityLabel(a.id)}</span>
           <span class="sn-activity-row-title">{a.data.title}</span>
           <span class="sn-activity-row-meta">
-            {KIND_LABELS[a.data.kind]}
+            <span class:list={{ "sn-label-partner": OPTIONAL_KINDS.has(a.data.kind) }}>{KIND_LABELS[a.data.kind]}</span>
             {a.data.minutes && <> · {a.data.minutes} min</>}
           </span>
         </a>

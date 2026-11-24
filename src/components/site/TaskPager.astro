@@ -1,6 +1,6 @@
 ---
 // Shows an activity one step at a time. The first step is the intro: the
-// page's header ([data-task-intro]: title, embedded deck, objectives) plus
+// page's header ([data-task-intro]: title, objectives, embedded deck) plus
 // anything written before the first `##`. After that, each `##` section of
 // the MDX is a step, shown on its own with nothing else on the page.
 //
@@ -45,7 +45,19 @@
 <script>
   // `##` headings that keep their own name instead of becoming "Task N".
   // Compared ignoring case. Add to this list as needed.
-  const NAMED_STEPS = ["Reflection", "Wrap up", "Review", "Extension", "Challenge"];
+  const NAMED_STEPS = [
+    "Wrap up",
+    "Key terms",
+    "Reflection",
+    "Review",
+    "Extension",
+    "Challenge",
+    // The steps of a Challenge activity (templates/challenge.mdx)
+    "Brief",
+    "Before you code",
+    "Sample output",
+    "Test cases",
+  ];
 
   const root = document.querySelector<HTMLElement>("[data-tasks]");
   // Only split the page when there is at least one `##` task.

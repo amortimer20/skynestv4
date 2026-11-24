@@ -10,6 +10,7 @@
 //   code-fences.mjs   line ranges written as JSX arithmetic, mark={8-13} (reads the MDX sources)
 //   spacing.mjs       spaces lost next to inline tags
 //   contrast.mjs      token contrast in src/styles/tokens.css
+//   conventions.mjs   numbered task headings, images without alt text (docs/conventions.md)
 //
 // `npm run dev` doesn't run them; only builds do.
 
@@ -21,6 +22,7 @@ import { checkSpelling } from "./spelling.mjs";
 import { checkCodeFences } from "./code-fences.mjs";
 import { checkSpacing } from "./spacing.mjs";
 import { checkContrast } from "./contrast.mjs";
+import { checkConventions } from "./conventions.mjs";
 
 const CHECKS = {
   "broken link": checkLinks,
@@ -29,6 +31,7 @@ const CHECKS = {
   "line range": checkCodeFences,
   spacing: checkSpacing,
   contrast: checkContrast,
+  convention: checkConventions,
 };
 
 export default function buildChecks() {

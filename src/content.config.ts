@@ -58,16 +58,8 @@ const activities = defineCollection({
   }),
   schema: z.object({
     title: z.string(),
-    kind: z.enum([
-      "tutorial",
-      "investigation",
-      "build",
-      "debug",
-      "challenge",
-      "project",
-      "review",
-      "reading",
-    ]),
+    // The core kinds, then the optional ones. See docs/conventions.md.
+    kind: z.enum(["lesson", "lab", "project", "review", "foundation", "challenge", "enrichment"]),
     minutes: z.number().optional(),
     objectives: z.array(z.string()).default([]),
     // Show one task (one ## section) at a time, with next and back (TaskPager.astro).

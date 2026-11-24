@@ -14,4 +14,4 @@ The conventions behind them are in [docs/conventions.md](../docs/conventions.md)
 | `challenge.mdx` | Challenge: a brief to turn into a program |
 | `enrichment.mdx` | Enrichment: optional, beyond the required path |
 
-**Not built yet:** these use the new kind names (`lesson`, `lab`, …), which the site doesn't accept until `content.config.ts` is updated. Until then, change `kind:` to one of today's kinds (`tutorial`, `build`, `project`, `review`, `challenge`) and the build will pass. This folder is outside `src/`, so nothing here is ever built or deployed.
+This folder is outside `src/`, so nothing here is ever built or deployed. The Key terms step is added to every activity automatically, so no template has one.
