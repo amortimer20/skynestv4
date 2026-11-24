@@ -2,6 +2,8 @@
 
 How to add and edit courses, units, activities, and decks. The sample course in `src/content/python-fundamentals/` shows every piece in use.
 
+This file is the mechanics. What a good activity contains, in what order, and how it's written is in [conventions.md](conventions.md), with a starter file for each kind of activity in [`templates/`](../templates/).
+
 ## Where everything lives
 
 Each course is one folder. Everything about that course is inside it.
@@ -229,6 +231,7 @@ print("Hello, world!")
 |---|---|
 | `<Slide>` | One slide |
 | `<Slide morph>` | Consecutive `morph` slides animate what they share, such as the same heading or code block |
+| `<Slide morph restart>` | Starts a new morph run, so the first slide of a new idea doesn't morph from the slide before it |
 | `<Fragment>` | Arrives on the next click |
 | `<Notes>` | Speaker notes (press S while presenting) |
 | `<div class="sn-output">` | Program output, styled as a terminal line |

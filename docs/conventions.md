@@ -1,0 +1,181 @@
+# Course Content Conventions
+
+What a good Skynest activity looks like. [authoring.md](authoring.md) covers the mechanics (files, frontmatter, components); this file covers the choices. Follow it for every new activity, and only deviate when the instructor asks.
+
+Agreed with the instructor on 2026-11-24, after reviewing the old site's conventions. The old site is the source of some of these ideas, but nothing here depends on it.
+
+**The goal is rhythm.** Every activity has the same steps in the same order, so students always know where they are and what comes next.
+
+## Status
+
+Some of these conventions need site changes that aren't built yet. Until they are, write activities with today's kinds and headings.
+
+| Convention | State |
+|---|---|
+| Step order, task writing, code, decks, project names, images | Ready to use now |
+| The seven activity kinds | Agreed, not built: `content.config.ts` still has the old eight |
+| Key terms step, built from the glossary | Agreed, not built |
+| Course page tabs titled "Unit 1: First Programs" | Agreed, not built (today: a small `UNIT 1` label beside the title) |
+| Build checks: `## Task 1:` headings, missing alt text | Agreed, not built |
+
+## Activity kinds
+
+Four core kinds make up the required path. Three optional kinds sit beside it.
+
+| Kind | What it is | Required? |
+|---|---|---|
+| **Lesson** | New ideas, taught in small pieces inside guided tasks. The default. A lecture day is a Lesson with only a deck. | Core |
+| **Lab** | Apply what was taught with less hand-holding: build, wire, test. Works for code, electronics and fabrication. | Core |
+| **Project** | A multi-day build with milestones. | Core |
+| **Review** | Unit review and test prep. | Core |
+| **Foundation** | Extra practice on required ideas, before or beside a core activity. | Optional |
+| **Challenge** | A brief to turn into a program, including debugging challenges. | Optional, or assigned as "any 2 of these 3" |
+| **Enrichment** | Goes beyond the required path. | Optional |
+
+Foundation and Enrichment serve opposite needs and must stay distinct. Foundation helps a student who needs more practice; Enrichment stretches a student who's ready for more. Later required work may build on the ideas a Foundation activity practices, but never on having done it. No required activity may assume a student did an Enrichment activity, or use its syntax without teaching it again.
+
+Each kind has a starter file in [`templates/`](../templates/). Start from the template, not from another activity: copying an activity carries over whatever that activity happened to need.
+
+## Every activity has the same steps
+
+The task pager shows these as steps, in this order:
+
+| Step | Contents | Required? |
+|---|---|---|
+| **Intro** | Objectives, then the deck | Objectives always; deck optional |
+| **Tasks** | One step per task. Each explains what it needs in a few sentences, then the student does it. Each ends with the expected output, where there is output. | Always |
+| **Wrap up** | Check Yourself questions, then reflection questions, then what to submit | Always |
+| **Key terms** | Every glossary term used on the page, with its definition | Automatic |
+
+There's no separate reading step. An earlier idea, a "Guide" step holding the explanation before the tasks, was set aside: the instructor expects high school students to skip a long block of reading, but to read a few sentences that sit right above what they're about to do.
+
+## Intro
+
+- **Objectives** start with a verb students can check themselves against: "Read text from the user with `input()`", not "Understand input".
+- **The deck** comes after the objectives. Leave it out when the activity doesn't need one.
+- Write nothing else in the Intro unless it's a sentence or two that sets up the first task.
+
+## Tasks
+
+**Headings say what the student does.** Write `## Ask for the bill and the tip`, not `## Task 1: Ask for the bill`. The pager already numbers tasks; a number in the heading shows twice.
+
+**Explain in small pieces, right where it's needed.** Two to four sentences at the top of a task, about the one idea that task uses, then the steps. If a task needs more explanation than that, split it into two tasks. The page is the explanation students come back to when reviewing or catching up, so everything they need is on it; the deck stays lean.
+
+**Steps** go in `<Steps>`, one action each.
+
+**The first coding task creates the project:** "Create a new project named **1-3-tips**." Say *project*, not *file*. Creating files later in the activity is fine; name them.
+
+**Every task with output ends with it**, introduced with "Your run should look like this:" and shown in a `text` block (the OUTPUT terminal). Students check their work before moving on.
+
+**Callouts:** at most one per task. `warning` for something that will break, `tip` for a shortcut, `note` for an aside. If a task wants two, one of them belongs in the explanation.
+
+## Code
+
+**Code is cumulative.** Each task's block is the whole program from line 1, every time, never a fragment. A block that starts mid-program leaves students unsure whether to add it or start over; on the old site this was the most common confusion in live lessons.
+
+- **Mark what changed:** `ins` for added lines, `del` for removed lines, `mark` to point at a line the explanation is about. Students rely on these highlights.
+- **A task that replaces code says so**, with the line counts before and after ("Replace the last line with these four. The program goes from 4 lines to 7."), because `ins` alone can't show a deletion.
+- **Separate programs** are fine when an activity has truly separate tasks. Each gets its own project name, and every code block is titled with its project.
+- **The only fragment allowed** is a block that adds to code the student wrote themselves, so the page can't show the whole program. Its title says so: `title="Add to the end of 1-3-tips"`.
+- **Titles** name the project and file: `title="1-3-tips / main.py"`.
+- **A labeled mark** draws its label over the first line of its range, so start the range on a blank line just before the code it labels.
+- **Output vs. values:** a `text` block (OUTPUT) is only for what the program actually prints. To show what variables hold at some point, title the block `Value Trace`.
+- **Line numbers** only when the task refers to them ("change line 4").
+
+## Wrap up
+
+In this order, under `## Wrap up`:
+
+1. **Check Yourself questions** (`<CheckYourself>`): two or three, practice only, on ideas this activity taught. Students see the answers in their browser, so these are never graded.
+2. **Reflection questions** under `### Reflection`, numbered. In a coding activity, students answer them as comments at the bottom of their program: "Answer these as comments at the bottom of your **1-3-tips** program, then submit it."
+3. **What to submit.** Kept general for now ("then submit it"): the instructor is building submission features into Phosphor, and this line will firm up then.
+
+## Key terms
+
+The Key terms step is built from every `<Term>` used on the page, so there's nothing to write. Use `<Term>` the first time a glossary word appears in an activity.
+
+Glossary entries (`glossary.yaml`):
+
+- **One plain sentence**, ending in a period.
+- **Terms in lowercase** unless they're proper nouns. A code word stays exactly as written in code (`print`, `input`).
+- Define the word as this course uses it, in words students already know.
+
+## Decks
+
+**Decks are lean.** The instructor narrates them in class, and the activity page holds the full explanation, so slides carry beats and reveals, not paragraphs. If a slide needs a paragraph, that paragraph belongs on the page.
+
+**Choreography** carries most of a deck:
+
+1. **Concept slide:** a heading that names the idea, and a sentence.
+2. **Demo slide:** the same heading, word for word, with the sentence replaced by code. Use `<Slide morph>` on both so the heading stays put while the body turns into its own demonstration.
+3. **The result arrives on a click:** the output or Value Trace is a `<Fragment>`.
+
+- **Never show code and its output at the same time.** The gap is where students predict.
+- **Build a snippet up across slides** (same heading, one more line or one more mark each time) instead of showing it finished.
+- **Start each new idea with `<Slide morph restart>`**, so it doesn't morph from the unrelated slide before it.
+
+**Voice:**
+
+- **Headings make a claim or give an instruction.** "Somebody Else Wrote the Hard Part", not "I²C Basics".
+- **Open on what the previous activity couldn't do**, a limitation students already ran into.
+- **Every claim carries its consequence.** Not "the buffer holds a copy" but "the first two lines only change a copy, and forgetting the third is the classic way to get a blank screen and no error."
+- **Name the failure concretely:** "unplugged cable, wrong port, dead board", not "the device may be unavailable".
+- **Close on what's still unsolved**, so the next activity has a reason to exist.
+
+## Projects, Foundation, Challenge, Enrichment
+
+**Project:** each `##` is a milestone, one class period's work, ending with **Done when:** and something students can run or show ("the player moves with the arrow keys").
+
+**Foundation:** the same steps as a Lesson, with more, smaller practice tasks on one required idea. It teaches nothing new.
+
+**Challenge:** a brief, not a walkthrough. Students work out the requirements themselves.
+
+- Steps: Intro (objective, difficulty) → **Brief** → **Before you code** (the questions to answer first) → **Sample output** → **Test cases** → Wrap up.
+- **Debugging challenges** give a symptom or the expected behavior, then ask students to classify, find, fix and test the fault. Never reduce one to spotting a typo.
+- When several challenges are offered together, the unit says how many to do ("any 2 of these 3"). Unused ones are neither missing work nor extra credit.
+
+**Enrichment:** compares the new feature with what students already know, includes a small experiment to run, and ends without anything to submit.
+
+## Project names
+
+**Activity number, then a short name, lowercase with hyphens.** One convention for every course and editor, Phosphor included.
+
+| Activity | Project |
+|---|---|
+| Core activity 1.3 | `1-3-tips` |
+| Two programs in 1.3 | `1-3-tips`, `1-3-receipt` |
+| Foundation in unit 1 | `1-f-loops-practice` |
+| Challenge in unit 1 | `1-c-bmi-calculator` |
+| Enrichment in unit 1 | `1-e-turtle-art` |
+
+Keep the short name to one or two words. The page always gives the project name in bold.
+
+## Images
+
+**Images live next to the activity that uses them**, in an `img` folder inside the unit:
+
+```
+src/content/computer-engineering/unit-1/
+  1-1-computer-organization.mdx
+  img/
+    1-1-motherboard.jpg
+```
+
+- **Names:** activity number, then what the image shows: `1-1-motherboard.jpg`, never `image1.png`.
+- **Link with a relative path:** `![A labeled motherboard](./img/1-1-motherboard.jpg)`. Astro resizes and compresses it.
+- **Shared images:** used across a course go in `src/content/<course>/img/`; used across the site, in `src/assets/`.
+- **Formats:** `.jpg` for photos, `.png` for screenshots, `.svg` for diagrams.
+- **Every image has alt text** that says what the image shows, as a student would need it described.
+
+Keeping images beside their activity means nothing has to be kept in step with a separate folder tree, and moving or deleting an activity takes its images with it.
+
+## Course page
+
+One accordion for the whole course, one tab per unit, titled with a "Unit N:" prefix: **Unit 1: First Programs**. Foundation, Challenge and Enrichment activities sit in their unit's tab, labeled with their kind so they're never mistaken for required work.
+
+## Writing style
+
+- Talk to the student: "you", short sentences, plain words.
+- American spelling (`color`, `center`), checked by the build.
+- Allman braces in every brace-language example.
+- No banners, flashing text or other decoration. The page is for working.

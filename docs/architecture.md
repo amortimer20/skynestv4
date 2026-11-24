@@ -30,6 +30,7 @@ Don't add any other dependency without asking first.
 astro.config.mjs        integrations, fonts, the theme for <Code /> snippets
 ec.config.mjs           Expressive Code: how fenced code blocks look
 build-checks/           checks run after every build (see Build checks)
+templates/              starter MDX files, one per activity kind (docs/conventions.md); never built
 src/
   content.config.ts     the collection schemas: what each file must contain
   content/<course>/     all of a course's content (see authoring.md)

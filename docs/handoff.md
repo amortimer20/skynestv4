@@ -1,6 +1,6 @@
 # Handoff
 
-Where Skynest v4 stands, for an agent starting a fresh session. **Last updated 2026-11-23**, after the second deploy. Update this file at the end of any session that changes what's below, and update the date.
+Where Skynest v4 stands, for an agent starting a fresh session. **Last updated 2026-11-24**, after the content conventions were agreed. Update this file at the end of any session that changes what's below, and update the date.
 
 Read [`../CLAUDE.md`](../CLAUDE.md) first, then [plan.md](plan.md). This file only covers the current state and what's next; the decisions and reasons are in the other docs.
 
@@ -48,9 +48,10 @@ npm run build:samples
 
 In rough priority order.
 
-1. **Testing on hardware:** the classroom projector and a Chromebook. Deck type sizes are waiting on the projector test. The site is live now (https://skynestv4.web.app), so this can happen any time; Computer Engineering has no deck yet, so decks need a deploy that includes one.
-2. **Interactive components and Mieru** (`amortimer20/mieru`): **deferred by the instructor.** Don't start them until asked. (The task view and embedded deck are page features the instructor asked for, not this work.)
-3. **Instructor material (`course-docs`):** out of scope for now.
+1. **Build the content conventions** agreed on 2026-11-24 ([conventions.md](conventions.md), "Status"): the seven activity kinds in `content.config.ts` (and the sample course and templates moved to them), the automatic Key terms step, "Unit N:" course page tabs, and build checks for `## Task 1:` headings and missing alt text. The instructor wants these settled before writing course content. The conventions doc and `templates/` are written; ask before starting the site changes.
+2. **Testing on hardware:** the classroom projector and a Chromebook. Deck type sizes are waiting on the projector test. The site is live now (https://skynestv4.web.app), so this can happen any time; Computer Engineering has no deck yet, so decks need a deploy that includes one.
+3. **Interactive components and Mieru** (`amortimer20/mieru`): **deferred by the instructor.** Don't start them until asked. (The task view and embedded deck are page features the instructor asked for, not this work.)
+4. **Instructor material (`course-docs`):** out of scope for now.
 
 The open questions (which courses run in 2027–28, audience, the AP Cybersecurity framework, which unit to pilot) are listed in [plan.md](plan.md#open-questions). Don't decide them; ask.
 

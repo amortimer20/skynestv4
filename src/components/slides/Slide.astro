@@ -8,14 +8,18 @@
 //   ## Variables hold values
 //
 //   </Slide>
+//
+// Add `restart` to the first slide of a new idea (`<Slide morph restart>`) so
+// it doesn't morph from the unrelated slide before it.
 
 interface Props {
   morph?: boolean;
+  restart?: boolean;
 }
 
-const { morph = false } = Astro.props;
+const { morph = false, restart = false } = Astro.props;
 ---
 
-<section data-auto-animate={morph ? "" : undefined}>
+<section data-auto-animate={morph ? "" : undefined} data-auto-animate-restart={restart ? "" : undefined}>
   <slot />
 </section>

@@ -7,6 +7,7 @@ Project instructions for Claude Code in this repository.
 Skynest v4 rebuilds skynest.nexus from scratch for the 2027–28 school year. **Starting a session: read [docs/handoff.md](docs/handoff.md)** for where the work stands, then [docs/plan.md](docs/plan.md). Update the handoff before ending any session that changes it. Before working on anything they cover, read:
 - [docs/architecture.md](docs/architecture.md): how the code is laid out;
 - [docs/authoring.md](docs/authoring.md): how content is written;
+- [docs/conventions.md](docs/conventions.md): what a good activity looks like (steps, kinds, code, decks, project names, images); start new activities from `templates/`;
 - [docs/design-system.md](docs/design-system.md): the theme.
 
 `src/content/python-fundamentals/` is a **sample course** for building and testing. It isn't taught, and it never ships in a production build.
