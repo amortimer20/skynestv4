@@ -82,7 +82,7 @@ There's no separate reading step. An earlier idea, a "Guide" step holding the ex
 - **Titles** are the project name: `title="1-3-tips"`. Students work in projects, so no file names or extensions.
 - **A labeled mark** draws its label over the first line of its range, so start the range on a blank line just before the code it labels.
 - **Output vs. values:** a `text` block (OUTPUT) is only for what the program actually prints. To show what variables hold at some point, title the block `Value Trace`.
-- **Line numbers** only when the task refers to them ("change line 4").
+- **Line numbers are on** for every code block students follow, which is nearly all of them: beginners keep their place by line, and tasks can say "line 4". They're on by default (`ec.config.mjs`); output and shell commands have none. Turn them off only for a block nobody follows along with.
 
 ## Wrap up
 

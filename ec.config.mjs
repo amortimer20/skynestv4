@@ -34,14 +34,17 @@ export default defineEcConfig({
 
   defaultProps: {
     collapseStyle: "collapsible-auto",
-    // Line numbers are opt-in: add showLineNumbers to a block that a task
-    // refers to by line ("change line 14"). On short snippets they're noise.
-    showLineNumbers: false,
+    // Line numbers are on: beginners follow along by line. (Changed
+    // 2026-11-25 from opt-in.) Turn them off on one block with
+    // showLineNumbers={false}.
+    showLineNumbers: true,
     // Plain-text blocks are program output: draw them as a terminal window,
     // which site.css labels OUTPUT, so they never look like code to type.
+    // Output and shell commands get no line numbers: nobody types them by line.
     // (Shell languages get a terminal frame automatically.)
     overridesByLang: {
-      "text,txt,plaintext,output,ansi": { frame: "terminal" },
+      "text,txt,plaintext,output,ansi": { frame: "terminal", showLineNumbers: false },
+      "bash,sh,shell,zsh,powershell,ps,ps1,cmd,bat": { showLineNumbers: false },
     },
   },
 

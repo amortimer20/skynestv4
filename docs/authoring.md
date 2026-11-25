@@ -128,7 +128,7 @@ Bill amount: 42.50
 | `title="tips.py"` | A file tab above the code |
 | `{3-4}` or `mark={3-4}` | Highlights lines 3 to 4 (also `{2, 5-7}`) |
 | `ins={5}` / `del={2}` | Marks lines as added / removed |
-| `showLineNumbers` | Shows line numbers. They're off by default; turn them on when the task refers to lines ("change line 14"). |
+| `showLineNumbers={false}` | Hides line numbers. They're on by default for code, because beginners follow along by line; output (`text`) and shell commands never have them. |
 | `frame="terminal"` | A terminal window. `text` blocks and shell languages get one automatically. |
 | `collapse={1-20}` | Folds lines 1 to 20 behind a "show more" bar |
 
