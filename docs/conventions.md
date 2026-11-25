@@ -6,6 +6,20 @@ Agreed with the instructor on 2026-11-24, after reviewing the old site's convent
 
 **The goal is rhythm.** Every activity has the same steps in the same order, so students always know where they are and what comes next.
 
+## Who you're writing for
+
+**High school students, often 14 or 15, with no programming or hardware experience.** Read every sentence as one of them would. If a ninth grader would have to ask what a word means, explain it in a few words or swap it for something they already know:
+
+| Instead of | Write |
+|---|---|
+| SSD, hard drive | storage, "what fills up when your phone says its storage is full" |
+| "saves to the drive" | "saves it so it's still there tomorrow" |
+| flash chip | storage chip |
+| motor, actuator | something they've seen move or buzz, like a phone vibrating |
+| sensor (unexplained) | "a sensor, like the motion sensor that opens an automatic door" |
+
+Examples come from their world: phones, games, headphones, school. A new term gets a `<Term>` and a one-sentence explanation where it first appears, and nothing in a task should depend on a word the page never explained. (Added 2026-11-25, after the instructor flagged SSD and motor in CE 1.1.)
+
 ## Status
 
 Everything here is built as of 2026-11-24.
@@ -69,6 +83,10 @@ There's no separate reading step. An earlier idea, a "Guide" step holding the ex
 
 **Every task with output ends with it**, introduced with "Your run should look like this:" and shown in a `text` block (the OUTPUT terminal). Students check their work before moving on.
 
+**Tasks without code are answered as comments in the activity's project.** Sorting, tracing, reading a diagram: each task adds a block of question comments to the program (`# 1. Game controller:`), and students write their answers after them. Reflection goes at the bottom the same way, so the whole activity is one project and one submission. CE 1.1 does this for every task.
+
+**Check every instruction against what really happens.** Run the code, flip the switches, follow the steps, and make sure each one produces what the page says it will. ("Make A, then flip the last switch" sounds right, but A's last switch is already on, and flipping it gives `@`, not B.)
+
 **Callouts:** at most one per task. `warning` for something that will break, `tip` for a shortcut, `note` for an aside. If a task wants two, one of them belongs in the explanation.
 
 ## Code
@@ -77,6 +95,7 @@ There's no separate reading step. An earlier idea, a "Guide" step holding the ex
 
 - **Mark what changed:** `ins` for added lines, `del` for removed lines, `mark` to point at a line the explanation is about. Students rely on these highlights.
 - **A task that replaces code says so**, with the line counts before and after ("Replace the last line with these four. The program goes from 4 lines to 7."), because `ins` alone can't show a deletion.
+- **Fold the earlier tasks** once a cumulative block gets long: `collapse={3-21}` hides lines 3 to 21 behind a "show more" bar, so the new lines stay in view. Never collapse the lines being added.
 - **Separate programs** are fine when an activity has truly separate tasks. Each gets its own project name, and every code block is titled with its project.
 - **The only fragment allowed** is a block that adds to code the student wrote themselves, so the page can't show the whole program. Its title says so: `title="Add to the end of 1-3-tips"`.
 - **Titles** are the project name: `title="1-3-tips"`. Students work in projects, so no file names or extensions.
@@ -114,6 +133,7 @@ Glossary entries (`glossary.yaml`):
 
 - **Never show code and its output at the same time.** The gap is where students predict.
 - **Build a snippet up across slides** (same heading, one more line or one more mark each time) instead of showing it finished.
+- **No Objectives or Key Terms slides.** The activity page shows both, so the deck doesn't repeat them.
 - **Start each new idea with `<Slide morph restart>`**, so it doesn't morph from the unrelated slide before it.
 
 **Voice:**
@@ -137,6 +157,25 @@ Glossary entries (`glossary.yaml`):
 - When several challenges are offered together, the unit says how many to do ("any 2 of these 3"). Unused ones are neither missing work nor extra credit.
 
 **Enrichment:** compares the new feature with what students already know, includes a small experiment to run, and ends without anything to submit.
+
+## Interactive components
+
+**Build one when students would understand an idea better by doing it than by reading it.** Binary is the example: "eight bits make a byte" is abstract, and flipping switches while a letter appears is not (`<BitToggler />`, CE 1.1). Prefer a small, focused tool over a general one.
+
+- **Mock it up first** in an artifact the instructor can click through, before building it into the site.
+- **It must work for everyone:** real buttons that work from the keyboard, the student's theme (Midnight, Nebula, Projector), and a phone screen.
+- **Keep the task easy to do with it.** Steps should lead to a discovery in a few clicks, not a search ("find your initial in 8 bits" was too much trial and error).
+- **It's a plain `.astro` component** with a small script, added to `src/components/content/` and listed in authoring.md, so any activity or deck can use it. No new dependency without asking.
+
+## Porting from the old site
+
+The instructor brings activities across from the old site one at a time and reviews each before the next. For each one:
+
+1. **Read the old page** (in `skynest-nexus`, which is never changed) and keep its strongest ideas. A good task survives; rushed slides and decoration don't.
+2. **Rewrite it to these conventions**: the step order, small explanations inside tasks, cumulative code, a lean deck with claim headings, `<Term>`s and project names.
+3. **Read it as a ninth grader** (see "Who you're writing for") and replace any jargon.
+4. **Redraw old diagrams** as theme-following SVGs, and mock up anything interactive before building it.
+5. **Check every instruction** against the real result, then show the instructor in the browser. The course folder stays uncommitted unless the instructor asks.
 
 ## Project names
 
