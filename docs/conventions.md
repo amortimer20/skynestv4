@@ -175,7 +175,7 @@ The instructor brings activities across from the old site one at a time and revi
 2. **Rewrite it to these conventions**: the step order, small explanations inside tasks, cumulative code, a lean deck with claim headings, `<Term>`s and project names.
 3. **Read it as a ninth grader** (see "Who you're writing for") and replace any jargon.
 4. **Redraw old diagrams** as theme-following SVGs, and mock up anything interactive before building it.
-5. **Check every instruction** against the real result, then show the instructor in the browser. The course folder stays uncommitted unless the instructor asks.
+5. **Check every instruction** against the real result, then show the instructor in the browser. Commit course content only when the instructor asks.
 
 ## Project names
 
