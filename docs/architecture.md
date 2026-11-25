@@ -202,4 +202,5 @@ Firebase Hosting, project `skynestv4` (`.firebaserc`), set up by the instructor 
 | Scoped `<script>` in components (bundled) | A framework for small behaviors | 2026-11-09 |
 | `astro check` | Finding type errors in the browser | 2026-11-09 |
 | `?raw` imports (from Vite, which Astro builds on) | Pasting text art into code, where `\` and `$` need escaping | 2026-11-18 |
+| SVG components (`import Diagram from "./img/x.svg"`) | `<img>` diagrams with fixed colors, which can't follow the theme | 2026-11-25 |
 | Integration hook `astro:build:done` (`build-checks/`) | A separate pre-deploy script you have to remember to run | 2026-11-09 |

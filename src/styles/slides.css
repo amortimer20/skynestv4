@@ -188,3 +188,11 @@ body {
 [data-sn-motion="off"] .reveal * {
   transition: none !important;
 }
+
+/* Diagrams (SVGs imported as components, with role="img") fill the slide's
+   width but never push past its height: about 520px leaves room for the
+   heading. On activity pages the prose column sets their width instead. */
+.reveal section svg[role="img"] {
+  width: 100%;
+  max-height: 520px;
+}

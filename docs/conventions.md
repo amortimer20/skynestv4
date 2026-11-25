@@ -166,6 +166,15 @@ src/content/computer-engineering/unit-1/
 - **Shared images:** used across a course go in `src/content/<course>/img/`; used across the site, in `src/assets/`.
 - **Formats:** `.jpg` for photos, `.png` for screenshots, `.svg` for diagrams.
 - **Every image has alt text** that says what the image shows, as a student would need it described.
+- **Diagrams are SVGs that follow the theme.** Draw them with the site's colors as CSS variables (`style="fill: var(--sn-accent)"`, `var(--sn-surface)`, `var(--sn-heading)`, `var(--sn-muted)`, fonts as `var(--sn-font-mono)`), give the root `width="100%"`, `height: auto` and a `<title>`, and no fixed width. Import the file in the activity or deck and use it as a component with `role` and `aria-label`, so it's drawn inline and changes with the student's accent and background:
+
+  ```mdx
+  import FourJobs from "./img/1-1-four-jobs.svg";
+
+  <FourJobs role="img" aria-label="Input flows into processing…" />
+  ```
+
+  The activity column sets a diagram's width; in a deck it fills the slide up to 520px tall (`slides.css`). Computer Engineering 1.1 has three examples.
 
 Keeping images beside their activity means nothing has to be kept in step with a separate folder tree, and moving or deleting an activity takes its images with it.
 

@@ -145,6 +145,10 @@ Inside the backtick string, write `\${` for a literal `${`.
 
 **Line ranges in a component prop** use `mark={{ range: "8-13" }}`. A bare `mark={8-13}` is JavaScript arithmetic (8 minus 13), so it marks nothing; the build catches it. In a fence, `{8-13}` is correct.
 
+**Quote a frontmatter value that contains a colon.** `- Sort parts by job: input, output` is read as a key, and the build stops; write `- "Sort parts by job: input, output"`.
+
+**Diagrams** are SVG files imported into the activity and used as components, so they follow the student's colors. See conventions.md, "Images".
+
 **Watch for `{` and `<` in prose.** MDX reads them as code. Inside backticks they're fine: write `` `{name}` ``, never a bare `{name}`.
 
 ### Components

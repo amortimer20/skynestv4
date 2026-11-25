@@ -1,6 +1,6 @@
 # Handoff
 
-Where Skynest v4 stands, for an agent starting a fresh session. **Last updated 2026-11-24**, after the content conventions were built. Update this file at the end of any session that changes what's below, and update the date.
+Where Skynest v4 stands, for an agent starting a fresh session. **Last updated 2026-11-25**, after Computer Engineering 1.1 was ported. Update this file at the end of any session that changes what's below, and update the date.
 
 Read [`../CLAUDE.md`](../CLAUDE.md) first, then [plan.md](plan.md). This file only covers the current state and what's next; the decisions and reasons are in the other docs.
 
@@ -44,6 +44,10 @@ npm run build:samples
 
 **Screenshots:** in the last session the built-in browser pane timed out repeatedly on screenshots. The fallback that worked was a small Playwright script using Microsoft Edge (`channel: "msedge"`), with Playwright loaded from the old repo's `node_modules`, because Playwright is not a dependency here. Don't add Playwright to this repo without asking.
 
+## Porting content
+
+The instructor is bringing Computer Engineering across from the old site (FoCE) one activity at a time, rewritten to [conventions.md](conventions.md), and reviewing each before the next. **1.1 Computer Architecture** was ported on 2026-11-25: five tasks answered as comments in one `1-1-hello` program, a rewritten deck, three theme-following SVG diagrams in `unit-1/img/`, and a revised glossary. Students use Thonny for now, and the content talks about microcontrollers in general, mentioning the Pico as the one the class uses. The course folder is the instructor's and stays uncommitted unless they ask.
+
 ## Not done yet
 
 In rough priority order.
@@ -75,6 +79,7 @@ The open questions (which courses run in 2027–28, audience, the AP Cybersecuri
 - **Use a timer, not `requestAnimationFrame`, for one-time page effects.** The browser pane (and any background tab) paused animation frames, which left the banner stuck scrambled. `setInterval` still finishes there.
 - **In a CSS keyframe that flashes a color, name the resting color in the later keyframes too.** Otherwise the color fades back over the whole animation (12 seconds for the banner sweep), and the art looks washed out.
 - **Text-art characters must be in the mono font.** The Google Fonts subset of JetBrains Mono has no block characters (`█`, `░`, `◢`), so browsers draw them from another font at a different width and the art falls apart.
+- **Quote frontmatter values that contain a colon.** An objective like `Sort parts by job: input, output` parsed as a YAML key and stopped the build on 2026-11-25.
 - **In a Node script, replace text with a function, not a string.** `s.replace(a, b)` treats `$` followed by a backtick (and `$&`, `$'`) in `b` as special patterns. On 2026-11-18 that pasted copies of two docs into themselves; use `s.replace(a, () => b)`.
 
 ## Working agreements with the instructor

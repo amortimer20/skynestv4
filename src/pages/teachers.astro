@@ -366,6 +366,9 @@ const kinds = [
           Shared images: a course's go in <code>src/content/&lt;course&gt;/img/</code>, the whole site's in <code>src/assets/</code>.
         </li>
         <li><strong>Every image has alt text.</strong> The build fails without it.</li>
+        <li>
+          <strong>Diagrams</strong> are SVGs drawn with the site's color variables, imported at the top of the activity (<code>import FourJobs from "./img/1-1-four-jobs.svg";</code>) and used as <code>&lt;FourJobs role="img" aria-label="…" /&gt;</code>, so they follow each student's colors. Computer Engineering 1.1 has three to copy from.
+        </li>
         <li>Formats: <code>.jpg</code> for photos, <code>.png</code> for screenshots, <code>.svg</code> for diagrams.</li>
       </ul>
 
