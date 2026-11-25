@@ -45,7 +45,7 @@ src/
                         DeckEmbed (deck inside an activity), TaskPager (one task at a time),
                         SettingsDialog + ThemeSettings (the theme controls, in a dialog),
                         AsciiLogo (the home page logo; its art is in site/logos/)
-    content/            components MDX pages use: Callout, Steps, Term, CheckYourself, Table
+    content/            components MDX pages use: Callout, Steps, Term, CheckYourself, Table, BitToggler
     slides/             components decks use: Slide, Fragment, Notes
   pages/                route files only
     index.astro                               home

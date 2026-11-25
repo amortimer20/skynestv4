@@ -161,6 +161,7 @@ These work in any activity or deck with no import:
 | `<Steps>` + a numbered list | Numbered instructions in boxes |
 | `<Term id="variable">variable</Term>` | A glossary word; the definition comes from `glossary.yaml` |
 | `<CheckYourself question="…" choices={[…]} />` | A practice question with feedback on every choice |
+| `<BitToggler />` | Bit switches students flip, showing the pattern, number and (at 8 bits) letter; with 1–3 bits it lists the patterns found. `start={8}` starts on 8 bits. |
 
 Leave a blank line after an opening tag and before a closing tag whenever the content inside is Markdown (lists, code blocks, several paragraphs):
 

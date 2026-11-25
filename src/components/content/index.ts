@@ -2,6 +2,7 @@
 // files pass this map to each page's <Content />.
 
 import { Code } from "astro:components";
+import BitToggler from "./BitToggler.astro";
 import Callout from "./Callout.astro";
 import CheckYourself from "./CheckYourself.astro";
 import Steps from "./Steps.astro";
@@ -12,6 +13,7 @@ export const contentComponents = {
   // Astro's built-in <Code />: a simple highlighted snippet with no frame.
   // Fenced code blocks go through Expressive Code instead (ec.config.mjs).
   Code,
+  BitToggler,
   Callout,
   CheckYourself,
   Steps,

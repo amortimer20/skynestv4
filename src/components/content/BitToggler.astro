@@ -1,0 +1,383 @@
+---
+// A row of bit switches students flip to see binary at work. As they flip,
+// it shows the pattern, the number it stands for and, at 8 bits, the letter
+// it stores (01000001 is A). With 1 to 3 bits it also lists every pattern
+// found so far, so students discover how many patterns those bits can make.
+//
+//   <BitToggler />              starts on 2 bits
+//   <BitToggler start={8} />    starts on 8 bits
+//
+// Students choose 1, 2, 3 or 8 bits. Place values (128 … 1) are hidden until
+// they tick "Show place values". Works in activities and decks, any number
+// per page, and follows the student's theme. Built from the mock-up the
+// instructor approved on 2026-11-25.
+
+interface Props {
+  start?: 1 | 2 | 3 | 8;
+}
+
+const { start = 2 } = Astro.props;
+const COUNTS = [1, 2, 3, 8];
+---
+
+<div class="sn-bits" data-bit-toggler data-start={start}>
+  <div class="sn-bits-top">
+    <span class="sn-bits-label">Bits</span>
+    <div class="sn-bits-count" role="group" aria-label="Number of bits">
+      {COUNTS.map((n) => <button type="button" data-count={n} aria-pressed="false">{n}</button>)}
+    </div>
+  </div>
+
+  <div class="sn-bits-switches">
+    {
+      Array.from({ length: 8 }, () => (
+        <div class="sn-bits-switch">
+          <span class="sn-bits-place" hidden />
+          <button type="button" aria-pressed="false">0</button>
+        </div>
+      ))
+    }
+  </div>
+
+  <dl class="sn-bits-read" aria-live="polite">
+    <div><dt>Pattern</dt><dd data-pattern>00</dd></div>
+    <div><dt>Number</dt><dd data-number>0</dd></div>
+    <div><dt>Letter</dt><dd data-letter class="is-quiet">needs 8 bits</dd></div>
+  </dl>
+
+  <div class="sn-bits-found" data-found>
+    <span class="sn-bits-label">Patterns found</span>
+    <div class="sn-bits-chips" data-chips></div>
+    <p class="sn-bits-status" data-status></p>
+  </div>
+
+  <div class="sn-bits-foot">
+    <label><input type="checkbox" data-places /> Show place values</label>
+    <button type="button" class="sn-bits-reset" data-reset>All off</button>
+  </div>
+</div>
+
+<style>
+  .sn-bits {
+    margin: 1.5rem 0;
+    padding: 1.125rem 1rem 1.25rem;
+    border: 1px solid var(--sn-line);
+    background: var(--sn-surface);
+  }
+
+  .sn-bits-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.625rem 1rem;
+    margin-bottom: 1rem;
+  }
+
+  .sn-bits-label,
+  .sn-bits-read dt {
+    font-family: var(--sn-font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--sn-muted);
+  }
+
+  /* Bit-count choice: 1 · 2 · 3 · 8 */
+  .sn-bits-count {
+    display: inline-flex;
+    border: 1px solid var(--sn-line);
+  }
+
+  .sn-bits-count button {
+    min-width: 2.75rem;
+    min-height: 2.5rem;
+    padding: 0.5rem 0.875rem;
+    border: 0;
+    background: transparent;
+    color: var(--sn-text);
+    font-family: var(--sn-font-mono);
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .sn-bits-count button + button {
+    border-left: 1px solid var(--sn-line);
+  }
+
+  .sn-bits-count button[aria-pressed="true"] {
+    background: var(--sn-accent);
+    color: var(--sn-on-accent);
+  }
+
+  /* The switches: off is dark, on is lit in the accent */
+  .sn-bits-switches {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+  }
+
+  .sn-bits-switch {
+    flex: 0 1 4rem;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.375rem;
+  }
+
+  .sn-bits-place {
+    font-family: var(--sn-font-mono);
+    font-size: 0.75rem;
+    color: var(--sn-muted);
+  }
+
+  .sn-bits-switch button {
+    width: 100%;
+    max-width: 4rem;
+    aspect-ratio: 1;
+    border: 2px solid var(--sn-line);
+    background: var(--sn-page);
+    color: var(--sn-muted);
+    font-family: var(--sn-font-mono);
+    font-weight: 700;
+    font-size: clamp(1.25rem, 6vw, 1.875rem);
+    cursor: pointer;
+    transition:
+      background-color 0.12s,
+      color 0.12s,
+      border-color 0.12s,
+      transform 0.08s;
+  }
+
+  .sn-bits-switch button[aria-pressed="true"] {
+    border-color: var(--sn-accent);
+    background: var(--sn-accent);
+    color: var(--sn-on-accent);
+  }
+
+  .sn-bits-switch button:active {
+    transform: scale(0.94);
+  }
+
+  /* Readouts */
+  .sn-bits-read {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.5rem;
+    margin: 1.125rem 0 0;
+  }
+
+  .sn-bits-read div {
+    min-width: 0;
+    padding: 0.625rem 0.75rem;
+    border: 1px solid var(--sn-line);
+    background: var(--sn-page);
+  }
+
+  .sn-bits-read dd {
+    margin: 0.125rem 0 0;
+    font-family: var(--sn-font-mono);
+    font-weight: 700;
+    font-size: 1.625rem;
+    line-height: 1.2;
+    color: var(--sn-heading);
+    overflow-wrap: anywhere;
+  }
+
+  .sn-bits-read dd.is-quiet {
+    padding-top: 0.375rem;
+    font-weight: 500;
+    font-size: 1rem;
+    color: var(--sn-muted);
+  }
+
+  /* Patterns found (1 to 3 bits). The chips are made by the script, so their
+     styles are global (scoped styles don't reach script-made elements). */
+  .sn-bits-found {
+    margin-top: 0.875rem;
+  }
+
+  .sn-bits-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.375rem;
+    margin-top: 0.375rem;
+  }
+
+  .sn-bits-chips :global(span) {
+    padding: 0.1875rem 0.5625rem;
+    border: 1px solid var(--sn-line);
+    background: var(--sn-page);
+    font-family: var(--sn-font-mono);
+    font-weight: 700;
+    font-size: 0.875rem;
+    color: var(--sn-text);
+  }
+
+  .sn-bits-chips :global(span.is-new) {
+    border-color: var(--sn-accent);
+    color: var(--sn-accent);
+  }
+
+  .sn-bits-status {
+    min-height: 1.4em;
+    margin: 0.5rem 0 0;
+    font-size: 0.875rem;
+    color: var(--sn-muted);
+  }
+
+  .sn-bits-status.is-done {
+    color: var(--sn-success);
+  }
+
+  .sn-bits-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.625rem;
+    margin-top: 0.875rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--sn-line);
+  }
+
+  .sn-bits-foot label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.875rem;
+    color: var(--sn-muted);
+    cursor: pointer;
+  }
+
+  .sn-bits-foot input {
+    width: 1rem;
+    height: 1rem;
+    accent-color: var(--sn-accent);
+  }
+
+  .sn-bits-reset {
+    min-height: 2.25rem;
+    padding: 0.4375rem 0.75rem;
+    border: 1px solid var(--sn-line);
+    background: transparent;
+    color: var(--sn-text);
+    font-family: var(--sn-font-mono);
+    font-weight: 700;
+    font-size: 0.8125rem;
+    cursor: pointer;
+  }
+
+  @media (max-width: 30rem) {
+    .sn-bits-switches {
+      gap: 0.25rem;
+    }
+
+    .sn-bits-read {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .sn-bits-read div:first-child {
+      grid-column: 1 / -1;
+    }
+  }
+</style>
+
+<script>
+  // Every bit toggler on the page works on its own.
+  for (const root of document.querySelectorAll<HTMLElement>("[data-bit-toggler]")) {
+    const countButtons = [...root.querySelectorAll<HTMLButtonElement>("[data-count]")];
+    const cells = [...root.querySelectorAll<HTMLElement>(".sn-bits-switch")];
+    const switches = cells.map((c) => c.querySelector("button")!);
+    const places = cells.map((c) => c.querySelector<HTMLElement>(".sn-bits-place")!);
+    const showPlaces = root.querySelector<HTMLInputElement>("[data-places]")!;
+    const patternOut = root.querySelector<HTMLElement>("[data-pattern]")!;
+    const numberOut = root.querySelector<HTMLElement>("[data-number]")!;
+    const letterOut = root.querySelector<HTMLElement>("[data-letter]")!;
+    const foundBox = root.querySelector<HTMLElement>("[data-found]")!;
+    const chips = root.querySelector<HTMLElement>("[data-chips]")!;
+    const status = root.querySelector<HTMLElement>("[data-status]")!;
+
+    let bits: boolean[] = [];
+    let found = new Set<string>();
+    let newest = "";
+
+    const pattern = () => bits.map((b) => (b ? "1" : "0")).join("");
+
+    // The character a byte stores, for the printable ones.
+    function letterFor(n: number) {
+      if (bits.length < 8) return { text: "needs 8 bits", quiet: true };
+      if (n === 32) return { text: "space", quiet: true };
+      if (n > 32 && n < 127) return { text: String.fromCharCode(n), quiet: false };
+      return { text: "none", quiet: true };
+    }
+
+    function setCount(n: number) {
+      bits = Array(n).fill(false);
+      found = new Set([pattern()]);
+      newest = "";
+      countButtons.forEach((b) => b.setAttribute("aria-pressed", String(Number(b.dataset.count) === n)));
+      cells.forEach((cell, i) => {
+        cell.hidden = i >= n;
+        const place = 2 ** (n - 1 - i);
+        places[i].textContent = String(place);
+        switches[i].setAttribute("aria-label", `Bit worth ${place}`);
+      });
+      update();
+    }
+
+    function update() {
+      bits.forEach((on, i) => {
+        switches[i].setAttribute("aria-pressed", String(on));
+        switches[i].textContent = on ? "1" : "0";
+      });
+
+      const p = pattern();
+      const n = parseInt(p, 2);
+      patternOut.textContent = p;
+      numberOut.textContent = String(n);
+      const letter = letterFor(n);
+      letterOut.textContent = letter.text;
+      letterOut.classList.toggle("is-quiet", letter.quiet);
+
+      // With a few bits, list every pattern found so far.
+      foundBox.hidden = bits.length > 3;
+      if (bits.length <= 3) {
+        if (!found.has(p)) {
+          found.add(p);
+          newest = p;
+        }
+        chips.replaceChildren(
+          ...[...found].sort().map((c) => {
+            const chip = document.createElement("span");
+            chip.textContent = c;
+            if (c === newest) chip.className = "is-new";
+            return chip;
+          }),
+        );
+        const total = 2 ** bits.length;
+        const done = found.size === total;
+        status.classList.toggle("is-done", done);
+        status.textContent = done
+          ? `That's all of them: ${bits.length} ${bits.length === 1 ? "bit makes" : "bits make"} ${total} patterns.`
+          : `${found.size} found. Keep flipping.`;
+      }
+    }
+
+    countButtons.forEach((b) => b.addEventListener("click", () => setCount(Number(b.dataset.count))));
+    switches.forEach((s, i) =>
+      s.addEventListener("click", () => {
+        bits[i] = !bits[i];
+        update();
+      }),
+    );
+    showPlaces.addEventListener("change", () => places.forEach((p) => (p.hidden = !showPlaces.checked)));
+    root.querySelector("[data-reset]")!.addEventListener("click", () => {
+      bits = bits.map(() => false);
+      update();
+    });
+
+    setCount(Number(root.dataset.start) || 2);
+  }
+</script>
