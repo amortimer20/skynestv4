@@ -54,6 +54,7 @@ src/
     [course]/[unit]/[activity]/slides.astro   deck
     settings.astro                            theme settings as a page (the dialog's no-JavaScript fallback)
     gallery.astro                             every component, for design checks
+    teachers.astro                            the instructor's short authoring reference
   styles/
     tokens.css          every color, font and effect (docs/design-system.md)
     bootstrap-theme.css points Bootstrap's variables at the tokens
@@ -108,6 +109,7 @@ The URL is the content path, with a trailing slash:
 | Deck, embedded | `…/slides/?embed` (used by the activity page) |
 | Settings | `/settings/` |
 | Gallery | `/gallery/` (not linked) |
+| Authoring guide | `/teachers/` (not linked; the short version of conventions.md, kept in step with it, public once deployed) |
 
 Renaming or renumbering a file changes its URL. Before launch that's free. Once students have a URL, a moved page needs a redirect in `astro.config.mjs`.
 

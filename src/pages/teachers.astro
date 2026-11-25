@@ -1,0 +1,416 @@
+---
+// A quick authoring reference for the instructor, until the conventions are
+// second nature. The full rules are in docs/conventions.md and
+// docs/authoring.md (repository files, not site pages); this page is the
+// short version. Not linked from the navigation. Keep it in step with those
+// docs when a convention changes.
+
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { Code } from "astro:components";
+
+// Code samples that contain code fences are built from this, because a
+// literal fence would end the template string.
+const f = "```";
+
+const tree = `src/content/computer-engineering/
+  course.yaml                              the course
+  glossary.yaml                            the course's terms
+  unit-1/
+    unit.yaml                              the unit
+    1-1-computer-organization.mdx          an activity
+    1-1-computer-organization.slides.mdx   its deck (optional)
+    img/
+      1-1-motherboard.jpg                  images for this unit`;
+
+const courseYaml = `title: AP Cybersecurity
+code: AP CYBER            # the short label on the course card
+blurb: Defending systems, networks, and data.
+order: 2                  # position on the home page
+new: true                 # optional: marks it as new
+sample: false             # optional: true keeps it out of production builds`;
+
+const unitYaml = `title: First Programs
+summary: Print output, store values in variables, take input, and fix your first errors.`;
+
+const glossaryYaml = `terms:
+  - id: f-string
+    term: f-string
+    definition: A string with an f before the opening quote, where anything in curly braces is replaced with its value.
+  - id: print
+    term: print
+    definition: A function that shows a value on the screen.`;
+
+const frontmatter = `---
+title: Input and f-strings
+kind: lesson            # lesson | lab | project | review | foundation | challenge | enrichment
+minutes: 50             # optional
+objectives:             # optional, but every activity should have them
+  - Read text from the user with input()
+  - Format output with f-strings
+tasks: false            # optional: show the whole activity as one page
+draft: true             # optional: shown in dev only, never in a production build
+---`;
+
+const activityBody = `A sentence or two that sets up the first task (optional).
+
+## Ask for the bill and the tip
+
+Two to four sentences about the one idea this task uses. Use
+<Term id="f-string">f-string</Term> the first time a glossary word appears.
+
+<Steps>
+
+1. Create a new project named **1-3-tips**.
+2. Type this program and run it.
+
+</Steps>
+
+${f}python title="1-3-tips / main.py" ins={1-2}
+bill = float(input("Bill amount: "))
+percent = float(input("Tip percent: "))
+${f}
+
+Your run should look like this:
+
+${f}text
+Bill amount: 42.50
+Tip percent: 18
+${f}
+
+## Wrap up
+
+<CheckYourself
+  question="What does input() always give back?"
+  choices={[
+    { text: "A number", why: "It gives back text, even if the user types digits." },
+    { text: "A string", correct: true, why: "Always text. Convert it with int() or float()." },
+  ]}
+/>
+
+### Reflection
+
+Answer these as comments at the bottom of your **1-3-tips** program, then submit it.
+
+1. Why does the program need float() around each input()?`;
+
+const codeBlock = `${f}python title="1-3-tips / main.py" {3-4} ins={5} del={2}
+...
+${f}
+
+${f}text
+Program output goes in a text block: it draws as an OUTPUT terminal.
+${f}`;
+
+const deckSnippet = `---
+title: Your Program Can Listen
+---
+
+<Slide morph restart>
+
+## input() waits for the user
+
+Ask a question, get an answer.
+
+</Slide>
+
+<Slide morph>
+
+## input() waits for the user
+
+${f}python
+name = input("Name? ")
+print("Hello,", name)
+${f}
+
+<Fragment>
+
+<div class="sn-output">Name? Ada
+Hello, Ada</div>
+
+</Fragment>
+
+</Slide>`;
+
+const kinds = [
+  ["lesson", "New ideas, taught in small pieces inside guided tasks. The default. A lecture day is a Lesson with only a deck.", "Core"],
+  ["lab", "Apply what was taught with less hand-holding: build, wire, test.", "Core"],
+  ["project", "A multi-day build. Each ## is a milestone ending in “Done when:”.", "Core"],
+  ["review", "Unit review and test prep. Teaches nothing new.", "Core"],
+  ["foundation", "Extra practice on a required idea. Later work may use the idea, never depend on having done this.", "Optional"],
+  ["challenge", "A brief to turn into a program, including debugging. “Any 2 of these 3” is decided per set.", "Optional or assigned"],
+  ["enrichment", "Goes beyond the required path. No later required work may assume it.", "Optional"],
+];
+---
+
+<BaseLayout title="For Teachers">
+  <div class="sn-container sn-section">
+    <div class="sn-label">For teachers</div>
+    <h1 class="sn-section-title">Authoring Guide</h1>
+    <p class="sn-lede">
+      A short reference for writing course content. The full rules are in <code>docs/conventions.md</code> and <code>docs/authoring.md</code> in the repository, and there is a starter file for every activity kind in <code>templates/</code>.
+    </p>
+
+    <nav class="sn-guide-toc" aria-label="Guide contents">
+      <a href="#files">Where files go</a> <a href="#course">Course</a> <a href="#unit">Unit</a> <a href="#glossary">Glossary</a> <a href="#activity">Activity</a> <a href="#kinds">Kinds</a> <a href="#tasks">Writing tasks</a> <a href="#code">Code</a> <a href="#components">Components</a> <a href="#decks">Decks</a> <a href="#names">Names and images</a> <a href="#checks">Before you push</a>
+    </nav>
+
+    <div class="sn-prose">
+      <h2 id="files">Where files go</h2>
+      <p>
+        One folder per course. Folders say which course and unit a file belongs to, and the number at the start of an
+        activity's file name sets its order, so none of that goes in frontmatter. The URL is the path.
+      </p>
+      <Code lang="text" code={tree} />
+
+      <h2 id="course">Course</h2>
+      <p><code>src/content/&lt;course&gt;/course.yaml</code></p>
+      <Code lang="yaml" code={courseYaml} />
+      <p>
+        Every course also needs a <code>glossary.yaml</code>, even if it starts as <code>terms: []</code>.
+      </p>
+
+      <h2 id="unit">Unit</h2>
+      <p>
+        <code>src/content/&lt;course&gt;/unit-&lt;n&gt;/unit.yaml</code>. On the course page it shows as a tab titled
+        “Unit 1: First Programs”; the “Unit 1:” part comes from the folder name.
+      </p>
+      <Code lang="yaml" code={unitYaml} />
+
+      <h2 id="glossary">Glossary</h2>
+      <p>
+        One file per course: <code>src/content/&lt;course&gt;/glossary.yaml</code>. Define each word once, then use it in
+        any activity or deck with <code>&lt;Term id="f-string"&gt;f-string&lt;/Term&gt;</code>. An unknown id fails the
+        build.
+      </p>
+      <Code lang="yaml" code={glossaryYaml} />
+      <ul>
+        <li><strong>One plain sentence</strong>, ending in a period, in words students already know.</li>
+        <li>
+          <strong>Lowercase</strong>, unless it's a proper noun. A code word stays exactly as written in code
+          (<code>print</code>, <code>input</code>).
+        </li>
+        <li>
+          <strong>Key terms is automatic.</strong> Every <code>&lt;Term&gt;</code> you use becomes an entry in the last
+          step of that activity. Write nothing for it.
+        </li>
+      </ul>
+
+      <h2 id="activity">Activity</h2>
+      <p>
+        <code>src/content/&lt;course&gt;/unit-&lt;n&gt;/&lt;n&gt;-&lt;m&gt;-&lt;name&gt;.mdx</code>, for example <code>1-3-input-and-f-strings.mdx</code>. Start from a file in <code>templates/</code>.
+      </p>
+      <Code lang="mdx" code={frontmatter} />
+      <p>Only those fields exist. A wrong one stops the build and names the file.</p>
+      <p>The steps students see, always in this order:</p>
+      <table>
+        <thead>
+          <tr><th>Step</th><th>What goes in it</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Intro</td><td>Objectives, then the deck (if there is one). Add a sentence only to set up the first task.</td></tr>
+          <tr><td>Tasks</td><td>One step per <code>##</code>. Each explains in a few sentences, then the student does it.</td></tr>
+          <tr><td>Wrap up</td><td>Check Yourself, then Reflection, then what to submit.</td></tr>
+          <tr><td>Key terms</td><td>Automatic, from the words you marked with <code>&lt;Term&gt;</code>.</td></tr>
+        </tbody>
+      </table>
+      <Code lang="mdx" code={activityBody} />
+
+      <h2 id="kinds">Kinds</h2>
+      <table>
+        <thead>
+          <tr><th>Kind</th><th>What it is</th><th>Required?</th></tr>
+        </thead>
+        <tbody>
+          {kinds.map(([kind, what, req]) => (
+            <tr><td><code>{kind}</code></td><td>{what}</td><td>{req}</td></tr>
+          ))}
+        </tbody>
+      </table>
+      <p>
+        Foundation, Challenge and Enrichment show in the partner color on the course page, so they're never mistaken
+        for required work.
+      </p>
+
+      <h2 id="tasks">Writing tasks</h2>
+      <ul>
+        <li>
+          <strong>Headings say what the student does</strong>: <code>## Ask for the bill and the tip</code>. Never <code>## Task 1: …</code>. The pager numbers tasks, and the build fails on a numbered heading.
+        </li>
+        <li>
+          <strong>Explain in small pieces, right where it's needed.</strong> Two to four sentences at the top of a
+          task. More than that, and the task should be split in two.
+        </li>
+        <li>
+          <strong>The first coding task creates the project</strong>: “Create a new project named <strong>1-3-tips</strong>.” Say project, not file.
+        </li>
+        <li>
+          <strong>End a task with its output</strong>: “Your run should look like this:” and a <code>text</code> block.
+        </li>
+        <li><strong>One callout per task</strong>, at most. <code>warning</code>, <code>tip</code> or <code>note</code>.</li>
+        <li>
+          <strong>Reflection</strong> is answered as comments at the bottom of the program. Submitting stays general
+          for now: “then submit it”.
+        </li>
+        <li><strong>No decoration.</strong> No banners or flashing text. The page is for working.</li>
+      </ul>
+
+      <h2 id="code">Code</h2>
+      <Code lang="mdx" code={codeBlock} />
+      <table>
+        <thead>
+          <tr><th>Option</th><th>Does</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>title="1-3-tips / main.py"</code></td><td>A file tab above the code</td></tr>
+          <tr><td><code>ins=&#123;5&#125;</code> / <code>del=&#123;2&#125;</code></td><td>Marks lines as added or removed</td></tr>
+          <tr><td><code>&#123;3-4&#125;</code></td><td>Highlights lines 3 to 4, to point at what the text is about</td></tr>
+          <tr><td><code>showLineNumbers</code></td><td>Only when the task refers to lines (“change line 4”)</td></tr>
+          <tr><td><code>collapse=&#123;1-20&#125;</code></td><td>Folds lines 1 to 20 behind a “show more” bar</td></tr>
+        </tbody>
+      </table>
+      <ul>
+        <li>
+          <strong>Code is cumulative.</strong> Every block is the whole program from line 1, with <code>ins</code> on
+          the lines added in this task. Never a fragment.
+        </li>
+        <li>
+          <strong>A task that removes code says so</strong>, with line counts: “The program goes from 4 lines to 8.”
+          (<code>ins</code> can't show a deletion.)
+        </li>
+        <li>
+          <strong>Separate programs in one activity:</strong> each gets its own project name, and every block's title
+          says which.
+        </li>
+        <li>
+          <strong>The only fragment allowed</strong> adds to code the student wrote, and its title says so: <code>title="Add to the end of 1-3-tips"</code>.
+        </li>
+        <li>
+          <strong>A <code>text</code> block is only real program output.</strong> To show what variables hold, title the
+          block <code>Value Trace</code>.
+        </li>
+        <li>
+          In a component prop, write line ranges as <code>mark=&#123;&#123; range: "8-13" &#125;&#125;</code>. A bare <code>mark=&#123;8-13&#125;</code> is arithmetic and marks nothing; the build catches it.
+        </li>
+        <li>
+          Backticks mark code inside prose, Check Yourself questions and answer explanations, as in any Markdown.
+        </li>
+      </ul>
+
+      <h2 id="components">Components</h2>
+      <p>These work in any activity or deck with no import.</p>
+      <table>
+        <thead>
+          <tr><th>Component</th><th>Use</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>&lt;Callout type="warning"&gt;</code></td><td>An aside. Types: <code>note</code>, <code>tip</code>, <code>warning</code>.</td></tr>
+          <tr><td><code>&lt;Steps&gt;</code> and a numbered list</td><td>Numbered instructions in boxes.</td></tr>
+          <tr><td><code>&lt;Term id="…"&gt;</code></td><td>A glossary word, with its definition on hover.</td></tr>
+          <tr><td><code>&lt;CheckYourself …/&gt;</code></td><td>A practice question with feedback on every choice. Answers ship to students' browsers, so never grade with it.</td></tr>
+        </tbody>
+      </table>
+      <p>
+        Leave a blank line after an opening tag and before a closing tag whenever the inside is Markdown. In prose, a
+        bare <code>&#123;</code> or <code>&lt;</code> is read as code; put it inside backticks.
+      </p>
+
+      <h2 id="decks">Decks</h2>
+      <p>
+        <code>&lt;same-name&gt;.slides.mdx</code> next to the activity. It plays in the Intro step. Decks are lean:
+        beats and reveals, not paragraphs. The full explanation lives on the activity page.
+      </p>
+      <Code lang="mdx" code={deckSnippet} />
+      <ul>
+        <li>
+          <strong>Concept slide, then demo slide with the same heading</strong>, word for word, on two <code>&lt;Slide morph&gt;</code> slides. The heading stays put while the sentence turns into code.
+        </li>
+        <li>
+          <strong>Start each new idea with <code>&lt;Slide morph restart&gt;</code></strong> so it doesn't morph from
+          the unrelated slide before.
+        </li>
+        <li>
+          <strong>Never show code and its output together.</strong> The output is a <code>&lt;Fragment&gt;</code>, so
+          students predict first.
+        </li>
+        <li><strong>Build a snippet up across slides</strong> instead of showing it finished.</li>
+        <li>
+          <strong>Headings make a claim</strong> (“Somebody Else Wrote the Hard Part”), not a label. Open on what the last
+          activity couldn't do, and close on what's still unsolved.
+        </li>
+        <li>
+          While presenting: arrows move, <strong>S</strong> speaker notes, <strong>T</strong> Projector or Midnight, <strong>F</strong> full screen.
+        </li>
+      </ul>
+
+      <h2 id="names">Names and images</h2>
+      <table>
+        <thead>
+          <tr><th>What</th><th>Example</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Project, core activity 1.3</td><td><code>1-3-tips</code></td></tr>
+          <tr><td>Two programs in 1.3</td><td><code>1-3-tips</code>, <code>1-3-receipt</code></td></tr>
+          <tr><td>Foundation in unit 1</td><td><code>1-f-loops-practice</code></td></tr>
+          <tr><td>Challenge in unit 1</td><td><code>1-c-bmi-calculator</code></td></tr>
+          <tr><td>Enrichment in unit 1</td><td><code>1-e-turtle-art</code></td></tr>
+          <tr><td>Image</td><td><code>unit-1/img/1-1-motherboard.jpg</code></td></tr>
+        </tbody>
+      </table>
+      <ul>
+        <li>Project names: activity number, then one or two words, lowercase with hyphens.</li>
+        <li>
+          Images live in an <code>img</code> folder beside the activity, named with the activity number and what they
+          show. Link them with a relative path: <code>![A labeled motherboard](./img/1-1-motherboard.jpg)</code>.
+        </li>
+        <li>
+          Shared images: a course's go in <code>src/content/&lt;course&gt;/img/</code>, the whole site's in <code>src/assets/</code>.
+        </li>
+        <li><strong>Every image has alt text.</strong> The build fails without it.</li>
+        <li>Formats: <code>.jpg</code> for photos, <code>.png</code> for screenshots, <code>.svg</code> for diagrams.</li>
+      </ul>
+
+      <h2 id="checks">Before you push</h2>
+      <Code
+        lang="bash"
+        code={`npm run dev              # see it as you write (restart it after changing a schema)
+npm run build            # production build; the checks below run after it
+npm run build:samples    # the same, but keeps sample courses
+npm run check            # type-check code changes`}
+      />
+      <p>The build stops, and names the file, for any of these:</p>
+      <ul>
+        <li>a broken link or a link to a section that doesn't exist</li>
+        <li>leftover placeholder text outside drafts</li>
+        <li>British spelling (<code>color</code>, <code>gray</code>, <code>center</code>)</li>
+        <li>a line range written as <code>mark=&#123;8-13&#125;</code> in a component prop</li>
+        <li>a numbered task heading, or an image without alt text</li>
+        <li>an unknown <code>&lt;Term&gt;</code> id, or a wrong frontmatter field</li>
+      </ul>
+      <p>
+        Set <code>draft: true</code> while an activity is unfinished: it shows in dev only, and drafts may keep
+        placeholders. Deploying publishes the whole working folder, committed or not.
+      </p>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .sn-guide-toc {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.25rem;
+    margin: 2rem 0 0;
+    padding: 1rem 0;
+    border-block: 1px solid var(--sn-line);
+    font-family: var(--sn-font-mono);
+    font-size: 0.9375rem;
+  }
+
+  .sn-guide-toc a {
+    padding-block: 0.25rem;
+  }
+
+  .sn-guide-toc + .sn-prose {
+    margin-top: 1rem;
+  }
+</style>
