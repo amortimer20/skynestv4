@@ -65,7 +65,7 @@ Two to four sentences about the one idea this task uses. Use
 
 </Steps>
 
-${f}python title="1-3-tips / main.py" ins={1-2}
+${f}python title="1-3-tips" ins={1-2}
 bill = float(input("Bill amount: "))
 percent = float(input("Tip percent: "))
 ${f}
@@ -93,7 +93,7 @@ Answer these as comments at the bottom of your **1-3-tips** program, then submit
 
 1. Why does the program need float() around each input()?`;
 
-const codeBlock = `${f}python title="1-3-tips / main.py" {3-4} ins={5} del={2}
+const codeBlock = `${f}python title="1-3-tips" {3-4} ins={5} del={2}
 ...
 ${f}
 
@@ -244,6 +244,9 @@ const kinds = [
           <strong>The first coding task creates the project</strong>: “Create a new project named <strong>1-3-tips</strong>.” Say project, not file.
         </li>
         <li>
+          <strong>Say “your code editor”</strong>, never an editor's name, and skip editor-specific buttons: “run your program”, not “press F5”.
+        </li>
+        <li>
           <strong>End a task with its output</strong>: “Your run should look like this:” and a <code>text</code> block.
         </li>
         <li><strong>One callout per task</strong>, at most. <code>warning</code>, <code>tip</code> or <code>note</code>.</li>
@@ -261,7 +264,7 @@ const kinds = [
           <tr><th>Option</th><th>Does</th></tr>
         </thead>
         <tbody>
-          <tr><td><code>title="1-3-tips / main.py"</code></td><td>A file tab above the code</td></tr>
+          <tr><td><code>title="1-3-tips"</code></td><td>The project name above the code</td></tr>
           <tr><td><code>ins=&#123;5&#125;</code> / <code>del=&#123;2&#125;</code></td><td>Marks lines as added or removed</td></tr>
           <tr><td><code>&#123;3-4&#125;</code></td><td>Highlights lines 3 to 4, to point at what the text is about</td></tr>
           <tr><td><code>showLineNumbers</code></td><td>Only when the task refers to lines (“change line 4”)</td></tr>
@@ -357,7 +360,7 @@ const kinds = [
         </tbody>
       </table>
       <ul>
-        <li>Project names: activity number, then one or two words, lowercase with hyphens.</li>
+        <li>Project names: activity number, then one or two words. A project, not a file: no <code>.py</code>, and hyphens are a habit, not a rule.</li>
         <li>
           Images live in an <code>img</code> folder beside the activity, named with the activity number and what they
           show. Link them with a relative path: <code>![A labeled motherboard](./img/1-1-motherboard.jpg)</code>.

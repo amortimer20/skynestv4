@@ -65,6 +65,8 @@ There's no separate reading step. An earlier idea, a "Guide" step holding the ex
 
 **The first coding task creates the project:** "Create a new project named **1-3-tips**." Say *project*, not *file*. Creating files later in the activity is fine; name them.
 
+**Say "your code editor", never an editor's name**, and leave out editor-specific buttons and menus ("run your program", not "press F5"). The instructor moves between editors (Phosphor for Computer Engineering unit 1), and generic wording keeps every activity working in any of them.
+
 **Every task with output ends with it**, introduced with "Your run should look like this:" and shown in a `text` block (the OUTPUT terminal). Students check their work before moving on.
 
 **Callouts:** at most one per task. `warning` for something that will break, `tip` for a shortcut, `note` for an aside. If a task wants two, one of them belongs in the explanation.
@@ -77,7 +79,7 @@ There's no separate reading step. An earlier idea, a "Guide" step holding the ex
 - **A task that replaces code says so**, with the line counts before and after ("Replace the last line with these four. The program goes from 4 lines to 7."), because `ins` alone can't show a deletion.
 - **Separate programs** are fine when an activity has truly separate tasks. Each gets its own project name, and every code block is titled with its project.
 - **The only fragment allowed** is a block that adds to code the student wrote themselves, so the page can't show the whole program. Its title says so: `title="Add to the end of 1-3-tips"`.
-- **Titles** name the project and file: `title="1-3-tips / main.py"`.
+- **Titles** are the project name: `title="1-3-tips"`. Students work in projects, so no file names or extensions.
 - **A labeled mark** draws its label over the first line of its range, so start the range on a blank line just before the code it labels.
 - **Output vs. values:** a `text` block (OUTPUT) is only for what the program actually prints. To show what variables hold at some point, title the block `Value Trace`.
 - **Line numbers** only when the task refers to them ("change line 4").
@@ -138,7 +140,7 @@ Glossary entries (`glossary.yaml`):
 
 ## Project names
 
-**Activity number, then a short name, lowercase with hyphens.** One convention for every course and editor, Phosphor included.
+**Activity number, then a short name.** It's a project name, not a file name: no extension (`1-3-tips`, never `1-3-tips.py`), and lowercase with hyphens is the habit, not a requirement. One convention for every course and editor.
 
 | Activity | Project |
 |---|---|

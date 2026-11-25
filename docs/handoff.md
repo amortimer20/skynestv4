@@ -46,7 +46,7 @@ npm run build:samples
 
 ## Porting content
 
-The instructor is bringing Computer Engineering across from the old site (FoCE) one activity at a time, rewritten to [conventions.md](conventions.md), and reviewing each before the next. **1.1 Computer Architecture** was ported on 2026-11-25: five tasks answered as comments in one `1-1-hello` program, a rewritten deck, three theme-following SVG diagrams in `unit-1/img/`, and a revised glossary. Students use Thonny for now, and the content talks about microcontrollers in general, mentioning the Pico as the one the class uses. The course folder is the instructor's and stays uncommitted unless they ask.
+The instructor is bringing Computer Engineering across from the old site (FoCE) one activity at a time, rewritten to [conventions.md](conventions.md), and reviewing each before the next. **1.1 Computer Architecture** was ported on 2026-11-25: five tasks answered as comments in one `1-1-hello` program, a rewritten deck, three theme-following SVG diagrams in `unit-1/img/`, and a revised glossary. Content says "your code editor", never an editor's name (the instructor uses Phosphor for unit 1, where students make real projects), and code titles are project names with no file extension. The content talks about microcontrollers in general, mentioning the Pico as the one the class uses. The course folder is the instructor's and stays uncommitted unless they ask.
 
 ## Not done yet
 
