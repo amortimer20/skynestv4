@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 390" width="100%" style="display: block; height: auto; margin: 0 auto">
+  <title>A simplified microcontroller board: a chip with the processor and RAM, a storage chip, a USB port, an LED, and rows of pins along the edges for inputs and outputs</title>
+  <!-- A generic microcontroller board, simplified, with its parts labeled by job.
+       Colors are the site's CSS variables. -->
+
+  <!-- Board -->
+  <rect x="180" y="90" width="400" height="200" rx="10" style="fill: var(--sn-surface-2); stroke: var(--sn-line); stroke-width: 2" />
+
+  <!-- Pins along the top and bottom edges -->
+  <g style="fill: var(--sn-muted)">
+    <rect x="198" y="98" width="8" height="8" /><rect x="217" y="98" width="8" height="8" /><rect x="236" y="98" width="8" height="8" /><rect x="255" y="98" width="8" height="8" />
+    <rect x="274" y="98" width="8" height="8" /><rect x="293" y="98" width="8" height="8" /><rect x="312" y="98" width="8" height="8" /><rect x="331" y="98" width="8" height="8" />
+    <rect x="350" y="98" width="8" height="8" /><rect x="369" y="98" width="8" height="8" /><rect x="388" y="98" width="8" height="8" /><rect x="407" y="98" width="8" height="8" />
+    <rect x="426" y="98" width="8" height="8" /><rect x="445" y="98" width="8" height="8" /><rect x="464" y="98" width="8" height="8" /><rect x="483" y="98" width="8" height="8" />
+    <rect x="502" y="98" width="8" height="8" /><rect x="521" y="98" width="8" height="8" /><rect x="540" y="98" width="8" height="8" /><rect x="559" y="98" width="8" height="8" />
+    <rect x="198" y="274" width="8" height="8" /><rect x="217" y="274" width="8" height="8" /><rect x="236" y="274" width="8" height="8" /><rect x="255" y="274" width="8" height="8" />
+    <rect x="274" y="274" width="8" height="8" /><rect x="293" y="274" width="8" height="8" /><rect x="312" y="274" width="8" height="8" /><rect x="331" y="274" width="8" height="8" />
+    <rect x="350" y="274" width="8" height="8" /><rect x="369" y="274" width="8" height="8" /><rect x="388" y="274" width="8" height="8" /><rect x="407" y="274" width="8" height="8" />
+    <rect x="426" y="274" width="8" height="8" /><rect x="445" y="274" width="8" height="8" /><rect x="464" y="274" width="8" height="8" /><rect x="483" y="274" width="8" height="8" />
+    <rect x="502" y="274" width="8" height="8" /><rect x="521" y="274" width="8" height="8" /><rect x="540" y="274" width="8" height="8" /><rect x="559" y="274" width="8" height="8" />
+  </g>
+
+  <!-- USB port on the left edge -->
+  <rect x="164" y="165" width="34" height="50" rx="3" style="fill: var(--sn-line)" />
+
+  <!-- LED -->
+  <circle cx="240" cy="140" r="8" style="fill: var(--sn-accent)" />
+
+  <!-- Main chip: processor and RAM -->
+  <rect x="330" y="140" width="100" height="100" rx="4" style="fill: var(--sn-page); stroke: var(--sn-accent); stroke-width: 2.5" />
+  <g style="fill: var(--sn-heading); font-family: var(--sn-font-mono); font-weight: 700; font-size: 16px" text-anchor="middle">
+    <text x="380" y="186">CPU</text>
+    <text x="380" y="208">+ RAM</text>
+  </g>
+
+  <!-- Storage chip -->
+  <rect x="462" y="160" width="56" height="40" rx="3" style="fill: var(--sn-page); stroke: var(--sn-line); stroke-width: 2" />
+  <text x="490" y="185" text-anchor="middle" style="fill: var(--sn-muted); font-family: var(--sn-font-mono); font-size: 11px">storage</text>
+
+  <!-- Leader lines -->
+  <g style="stroke: var(--sn-muted); stroke-width: 1.5; fill: none">
+    <line x1="380" y1="62" x2="380" y2="94" />
+    <line x1="156" y1="190" x2="164" y2="190" />
+    <line x1="156" y1="130" x2="230" y2="138" />
+    <line x1="518" y1="180" x2="600" y2="180" />
+    <line x1="430" y1="226" x2="600" y2="250" />
+  </g>
+
+  <!-- Labels -->
+  <g style="font-family: var(--sn-font-display); font-weight: 700; font-size: 17px; fill: var(--sn-heading)">
+    <text x="380" y="34" text-anchor="middle">Pins</text>
+    <text x="150" y="127" text-anchor="end">LED</text>
+    <text x="150" y="187" text-anchor="end">USB port</text>
+    <text x="610" y="177">Storage</text>
+    <text x="610" y="247">CPU + RAM</text>
+  </g>
+  <g style="font-family: var(--sn-font-mono); font-size: 13px; fill: var(--sn-muted)">
+    <text x="380" y="54" text-anchor="middle">wire up sensors (input) and lights (output)</text>
+    <text x="150" y="147" text-anchor="end">output</text>
+    <text x="150" y="207" text-anchor="end">power, your program</text>
+    <text x="610" y="197">keeps your program</text>
+    <text x="610" y="267">processing, memory</text>
+  </g>
+
+  <text x="380" y="330" text-anchor="middle" style="fill: var(--sn-muted); font-family: var(--sn-font-mono); font-size: 13px">a microcontroller board, simplified</text>
+</svg>

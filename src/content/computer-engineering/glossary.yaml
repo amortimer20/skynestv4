@@ -1,0 +1,49 @@
+terms:
+  # Activity 1.1: Computer Architecture
+  - id: program
+    term: program
+    definition: A list of instructions the computer carries out in order, top to bottom.
+  - id: programming-language
+    term: programming language
+    definition: A set of rules for writing instructions that people can read and a computer can translate and run.
+  - id: code-editor
+    term: code editor
+    definition: A program for writing, running and fixing code.
+  - id: input
+    term: input
+    definition: Information a computer takes in from the outside world, like a key press or a sensor reading.
+  - id: output
+    term: output
+    definition: Information a computer sends out to the world, like an image on a screen or a sound.
+  - id: cpu
+    term: CPU
+    definition: The central processing unit, the part of a computer that carries out instructions.
+  - id: memory
+    term: memory
+    definition: Where a computer keeps information, either while it works (RAM) or for the long term (storage).
+  - id: ram
+    term: RAM
+    definition: Memory that holds what the computer is working on right now, erased when the power goes off.
+  - id: storage
+    term: storage
+    definition: Memory that keeps files and apps even with the power off, like the storage on your phone.
+  - id: microcontroller
+    term: microcontroller
+    definition: A small computer on a single chip, with a processor, memory, inputs and outputs, built into devices like microwaves and robots.
+  - id: binary
+    term: binary
+    definition: A way of representing information with only two states, on and off, written as 1 and 0.
+  - id: bit
+    term: bit
+    definition: A single binary digit, either 0 or 1.
+  - id: byte
+    term: byte
+    definition: A group of eight bits, enough to store one letter.
+
+  # Kept for the activities after 1.1
+  - id: statement
+    term: statement
+    definition: One complete instruction in a program, usually one line.
+  - id: function-call
+    term: function call
+    definition: Running a named piece of code, like print(), by writing its name followed by parentheses.

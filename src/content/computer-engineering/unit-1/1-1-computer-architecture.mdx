@@ -1,0 +1,231 @@
+---
+title: Computer Architecture
+kind: lesson
+minutes: 50
+objectives:
+  - "Sort computer parts by the four jobs every computer does: input, processing, output and memory"
+  - Tell RAM from storage
+  - Find the four jobs on a microcontroller
+  - Explain what bits and bytes are, and count binary patterns
+  - Write and run a Python program in a code editor
+---
+
+import FourJobs from "./img/1-1-four-jobs.svg";
+import Microcontroller from "./img/1-1-microcontroller.svg";
+
+## Write your first program
+
+A <Term id="program">program</Term> is a list of instructions for a computer. You'll write yours in Python, a <Term id="programming-language">programming language</Term> that reads a lot like English, in a <Term id="code-editor">code editor</Term>. The computer can't read Python directly, so it gets translated into the 1s and 0s the computer actually runs.
+
+<Steps>
+
+1. Open your code editor.
+2. Create a new project named **1-1-hello**.
+3. Type this line, then run your program.
+
+</Steps>
+
+```python title="1-1-hello"
+print("Hello, world!")
+```
+
+Your run should look like this:
+
+```text
+Hello, world!
+```
+
+## Sort the parts
+
+Every computer, from a laptop to a microwave, does the same four jobs. It takes in <Term id="input">input</Term>, its <Term id="cpu">CPU</Term> does the processing, it sends out <Term id="output">output</Term>, and it keeps information in <Term id="memory">memory</Term>.
+
+<FourJobs role="img" aria-label="Input flows into processing (the CPU), processing flows into output, and memory connects to processing in both directions" />
+
+You'll answer in your program as comments. A line that starts with `#` is a comment: Python skips it, so it's a place for notes. Add these lines, then finish each one with **Input**, **Processing**, **Output** or **Memory**.
+
+```python title="1-1-hello" ins={2-11}
+print("Hello, world!")
+
+# Sort the parts
+# 1. Game controller:
+# 2. Webcam:
+# 3. Screen:
+# 4. Headphones:
+# 5. Microphone:
+# 6. Printer:
+# 7. CPU:
+# 8. Where your phone keeps your photos:
+```
+
+Run it again. Python skips the comments, so your run should still look like this:
+
+```text
+Hello, world!
+```
+
+## Trace a game moment
+
+A program is a list of steps, and every step is one of the four jobs. Memory comes in two kinds. <Term id="ram">RAM</Term> holds what the computer is working on right now, and it's erased when the power goes off. <Term id="storage">Storage</Term> keeps files even with the power off. It's what fills up when your phone says its storage is full, and it's why your saved games are still there tomorrow.
+
+Here is one moment in a game. A drone drops out of the ceiling and you fight it. Each line is one step the game takes:
+
+1. You press the attack button.
+2. The game works out how much damage you did.
+3. The game holds the drone's new health while the fight goes on.
+4. The drone's health bar shrinks on screen.
+5. You press the dodge button.
+6. The game saves your high score so it's still there next time you play.
+
+Add these comments, and finish each step with one of the four jobs. Two steps are memory: say which one uses RAM and which uses storage.
+
+```python title="1-1-hello" collapse={3-11} ins={12-21}
+print("Hello, world!")
+
+# Sort the parts
+# 1. Game controller:
+# 2. Webcam:
+# 3. Screen:
+# 4. Headphones:
+# 5. Microphone:
+# 6. Printer:
+# 7. CPU:
+# 8. Where your phone keeps your photos:
+
+# Trace a game moment
+# 1.
+# 2.
+# 3.
+# 4.
+# 5.
+# 6.
+# The step that uses RAM:
+# The step that uses storage:
+```
+
+## Find the four jobs on a microcontroller
+
+A <Term id="microcontroller">microcontroller</Term> is a whole computer on one small chip: processor, memory, inputs and outputs together. Microcontrollers run microwaves, game controllers, cars and robots, usually with no screen at all. Instead, they connect to buttons, lights and sensors: parts that measure the world, like the motion sensor that opens an automatic door. This class uses one called the Raspberry Pi Pico, but most boards look something like this:
+
+<Microcontroller role="img" aria-label="A simplified microcontroller board: a chip with the processor and RAM, a storage chip, a USB port, an LED, and rows of pins along the edges for inputs and outputs" />
+
+Add these comments and answer each one.
+
+```python title="1-1-hello" collapse={3-21} ins={22-27}
+print("Hello, world!")
+
+# Sort the parts
+# 1. Game controller:
+# 2. Webcam:
+# 3. Screen:
+# 4. Headphones:
+# 5. Microphone:
+# 6. Printer:
+# 7. CPU:
+# 8. Where your phone keeps your photos:
+
+# Trace a game moment
+# 1.
+# 2.
+# 3.
+# 4.
+# 5.
+# 6.
+# The step that uses RAM:
+# The step that uses storage:
+
+# Find the four jobs on a microcontroller
+# Which part connects to sensors and lights?
+# Which part does the processing?
+# Your program stays on the board after you unplug it. Which part keeps it?
+# Name a device at home that probably has a microcontroller inside:
+```
+
+## Count in binary
+
+Underneath, a computer only knows two states: on and off. That's <Term id="binary">binary</Term>, and we write the two states as 1 and 0. One 1 or 0 is a <Term id="bit">bit</Term>, and eight bits make a <Term id="byte">byte</Term>, enough to store one letter.
+
+Click a switch to flip it.
+
+<BitToggler />
+
+<Steps>
+
+1. Choose **2** bits. Flip the switches until you've found every pattern.
+2. Choose **3** bits. How many patterns can you find?
+3. Choose **8** bits and make the letter **A**: `01000001`. Turn on the second switch from the right. Which letter appears? Now turn off the last switch. Which letter is that? Watch the Number as you go.
+
+</Steps>
+
+Add these comments and answer them.
+
+```python title="1-1-hello" collapse={3-27} ins={28-33}
+print("Hello, world!")
+
+# Sort the parts
+# 1. Game controller:
+# 2. Webcam:
+# 3. Screen:
+# 4. Headphones:
+# 5. Microphone:
+# 6. Printer:
+# 7. CPU:
+# 8. Where your phone keeps your photos:
+
+# Trace a game moment
+# 1.
+# 2.
+# 3.
+# 4.
+# 5.
+# 6.
+# The step that uses RAM:
+# The step that uses storage:
+
+# Find the four jobs on a microcontroller
+# Which part connects to sensors and lights?
+# Which part does the processing?
+# Your program stays on the board after you unplug it. Which part keeps it?
+# Name a device at home that probably has a microcontroller inside:
+
+# Count in binary
+# Every pattern 2 bits can make:
+# How many patterns 3 bits can make:
+# A, then the second switch from the right on, makes:
+# Then the last switch off makes:
+```
+
+## Wrap up
+
+<CheckYourself
+  question="A thermostat reads the temperature of the room. Which job is that?"
+  choices={[
+    { text: "Input", correct: true, why: "The reading comes into the computer from the outside world." },
+    { text: "Output", why: "Output goes out to the world, like turning the heat on." },
+    { text: "Processing", why: "Deciding whether the room is too cold is processing; reading the temperature comes first." },
+  ]}
+/>
+
+<CheckYourself
+  question="The power goes out while you're writing an essay you haven't saved. Where was the essay?"
+  choices={[
+    { text: "In RAM, so it's gone", correct: true, why: "Unsaved work only lives in RAM, which is erased when the power goes off." },
+    { text: "In storage, so it's safe", why: "It only reaches storage when you save it." },
+    { text: "In the CPU", why: "The CPU carries out instructions; it doesn't keep your work." },
+  ]}
+/>
+
+<CheckYourself
+  question="How many bits are in a byte?"
+  choices={[
+    { text: "2", why: "2 is how many states one bit has: 0 and 1." },
+    { text: "8", correct: true, why: "Eight bits make a byte, enough for one letter." },
+    { text: "10", why: "Not 10. A byte is eight bits." },
+  ]}
+/>
+
+### Reflection
+
+Answer these as comments at the bottom of your **1-1-hello** program, then submit it.
+
+1. Pick one of the four jobs and name a part of the human body that does the same job. Explain the match in one sentence.
+2. A computer only understands 1s and 0s. Why would a person rather write `print("Hello")` than a long row of 1s and 0s?

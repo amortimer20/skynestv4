@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 230" width="100%" style="display: block; height: auto; margin: 0 auto">
+  <title>Eight bits, 0 1 0 0 0 0 0 1, grouped into one byte, which stores the letter A</title>
+  <!-- One byte: eight bits, with the 1s drawn "on" (filled with the accent) and the 0s "off".
+       Colors are the site's CSS variables. -->
+
+  <!-- "1 bit" label over the first cell -->
+  <text x="64" y="32" text-anchor="middle" style="fill: var(--sn-muted); font-family: var(--sn-font-mono); font-size: 14px">1 bit</text>
+  <line x1="64" y1="38" x2="64" y2="48" style="stroke: var(--sn-muted); stroke-width: 1.5" />
+
+  <!-- Off cells (0) -->
+  <g style="fill: var(--sn-surface); stroke: var(--sn-line); stroke-width: 2">
+    <rect x="32" y="52" width="64" height="64" rx="4" />
+    <rect x="176" y="52" width="64" height="64" rx="4" />
+    <rect x="248" y="52" width="64" height="64" rx="4" />
+    <rect x="320" y="52" width="64" height="64" rx="4" />
+    <rect x="392" y="52" width="64" height="64" rx="4" />
+    <rect x="464" y="52" width="64" height="64" rx="4" />
+  </g>
+  <!-- On cells (1) -->
+  <g style="fill: var(--sn-accent)">
+    <rect x="104" y="52" width="64" height="64" rx="4" />
+    <rect x="536" y="52" width="64" height="64" rx="4" />
+  </g>
+
+  <g style="font-family: var(--sn-font-mono); font-weight: 700; font-size: 30px" text-anchor="middle">
+    <g style="fill: var(--sn-muted)">
+      <text x="64" y="95">0</text>
+      <text x="208" y="95">0</text>
+      <text x="280" y="95">0</text>
+      <text x="352" y="95">0</text>
+      <text x="424" y="95">0</text>
+      <text x="496" y="95">0</text>
+    </g>
+    <g style="fill: var(--sn-on-accent)">
+      <text x="136" y="95">1</text>
+      <text x="568" y="95">1</text>
+    </g>
+  </g>
+
+  <!-- Bracket under all eight -->
+  <path d="M32 130 v10 H600 v-10 M316 140 v12" style="fill: none; stroke: var(--sn-muted); stroke-width: 1.5" />
+
+  <text x="316" y="182" text-anchor="middle" style="fill: var(--sn-heading); font-family: var(--sn-font-display); font-weight: 700; font-size: 22px">1 byte = 8 bits</text>
+  <text x="316" y="210" text-anchor="middle" style="fill: var(--sn-muted); font-family: var(--sn-font-mono); font-size: 14px">01000001 is the letter A</text>
+</svg>

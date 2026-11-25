@@ -1,0 +1,161 @@
+---
+title: Computer Architecture
+---
+
+import FourJobs from "./img/1-1-four-jobs.svg";
+import Byte from "./img/1-1-byte.svg";
+import Microcontroller from "./img/1-1-microcontroller.svg";
+
+<Slide>
+
+# Computer Architecture
+
+</Slide>
+
+<Slide morph restart>
+
+## Every Computer Does the Same Four Jobs
+
+A laptop, a game console and a microwave look nothing alike. Inside, they all do the same four things.
+
+</Slide>
+
+<Slide morph>
+
+## Every Computer Does the Same Four Jobs
+
+<FourJobs role="img" aria-label="Input flows into processing (the CPU), processing flows into output, and memory connects to processing in both directions" />
+
+</Slide>
+
+<Slide morph restart>
+
+## Input Is Everything Coming In
+
+A computer knows nothing about the world until something tells it.
+
+<Fragment>
+
+Keys, clicks, a camera, a microphone, the motion sensor on an automatic door.
+
+</Fragment>
+
+</Slide>
+
+<Slide morph restart>
+
+## Output Is Everything Going Out
+
+All that work is invisible until the computer shows it.
+
+<Fragment>
+
+Pictures on a screen, sound in your headphones, a blinking light, your phone buzzing.
+
+</Fragment>
+
+</Slide>
+
+<Slide morph restart>
+
+## The CPU Is Fast, Not Smart
+
+It carries out billions of tiny instructions a second, each one exactly as written. A wrong instruction gets carried out just as fast as a right one.
+
+</Slide>
+
+<Slide morph restart>
+
+## RAM Forgets When the Power Goes Out
+
+RAM holds what the computer is working on right now. Storage keeps files after you shut down.
+
+<Fragment>
+
+That's why unsaved work disappears in a power outage, and saved work doesn't.
+
+</Fragment>
+
+</Slide>
+
+<Slide morph restart>
+
+## Underneath, It's All On and Off
+
+Every tiny switch inside is either on or off. We write those two states as 1 and 0.
+
+</Slide>
+
+<Slide morph>
+
+## Underneath, It's All On and Off
+
+<Byte role="img" aria-label="Eight bits, 0 1 0 0 0 0 0 1, grouped into one byte, which stores the letter A" />
+
+<Fragment>
+
+One 1 or 0 is a bit. Eight bits make a byte: enough for one letter.
+
+</Fragment>
+
+</Slide>
+
+<Slide morph restart>
+
+## Nobody Writes Programs in 1s and 0s
+
+A programming language lets us write instructions people can read. The computer translates them into binary.
+
+</Slide>
+
+<Slide morph>
+
+## Nobody Writes Programs in 1s and 0s
+
+```python
+print("Hello, world!")
+```
+
+<Fragment>
+
+<div class="sn-output">Hello, world!</div>
+
+</Fragment>
+
+</Slide>
+
+<Slide morph restart>
+
+## A Whole Computer Fits on One Chip
+
+A microcontroller packs a processor, memory, inputs and outputs into something smaller than a stick of gum. They run microwaves, controllers and robots, usually with no screen.
+
+<Fragment>
+
+This class uses one called the Raspberry Pi Pico.
+
+</Fragment>
+
+</Slide>
+
+<Slide morph>
+
+## A Whole Computer Fits on One Chip
+
+<Microcontroller role="img" aria-label="A simplified microcontroller board: a chip with the processor and RAM, a storage chip, a USB port, an LED, and rows of pins along the edges for inputs and outputs" />
+
+</Slide>
+
+<Slide morph restart>
+
+## Today It Talks to a Screen
+
+Your first program prints one line to the screen. That's output, but only one kind.
+
+<Fragment>
+
+Soon your programs will read sensors and switch on lights: input and output in the real world.
+
+</Fragment>
+
+</Slide>
