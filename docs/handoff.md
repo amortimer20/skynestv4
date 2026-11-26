@@ -48,6 +48,8 @@ npm run build:samples
 
 The instructor is bringing Computer Engineering across from the old site (FoCE) one activity at a time, rewritten to [conventions.md](conventions.md), and reviewing each before the next. The steps for each port are in conventions.md, "Porting from the old site". **1.1 Computer Architecture** was ported on 2026-11-25: five tasks answered as comments in one `1-1-hello` program, a rewritten deck, three theme-following SVG diagrams in `unit-1/img/`, and a revised glossary. Content says "your code editor", never an editor's name (the instructor uses Phosphor for unit 1, where students make real projects), and code titles are project names with no file extension. The content talks about microcontrollers in general, mentioning the Pico as the one the class uses. The course folder was committed on 2026-11-25, when the instructor asked. It's their content: commit changes to it only when they ask.
 
+**Game Design is being written on the old site** during 2026–27 and moves to v4 over summer 2027. [old-site-conventions.md](old-site-conventions.md) adapts these conventions to the old site (one long page, `<Presentation>` decks, Godot editor and GDScript tasks) and ends with a table mapping each old-site piece to its v4 form, for the migration. The instructor copies it into `skynest-nexus` themselves; a v4 session never changes that repository.
+
 ## Not done yet
 
 In rough priority order.
