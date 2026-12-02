@@ -1,6 +1,6 @@
 # Handoff
 
-Where Skynest v4 stands, for an agent starting a fresh session. **Last updated 2026-11-25**, after Computer Engineering 1.1 was ported. Update this file at the end of any session that changes what's below, and update the date.
+Where Skynest v4 stands, for an agent starting a fresh session. **Last updated 2026-12-02**, before the instructor reinstalled the OS on the development machine (see "Setting up on a new machine"). Update this file at the end of any session that changes what's below, and update the date.
 
 Read [`../CLAUDE.md`](../CLAUDE.md) first, then [plan.md](plan.md). This file only covers the current state and what's next; the decisions and reasons are in the other docs.
 
@@ -22,14 +22,14 @@ The instructor (Anthony Mortimer, St. Edward High School) is rebuilding skynest.
 | Activity pages | One centered column, no sidebar, no previous/next activity links (the path bar is the way back). The deck plays embedded at the top. Tasks on by default (`tasks: false` turns them off): an Intro step (title, objectives, deck), then one `##` task at a time in full view, then an automatic Key terms step (`KeyTerms.astro`), with a clickable progress bar. Buttons say `< Intro`, `Task 2 >`; `## Reflection` and a few other headings keep their own names. An activity with no `##` stays one page. | `src/pages/[course]/[unit]/[activity]/index.astro`, `src/components/site/TaskPager.astro`, `src/components/site/DeckEmbed.astro`, [architecture.md](architecture.md#activity-pages) |
 | Code | Fenced blocks go through Expressive Code 0.44.3 (titles, collapsible sections, colorized brackets, `tokyo-night`, no copy button). Line numbers are on by default (changed from opt-in on 2026-11-25, at the instructor's request: beginners follow along by line); output and shell blocks have none. `text` blocks are output: a terminal window labeled OUTPUT. Every code element has the site's `#0f0d17` background. Astro's built-in `<Code />` is for simple snippets. Sample 1.3 shows both. | `ec.config.mjs`, [authoring.md](authoring.md#code) |
 | Content components | `Code` (Astro's built-in), `Callout`, `Steps`, `Table`, `Term`, `CheckYourself`, `BitToggler` (the first interactive one, asked for by the instructor on 2026-11-25 for CE 1.1's binary task) | `src/components/content/` |
-| Slide components | `Slide` (with `morph`), `Fragment`, `Notes` | `src/components/slides/` |
-| Sample course | Python Fundamentals, Unit 1: five activities (tutorial, investigation, build, debug, review), one deck, 12 glossary terms. `sample: true`, so it never ships in `npm run build`. | `src/content/python-fundamentals/` |
+| Slide components | `Slide` (with `morph`, and `morph restart` to start a new run), `Fragment`, `Notes` | `src/components/slides/` |
+| Sample course | Python Fundamentals, Unit 1: five activities (three lessons, a challenge, a review), one deck, 12 glossary terms. `sample: true`, so it never ships in `npm run build`. | `src/content/python-fundamentals/` |
 | Type checking | `npm run check`: 0 errors, 0 warnings, 0 hints | `@astrojs/check`, `typescript` (dev only) |
 | Hosting | Firebase Hosting, project `skynestv4`, live at https://skynestv4.web.app. First deployed 2026-11-21 (commit a230a0f). **Last deployed 2026-11-25** (commit a335306: Computer Engineering 1.1 Computer Architecture with its deck, diagrams and BitToggler; line numbers on; the `/teachers/` guide, unlinked but public), each time including the instructor's Computer Engineering content (then uncommitted; the folder was committed on 2026-11-25 at the instructor's request): home, settings, gallery, and Computer Engineering Unit 1 (activity 1.1). `npm run deploy` builds production and deploys; it ships the working folder, committed or not. Deploy only when the instructor asks. | `firebase.json`, [architecture.md](architecture.md#hosting) |
 | Build checks | Run after every build and fail it: links, placeholders, spelling, line ranges written as JSX arithmetic (`mark={8-13}`), spacing, token contrast, numbered task headings and images without alt text. Each was tested by planting an error. | `build-checks/`, [architecture.md](architecture.md#build-checks) |
 | GitHub | `origin` is https://github.com/amortimer20/skynestv4; `master` tracks `origin/master`. Push only when the instructor asks. | |
 
-Build results: `npm run build` makes 3 pages (no sample course), `npm run build:samples` makes 10.
+Build results (2026-12-02): `npm run build` makes 7 pages (no sample course), `npm run build:samples` makes 14.
 
 ## Running it
 
@@ -42,7 +42,19 @@ npm run build:samples
 
 `.claude/launch.json` defines a `dev` preview on port **4400**, so the desktop app's browser pane can open it with `preview_start {name: "dev"}`.
 
-**Screenshots:** in the last session the built-in browser pane timed out repeatedly on screenshots. The fallback that worked was a small Playwright script using Microsoft Edge (`channel: "msedge"`), with Playwright loaded from the old repo's `node_modules`, because Playwright is not a dependency here. Don't add Playwright to this repo without asking.
+**Screenshots:** the built-in browser pane has worked for screenshots since mid-November. If it times out again, the fallback that worked once was a small Playwright script using Microsoft Edge (`channel: "msedge"`), with Playwright loaded from the old repo's `node_modules` (run `npm install` there first on a fresh machine), because Playwright is not a dependency here. Don't add Playwright to this repo without asking.
+
+## Setting up on a new machine
+
+The instructor reinstalled the OS after 2026-12-02. Everything the site needs is in this repository and on GitHub; these are the things that aren't:
+
+1. **Node.js** (v26.13.0 and npm 12 were used), then `npm install` in this folder.
+2. **The Firebase CLI**, for `npm run deploy`: `npm install -g firebase-tools` (15.x was used), then `firebase login` with the instructor's Google account. The project, `skynestv4`, is already set in `.firebaserc`.
+3. **The GitHub CLI** (`gh auth login`), to read the instructor's private repositories (Phosphor, Mieru).
+4. **The old site** cloned to `C:Usersagm20Workspaceskynest-nexus` (CLAUDE.md names that path), with `npm install` there if the screenshot fallback is needed.
+5. **Claude Code's own notes** lived in the instructor's user folder, not here, so they don't survive a reinstall. What they held is now in "Ideas for later" below.
+
+`.claude/launch.json` (the `dev` preview on port 4400) is in the repository, so the browser pane works again once `npm install` has run.
 
 ## Porting content
 
@@ -50,11 +62,18 @@ The instructor is bringing Computer Engineering across from the old site (FoCE) 
 
 **Game Design is being written on the old site** during 2026–27 and moves to v4 over summer 2027. The instructor keeps old-site conventions in that repository, written to match these so migration is mostly moving pieces.
 
+## Ideas for later
+
+These were in Claude Code's local notes, which didn't survive the reinstall.
+
+- **Rich, real interactive content** (raised 2026-11-12). As each course is written, think about where interactivity fits, especially AP Cybersecurity, which the instructor wants "very interactive, with real simulations, not simple basic components". Suggested split: web-native components (like `BitToggler`) for most simulations (terminals, logs, packets, inboxes); lazy-loaded embeds for game-like or 3D builds (Unity or Godot web exports); real environments (an in-browser Linux, external labs) where realism matters. Chromebook performance is untested and matters for large embeds. Mock up before building (conventions.md, "Interactive components").
+- **Phosphor** (`amortimer20/phosphor`, private, readable with `gh`): the instructor's own browser IDE for CS classes, modeled on Replit for Education (SvelteKit and Bun; code runs on a server, Piston first, then gVisor sandboxes with a shell; Google sign-in; school-only; activities with starter code and autograding). It was in early scaffolding in November 2026, and Computer Engineering unit 1 will use it. Skynest is public, static and account-free while Phosphor is signed in and holds student data, so the recommendation is to link the two loosely, not embed one in the other. Phosphor's sandbox shell could become the "real environment" for AP Cybersecurity. Open question: whether a task's instructions live in Skynest or in Phosphor's own activity files. Activities say "your code editor" so they work in Phosphor or anything else.
+
 ## Not done yet
 
 In rough priority order.
 
-1. **Testing on hardware:** the classroom projector and a Chromebook. Deck type sizes are waiting on the projector test. The site is live now (https://skynestv4.web.app), so this can happen any time; Computer Engineering has no deck yet, so decks need a deploy that includes one.
+1. **Testing on hardware:** the classroom projector and a Chromebook. Deck type sizes are waiting on the projector test. The site is live (https://skynestv4.web.app), and Computer Engineering 1.1's deck is deployed (`/computer-engineering/unit-1/1-1-computer-architecture/slides/`), so the whole test, deck type sizes included, can happen any time.
 2. **Interactive components and Mieru** (`amortimer20/mieru`): **deferred by the instructor.** Don't start them until asked. (The task view and embedded deck are page features the instructor asked for, not this work.)
 3. **Instructor material (`course-docs`):** out of scope for now.
 
@@ -68,7 +87,7 @@ The open questions (which courses run in 2027–28, audience, the AP Cybersecuri
 - **Reveal slides:** setting `section { height: 100% }` breaks vertical centering. The deck's back link sits at the bottom left so it never covers a heading.
 - **The hero title overflowed at phone width.** It now uses `clamp(2.25rem, 1rem + 6vw, 5.75rem)` with `overflow-wrap: anywhere`. Check 390px width after any heading change.
 - **Check contrast against the surface colors, not just the page.** The first contrast check missed that Projector cyan, lime and yellow were below 4.5:1 on `--sn-surface`, where inline code sits. The build now checks every pair.
-- **What the instructor means by "steps":** whole tasks (each `##` section) shown one at a time with nothing else on screen, not a stepped box inside a long page. A stepped-block version was built and rejected on 2026-11-09. A "calm pass" of borders and colors was set aside at first, then adopted on 2026-11-11 after a student walkthrough: output as a labeled terminal, line numbers opt-in, no accent on inline code or `##`, unboxed steps, left-edge callouts, one navigation row on the last task. The instructor likes the theme; clutter comes from how much is boxed and colored, not the look. Show mock-ups (screenshots) before committing design changes.
+- **What the instructor means by "steps":** whole tasks (each `##` section) shown one at a time with nothing else on screen, not a stepped box inside a long page. A stepped-block version was built and rejected on 2026-11-09. A "calm pass" of borders and colors was set aside at first, then adopted on 2026-11-11 after a student walkthrough: output as a labeled terminal, line numbers opt-in (later turned on by default, 2026-11-25), no accent on inline code or `##`, unboxed steps, left-edge callouts, one navigation row on the last task. The instructor likes the theme; clutter comes from how much is boxed and colored, not the look. Show mock-ups (screenshots) before committing design changes.
 - **Reveal paints its frame white** (`.reveal-viewport` in `reveal.css`). `slides.css` overrides it; without that, **T** and embedded decks show light text on white.
 - **The dev server doesn't pick up `astro.config.mjs` or `ec.config.mjs` changes.** Restart it (stop and start the `dev` preview) before judging a config change in the browser.
 - **Expressive Code's styles are unlayered**, so they beat `site.css` (which is in a layer) except where `site.css` uses `!important`. Scope code-block rules to `pre.astro-code` so they never hit Expressive Code's `<pre>`.
@@ -76,7 +95,7 @@ The open questions (which courses run in 2027–28, audience, the AP Cybersecuri
 - **`npx` can hang on an interactive install prompt** when a package is missing. Run checks through the `npm run` scripts.
 - **Reveal isn't on `window`** in decks, so to step through one in the browser pane, dispatch `keydown` events with `keyCode` 39 on `document` and read `section.present` and `.fragment.visible`. The sample deck was stepped through this way on 2026-11-13: every fragment and morph works (the morph matches the heading and Expressive Code's `<pre>`).
 - **Use Astro's `--mode samples`, not an environment-variable package**, to switch sample content on.
-- **A terminal / ASCII-art look was tried and rolled back on 2026-11-18.** Two passes (a figlet "$$" banner copied from a reference image, then a home page terminal window with a homemade ASCII font, scanlines, a prompt-style path bar, tree lines, bracketed buttons) didn't work, and the instructor asked to start from scratch. The code is on the local branch `terminal-fixes`. What was learned: the instructor likes the terminal aesthetic and scanlines, but page-wide scanlines clashed with everything, loose terminal text cluttered the screen, and copying the reference art wasn't wanted. Mock up a direction first (an artifact, not the real site) before building.
+- **A terminal / ASCII-art look was tried and rolled back on 2026-11-18.** Two passes (a figlet "$$" banner copied from a reference image, then a home page terminal window with a homemade ASCII font, scanlines, a prompt-style path bar, tree lines, bracketed buttons) didn't work, and the instructor asked to start from scratch. The code is on the branch `terminal-fixes`, which was only ever on the development machine (never pushed); if it isn't on GitHub, it was lost in the 2026-12 reinstall, and this note is what remains. What was learned: the instructor likes the terminal aesthetic and scanlines, but page-wide scanlines clashed with everything, loose terminal text cluttered the screen, and copying the reference art wasn't wanted. Mock up a direction first (an artifact, not the real site) before building.
 - **The ASCII logo came from a comparison page, not a guess.** On 2026-11-18 the instructor picked from 37 FIGlet styles in an artifact (https://claude.ai/artifact/D9TDMmWuEYVLK9ZZoqvSKZ). Three became a Settings choice, which the instructor removed the same day: it cluttered the settings dialog for little gain. Only Big Money-ne remains, in two tones where only the depth follows the accent. Keep the settings dialog lean; for a new art choice, show options in an artifact first.
 - **Use a timer, not `requestAnimationFrame`, for one-time page effects.** The browser pane (and any background tab) paused animation frames, which left the banner stuck scrambled. `setInterval` still finishes there.
 - **In a CSS keyframe that flashes a color, name the resting color in the later keyframes too.** Otherwise the color fades back over the whole animation (12 seconds for the banner sweep), and the art looks washed out.
