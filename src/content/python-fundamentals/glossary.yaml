@@ -35,3 +35,15 @@ terms:
   - id: traceback
     term: traceback
     definition: The error report Python prints when a program crashes. Its last line names the error.
+  - id: condition
+    term: condition
+    definition: An expression that evaluates to True or False and controls whether a branch of code runs.
+  - id: boolean
+    term: boolean
+    definition: A value that is either True or False.
+  - id: comparison-operator
+    term: comparison operator
+    definition: A symbol such as ==, !=, <, or >= that compares two values and produces True or False.
+  - id: indentation
+    term: indentation
+    definition: Spaces at the start of a line that group statements inside a block such as an if statement.

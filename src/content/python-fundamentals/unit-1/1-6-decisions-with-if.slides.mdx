@@ -1,0 +1,150 @@
+---
+title: Making Decisions with if
+---
+
+<Slide>
+
+# Making Decisions with if
+
+</Slide>
+
+<Slide morph restart>
+
+## Running code conditionally
+
+An `if` statement runs an indented block only when its condition is `True`.
+
+</Slide>
+
+<Slide morph>
+
+## Running code conditionally
+
+```python
+age = 10
+
+if age < 13:
+    print("Child ticket: $8")
+```
+
+<Fragment>
+
+<div class="sn-output">Child ticket: $8</div>
+
+</Fragment>
+
+<Notes>Ask students what prints if age is changed to 15 before advancing.</Notes>
+
+</Slide>
+
+<Slide morph>
+
+## Running code conditionally
+
+```python
+age = 15
+
+if age < 13:
+    print("Child ticket: $8")
+```
+
+<Fragment>
+
+Nothing prints.
+
+</Fragment>
+
+</Slide>
+
+<Slide morph restart>
+
+## Comparison operators
+
+| Operator | Meaning |
+|---|---|
+| `==` | Equal to |
+| `!=` | Not equal to |
+| `<` / `>` | Less than / greater than |
+| `<=` / `>=` | Less or equal / greater or equal |
+
+<Notes>Point out == for comparing vs. = for assigning a variable.</Notes>
+
+</Slide>
+
+<Slide morph restart>
+
+## Handling the false case with else
+
+Add `else:` to run a backup block whenever the `if` condition is `False`.
+
+</Slide>
+
+<Slide morph>
+
+## Handling the false case with else
+
+```python
+age = 15
+
+if age < 13:
+    print("Child ticket: $8")
+else:
+    print("Standard ticket: $14")
+```
+
+<Fragment>
+
+<div class="sn-output">Standard ticket: $14</div>
+
+</Fragment>
+
+</Slide>
+
+<Slide morph restart>
+
+## Testing more than two cases with elif
+
+Python checks `if` and `elif` top to bottom and runs only the first true match.
+
+</Slide>
+
+<Slide morph>
+
+## Testing more than two cases with elif
+
+```python
+age = 65
+
+if age < 13:
+    print("Child ticket: $8")
+elif age >= 65:
+    print("Senior ticket: $10")
+else:
+    print("Standard ticket: $14")
+```
+
+<Fragment>
+
+<div class="sn-output">Senior ticket: $10</div>
+
+</Fragment>
+
+</Slide>
+
+<Slide morph restart>
+
+## Indentation defines the block
+
+```python
+if age < 13:
+    print("Child ticket: $8")
+print("Thank you.")
+```
+
+<Fragment>
+
+Line 3 is not indented, so it runs every time.
+
+</Fragment>
+
+</Slide>

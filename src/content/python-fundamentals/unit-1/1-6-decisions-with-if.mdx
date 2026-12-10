@@ -1,0 +1,152 @@
+---
+title: Making Decisions with if
+kind: lesson
+minutes: 50
+objectives:
+  - Write an if statement using comparison operators
+  - Add an else branch to handle when a condition is false
+  - Use elif to choose between three or more cases
+---
+
+## Check a single condition
+
+So far, your programs run every line from top to bottom. An `if` statement lets your program run a block of code only when a <Term id="condition">condition</Term> is true.
+
+A condition compares two values using a <Term id="comparison-operator">comparison operator</Term> and evaluates to a <Term id="boolean">boolean</Term> (`True` or `False`).
+
+| Operator | Meaning | Example |
+|---|---|---|
+| `==` | Equal to | `age == 13` |
+| `!=` | Not equal to | `age != 0` |
+| `<` | Less than | `age < 13` |
+| `>` | Greater than | `age > 65` |
+| `<=` | Less than or equal to | `age <= 12` |
+| `>=` | Greater than or equal to | `age >= 65` |
+
+<Steps>
+
+1. Open your code editor and create a new project named **1-6-tickets**.
+2. Type this program and run it.
+3. Enter `10` at the prompt.
+4. Run it again and enter `15`.
+
+</Steps>
+
+```python title="1-6-tickets" ins={1-4}
+age = int(input("Enter your age: "))
+
+if age < 13:
+    print("Child ticket: $8")
+```
+
+With `10`, your run should look like this:
+
+```text
+Enter your age: 10
+Child ticket: $8
+```
+
+With `15`, the condition `age < 13` is false, so Python skips line 4 and prints nothing after the prompt.
+
+<Callout type="warning">
+End the `if` line with a colon (`:`) and indent every line inside the block with four spaces. Missing the colon or the <Term id="indentation">indentation</Term> causes a `SyntaxError` or `IndentationError`.
+</Callout>
+
+## Add an else branch
+
+When you want one message for a true condition and a different message for a false condition, add an `else` block. Python runs the `else` block whenever the `if` condition is false.
+
+<Steps>
+
+1. Add lines 5 and 6 to **1-6-tickets**.
+2. Run the program and enter `15`.
+3. Run it again and enter `13`.
+
+</Steps>
+
+```python title="1-6-tickets" ins={5-6}
+age = int(input("Enter your age: "))
+
+if age < 13:
+    print("Child ticket: $8")
+else:
+    print("Standard ticket: $14")
+```
+
+With `15`, your run should look like this:
+
+```text
+Enter your age: 15
+Standard ticket: $14
+```
+
+With `13`, `13 < 13` is false, so the program prints `Standard ticket: $14`.
+
+## Handle a third case with elif
+
+Use `elif` (short for "else if") when there are more than two possible outcomes. Python checks each condition from top to bottom and runs only the first branch that is true.
+
+<Steps>
+
+1. Insert lines 5 and 6 between the `if` and `else` blocks in **1-6-tickets**.
+2. Test your program with `10`, `30`, and `65`.
+
+</Steps>
+
+```python title="1-6-tickets" ins={5-6}
+age = int(input("Enter your age: "))
+
+if age < 13:
+    print("Child ticket: $8")
+elif age >= 65:
+    print("Senior ticket: $10")
+else:
+    print("Standard ticket: $14")
+```
+
+With `65`, your run should look like this:
+
+```text
+Enter your age: 65
+Senior ticket: $10
+```
+
+<Callout type="note">
+Because Python stops after the first matching branch, the order of `if` and `elif` checks matters when ranges overlap.
+</Callout>
+
+## Wrap up
+
+<CheckYourself
+  question="In `1-6-tickets`, what prints when the user enters `13`?"
+  choices={[
+    { text: "`Child ticket: $8`", why: "`13 < 13` is false, so the `if` branch is skipped." },
+    { text: "`Standard ticket: $14`", correct: true, why: "Both `13 < 13` and `13 >= 65` are false, so Python runs the `else` branch." },
+    { text: "Nothing prints", why: "The `else` branch catches any age that did not match the earlier conditions." },
+  ]}
+/>
+
+<CheckYourself
+  question="Which operator checks whether two values are equal in Python?"
+  choices={[
+    { text: "`=`", why: "A single `=` assigns a value to a variable." },
+    { text: "`==`", correct: true, why: "`==` compares two values and evaluates to `True` or `False`." },
+    { text: "`!=`", why: "`!=` checks whether two values are not equal." },
+  ]}
+/>
+
+<CheckYourself
+  question="If both an `if` condition and an `elif` condition are true, what does Python run?"
+  choices={[
+    { text: "Only the `if` block", correct: true, why: "Python checks conditions from top to bottom and stops after the first true branch." },
+    { text: "Both blocks", why: "An `elif` block is only checked when every condition above it is false." },
+    { text: "Only the `elif` block", why: "Python checks the `if` condition first and runs it as soon as it is true." },
+  ]}
+/>
+
+### Reflection
+
+Answer these as comments at the bottom of your **1-6-tickets** program, then submit it.
+
+1. Why did entering `13` print the standard price instead of the child price? What operator would you change if 13-year-olds should get the child rate?
+2. What would happen if you wrote a second `if` instead of `elif` on line 5 and someone entered `10`?
