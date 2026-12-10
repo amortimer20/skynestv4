@@ -7,7 +7,8 @@ npm install
 npm run dev
 ```
 
-- [docs/plan.md](docs/plan.md) — goals, phases, decisions, and open questions
+- [AGENTS.md](AGENTS.md) — project overview, commands, and engineering rules
+- [docs/architecture.md](docs/architecture.md) — the stack, project layout, content model, URLs, and build checks
 - [docs/design-system.md](docs/design-system.md) — the theme: color, fonts, shapes, effects, and settings
-- [docs/architecture.md](docs/architecture.md) — the stack, project layout, content model, URLs, and theme
 - [docs/authoring.md](docs/authoring.md) — how to add courses, units, activities, and decks
+- [docs/conventions.md](docs/conventions.md) — house writing style, activity structure, decks, naming, and embeds

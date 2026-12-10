@@ -59,7 +59,7 @@ summary: Print output, store values in variables, take input, and fix your first
 
 ## Add an activity
 
-Create `src/content/<course>/unit-<n>/<n>-<m>-<name>.mdx`. Only these frontmatter fields exist:
+Create `src/content/<course>/unit-<n>/<n>-<m>-<name>.mdx` (for example, `1-3-input-and-f-strings.mdx`). Optional activities (Foundation, Challenge, Enrichment) use a single lowercase letter after the lesson they follow: `<n>-<m>[a-z]-<name>.mdx` (for example, `1-3a-loops-practice.mdx`, shown as `1.3a` right after `1.3`). Invalid filenames fail the build. Only these frontmatter fields exist:
 
 ```yaml
 ---
@@ -86,7 +86,7 @@ A progress bar at the top moves between steps (click a segment to jump), with ba
 
 Steps are named **Intro**, then **Task 1**, **Task 2** and so on. A `##` heading that's one of these keeps its own name instead of a number: **Wrap up**, **Reflection**, **Review**, **Extension**, **Challenge**, and a Challenge activity's **Brief**, **Before you code**, **Sample output** and **Test cases**. So `## Wrap up` shows as `Wrap up >`. Don't number your own headings: `## Task 1: Write a program` fails the build; write `## Write a program`.
 
-**Key terms** is added as the last step automatically: every glossary word you used with `<Term>`, with its definition. You write nothing for it, and an activity with no `<Term>`s has no Key terms step. The list is at the top of the script in `src/components/site/TaskPager.astro`.
+**Key terms** is added as the last step automatically: every glossary word you used with `<Term>`, with its definition. You write nothing for it, and an activity with no `<Term>`s has no Key terms step. Entries in `glossary.yaml` may include an optional `group:` field (for example, `group: Design terms` or `group: Unity terms`) to split Key terms under subheadings in the order those groups first appear in `glossary.yaml`; courses without `group:` keep a single flat list. The list of named steps is at the top of the script in `src/components/site/TaskPager.astro`.
 
 The open task is in the address bar (`…/1-3-input-and-f-strings/#build-tip-calculator`), so you can link straight to a task from Google Classroom.
 
@@ -162,6 +162,7 @@ These work in any activity or deck with no import:
 | `<Term id="variable">variable</Term>` | A glossary word; the definition comes from `glossary.yaml` |
 | `<CheckYourself question="…" choices={[…]} />` | A practice question with feedback on every choice |
 | `<BitToggler />` | Bit switches students flip, showing the pattern, number and (at 8 bits) letter; with 1–3 bits it lists the patterns found. `start={8}` starts on 8 bits. |
+| `<PlayableGame slug="…" title="…" />` | Click-to-launch WebGL build from `public/games/<slug>/index.html` (gitignored; optional `src`, `aspect`, and controls or notes between the tags) |
 
 Leave a blank line after an opening tag and before a closing tag whenever the content inside is Markdown (lists, code blocks, several paragraphs):
 

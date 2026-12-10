@@ -24,7 +24,7 @@ There are three font families and no others.
 | Mono | JetBrains Mono 500/700 | Labels, paths, code, buttons, readouts, step numbers |
 | Body | IBM Plex Sans 400/500/600 | Everything students read |
 
-Students can switch reading text to mono in settings. Body text is never mono by default.
+Students can switch reading text to mono in settings. Body text is never mono by default. Code elements disable font ligatures so operators like `==` and `!=` render as literal characters rather than stylized glyphs.
 
 **Label style** is the thread that ties every page together: mono, 13px, all capitals, letter spacing 0.16em, muted color. For example: `OBJECTIVES`, `STEP 2 / 4`, `RESUME`, `CHECK YOURSELF`.
 
@@ -91,7 +91,7 @@ The build re-checks every pair whenever `tokens.css` changes, and fails below 4.
 
 ### Code
 
-Every code element has the same background: the Midnight surface, `#0f0d17`, with tab and title bars in `#15131f` and borders in the line color. That covers code blocks, output windows, `<Code />` snippets and code on slides. It stays dark on every background, Projector included, because the syntax colors (`tokyo-night`) are designed for dark. Output is told apart by its OUTPUT title bar, not by a different color. (Decided 2026-11-11: the theme's own gray, `#22272e`, didn't match the site.)
+Every code element has the same background: the Midnight surface, `#0f0d17`, with tab and title bars in `#15131f` and borders in the line color. That covers code blocks, output windows, `<Code />` snippets and code on slides. It stays dark on every background, Projector included, because the syntax colors (`tokyo-night`) are designed for dark. Output is told apart by its OUTPUT title bar, not by a different color. Font ligatures are disabled on all code elements (`font-variant-ligatures: none; font-feature-settings: "liga" 0, "calt" 0;`) so operators like `==`, `!=`, and `<=` display as literal characters. (Decided 2026-11-11: the theme's own gray, `#22272e`, didn't match the site.)
 
 ## Effects
 

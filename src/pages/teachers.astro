@@ -193,11 +193,14 @@ const kinds = [
           <strong>Key terms is automatic.</strong> Every <code>&lt;Term&gt;</code> you use becomes an entry in the last
           step of that activity. Write nothing for it.
         </li>
+        <li>
+          <strong>Optional <code>group:</code></strong> (for example, <code>group: Design terms</code> or <code>group: Unity terms</code>) splits Key terms under subheadings in the order groups first appear in <code>glossary.yaml</code>; courses without it keep one flat list.
+        </li>
       </ul>
 
       <h2 id="activity">Activity</h2>
       <p>
-        <code>src/content/&lt;course&gt;/unit-&lt;n&gt;/&lt;n&gt;-&lt;m&gt;-&lt;name&gt;.mdx</code>, for example <code>1-3-input-and-f-strings.mdx</code>. Start from a file in <code>templates/</code>.
+        <code>src/content/&lt;course&gt;/unit-&lt;n&gt;/&lt;n&gt;-&lt;m&gt;-&lt;name&gt;.mdx</code>, for example <code>1-3-input-and-f-strings.mdx</code>. Optional activities add a lowercase letter after the lesson they follow: <code>&lt;n&gt;-&lt;m&gt;[a-z]-&lt;name&gt;.mdx</code> (like <code>1-3a-loops-practice.mdx</code>); invalid filenames fail the build. Start from a file in <code>templates/</code>.
       </p>
       <Code lang="mdx" code={frontmatter} />
       <p>Only those fields exist. A wrong one stops the build and names the file.</p>
@@ -253,6 +256,9 @@ const kinds = [
         <li>
           <strong>Reflection</strong> is answered as comments at the bottom of the program. Submitting stays general
           for now: “then submit it”.
+        </li>
+        <li>
+          <strong>Voice:</strong> plain, matter-of-fact explanations (Clean Lab Manual) with short, scannable lists and steps (Task-First Minimalist). Avoid stacked “X, not Y” punchlines, cheerleading, or rhetorical filler questions.
         </li>
         <li>
           <strong>Write for a 14-year-old</strong> with no hardware or programming experience. Swap jargon for what they know: "phone storage" not "SSD", "a phone buzzing" not "a motor".
@@ -317,6 +323,7 @@ const kinds = [
           <tr><td><code>&lt;Steps&gt;</code> and a numbered list</td><td>Numbered instructions in boxes.</td></tr>
           <tr><td><code>&lt;Term id="…"&gt;</code></td><td>A glossary word, with its definition on hover.</td></tr>
           <tr><td><code>&lt;BitToggler /&gt;</code></td><td>Bit switches to flip, showing the pattern, number and letter. Lists the patterns found with 1–3 bits. <code>start=&#123;8&#125;</code> starts on 8 bits.</td></tr>
+          <tr><td><code>&lt;PlayableGame slug="…" title="…" /&gt;</code></td><td>Click-to-launch WebGL build from <code>public/games/&lt;slug&gt;/index.html</code> (gitignored; put optional controls or notes between the tags).</td></tr>
           <tr><td><code>&lt;CheckYourself …/&gt;</code></td><td>A practice question with feedback on every choice. Answers ship to students' browsers, so never grade with it.</td></tr>
         </tbody>
       </table>
@@ -346,8 +353,8 @@ const kinds = [
         <li><strong>Build a snippet up across slides</strong> instead of showing it finished.</li>
         <li><strong>No Objectives or Key Terms slides.</strong> The activity page shows both.</li>
         <li>
-          <strong>Headings make a claim</strong> (“Somebody Else Wrote the Hard Part”), not a label. Open on what the last
-          activity couldn't do, and close on what's still unsolved.
+          <strong>Use clear topic or action headings</strong> (“RAM vs. Storage”, “Using an I²C Display”). Skip clever
+          punchlines and forced cliffhangers.
         </li>
         <li>
           While presenting: arrows move, <strong>S</strong> speaker notes, <strong>T</strong> Projector or Midnight, <strong>F</strong> full screen.
@@ -362,14 +369,14 @@ const kinds = [
         <tbody>
           <tr><td>Project, core activity 1.3</td><td><code>1-3-tips</code></td></tr>
           <tr><td>Two programs in 1.3</td><td><code>1-3-tips</code>, <code>1-3-receipt</code></td></tr>
-          <tr><td>Foundation in unit 1</td><td><code>1-f-loops-practice</code></td></tr>
-          <tr><td>Challenge in unit 1</td><td><code>1-c-bmi-calculator</code></td></tr>
-          <tr><td>Enrichment in unit 1</td><td><code>1-e-turtle-art</code></td></tr>
+          <tr><td>Foundation after 1.3 (<code>1.3a</code>)</td><td><code>1-3a-loops-practice</code></td></tr>
+          <tr><td>Challenge after 1.4 (<code>1.4a</code>)</td><td><code>1-4a-bmi-calculator</code></td></tr>
+          <tr><td>Enrichment after 1.4 (<code>1.4b</code>)</td><td><code>1-4b-turtle-art</code></td></tr>
           <tr><td>Image</td><td><code>unit-1/img/1-1-motherboard.jpg</code></td></tr>
         </tbody>
       </table>
       <ul>
-        <li>Project names: activity number, then one or two words. A project, not a file: no <code>.py</code>, and hyphens are a habit, not a rule.</li>
+        <li>Project names: activity number (with its lowercase sub-letter for optional activities), then one or two words. A project, not a file: no <code>.py</code>, and hyphens are a habit, not a rule.</li>
         <li>
           Images live in an <code>img</code> folder beside the activity, named with the activity number and what they
           show. Link them with a relative path: <code>![A labeled motherboard](./img/1-1-motherboard.jpg)</code>.
@@ -398,8 +405,8 @@ npm run check            # type-check code changes`}
         <li>leftover placeholder text outside drafts</li>
         <li>British spelling (<code>color</code>, <code>gray</code>, <code>center</code>)</li>
         <li>a line range written as <code>mark=&#123;8-13&#125;</code> in a component prop</li>
-        <li>a numbered task heading, or an image without alt text</li>
-        <li>an unknown <code>&lt;Term&gt;</code> id, or a wrong frontmatter field</li>
+        <li>a numbered task heading, an image without alt text, or an inline SVG diagram without <code>aria-label</code> or <code>&lt;title&gt;</code></li>
+        <li>an unknown <code>&lt;Term&gt;</code> id, a wrong frontmatter field, or an invalid activity filename</li>
       </ul>
       <p>
         Set <code>draft: true</code> while an activity is unfinished: it shows in dev only, and drafts may keep
