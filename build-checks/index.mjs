@@ -1,7 +1,7 @@
 // Build checks: an Astro integration that runs after every `npm run build`
 // and `npm run build:samples`, and fails the build if any check finds a
 // problem. Each problem names the page and the source file to fix.
-// (Plan principle 7: conventions are enforced by the build, not by memory.)
+// Conventions are enforced by the build, not by memory.
 //
 // One file per check, in this folder:
 //   links.mjs         broken internal links and #fragments

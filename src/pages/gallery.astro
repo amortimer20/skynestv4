@@ -5,6 +5,7 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Callout from "../components/content/Callout.astro";
 import CheckYourself from "../components/content/CheckYourself.astro";
+import PlayableGame from "../components/content/PlayableGame.astro";
 import Steps from "../components/content/Steps.astro";
 import { ACCENTS } from "../lib/theme";
 
@@ -104,6 +105,11 @@ print(f"Hello, &#123;name&#125;!")</code></pre>
         { text: "23", why: "That would be joining two strings, \"2\" + \"3\"." },
       ]}
     />
+
+    <h2>Playable game</h2>
+    <PlayableGame slug="demo" title="Junkyard Escape">
+      <p>Move with <code>WASD</code> or the arrow keys. Press <code>Space</code> to jump.</p>
+    </PlayableGame>
 
     <h2>Bootstrap 6 components, themed</h2>
     <div class="d-flex flex-wrap gap-2">

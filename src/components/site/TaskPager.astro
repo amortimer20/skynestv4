@@ -18,8 +18,8 @@
 // route wraps the activity's <Content /> in this component. An activity
 // with no `##` headings has nothing to split, so it shows as one page.
 //
-// The open step is in the URL (#the-heading-id), so a link can point at a
-// step, and it's remembered in the browser for the next visit. Without
+// The open step is in the URL (#the-heading-id), so reloads and links keep
+// their place; visiting without a hash always starts on Intro. Without
 // JavaScript, and when printing, everything shows, as on a normal page.
 ---
 
@@ -105,7 +105,6 @@
       return bar.appendChild(button);
     });
 
-    const key = `sn-tasks:${location.pathname}`;
     let current = 0;
 
     function show(index: number, moveFocus = false) {
@@ -129,12 +128,9 @@
       back.textContent = prev ? `< ${prev.name}` : "";
       next.textContent = upNext ? `${upNext.name} >` : "";
 
-      // Put the step in the URL, and remember it for next time.
+      // Put the step in the URL so reloads and shared links stay on it.
       const hash = step.id ? `#${step.id}` : "";
       history.replaceState(null, "", location.pathname + location.search + hash);
-      try {
-        localStorage.setItem(key, String(current));
-      } catch {}
 
       if (moveFocus) {
         // Start the new step at the top, and move focus to it for screen readers.
@@ -158,19 +154,12 @@
       if (i >= 0 && i !== current) show(i);
     });
 
-    // Open the step in the URL, else the one from last visit, else the intro.
-    let start = stepFor(location.hash);
-    if (start < 0) {
-      try {
-        start = Number(localStorage.getItem(key)) || 0;
-      } catch {
-        start = 0;
-      }
-    }
+    // Open the step in the URL, or start at Intro.
+    const start = Math.max(0, stepFor(location.hash));
 
     root.classList.add("is-paged");
     top.hidden = false;
     pager.hidden = false;
-    show(Math.min(Math.max(start, 0), steps.length - 1));
+    show(Math.min(start, steps.length - 1));
   }
 </script>

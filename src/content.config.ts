@@ -87,6 +87,7 @@ const glossary = defineCollection({
         id: z.string(),
         term: z.string(),
         definition: z.string(),
+        group: z.string().optional(),
       }),
     ),
   }),

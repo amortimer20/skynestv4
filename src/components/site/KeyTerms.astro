@@ -4,6 +4,13 @@
 // definition from the course's glossary.yaml. Built automatically, so authors
 // write nothing for it. Shows nothing when the activity uses no terms.
 //
+// Entries in glossary.yaml may include an optional `group` string (e.g.,
+// "Design terms" / "Unity terms"). When none of the matched terms have a
+// group, this renders one flat <dl>. When any matched term has a group,
+// ungrouped terms render first with no heading, followed by each named group
+// under an <h3> ordered by its first appearance in glossary.yaml (with terms
+// inside each group in the order they first appear on the page).
+//
 // The terms are read from the activity's MDX source, so a <Term> inside a
 // code example or comment counts too; that's rare enough not to matter.
 
@@ -22,20 +29,50 @@ const glossary = ids.length ? await getEntry("glossary", course) : undefined;
 const terms = ids
   .map((id) => glossary?.data.terms.find((t) => t.id === id))
   .filter((t) => t !== undefined);
+
+const hasGroups = terms.some((t) => Boolean(t.group));
+const ungrouped = hasGroups ? terms.filter((t) => !t.group) : terms;
+const groupOrder = [
+  ...new Set(
+    (glossary?.data.terms ?? [])
+      .map((t) => t.group)
+      .filter((g): g is string => Boolean(g)),
+  ),
+];
+const groups = hasGroups
+  ? groupOrder
+      .map((name) => ({ name, items: terms.filter((t) => t.group === name) }))
+      .filter((g) => g.items.length > 0)
+  : [];
 ---
 
 {
   terms.length > 0 && (
     <>
       <h2 id="key-terms">Key terms</h2>
-      <dl class="sn-key-terms">
-        {terms.map((t) => (
-          <>
-            <dt>{t.term}</dt>
-            <dd>{t.definition}</dd>
-          </>
-        ))}
-      </dl>
+      {ungrouped.length > 0 && (
+        <dl class="sn-key-terms">
+          {ungrouped.map((t) => (
+            <>
+              <dt>{t.term}</dt>
+              <dd>{t.definition}</dd>
+            </>
+          ))}
+        </dl>
+      )}
+      {groups.map((g) => (
+        <>
+          <h3>{g.name}</h3>
+          <dl class="sn-key-terms">
+            {g.items.map((t) => (
+              <>
+                <dt>{t.term}</dt>
+                <dd>{t.definition}</dd>
+              </>
+            ))}
+          </dl>
+        </>
+      ))}
     </>
   )
 }

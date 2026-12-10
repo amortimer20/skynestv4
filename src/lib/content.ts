@@ -16,19 +16,28 @@ const showHidden = import.meta.env.DEV || import.meta.env.MODE === "samples";
 /** "python-fundamentals/unit-1/1-3-input" → ["python-fundamentals", "unit-1", "1-3-input"] */
 export const parts = (id: string) => id.split("/");
 
-/** The number that orders an activity, read from its file name: "1-3-input" → [1, 3]. */
-export function activityNumber(id: string): [number, number] {
-  const [unit, n] = parts(id)[2].split("-").map(Number);
-  return [unit, n];
+/** The number that orders an activity, read from its file name: "1-3a-loops" → [1, 3, "a"]. */
+export function activityNumber(id: string): [number, number, string] {
+  const slug = parts(id)[2] ?? "";
+  const match = slug.match(/^(\d+)-(\d+)([a-z])?(?:-|$)/);
+  if (!match) {
+    throw new Error(
+      `Invalid activity filename for "${id}". Expected "<unit>-<number>[a-z]-<name>.mdx" (e.g., "1-3-input.mdx" or "1-3a-loops-practice.mdx").`,
+    );
+  }
+  return [Number(match[1]), Number(match[2]), match[3] ?? ""];
 }
 
-/** "1-3" as shown to students. */
-export const activityLabel = (id: string) => activityNumber(id).join(".");
+/** "1.3" or "1.3a" as shown to students. */
+export function activityLabel(id: string): string {
+  const [unit, n, sub] = activityNumber(id);
+  return `${unit}.${n}${sub}`;
+}
 
 const byNumber = (a: Activity, b: Activity) => {
-  const [au, an] = activityNumber(a.id);
-  const [bu, bn] = activityNumber(b.id);
-  return au - bu || an - bn;
+  const [au, an, aSub] = activityNumber(a.id);
+  const [bu, bn, bSub] = activityNumber(b.id);
+  return au - bu || an - bn || aSub.localeCompare(bSub);
 };
 
 export async function getCourses(): Promise<Course[]> {

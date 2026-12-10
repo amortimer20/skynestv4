@@ -24,6 +24,14 @@
 
   code, kbd, pre {
     font-family: var(--sn-font-mono);
+    font-variant-ligatures: none;
+    font-feature-settings: "liga" 0, "calt" 0;
+  }
+
+  .expressive-code pre,
+  .expressive-code code {
+    font-variant-ligatures: none;
+    font-feature-settings: "liga" 0, "calt" 0;
   }
 
   :focus-visible {
@@ -430,6 +438,10 @@
 
   /* The automatic Key terms step (KeyTerms.astro): each term as a small
      heading with its one-sentence definition under it. */
+  .sn-key-terms {
+    margin-bottom: 0;
+  }
+
   .sn-key-terms dt {
     margin-top: 1.25rem;
     font-family: var(--sn-font-display);
@@ -440,6 +452,21 @@
 
   .sn-key-terms dd {
     margin: 0.125rem 0 0;
+  }
+
+  /* Grouped Key terms: keep each group heading closer to its first term
+     than to the group above it. */
+  #key-terms + h3 {
+    margin-top: 1.5rem;
+  }
+
+  .sn-prose h3 + .sn-key-terms,
+  .sn-task h3 + .sn-key-terms {
+    margin-top: 0.75rem;
+  }
+
+  h3 + .sn-key-terms dt:first-child {
+    margin-top: 0;
   }
 
   /* Inline code: bright text on a faint background, not the accent, so a
@@ -960,7 +987,7 @@
 
   .sn-activity-rows a {
     display: grid;
-    grid-template-columns: 3.5rem 1fr auto;
+    grid-template-columns: 4rem 1fr auto;
     align-items: baseline;
     gap: 0.25rem 1rem;
     min-height: 2.75rem;
@@ -993,7 +1020,7 @@
   /* On a phone, the kind and minutes drop under the title */
   @media (max-width: 575.98px) {
     .sn-activity-rows a {
-      grid-template-columns: 3rem 1fr;
+      grid-template-columns: 3.5rem 1fr;
     }
     .sn-activity-row-meta {
       grid-column: 2;

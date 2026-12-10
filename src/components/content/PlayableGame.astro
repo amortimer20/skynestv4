@@ -1,0 +1,202 @@
+---
+// Click-to-launch embed for playable Unity/Godot WebGL builds (or another
+// interactive web build). Keeps pages fast on Chromebooks by showing a calm
+// launch stage first and only creating the <iframe> when the student clicks
+// Launch.
+//
+//   <PlayableGame slug="junkyard" title="Junkyard">
+//     Move with WASD and press Space to jump.
+//   </PlayableGame>
+//
+// Exported builds live in public/games/<slug>/index.html (gitignored; copied
+// in before deploy). Pass `src` instead of `slug` to override the embed URL,
+// and `aspect` (default "16 / 9") to change the frame shape.
+
+interface Props {
+  slug?: string;
+  src?: string;
+  title: string;
+  aspect?: string;
+}
+
+const { slug, src, title, aspect = "16 / 9" } = Astro.props;
+const embedSrc = src ?? (slug ? `/games/${slug}/index.html` : undefined);
+
+if (!embedSrc) {
+  throw new Error(`<PlayableGame title="${title}"> requires either a "slug" or "src" prop.`);
+}
+
+const hasNotes = Astro.slots.has("default");
+---
+
+<section
+  class="sn-game"
+  aria-label={`Playable game: ${title}`}
+  data-playable-game
+  data-src={embedSrc}
+  data-title={title}
+>
+  <div class="sn-game-stage" data-game-stage style={`aspect-ratio: ${aspect}`}>
+    <span class="sn-label">PLAYABLE BUILD</span>
+    <div class="sn-game-title">{title}</div>
+    {
+      hasNotes && (
+        <div class="sn-game-notes">
+          <slot />
+        </div>
+      )
+    }
+    <button type="button" class="btn-solid theme-primary sn-cut sn-game-launch" data-game-launch>
+      Launch game
+    </button>
+    <noscript>
+      <p class="sn-game-noscript">Interactive builds require JavaScript.</p>
+    </noscript>
+  </div>
+
+  <div class="sn-game-bar">
+    <span class="sn-label" data-game-status>Click Launch to load the build</span>
+    <button type="button" data-game-full hidden>full screen</button>
+  </div>
+</section>
+
+<style>
+  .sn-game {
+    margin-block: 1.5rem;
+  }
+
+  .sn-game-stage {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    min-height: 15rem;
+    padding: 1.5rem;
+    border: 1px solid var(--sn-line);
+    background: var(--sn-surface);
+    text-align: center;
+  }
+
+  .sn-game-stage.is-loaded {
+    display: block;
+    min-height: 0;
+    padding: 0;
+  }
+
+  .sn-game-stage :global(iframe) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    background: var(--sn-surface);
+  }
+
+  .sn-game-title {
+    font-family: var(--sn-font-display);
+    font-weight: 700;
+    font-size: clamp(1.375rem, 1.1rem + 1vw, 1.75rem);
+    line-height: 1.15;
+    color: var(--sn-heading);
+  }
+
+  .sn-game-notes {
+    max-width: 38rem;
+    color: var(--sn-muted);
+    font-size: 0.9375rem;
+  }
+
+  .sn-game-notes :global(p) {
+    margin: 0;
+  }
+
+  .sn-game-notes :global(p + p) {
+    margin-top: 0.5rem;
+  }
+
+  .sn-game-launch {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.75rem;
+    margin-top: 0.25rem;
+    padding: 0 1.25rem;
+    font-family: var(--sn-font-mono);
+    font-weight: 700;
+    font-size: 0.9375rem;
+    border-radius: 0;
+  }
+
+  .sn-game-noscript {
+    margin: 0.5rem 0 0;
+    font-family: var(--sn-font-mono);
+    font-size: 0.875rem;
+    color: var(--sn-warning);
+  }
+
+  .sn-game-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem 1rem;
+    margin-top: 0.5rem;
+  }
+
+  .sn-game-bar button {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: 0 0.875rem;
+    border: 1px solid var(--sn-line);
+    border-radius: 0;
+    background: transparent;
+    color: var(--sn-text);
+    font-family: var(--sn-font-mono);
+    font-size: 0.875rem;
+    cursor: pointer;
+  }
+
+  .sn-game-bar button[hidden] {
+    display: none;
+  }
+
+  .sn-game-bar button:hover {
+    border-color: var(--sn-accent);
+    color: var(--sn-heading);
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>("[data-playable-game]").forEach((game) => {
+    const src = game.dataset.src;
+    const title = game.dataset.title ?? "Playable game";
+    const stage = game.querySelector<HTMLElement>("[data-game-stage]");
+    const launch = game.querySelector<HTMLButtonElement>("[data-game-launch]");
+    const full = game.querySelector<HTMLButtonElement>("[data-game-full]");
+    const status = game.querySelector<HTMLElement>("[data-game-status]");
+    if (!src || !stage || !launch || !full || !status) return;
+
+    let frame: HTMLIFrameElement | null = null;
+
+    launch.addEventListener("click", () => {
+      if (frame) return;
+      frame = document.createElement("iframe");
+      frame.src = src;
+      frame.title = title;
+      frame.allow = "fullscreen";
+      frame.allowFullscreen = true;
+      stage.classList.add("is-loaded");
+      stage.replaceChildren(frame);
+      full.hidden = false;
+      status.textContent = "Click inside the game to use the keyboard";
+      frame.focus();
+    });
+
+    full.addEventListener("click", () => {
+      if (!frame) return;
+      frame.requestFullscreen?.();
+      frame.focus();
+    });
+  });
+</script>

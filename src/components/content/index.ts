@@ -5,6 +5,7 @@ import { Code } from "astro:components";
 import BitToggler from "./BitToggler.astro";
 import Callout from "./Callout.astro";
 import CheckYourself from "./CheckYourself.astro";
+import PlayableGame from "./PlayableGame.astro";
 import Steps from "./Steps.astro";
 import Table from "./Table.astro";
 import Term from "./Term.astro";
@@ -16,6 +17,7 @@ export const contentComponents = {
   BitToggler,
   Callout,
   CheckYourself,
+  PlayableGame,
   Steps,
   Term,
   // Plain Markdown elements

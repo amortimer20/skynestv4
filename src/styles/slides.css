@@ -71,6 +71,17 @@ body {
   color: var(--sn-heading);
 }
 
+/* Disable font ligatures on slide code so operators like == and != stay literal */
+.reveal code,
+.reveal pre,
+.reveal .expressive-code,
+.reveal .expressive-code pre,
+.reveal .expressive-code code,
+.reveal .sn-output {
+  font-variant-ligatures: none;
+  font-feature-settings: "liga" 0, "calt" 0;
+}
+
 .reveal :not(pre) > code {
   padding: 0.05em 0.25em;
   font-family: var(--sn-font-mono);

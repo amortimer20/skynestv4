@@ -1,5 +1,5 @@
-// Check: no line range written as JSX arithmetic (CLAUDE.md, "Content
-// conventions"). In a component prop, mark={8-13} is JavaScript for 8 - 13,
+// Check: no line range written as JSX arithmetic (AGENTS.md and
+// docs/authoring.md). In a component prop, mark={8-13} is JavaScript for 8 - 13,
 // which is -5, so Expressive Code silently marks nothing. Write
 // mark={{ range: "8-13" }} instead. Also checks ins= and del=.
 //

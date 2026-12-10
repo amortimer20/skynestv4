@@ -1,5 +1,5 @@
-// Check: American spelling in everything students read (CLAUDE.md, "Content
-// conventions"). Each rule below matches a British form and says what to
+// Check: American spelling in everything students read (AGENTS.md and
+// docs/conventions.md). Each rule below matches a British form and says what to
 // write instead. Code is skipped.
 //
 // To add a word, add a line to RULES. If a rule catches a word that is
