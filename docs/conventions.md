@@ -7,6 +7,7 @@ House style and authoring rules for Skynest v4 activities, decks, glossaries, an
 Write for high school students (ages 14–15) with no prior programming or hardware experience.
 
 - Explain technical terms in plain words on first use and wrap glossary terms in `<Term id="…">`.
+- **One name per thing:** pick one term for a concept and repeat it. Avoid rotating synonyms ("variable", "container", "label") in the same explanation.
 - Use examples from students' daily experience: phones, games, headphones, and school.
 - Swap unexplained jargon for plain equivalents:
 
@@ -25,6 +26,7 @@ Skynest uses two complementary modes:
 - **Clean Lab Manual** for explanations: 2–3 plain, matter-of-fact sentences stating what something does and why it matters for the task ahead.
 - **Task-First Minimalist** for procedures, comparisons, and slides: short bullet lists, tables, and `<Steps>` with one action per step.
 - **Matter-of-fact feedback** in callouts and `<CheckYourself>`: state what happens and why directly. Skip cheerleading ("Great job!") and scolding.
+- **Direct, active prose:** prefer active voice and literal verbs (`Python stores`, `Python stops with an error`) over passive voice or personified code (`Python remembers`, `the compiler complains`).
 - **Mechanics:** American spelling (`color`, `gray`, `center`, `behavior`), Allman braces in brace languages, and no flashing banners or decorative filler.
 
 ## Anti-Slop Ban List (Explicitly Forbidden Patterns)
@@ -37,6 +39,10 @@ Do not use these patterns in activities, callouts, or slide decks:
 - **No rhetorical filler questions** (`So what happens when...?`, `Ever wondered why...?`).
 - **No colon-heavy compound sentences** when two short sentences or a bullet list are clearer.
 - **No uniform 3-sentence paragraph templates** repeated across every section.
+- **No trailing `-ing` participle padding** that adds no new fact (`…, ensuring your code stays clean`, `…, highlighting the difference`).
+- **No AI buzzwords or inflated verbs:** cut `delve`, `crucial`, `pivotal`, `enhance`, `foster`, `showcase`, `underscore`, `landscape`; write `use` instead of `utilize`/`leverage`, `is`/`has` instead of `serves as`/`boasts`/`features`, `to` instead of `in order to`, and delete `"It is important to note that"`.
+- **No forced rule-of-three lists or fake `"from X to Y"` scales** when X and Y do not sit on a real continuum.
+- **No decorative emojis or redundant `**Label:**` lead-ins** that restate the sentence (`**Output:** The output shows…`).
 
 ## Before → After Style Anchors
 

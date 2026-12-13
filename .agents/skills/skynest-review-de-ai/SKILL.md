@@ -28,10 +28,15 @@ Flag and rewrite every occurrence of:
 - Rhetorical filler questions (`So what happens when...?`, `Ever wondered why...?`).
 - Colon-heavy compound sentences where two short sentences or a bullet list are clearer.
 - Uniform 3-sentence paragraph templates repeated mechanically across sections.
+- Trailing `-ing` participle clauses that add no fact (`…, ensuring…`, `…, highlighting…`).
+- AI buzzwords and inflated verbs (`delve`, `crucial`, `pivotal`, `enhance`, `foster`, `showcase`, `underscore`, `landscape`; replace `utilize`/`leverage` → `use`, `serves as`/`boasts`/`features` → `is`/`has`, `in order to` → `to`; delete `"It is important to note that"`).
+- Forced rule-of-three padding, fake `"from X to Y"` scales, decorative emojis, and redundant `**Label:**` lead-ins that restate the line.
+- Passive voice or personified code where a literal active verb is clearer (`Python stops with an error`, not `Python complains`).
 - Cheerleading ("Great job!") or scolding in callouts or `<CheckYourself>` feedback.
 
 ### 2. 9th-Grade Clarity & Brevity Scan
 - Flag unexplained technical jargon (e.g., SSD, actuator, buffer, syntax) and replace with plain words or a short first-use explanation.
+- Enforce **one name per thing**: flag synonym drift (e.g., calling a variable a "container", "box", and "label" in the same section) and repeat the canonical term.
 - Flag task intros longer than 4 sentences; tighten them or recommend splitting the task.
 - Flag slides containing full paragraphs or content that belongs on the activity page.
 - Replace editor-specific names or shortcuts with generic wording (`"your code editor"`, `"run your program"`).

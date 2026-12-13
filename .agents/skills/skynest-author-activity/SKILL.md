@@ -33,7 +33,7 @@ Draft or revise `.mdx` activity pages and matching `glossary.yaml` entries in st
 ## Voice & Structure Guardrails
 
 - **Voice:** Clean Lab Manual for explanations (2–4 plain, matter-of-fact sentences per task intro) + Task-First Minimalist for procedures (`<Steps>` with one action per step, short bullets, tables).
-- **Audience:** 14–15-year-olds with no prior programming or hardware experience. Explain technical terms in plain words on first use and wrap glossary words in `<Term>`.
+- **Audience:** 14–15-year-olds with no prior programming or hardware experience. Explain technical terms in plain words on first use, wrap glossary words in `<Term>`, and use one name per concept (avoid rotating synonyms).
 - **Editor neutrality:** Always write `"your code editor"` and `"run your program"`. Never name a specific editor or editor-only shortcut.
 - **Code blocks:**
   - Cumulative from line 1 in every task, using `ins`, `del`, `mark`, and `collapse` (never collapse newly added lines).
@@ -47,6 +47,7 @@ Draft or revise `.mdx` activity pages and matching `glossary.yaml` entries in st
   - No rhetorical filler questions (`So what happens when...?`, `Ever wondered why...?`).
   - No colon-heavy compound sentences when two short sentences or a bullet list are clearer.
   - No uniform 3-sentence paragraph templates repeated across every section.
+  - No trailing `-ing` participle padding (`…, ensuring…`), AI buzzwords/inflated verbs (`delve`, `crucial`, `leverage`, `serves as`), forced rule-of-three lists, fake `"from X to Y"` scales, decorative emojis, redundant `**Label:**` lead-ins, or personified code.
 
 ## Pre-Finish Checklist
 
