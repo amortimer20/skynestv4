@@ -62,8 +62,13 @@
     "Test cases",
     // The steps of a Challenge Set packet (templates/challenge-set.mdx)
     "Debug check",
-    "Challenges",
   ];
+
+  // A heading that starts with "Challenge:" (## Challenge: Mail Call) is one
+  // brief in a Challenge Set. It gets its own step, counted as "Challenge N"
+  // instead of "Task N", because students pick some of them. The prefix is
+  // reserved for that: don't start an ordinary task heading with "Challenge:".
+  const CHALLENGE_STEP = /^challenge:\s*/i;
 
   const root = document.querySelector<HTMLElement>("[data-tasks]");
   // Only split the page when there is at least one `##` task.
@@ -86,6 +91,7 @@
     prose.prepend(introSection);
     const steps: Step[] = [{ name: "Intro", heading: "Intro", id: "", section: introSection }];
     let taskNumber = 0;
+    let challengeNumber = 0;
     for (const el of [...prose.children].slice(1) as HTMLElement[]) {
       if (el.tagName === "H2") {
         const heading = el.textContent!.trim();
@@ -93,7 +99,8 @@
         const section = document.createElement("section");
         section.className = "sn-task";
         el.before(section);
-        steps.push({ name: named ?? `Task ${++taskNumber}`, heading, id: el.id, section });
+        const name = named ?? (CHALLENGE_STEP.test(heading) ? `Challenge ${++challengeNumber}` : `Task ${++taskNumber}`);
+        steps.push({ name, heading, id: el.id, section });
       }
       steps[steps.length - 1].section.append(el);
     }
@@ -105,7 +112,9 @@
     const segments = steps.map((step, i) => {
       const button = document.createElement("button");
       button.type = "button";
-      button.setAttribute("aria-label", step.name === step.heading ? step.name : `${step.name}: ${step.heading}`);
+      // "Challenge 1: Mail Call", not "Challenge 1: Challenge: Mail Call".
+      const heading = step.heading.replace(CHALLENGE_STEP, "");
+      button.setAttribute("aria-label", step.name === heading ? step.name : `${step.name}: ${heading}`);
       button.title = step.name;
       button.addEventListener("click", () => show(i, true));
       return bar.appendChild(button);
@@ -124,7 +133,11 @@
         else s.removeAttribute("aria-current");
       });
       const step = steps[current];
-      readout.textContent = step.name.startsWith("Task ") ? `${step.name} / ${taskNumber}` : step.name;
+      readout.textContent = step.name.startsWith("Task ")
+        ? `${step.name} / ${taskNumber}`
+        : step.name.startsWith("Challenge ")
+          ? `${step.name} / ${challengeNumber}`
+          : step.name;
 
       // Back and next say just where they go: "< Intro", "Task 2 >".
       const prev = steps[current - 1];

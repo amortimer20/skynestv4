@@ -84,11 +84,11 @@ Every activity is shown in steps instead of one long page:
 
 A progress bar at the top moves between steps (click a segment to jump), with back and next buttons under each task. The buttons say just where they go: `< Intro`, `Task 2 >`. The last step has no next button.
 
-Steps are named **Intro**, then **Task 1**, **Task 2** and so on. A `##` heading that's one of these keeps its own name instead of a number: **Wrap up**, **Reflection**, **Review**, **Extension**, **Challenge**, **Enrichment**, **DLC**, a Challenge activity's **Brief**, **Where to start**, **Before you code**, **Sample output** and **Test cases**, and a Challenge Set's **Debug check** and **Challenges**. So `## Wrap up` shows as `Wrap up >` and `## Debug check` shows as `Debug check >`. Don't number your own headings: `## Task 1: Write a program` fails the build; write `## Write a program`.
+Steps are named **Intro**, then **Task 1**, **Task 2** and so on. A `##` heading that's one of these keeps its own name instead of a number: **Wrap up**, **Reflection**, **Review**, **Extension**, **Challenge**, **Enrichment**, **DLC**, a Challenge activity's **Brief**, **Where to start**, **Before you code**, **Sample output** and **Test cases**, and a Challenge Set's **Debug check**. So `## Wrap up` shows as `Wrap up >` and `## Debug check` shows as `Debug check >`. A heading that starts with `Challenge:` (`## Challenge: Mail Call`) is one brief in a Challenge Set: it's counted as **Challenge 1**, **Challenge 2** and so on, separately from tasks. The prefix is reserved for that, so don't start an ordinary task heading with `Challenge:`. Don't number your own headings: `## Task 1: Write a program` fails the build; write `## Write a program`.
 
 **Key terms** is added as the last step automatically: every glossary word you used with `<Term>`, with its definition. You write nothing for it, and an activity with no `<Term>`s has no Key terms step. Entries in `glossary.yaml` may include an optional `group:` field (for example, `group: Design terms` or `group: Unity terms`) to split Key terms under subheadings in the order those groups first appear in `glossary.yaml`; courses without `group:` keep a single flat list. The list of named steps is at the top of the script in `src/components/site/TaskPager.astro`.
 
-The open task is in the address bar (`…/1-3-input-and-f-strings/#build-tip-calculator`), so you can link straight to a task from Google Classroom.
+The open task is in the address bar (`…/1-3-input-and-f-strings/#build-tip-calculator`), so you can link straight to a task from Blackbaud.
 
 You don't write anything extra in the body: the `##` headings you already have become the tasks. An activity with no `##` headings shows as one page.
 
