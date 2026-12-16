@@ -110,9 +110,9 @@ The task pager shows every activity in this order:
 
 - **Action headings with no numbers:** Write `## Ask for the bill and the tip`. Never write `## Task 1: ...`—the pager numbers tasks, and numbered headings fail the build.
 - **Short context before `<Steps>`:** Keep explanations to 2–4 sentences before `<Steps>`. Put one action in each numbered step. Split the task if it needs more setup.
-- **Generic editor wording:** In a programming course whose students may use different editors, say `"your code editor"` and `"run your program"`, and never name an editor-only keyboard shortcut. When the course requires one tool (Thonny for a microcontroller, the Unity Editor, a CAD program), name it and its menus and buttons exactly as they appear.
+- **Generic editor wording:** In a programming course, say `"your code editor"` and `"run your program"`, and never name an editor-only keyboard shortcut. This is temporary: the class editor (Phosphor, final name not yet decided) will be named once it is stable, so keep these two phrases word for word to allow a find-and-replace later. When the course requires one tool (Thonny for a microcontroller, the Unity Editor, a CAD program), name it and its menus and buttons exactly as they appear.
 - **Expected output:** End every coding task that produces output with `Your run should look like this:` followed by a `text` code block.
-- **Non-code tasks and reflections:** Answer sorting, tracing, diagram-reading, and reflection questions as comments inside the activity's project so the entire activity stays one project and one submission.
+- **Non-code tasks and reflections:** Answer sorting, tracing, diagram-reading, and reflection questions as comments inside the activity's project so the entire activity stays one project and one submission. In an activity with no program (CAD and CAM work, most of AP Cybersecurity), answer them in a Google Doc instead: `Answer these in a Google Doc, then submit it.`
 - **Callouts:** At most one per task (`warning` for things that break, `tip` for shortcuts, `note` for brief context).
 - **Verify every step:** Run every program, trace every value, and test every interactive instruction against real behavior before publishing.
 

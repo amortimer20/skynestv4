@@ -34,7 +34,7 @@ Draft or revise `.mdx` activity pages and matching `glossary.yaml` entries in st
 
 - **Voice:** Clean Lab Manual for explanations (2–4 plain, matter-of-fact sentences per task intro) + Task-First Minimalist for procedures (`<Steps>` with one action per step, short bullets, tables).
 - **Audience:** 14–15-year-olds with no prior programming or hardware experience. Explain technical terms in plain words on first use, wrap glossary words in `<Term>`, and use one name per concept (avoid rotating synonyms).
-- **Editor neutrality:** In programming courses where students may use different editors, write `"your code editor"` and `"run your program"`, and never name an editor-only shortcut. When the course requires one tool (Thonny, the Unity Editor, a CAD program), name it and its menus exactly as they appear.
+- **Editor neutrality:** In programming courses, write (temporary until the class editor is named; keep the phrases word for word so they can be replaced later) `"your code editor"` and `"run your program"`, and never name an editor-only shortcut. When the course requires one tool (Thonny, the Unity Editor, a CAD program), name it and its menus exactly as they appear.
 - **Code blocks:**
   - Cumulative from line 1 in every task, using `ins`, `del`, `mark`, and `collapse` (never collapse newly added lines).
   - State line counts before and after when replacing or deleting code (`The program goes from 4 lines to 7.`).
