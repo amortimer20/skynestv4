@@ -103,7 +103,7 @@ The task pager shows every activity in this order:
 |---|---|---|
 | **Intro** | Objectives (starting with checkable action verbs), then the embedded deck if present. Add text before the first `##` only to set up Task 1. | Objectives always; deck optional |
 | **Tasks** | One `##` section per task. | Always |
-| **Wrap up** | Lesson, Lab: 2–3 `<CheckYourself>` questions, `### Reflection` questions, and the submission line. Project, Challenge: `### Reflection` and the submission line; a Challenge Set may add 1–2 `<CheckYourself>` questions and ends with `### What to submit`. Review: `### Reflection` only, since its practice questions sit in each task. Foundation and Enrichment: 2–3 `<CheckYourself>` questions and nothing to submit. | Always; contents by kind |
+| **Wrap up** | Lesson, Lab: 2–3 `<CheckYourself>` questions, `### Reflection` questions, and the submission line. Project, Challenge: `### Reflection` and the submission line; a Challenge Set ends with `### What to submit`, and its Debug check stands in for practice questions. Review: `### Reflection` only, since its practice questions sit in each task. Foundation and Enrichment: 2–3 `<CheckYourself>` questions and nothing to submit. | Always; contents by kind |
 | **Key terms** | Every `<Term>` used on the page with its glossary definition. | Automatic |
 
 ## Challenge Sets & DLC Enrichment
@@ -114,7 +114,7 @@ Two optional patterns from the curriculum blueprints. Both use existing kinds an
 
 A Pattern A Challenge Set is a single-page `kind: challenge` TaskPager packet placed as a sub-letter activity beneath the core lesson it follows (for example, `1-7a-challenge-set-1.mdx` → `1.7a`).
 
-- **Fixed packet steps:** **Intro** (skills practiced, how many briefs to pick, and a quick menu table linking to each brief) → **`## Debug check`** → **`## Challenges`** → optional **`## Enrichment`** → **`## Wrap up`**. Courses with an extra required step (such as a 15-minute LibreSprite task in Game Design) add that step as a `##` heading before `## Wrap up`.
+- **Fixed packet steps:** **Intro** (skills practiced, how many briefs to pick, and a quick menu table linking to each brief) → **`## Debug check`** → **`## Challenges`** → optional **`## Enrichment`** → **`## Wrap up`**. Courses with an extra required step (such as a 15-minute LibreSprite task in Game Design) add it before `## Wrap up` as an ordinary task with an action heading (`## Draw a two-frame enemy`), which the pager numbers.
 - **Debug check:** Put 2–3 short broken cases in `## Debug check`. For each case, state what the program should do and what happens instead, then ask students to classify (syntax, runtime, or logic error), find, fix, and test the fault inside one project named `<prefix>-debug` (for example, `1-7a-debug`). For non-code debug checks (circuits or rule tables), have students answer in a Google Doc instead.
 - **Tiered "Pick N" briefs:** Put all briefs in `## Challenges` as `###` headings separated by `---` so students can compare choices on one screen and jump straight to any brief from the Intro table (`#mail-call`). Keep `###` headings plain (no stars in the heading text) so anchor links stay clean.
 - **Difficulty stars:** Show difficulty with text-only stars plus words (`★☆☆ (1 star)`, `★★☆ (2 stars)`, `★★★ (3 stars)`) in the Intro table, under each brief heading, and at the top of standalone `templates/challenge.mdx` pages. Never use color star emojis.
