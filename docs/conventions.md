@@ -41,7 +41,7 @@ Do not use these patterns in activities, callouts, or slide decks:
 - **No colon-heavy compound sentences** when two short sentences or a bullet list are clearer.
 - **No uniform 3-sentence paragraph templates** repeated across every section.
 - **No trailing `-ing` participle padding** that adds no new fact (`…, ensuring your code stays clean`, `…, highlighting the difference`).
-- **No AI buzzwords or inflated verbs:** cut `delve`, `crucial`, `pivotal`, `enhance`, `foster`, `showcase`, `underscore`, `landscape`; write `use` instead of `utilize`/`leverage`, `is`/`has` instead of `serves as`/`boasts`/`features`, `to` instead of `in order to`, and delete `"It is important to note that"`.
+- **No AI buzzwords or inflated verbs:** cut `delve`, `crucial`, `pivotal`, `enhance`, `foster`, `showcase`, `underscore`, `landscape`; write `use` instead of `utilize`/`leverage`, `is`/`has` instead of `serves as`/`boasts`/`features`, `to` instead of `in order to`, and delete `"It is important to note that"`. Skip praise like `Great job` and `Well done`, and `dive into` for starting something.
 - **No forced rule-of-three lists or fake `"from X to Y"` scales** when X and Y do not sit on a real continuum.
 - **No decorative emojis or redundant `**Label:**` lead-ins** that restate the sentence (`**Output:** The output shows…`).
 
@@ -89,11 +89,11 @@ Seven activity kinds split into four core kinds and three optional kinds. Start 
 |---|---|---|
 | **Lesson** | Introduces new ideas in guided tasks. Default kind. A lecture day is a Lesson with only a deck. | Core |
 | **Lab** | Applies taught ideas with less scaffolding: build, wire, test. | Core |
-| **Project** | Multi-day build split into one-period milestones, each ending with **Done when:** and an observable result. | Core |
+| **Project** | Multi-day build split into one-period milestones, each ending with **Done when:** and an observable result. May include an optional `## DLC` step before Wrap up. | Core |
 | **Review** | Unit review and test prep. Teaches nothing new. | Core |
 | **Foundation** | Extra practice on one required idea in smaller steps. Teaches nothing new; later required work never depends on completing it. | Optional |
-| **Challenge** | Open-ended requirements specification (`Brief` → `Before you code` → `Sample output` → `Test cases` → `Wrap up`). Debugging challenges state the symptom and ask students to classify, find, fix, and test the fault. | Optional (or assigned as "any 2 of 3") |
-| **Enrichment** | Explores an idea beyond the required path, compares it with what students already know, runs a short experiment, and requires no submission. No later required activity may assume it. | Optional |
+| **Challenge** | Open-ended requirements specification (`Brief` → `Before you code` → `Sample output` → `Test cases` → `Wrap up`), or a single-page Pattern A Challenge Set packet (`templates/challenge-set.mdx`). Debugging challenges state the symptom and ask students to classify, find, fix, and test the fault. | Optional (or assigned as "any 2 of 3") |
+| **Enrichment** | Explores an idea beyond the required path, or adds an optional standalone DLC feature to an existing build, and requires no submission. No later required activity may assume it. | Optional |
 
 ### Fixed step order
 
@@ -103,8 +103,30 @@ The task pager shows every activity in this order:
 |---|---|---|
 | **Intro** | Objectives (starting with checkable action verbs), then the embedded deck if present. Add text before the first `##` only to set up Task 1. | Objectives always; deck optional |
 | **Tasks** | One `##` section per task. | Always |
-| **Wrap up** | `<CheckYourself>` practice questions (2–3), `### Reflection` questions, and submission instruction. | Always |
+| **Wrap up** | Lesson, Lab: 2–3 `<CheckYourself>` questions, `### Reflection` questions, and the submission line. Project, Challenge: `### Reflection` and the submission line; a Challenge Set may add 1–2 `<CheckYourself>` questions and ends with `### What to submit`. Review: `### Reflection` only, since its practice questions sit in each task. Foundation and Enrichment: 2–3 `<CheckYourself>` questions and nothing to submit. | Always; contents by kind |
 | **Key terms** | Every `<Term>` used on the page with its glossary definition. | Automatic |
+
+## Challenge Sets & DLC Enrichment
+
+Two optional patterns from the curriculum blueprints. Both use existing kinds and frontmatter.
+
+### Pattern A Challenge Sets (`templates/challenge-set.mdx`)
+
+A Pattern A Challenge Set is a single-page `kind: challenge` TaskPager packet placed as a sub-letter activity beneath the core lesson it follows (for example, `1-7a-challenge-set-1.mdx` → `1.7a`).
+
+- **Fixed packet steps:** **Intro** (skills practiced, how many briefs to pick, and a quick menu table linking to each brief) → **`## Debug check`** → **`## Challenges`** → optional **`## Enrichment`** → **`## Wrap up`**. Courses with an extra required step (such as a 15-minute LibreSprite task in Game Design) add that step as a `##` heading before `## Wrap up`.
+- **Debug check:** Put 2–3 short broken cases in `## Debug check`. For each case, state what the program should do and what happens instead, then ask students to classify (syntax, runtime, or logic error), find, fix, and test the fault inside one project named `<prefix>-debug` (for example, `1-7a-debug`). For non-code debug checks (circuits or rule tables), have students answer in a Google Doc instead.
+- **Tiered "Pick N" briefs:** Put all briefs in `## Challenges` as `###` headings separated by `---` so students can compare choices on one screen and jump straight to any brief from the Intro table (`#mail-call`). Keep `###` headings plain (no stars in the heading text) so anchor links stay clean.
+- **Difficulty stars:** Show difficulty with text-only stars plus words (`★☆☆ (1 star)`, `★★☆ (2 stars)`, `★★★ (3 stars)`) in the Intro table, under each brief heading, and at the top of standalone `templates/challenge.mdx` pages. Never use color star emojis.
+- **1-star scaffolding only:** Give 1-star briefs a collapsed `<details><summary>Where to start</summary>` nudge (or a `## Where to start` step on a standalone 1-star `challenge.mdx`). Leave 2-star and 3-star briefs without starter hints.
+- **Multi-project naming and submission:** Every brief gets its own project name using the packet's prefix (`1-7a-mail-call`, `1-7a-display-clock`, `1-7a-mad-lib`), with planning comments at the top. Put the packet's `### Reflection` comments at the bottom of `<prefix>-debug` so every student writes them in the same place, and list the required projects under `### What to submit` in `## Wrap up` without naming a specific LMS dropbox. Nothing in `## Enrichment` is submitted.
+
+### DLC Enrichment
+
+DLC add-ons give fast finishers optional "juice" (visual/audio polish), extra mechanics, or custom art/content without slowing the core pace. No later required activity may depend on a DLC, and no extra submission is required.
+
+- **Inline `## DLC` (`templates/project.mdx`):** For short bonus add-ons attached to a multi-day Project, add a `## DLC` step right before `## Wrap up`. List each add-on as a `###` subsection (typically grouped by Juice, Mechanic, or Art/Content) ending with `**Done when:**` and an observable check.
+- **Standalone DLC (`templates/enrichment.mdx`, `kind: enrichment`):** When a multi-lab build has full-length add-ons (such as Game Design's 3-lane `a` Juice, `b` Mechanic, and `c` Art activities on `1.5a`–`1.5c` or `1.10a`–`1.10c`), create separate sub-letter `enrichment` files under the build's final lab. Students work inside their existing build project instead of creating a new one, and end with `**Done when:**`.
 
 ## Writing Tasks
 
@@ -118,7 +140,7 @@ The task pager shows every activity in this order:
 
 ## Code Blocks
 
-- **Cumulative from line 1:** Show the complete program in every task block with `ins`, `del`, `mark`, and `collapse` highlighting changes. Never collapse the lines being added.
+- **Every block is a whole program:** When tasks build one program, show it cumulative from line 1 in every task block, with `ins`, `del`, `mark`, and `collapse` highlighting changes. Never collapse the lines being added. A task that uses separate short programs (a predict-and-run set, a bug hunt, a one-line demo) shows each one complete; that isn't a fragment.
 - **Allowed fragment exception:** Only use a fragment when adding to student-written code that the page cannot reproduce; title it `title="Add to the end of 1-3-tips"`.
 - **Replacing or deleting code:** State the line count before and after (`Replace the last line with these four. The program goes from 4 lines to 7.`).
 - **Project titles:** Use the project name with no file extension (`title="1-3-tips"`).
@@ -157,8 +179,10 @@ The task pager shows every activity in this order:
 | Two programs in 1.3 | `1-3-tips`, `1-3-receipt` |
 | Foundation after 1.3 (`1.3a`) | `1-3a-loops-practice` |
 | Challenge after 1.4 (`1.4a`) | `1-4a-bmi-calculator` |
+| Challenge Set after 1.7 (`1.7a`) | `1-7a-debug`, `1-7a-mail-call`, `1-7a-display-clock` |
 | Enrichment after 1.4 (`1.4b`) | `1-4b-turtle-art` |
 
+- **Captures not taken yet:** In a `draft: true` activity, write a shot note where the image will go, in square brackets, starting with `STILL` or `CLIP`: `[STILL — the Inspector with Speed set to 5 · from tag junkyard/1-3]`. Say what the capture shows and which project state it comes from. The build fails on a shot note in any activity that isn't a draft.
 - **Images:** Store unit images in `unit-<n>/img/` named `<unit>-<num>-<what>.<ext>` (`.jpg` photos, `.png` screenshots, `.svg` diagrams). Put course-wide images in `src/content/<course>/img/` and site-wide images in `src/assets/`. Link unit images with relative paths (`![A labeled motherboard](./img/1-1-motherboard.jpg)`).
 - **Accessible names (enforced by build):** Every `<img>` requires descriptive `alt` text. Every inline SVG diagram uses theme CSS variables (`var(--sn-accent)`, `var(--sn-surface)`, `var(--sn-heading)`, `var(--sn-muted)`, `var(--sn-font-mono)`), sets `width="100%"` and `height: auto`, includes a `<title>`, and is imported with `role="img" aria-label="…"`:
 

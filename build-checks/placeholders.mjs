@@ -1,4 +1,5 @@
-// Check: no placeholder text (TODO, TBD, FIXME, XXX, lorem ipsum) on a page
+// Check: no placeholder text (TODO, TBD, FIXME, XXX, lorem ipsum, or a
+// [STILL …] / [CLIP …] shot note for a capture not taken yet) on a page
 // students can see. Draft activities and their decks are skipped, and so is
 // code, where a `# TODO` can be part of the lesson. A TODO in an MDX comment,
 // {/* TODO: … */}, never reaches the page, so it's allowed.
@@ -6,7 +7,7 @@
 import fs from "node:fs";
 import { around, isDraft, readableText } from "./pages.mjs";
 
-const PLACEHOLDERS = [/\bTODO\b/g, /\bTBD\b/g, /\bFIXME\b/g, /\bXXX\b/g, /\blorem ipsum\b/gi];
+const PLACEHOLDERS = [/\bTODO\b/g, /\bTBD\b/g, /\bFIXME\b/g, /\bXXX\b/g, /\blorem ipsum\b/gi, /\[(?:STILL|CLIP)\b[^\]]*\]/g];
 
 export function checkPlaceholders({ root, pages }) {
   const problems = [];

@@ -5,8 +5,9 @@
 //
 // One file per check, in this folder:
 //   links.mjs         broken internal links and #fragments
-//   placeholders.mjs  TODO, TBD, FIXME, XXX, lorem ipsum outside drafts
+//   placeholders.mjs  TODO, TBD, FIXME, XXX, lorem ipsum, [STILL …]/[CLIP …] shot notes outside drafts
 //   spelling.mjs      British spellings
+//   voice.mjs         exact words and phrases from the Anti-Slop Ban List
 //   code-fences.mjs   line ranges written as JSX arithmetic, mark={8-13} (reads the MDX sources)
 //   spacing.mjs       spaces lost next to inline tags
 //   contrast.mjs      token contrast in src/styles/tokens.css
@@ -19,6 +20,7 @@ import { pageUrl, sourceFor, walk } from "./pages.mjs";
 import { checkLinks } from "./links.mjs";
 import { checkPlaceholders } from "./placeholders.mjs";
 import { checkSpelling } from "./spelling.mjs";
+import { checkVoice } from "./voice.mjs";
 import { checkCodeFences } from "./code-fences.mjs";
 import { checkSpacing } from "./spacing.mjs";
 import { checkContrast } from "./contrast.mjs";
@@ -28,6 +30,7 @@ const CHECKS = {
   "broken link": checkLinks,
   placeholder: checkPlaceholders,
   spelling: checkSpelling,
+  voice: checkVoice,
   "line range": checkCodeFences,
   spacing: checkSpacing,
   contrast: checkContrast,

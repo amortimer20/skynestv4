@@ -84,7 +84,7 @@ Every activity is shown in steps instead of one long page:
 
 A progress bar at the top moves between steps (click a segment to jump), with back and next buttons under each task. The buttons say just where they go: `< Intro`, `Task 2 >`. The last step has no next button.
 
-Steps are named **Intro**, then **Task 1**, **Task 2** and so on. A `##` heading that's one of these keeps its own name instead of a number: **Wrap up**, **Reflection**, **Review**, **Extension**, **Challenge**, and a Challenge activity's **Brief**, **Before you code**, **Sample output** and **Test cases**. So `## Wrap up` shows as `Wrap up >`. Don't number your own headings: `## Task 1: Write a program` fails the build; write `## Write a program`.
+Steps are named **Intro**, then **Task 1**, **Task 2** and so on. A `##` heading that's one of these keeps its own name instead of a number: **Wrap up**, **Reflection**, **Review**, **Extension**, **Challenge**, **Enrichment**, **DLC**, a Challenge activity's **Brief**, **Where to start**, **Before you code**, **Sample output** and **Test cases**, and a Challenge Set's **Debug check** and **Challenges**. So `## Wrap up` shows as `Wrap up >` and `## Debug check` shows as `Debug check >`. Don't number your own headings: `## Task 1: Write a program` fails the build; write `## Write a program`.
 
 **Key terms** is added as the last step automatically: every glossary word you used with `<Term>`, with its definition. You write nothing for it, and an activity with no `<Term>`s has no Key terms step. Entries in `glossary.yaml` may include an optional `group:` field (for example, `group: Design terms` or `group: Unity terms`) to split Key terms under subheadings in the order those groups first appear in `glossary.yaml`; courses without `group:` keep a single flat list. The list of named steps is at the top of the script in `src/components/site/TaskPager.astro`.
 
@@ -96,7 +96,7 @@ To show an activity as one long page anyway, for a reading, say, add `tasks: fal
 
 If you get a field wrong, the build stops and names the file.
 
-The build also checks every page for broken links, leftover `TODO`s (drafts are allowed them), British spellings, line ranges written as `mark={8-13}` in a component prop (see "Code" below), and words run into inline code or a `<Term>` (write "`str` values", not `` `str`s ``). Each problem names the file. The full list is in [architecture.md](architecture.md#build-checks).
+The build also checks every page for broken links, leftover `TODO`s and shot notes (drafts are allowed them), British spellings, words from the Anti-Slop Ban List, line ranges written as `mark={8-13}` in a component prop (see "Code" below), and words run into inline code or a `<Term>` (write "`str` values", not `` `str`s ``). Each problem names the file. The full list is in [architecture.md](architecture.md#build-checks).
 
 ## Writing the body
 
