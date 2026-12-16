@@ -12,7 +12,7 @@ objectives:
 
 So far, your programs run every line from top to bottom. An `if` statement lets your program run a block of code only when a <Term id="condition">condition</Term> is true.
 
-A condition compares two values using a <Term id="comparison-operator">comparison operator</Term> and evaluates to a <Term id="boolean">boolean</Term> (`True` or `False`).
+A condition compares two values using a <Term id="comparison-operator">comparison operator</Term> and produces a <Term id="boolean">boolean</Term> value (`True` or `False`).
 
 | Operator | Meaning | Example |
 |---|---|---|
@@ -25,10 +25,11 @@ A condition compares two values using a <Term id="comparison-operator">compariso
 
 <Steps>
 
-1. Open your code editor and create a new project named **1-6-tickets**.
-2. Type this program and run it.
-3. Enter `10` at the prompt.
-4. Run it again and enter `15`.
+1. Open your code editor.
+2. Create a new project named **1-6-tickets**.
+3. Type this program and run it.
+4. Enter `10` at the prompt.
+5. Run the program again and enter `15`.
 
 </Steps>
 
@@ -120,9 +121,9 @@ Because Python stops after the first matching branch, the order of `if` and `eli
 <CheckYourself
   question="In `1-6-tickets`, what prints when the user enters `13`?"
   choices={[
-    { text: "`Child ticket: $8`", why: "`13 < 13` is false, so the `if` branch is skipped." },
+    { text: "`Child ticket: $8`", why: "`13 < 13` is false, so Python skips the `if` branch." },
     { text: "`Standard ticket: $14`", correct: true, why: "Both `13 < 13` and `13 >= 65` are false, so Python runs the `else` branch." },
-    { text: "Nothing prints", why: "The `else` branch catches any age that did not match the earlier conditions." },
+    { text: "Nothing prints", why: "The `else` branch runs for any age that does not match an earlier condition." },
   ]}
 />
 
@@ -130,7 +131,7 @@ Because Python stops after the first matching branch, the order of `if` and `eli
   question="Which operator checks whether two values are equal in Python?"
   choices={[
     { text: "`=`", why: "A single `=` assigns a value to a variable." },
-    { text: "`==`", correct: true, why: "`==` compares two values and evaluates to `True` or `False`." },
+    { text: "`==`", correct: true, why: "`==` compares two values and produces `True` or `False`." },
     { text: "`!=`", why: "`!=` checks whether two values are not equal." },
   ]}
 />
@@ -139,8 +140,8 @@ Because Python stops after the first matching branch, the order of `if` and `eli
   question="If both an `if` condition and an `elif` condition are true, what does Python run?"
   choices={[
     { text: "Only the `if` block", correct: true, why: "Python checks conditions from top to bottom and stops after the first true branch." },
-    { text: "Both blocks", why: "An `elif` block is only checked when every condition above it is false." },
-    { text: "Only the `elif` block", why: "Python checks the `if` condition first and runs it as soon as it is true." },
+    { text: "Both blocks", why: "Python checks an `elif` condition only when every condition above it is false." },
+    { text: "Only the `elif` block", why: "Python checks the `if` condition first and runs its block as soon as it is true." },
   ]}
 />
 

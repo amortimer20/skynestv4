@@ -20,13 +20,13 @@ Python runs them **one at a time, top to bottom**, and stops at the end of the f
 
 <Fragment>
 
-It does exactly what the lines say, nothing more. If the output is wrong, the lines are wrong.
+Python follows every instruction literally. If the output is unexpected, check the code line by line.
 
 </Fragment>
 
 </Slide>
 
-<Slide morph>
+<Slide morph restart>
 
 ## print() shows a value
 
@@ -52,15 +52,15 @@ print("Hello, world!")
 
 <Fragment>
 
-`print` is the function. What's between the parentheses is what it prints.
+`print` is the function name. Whatever is inside the parentheses is what it prints.
 
 </Fragment>
 
 </Slide>
 
-<Slide morph>
+<Slide morph restart>
 
-## Quotes change everything
+## Quotes mark text as a string
 
 ```python
 print("2 + 3")
@@ -71,7 +71,7 @@ print(2 + 3)
 
 <Slide morph>
 
-## Quotes change everything
+## Quotes mark text as a string
 
 ```python
 print("2 + 3")
@@ -86,7 +86,7 @@ print(2 + 3)
 
 <Fragment>
 
-In quotes, it's text: a **string**. Without quotes, Python works it out first.
+Inside quotes, Python prints the text as a **string**. Without quotes, Python works out the math first.
 
 </Fragment>
 
@@ -96,7 +96,7 @@ In quotes, it's text: a **string**. Without quotes, Python works it out first.
 
 <Slide>
 
-## A missing quote stops everything
+## A missing quote causes a SyntaxError
 
 ```python
 print("Hello)
@@ -105,7 +105,7 @@ print("Hello)
 <Fragment>
 
 <Callout type="warning">
-`SyntaxError: unterminated string literal`. Python won't run a single line of a file it can't read.
+`SyntaxError: unterminated string literal`. Python stops and runs none of the file when a line has a syntax error.
 </Callout>
 
 </Fragment>
@@ -114,12 +114,12 @@ print("Hello)
 
 <Slide>
 
-## Your turn
+## Practice: print three lines
 
-Print three lines:
+Print three lines in **1-1-hello**:
 
 1. Your first name
 2. Your favorite food
-3. The answer to `7 * 6`, worked out by Python
+3. The result of `7 * 6`, calculated by Python
 
 </Slide>

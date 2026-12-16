@@ -16,7 +16,7 @@ Draft or revise `.slides.mdx` Reveal.js decks designed for live classroom narrat
 
 1. **Read the companion material.** Read the companion `.mdx` activity (if one exists), plus `docs/conventions.md` (Decks and Anti-Slop sections) and `docs/authoring.md` (Add a deck).
 2. **Create or edit the deck file.** Save it beside the activity as `<same-name>.slides.mdx` with `title:` frontmatter (quote the value if it contains a colon).
-3. **Design for live narration.** Put only visual beats, short comparisons, diagrams, and incremental code reveals on slides. Keep full written explanations on the activity page.
+3. **Pick the register.** A deck embedded beside an activity is narrated live: put only visual beats, short comparisons, diagrams, and incremental code reveals on slides, and keep full written explanations on the activity page. A deck students review alone (a lecture day with no tasks) explains each idea in a plain sentence or two, reveals the answer to every prediction on the next click, and names what any callback refers to (`In Activity 1.7…`). Split an idea across slides rather than crowding one.
 4. **Verify the build.** Run `npm run check` and `npm run build:samples` and confirm 0 errors.
 
 ## Reveal.js Choreography Rules
@@ -30,7 +30,7 @@ Draft or revise `.slides.mdx` Reveal.js decks designed for live classroom narrat
 
 ## Slide Voice & Anti-Slop Rules
 
-- **Direct headings:** Use plain topic or action headings (`RAM vs. Storage`, `Using an I²C Display`). Avoid clever punchlines, aphorisms, or stacked "X, not Y" titles (`Fast, not smart`).
-- **Brief slide copy:** Limit each slide to one short sentence, 2–4 concise bullets, a diagram, or a code block. Never put a paragraph on a slide.
-- **Natural opening and closing:** Start directly with the lesson's topic and end cleanly when the demonstration is complete. Do not force artificial callbacks on the opening slide or dramatic cliffhangers on the closing slide.
+- **Plain headings:** Use a topic (`RAM vs. Storage`), an action (`Using an I²C Display`), or a plain factual claim (`The Screen Stays Blank Until You Call show()`). Avoid clever punchlines, riddles, aphorisms, or decorative "X, not Y" titles (`The CPU Is Fast, Not Smart`, `We Are Leaving This Broken`).
+- **Brief slide copy:** In a narrated deck, limit each slide to one short sentence, 2–4 concise bullets, a diagram, or a code block. Never put a paragraph on a slide in either register.
+- **Natural opening and closing:** Start directly with the lesson's topic and end cleanly when the demonstration is complete. Opening on a real limitation from the previous activity is fine when stated plainly; do not force callbacks or dramatic cliffhangers, and avoid short dramatic sentence pairs.
 - **Mechanics:** American spelling, Allman braces in brace languages, inline SVG diagrams with `role="img" aria-label="..."`, and `mark={{ range: "8-13" }}` for component prop line ranges.

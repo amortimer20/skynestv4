@@ -37,11 +37,11 @@ Hello, world!
 
 ## Sort the parts
 
-Every computer, from a laptop to a microwave, does the same four jobs. It takes in <Term id="input">input</Term>, its <Term id="cpu">CPU</Term> does the processing, it sends out <Term id="output">output</Term>, and it keeps information in <Term id="memory">memory</Term>.
+Laptops, phones, and microwaves all do the same four jobs. Every computer takes in <Term id="input">input</Term>, its <Term id="cpu">CPU</Term> does the processing, it sends out <Term id="output">output</Term>, and it keeps information in <Term id="memory">memory</Term>.
 
 <FourJobs role="img" aria-label="Input flows into processing (the CPU), processing flows into output, and memory connects to processing in both directions" />
 
-You'll answer in your program as comments. A line that starts with `#` is a comment: Python skips it, so it's a place for notes. Add these lines, then finish each one with **Input**, **Processing**, **Output** or **Memory**.
+You'll answer in your program as comments. A line that starts with `#` is a comment. Python skips comments, so you can use them for notes. Add these lines, then finish each one with **Input**, **Processing**, **Output**, or **Memory**.
 
 ```python title="1-1-hello" ins={2-11}
 print("Hello, world!")
@@ -65,9 +65,9 @@ Hello, world!
 
 ## Trace a game moment
 
-A program is a list of steps, and every step is one of the four jobs. Memory comes in two kinds. <Term id="ram">RAM</Term> holds what the computer is working on right now, and it's erased when the power goes off. <Term id="storage">Storage</Term> keeps files even with the power off. It's what fills up when your phone says its storage is full, and it's why your saved games are still there tomorrow.
+A computer keeps data in two places. <Term id="ram">RAM</Term> holds what the computer is working on right now and is erased when the power goes off. <Term id="storage">Storage</Term> keeps files with the power off; it's what fills up when your phone says its storage is full. When you click Save, the computer copies your work from RAM into storage.
 
-Here is one moment in a game. A drone drops out of the ceiling and you fight it. Each line is one step the game takes:
+Every step in a program is one of the four jobs. Here is one moment in a game where a drone drops out of the ceiling and you fight it:
 
 1. You press the attack button.
 2. The game works out how much damage you did.
@@ -76,7 +76,7 @@ Here is one moment in a game. A drone drops out of the ceiling and you fight it.
 5. You press the dodge button.
 6. The game saves your high score so it's still there next time you play.
 
-Add these comments, and finish each step with one of the four jobs. Two steps are memory: say which one uses RAM and which uses storage.
+Add these comments, and label each step with one of the four jobs. Two steps use memory. Say which one uses RAM and which uses storage.
 
 ```python title="1-1-hello" collapse={3-11} ins={12-21}
 print("Hello, world!")
@@ -104,7 +104,7 @@ print("Hello, world!")
 
 ## Find the four jobs on a microcontroller
 
-A <Term id="microcontroller">microcontroller</Term> is a whole computer on one small chip: processor, memory, inputs and outputs together. Microcontrollers run microwaves, game controllers, cars and robots, usually with no screen at all. Instead, they connect to buttons, lights and sensors: parts that measure the world, like the motion sensor that opens an automatic door. This class uses one called the Raspberry Pi Pico, but most boards look something like this:
+A <Term id="microcontroller">microcontroller</Term> is a whole computer on one small chip with a processor, memory, inputs, and outputs. Microcontrollers run microwaves, game controllers, cars, and robots, usually with no screen. Instead, they connect to buttons, lights, and sensors. A sensor measures something in the world, like the motion sensor that opens an automatic door. This class uses the Raspberry Pi Pico, and most boards have these same parts:
 
 <Microcontroller role="img" aria-label="A simplified microcontroller board: a chip with the processor and RAM, a storage chip, a USB port, an LED, and rows of pins along the edges for inputs and outputs" />
 
@@ -142,7 +142,7 @@ print("Hello, world!")
 
 ## Count in binary
 
-Underneath, a computer only knows two states: on and off. That's <Term id="binary">binary</Term>, and we write the two states as 1 and 0. One 1 or 0 is a <Term id="bit">bit</Term>, and eight bits make a <Term id="byte">byte</Term>, enough to store one letter.
+Underneath, a computer works with only two states, on and off. That system is called <Term id="binary">binary</Term>, and we write the two states as 1 and 0. One 1 or 0 is a <Term id="bit">bit</Term>, and eight bits make a <Term id="byte">byte</Term>, which is enough to store one letter.
 
 Click a switch to flip it.
 
@@ -150,9 +150,11 @@ Click a switch to flip it.
 
 <Steps>
 
-1. Choose **2** bits. Flip the switches until you've found every pattern.
-2. Choose **3** bits. How many patterns can you find?
-3. Choose **8** bits and make the letter **A**: `01000001`. Turn on the second switch from the right. Which letter appears? Now turn off the last switch. Which letter is that? Watch the Number as you go.
+1. Choose **2** bits and flip the switches until you find every pattern.
+2. Choose **3** bits and count how many patterns you can find.
+3. Choose **8** bits and make the letter **A** (`01000001`).
+4. Turn on the second switch from the right and note the letter and number.
+5. Turn off the last switch on the right and note the new letter and number.
 
 </Steps>
 
@@ -201,25 +203,25 @@ print("Hello, world!")
   choices={[
     { text: "Input", correct: true, why: "The reading comes into the computer from the outside world." },
     { text: "Output", why: "Output goes out to the world, like turning the heat on." },
-    { text: "Processing", why: "Deciding whether the room is too cold is processing; reading the temperature comes first." },
+    { text: "Processing", why: "Deciding whether the room is too cold is processing. Reading the temperature comes first." },
   ]}
 />
 
 <CheckYourself
   question="The power goes out while you're writing an essay you haven't saved. Where was the essay?"
   choices={[
-    { text: "In RAM, so it's gone", correct: true, why: "Unsaved work only lives in RAM, which is erased when the power goes off." },
-    { text: "In storage, so it's safe", why: "It only reaches storage when you save it." },
-    { text: "In the CPU", why: "The CPU carries out instructions; it doesn't keep your work." },
+    { text: "In RAM, so it's gone", correct: true, why: "Unsaved work stays in RAM, which is erased when the power goes off." },
+    { text: "In storage, so it's safe", why: "Work reaches storage only when you save it." },
+    { text: "In the CPU", why: "The CPU carries out instructions. It does not store your work." },
   ]}
 />
 
 <CheckYourself
   question="How many bits are in a byte?"
   choices={[
-    { text: "2", why: "2 is how many states one bit has: 0 and 1." },
+    { text: "2", why: "2 is the number of states one bit has: 0 and 1." },
     { text: "8", correct: true, why: "Eight bits make a byte, enough for one letter." },
-    { text: "10", why: "Not 10. A byte is eight bits." },
+    { text: "10", why: "A byte is always 8 bits." },
   ]}
 />
 
@@ -228,4 +230,4 @@ print("Hello, world!")
 Answer these as comments at the bottom of your **1-1-hello** program, then submit it.
 
 1. Pick one of the four jobs and name a part of the human body that does the same job. Explain the match in one sentence.
-2. A computer only understands 1s and 0s. Why would a person rather write `print("Hello")` than a long row of 1s and 0s?
+2. A computer runs instructions written in 1s and 0s. Why do people write `print("Hello")` instead of a long row of 1s and 0s?

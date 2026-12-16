@@ -23,9 +23,10 @@ Write for high school students (ages 14–15) with no prior programming or hardw
 
 Skynest uses two complementary modes:
 
-- **Clean Lab Manual** for explanations: 2–3 plain, matter-of-fact sentences stating what something does and why it matters for the task ahead.
+- **Clean Lab Manual** for explanations: 2–4 plain, matter-of-fact sentences stating what something does and why it matters for the task ahead.
 - **Task-First Minimalist** for procedures, comparisons, and slides: short bullet lists, tables, and `<Steps>` with one action per step.
 - **Matter-of-fact feedback** in callouts and `<CheckYourself>`: state what happens and why directly. Skip cheerleading ("Great job!") and scolding.
+- **Plain, not formal:** cutting slop never means swapping plain words for textbook ones. Keep contractions (`don't`, `it's`) and everyday verbs (`works out`, `decides`, `prints`) over `evaluates`, `determines`, `displays`.
 - **Direct, active prose:** prefer active voice and literal verbs (`Python stores`, `Python stops with an error`) over passive voice or personified code (`Python remembers`, `the compiler complains`).
 - **Mechanics:** American spelling (`color`, `gray`, `center`, `behavior`), Allman braces in brace languages, and no flashing banners or decorative filler.
 
@@ -33,9 +34,9 @@ Skynest uses two complementary modes:
 
 Do not use these patterns in activities, callouts, or slide decks:
 
-- **No stacked "X, not Y" antitheses** (`Fast, not smart`, `a brief, not a walkthrough`).
-- **No aphoristic or TED-Talk closing punchlines** (`Where you were wrong is where the learning is`, `That's output, but only one kind`).
-- **No forced dramatic arcs or cliffhangers** at the start or end of every deck.
+- **No decorative "X, not Y" antitheses** (`Fast, not smart`, `a brief, not a walkthrough`). A contrast that corrects a real misconception is fine when it states a fact (`` `=` stores a value. It does not test whether two values are equal. ``).
+- **No aphoristic or TED-Talk punchlines** (`Where you were wrong is where the learning is`, `That's output, but only one kind`), and no short dramatic sentence pairs (`Neither is wrong. One of them looks like a form.`, `The Final Project will thank you.`).
+- **No forced dramatic arcs or cliffhangers** at the start or end of every deck. Opening on a real limitation from the previous activity is fine when you state it plainly.
 - **No rhetorical filler questions** (`So what happens when...?`, `Ever wondered why...?`).
 - **No colon-heavy compound sentences** when two short sentences or a bullet list are clearer.
 - **No uniform 3-sentence paragraph templates** repeated across every section.
@@ -58,9 +59,9 @@ Use these rewrites as calibration targets:
 **After:**
 > **The CPU**
 >
-> Runs billions of simple instructions per second, in order.
+> The CPU runs billions of simple instructions a second, one after another.
 >
-> *(Fragment)* It follows every instruction literally—even if the instruction has a mistake.
+> *(Fragment)* It follows every instruction exactly as written, even one with a mistake in it.
 
 ### 2. Task intro
 
@@ -73,10 +74,12 @@ Use these rewrites as calibration targets:
 ### 3. Concept explanation
 
 **Before:**
-> Memory comes in two kinds. RAM holds what the computer is working on right now, and it's erased when the power goes off. Storage keeps files even with the power off. It's what fills up when your phone says its storage is full, and it's why your saved games are still there tomorrow.
+> Memory comes in two kinds, and the difference matters more than you might think. RAM is the computer's short-term memory—it holds what you're working on right now, ensuring fast access. Storage is the long haul: it keeps your files safe even with the power off. Forget the difference, and you'll lose your work.
 
 **After:**
-> Computers keep data in two places: **RAM** (active workspace while the computer is on; clears when power is lost) and **storage** (long-term files like apps, photos, and saved games; stays after shutdown). When you click Save, the computer copies your work from RAM into storage.
+> A computer keeps data in two places. **RAM** holds what the computer is working on right now and is erased when the power goes off. **Storage** keeps files with the power off; it's what fills up when your phone says its storage is full. When you click Save, the computer copies your work from RAM into storage.
+
+The *Before* stacks a dash, a colon, an `-ing` clause, and a closing warning, and switches between "memory", "short-term memory", and "the long haul". The *After* uses one name per thing, short direct sentences, and an example from a phone.
 
 ## Activity Kinds & Structure
 
@@ -107,7 +110,7 @@ The task pager shows every activity in this order:
 
 - **Action headings with no numbers:** Write `## Ask for the bill and the tip`. Never write `## Task 1: ...`—the pager numbers tasks, and numbered headings fail the build.
 - **Short context before `<Steps>`:** Keep explanations to 2–4 sentences before `<Steps>`. Put one action in each numbered step. Split the task if it needs more setup.
-- **Generic editor wording:** Say `"your code editor"` and `"run your program"`. Never name a specific editor or editor-only keyboard shortcut.
+- **Generic editor wording:** In a programming course whose students may use different editors, say `"your code editor"` and `"run your program"`, and never name an editor-only keyboard shortcut. When the course requires one tool (Thonny for a microcontroller, the Unity Editor, a CAD program), name it and its menus and buttons exactly as they appear.
 - **Expected output:** End every coding task that produces output with `Your run should look like this:` followed by a `text` code block.
 - **Non-code tasks and reflections:** Answer sorting, tracing, diagram-reading, and reflection questions as comments inside the activity's project so the entire activity stays one project and one submission.
 - **Callouts:** At most one per task (`warning` for things that break, `tip` for shortcuts, `note` for brief context).
@@ -126,7 +129,8 @@ The task pager shows every activity in this order:
 ## Decks (`.slides.mdx`)
 
 - **Lean for live narration:** Slides hold key phrases, comparisons, and code reveals while the instructor talks. Full written explanations belong on the activity page.
-- **Direct headings:** Use clear topic or action headings (`RAM vs. Storage`, `Using an I²C Display`). Avoid clever punchlines or forced cliffhangers.
+- **Fuller when the deck stands alone:** A deck students review without a teacher, such as a lecture day with no tasks, explains each idea in a plain sentence or two, reveals the answer to every prediction on the next click (a fragment or the next slide), and names what any callback refers to (`In Activity 1.7…`, never `last time`). Split an idea across slides instead of crowding one.
+- **Plain headings:** Use a topic (`RAM vs. Storage`), an action (`Using an I²C Display`), or a plain factual claim (`The Screen Stays Blank Until You Call show()`, `RAM Is Erased When the Power Goes Off`). Avoid clever punchlines, riddles, and forced cliffhangers (`The CPU Is Fast, Not Smart`, `We Are Leaving This Broken`).
 - **Reveal.js choreography:**
   1. Concept slide (`<Slide morph restart>`): direct heading and one short point.
   2. Demo slide (`<Slide morph>`): identical heading with code replacing the text.
@@ -138,7 +142,7 @@ The task pager shows every activity in this order:
 
 `KeyTerms.astro` builds the final Key terms step automatically from every `<Term id="…">` used on the page.
 
-- Write each `glossary.yaml` definition as one plain sentence ending in a period.
+- Write each `glossary.yaml` definition as one plain sentence ending in a period. A second short sentence may add one fact, such as the matching code word (`A whole number with no decimal point. Python's type is int.`). Two short sentences beat one long one.
 - Keep `term` lowercase unless it is a proper noun or a case-sensitive code identifier (`print`, `input`).
 - Use the optional `group:` field in `glossary.yaml` (for example, `group: Design terms` and `group: Unity terms`) when a course separates conceptual terms from tool-specific terms. Groups appear in the order they first appear in `glossary.yaml`; courses without `group:` render one flat list.
 

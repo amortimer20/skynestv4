@@ -30,9 +30,9 @@ A laptop, a game console and a microwave look nothing alike. Inside, they all do
 
 <Slide morph restart>
 
-## Input Is Everything Coming In
+## Input
 
-A computer knows nothing about the world until something tells it.
+Input is data coming into a computer from the outside world.
 
 <Fragment>
 
@@ -44,9 +44,9 @@ Keys, clicks, a camera, a microphone, the motion sensor on an automatic door.
 
 <Slide morph restart>
 
-## Output Is Everything Going Out
+## Output
 
-All that work is invisible until the computer shows it.
+Output is information a computer sends back out to the world.
 
 <Fragment>
 
@@ -58,21 +58,27 @@ Pictures on a screen, sound in your headphones, a blinking light, your phone buz
 
 <Slide morph restart>
 
-## The CPU Is Fast, Not Smart
+## The CPU
 
-It carries out billions of tiny instructions a second, each one exactly as written. A wrong instruction gets carried out just as fast as a right one.
+The CPU runs billions of simple instructions a second, one after another.
+
+<Fragment>
+
+It follows every instruction exactly as written, even one with a mistake in it.
+
+</Fragment>
 
 </Slide>
 
 <Slide morph restart>
 
-## RAM Forgets When the Power Goes Out
+## RAM vs. Storage
 
 RAM holds what the computer is working on right now. Storage keeps files after you shut down.
 
 <Fragment>
 
-That's why unsaved work disappears in a power outage, and saved work doesn't.
+Unsaved work stays in RAM and is erased when the power goes off. Saved work stays in storage.
 
 </Fragment>
 
@@ -80,21 +86,21 @@ That's why unsaved work disappears in a power outage, and saved work doesn't.
 
 <Slide morph restart>
 
-## Underneath, It's All On and Off
+## Computers Use Two States: On and Off
 
-Every tiny switch inside is either on or off. We write those two states as 1 and 0.
+Every tiny switch inside a computer is either on or off. We write those two states as 1 and 0.
 
 </Slide>
 
 <Slide morph>
 
-## Underneath, It's All On and Off
+## Computers Use Two States: On and Off
 
 <Byte role="img" aria-label="Eight bits, 0 1 0 0 0 0 0 1, grouped into one byte, which stores the letter A" />
 
 <Fragment>
 
-One 1 or 0 is a bit. Eight bits make a byte: enough for one letter.
+One 1 or 0 is a bit. Eight bits make a byte, enough for one letter.
 
 </Fragment>
 
@@ -102,15 +108,15 @@ One 1 or 0 is a bit. Eight bits make a byte: enough for one letter.
 
 <Slide morph restart>
 
-## Nobody Writes Programs in 1s and 0s
+## Programming Languages Translate to Binary
 
-A programming language lets us write instructions people can read. The computer translates them into binary.
+A programming language lets people write readable instructions. The computer translates them into binary.
 
 </Slide>
 
 <Slide morph>
 
-## Nobody Writes Programs in 1s and 0s
+## Programming Languages Translate to Binary
 
 ```python
 print("Hello, world!")
@@ -126,13 +132,13 @@ print("Hello, world!")
 
 <Slide morph restart>
 
-## A Whole Computer Fits on One Chip
+## A Microcontroller Is a Computer on One Chip
 
-A microcontroller packs a processor, memory, inputs and outputs into something smaller than a stick of gum. They run microwaves, controllers and robots, usually with no screen.
+A microcontroller packs a processor, memory, inputs, and outputs onto a chip smaller than a stick of gum. Microcontrollers run microwaves, game controllers, and robots, usually with no screen.
 
 <Fragment>
 
-This class uses one called the Raspberry Pi Pico.
+This class uses the Raspberry Pi Pico.
 
 </Fragment>
 
@@ -140,7 +146,7 @@ This class uses one called the Raspberry Pi Pico.
 
 <Slide morph>
 
-## A Whole Computer Fits on One Chip
+## A Microcontroller Is a Computer on One Chip
 
 <Microcontroller role="img" aria-label="A simplified microcontroller board: a chip with the processor and RAM, a storage chip, a USB port, an LED, and rows of pins along the edges for inputs and outputs" />
 
@@ -148,13 +154,13 @@ This class uses one called the Raspberry Pi Pico.
 
 <Slide morph restart>
 
-## Today It Talks to a Screen
+## Output on a Screen and on a Board
 
-Your first program prints one line to the screen. That's output, but only one kind.
+Today's program prints one line of text to the screen.
 
 <Fragment>
 
-Soon your programs will read sensors and switch on lights: input and output in the real world.
+Later in this course, your programs will read sensors and control lights on the Raspberry Pi Pico.
 
 </Fragment>
 

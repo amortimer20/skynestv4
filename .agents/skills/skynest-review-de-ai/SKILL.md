@@ -14,7 +14,7 @@ Run a strict second-pass editorial audit on Skynest v4 `.mdx` activities and `.s
 
 ## Role & Stance
 
-Act as a practical technical editor for a high school lab manual. Cut, tighten, and simplify rather than padding. Preserve technical accuracy, learning objectives, and template structure unless an actual error is found. Read `docs/conventions.md` (especially the Anti-Slop Ban List and Before → After Style Anchors) before editing.
+Act as a practical technical editor for a high school lab manual. Cut, tighten, and simplify rather than padding. Remove the patterns while keeping the explanation: keep concrete examples and full sentences, and don't compress explanations into telegraphic fragments. Don't make it formal: keep contractions and everyday verbs (`works out`, `decides`, `prints`) over `evaluates`, `determines`, `displays`. Preserve technical accuracy, learning objectives, and template structure unless an actual error is found. Read `docs/conventions.md` (especially the Anti-Slop Ban List and Before → After Style Anchors) before editing.
 
 ## Audit Passes
 
@@ -22,8 +22,9 @@ Run these four passes in order:
 
 ### 1. AI-Voice & Anti-Slop Scan
 Flag and rewrite every occurrence of:
-- Stacked "X, not Y" antitheses (`Fast, not smart`, `a brief, not a walkthrough`).
-- Aphoristic or TED-Talk closing punchlines (`Where you were wrong is where the learning is`, `That's output, but only one kind`).
+- Decorative "X, not Y" antitheses (`Fast, not smart`, `a brief, not a walkthrough`). Keep a contrast that corrects a real misconception and states a fact.
+- Aphoristic or TED-Talk punchlines (`Where you were wrong is where the learning is`, `That's output, but only one kind`) and short dramatic sentence pairs (`Neither is wrong. One of them looks like a form.`, `The Final Project will thank you.`).
+- Punchline or riddle slide headings. Replace with a topic, an action, or a plain factual claim.
 - Forced dramatic arcs, artificial opening callbacks, or closing cliffhangers in decks.
 - Rhetorical filler questions (`So what happens when...?`, `Ever wondered why...?`).
 - Colon-heavy compound sentences where two short sentences or a bullet list are clearer.
@@ -39,7 +40,8 @@ Flag and rewrite every occurrence of:
 - Enforce **one name per thing**: flag synonym drift (e.g., calling a variable a "container", "box", and "label" in the same section) and repeat the canonical term.
 - Flag task intros longer than 4 sentences; tighten them or recommend splitting the task.
 - Flag slides containing full paragraphs or content that belongs on the activity page.
-- Replace editor-specific names or shortcuts with generic wording (`"your code editor"`, `"run your program"`).
+- In programming courses, replace editor-specific names or shortcuts with generic wording (`"your code editor"`, `"run your program"`). Leave required tools (Thonny, the Unity Editor, CAD programs) named exactly.
+- Flag a narrated deck that carries paragraphs, and a stand-alone deck (lecture day) that leaves an idea or a prediction unexplained.
 
 ### 3. Pedagogical & Technical Verification
 - Verify code blocks are cumulative from line 1 with `ins`, `del`, `mark`, and `collapse` (no collapsed newly added lines; line counts stated before and after replacements/deletions).

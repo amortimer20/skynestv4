@@ -25,7 +25,7 @@ Draft or revise `.mdx` activity pages and matching `glossary.yaml` entries in st
    - **Wrap up:** `## Wrap up` containing 2–3 `<CheckYourself>` practice questions, `### Reflection` numbered questions answered as comments in the project, and a general submission line (`then submit it`).
    - **Key terms:** Do not write a Key terms section; `KeyTerms.astro` generates it automatically from `<Term id="...">` tags.
 4. **Update `glossary.yaml`.** Add a definition for every new `<Term id="...">` used in the activity:
-   - One plain sentence ending in a period.
+   - One plain sentence ending in a period, plus at most one more short sentence for one extra fact (such as the matching code word). Two short sentences beat one long one.
    - Lowercase `term` unless proper noun or case-sensitive code identifier (`print`, `input`).
    - Include optional `group:` (e.g., `group: Design terms`, `group: Unity terms`) only if the course groups its Key terms.
 5. **Verify the build.** Run `npm run check` and `npm run build:samples` and resolve every error before finishing.
@@ -34,7 +34,7 @@ Draft or revise `.mdx` activity pages and matching `glossary.yaml` entries in st
 
 - **Voice:** Clean Lab Manual for explanations (2–4 plain, matter-of-fact sentences per task intro) + Task-First Minimalist for procedures (`<Steps>` with one action per step, short bullets, tables).
 - **Audience:** 14–15-year-olds with no prior programming or hardware experience. Explain technical terms in plain words on first use, wrap glossary words in `<Term>`, and use one name per concept (avoid rotating synonyms).
-- **Editor neutrality:** Always write `"your code editor"` and `"run your program"`. Never name a specific editor or editor-only shortcut.
+- **Editor neutrality:** In programming courses where students may use different editors, write `"your code editor"` and `"run your program"`, and never name an editor-only shortcut. When the course requires one tool (Thonny, the Unity Editor, a CAD program), name it and its menus exactly as they appear.
 - **Code blocks:**
   - Cumulative from line 1 in every task, using `ins`, `del`, `mark`, and `collapse` (never collapse newly added lines).
   - State line counts before and after when replacing or deleting code (`The program goes from 4 lines to 7.`).
@@ -42,11 +42,12 @@ Draft or revise `.mdx` activity pages and matching `glossary.yaml` entries in st
   - Use `text` blocks strictly for real program output (`Your run should look like this:`). Use `title="Value Trace"` for variable snapshots.
 - **Callouts & practice feedback:** At most one `<Callout>` per task (`note`, `tip`, `warning`). Keep `<CheckYourself>` explanations direct and matter-of-fact—no cheerleading ("Great job!") or scolding.
 - **Anti-Slop Ban List (see `docs/conventions.md` for Before → After anchors):**
-  - No stacked "X, not Y" antitheses (`Fast, not smart`, `a brief, not a walkthrough`).
-  - No aphoristic or TED-Talk closing zingers (`Where you were wrong is where the learning is`).
+  - No decorative "X, not Y" antitheses (`Fast, not smart`, `a brief, not a walkthrough`). A contrast that corrects a real misconception and states a fact is fine.
+  - No aphoristic or TED-Talk closing zingers (`Where you were wrong is where the learning is`) and no short dramatic sentence pairs (`Neither is wrong. One of them looks like a form.`).
   - No rhetorical filler questions (`So what happens when...?`, `Ever wondered why...?`).
   - No colon-heavy compound sentences when two short sentences or a bullet list are clearer.
   - No uniform 3-sentence paragraph templates repeated across every section.
+  - Cut these patterns and keep the explanation: concrete examples, full sentences, contractions and everyday verbs. Telegraphic prose is also a failure.
   - No trailing `-ing` participle padding (`…, ensuring…`), AI buzzwords/inflated verbs (`delve`, `crucial`, `leverage`, `serves as`), forced rule-of-three lists, fake `"from X to Y"` scales, decorative emojis, redundant `**Label:**` lead-ins, or personified code.
 
 ## Pre-Finish Checklist

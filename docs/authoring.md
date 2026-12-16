@@ -109,7 +109,7 @@ There are two ways to show code.
 **Fenced code blocks** are drawn by [Expressive Code](https://expressive-code.com), for longer code and code students work from in a task. Options go after the language:
 
 ````md
-```python title="tips.py" {3-4}
+```python title="1-3-tips" {3-4}
 bill = float(input("Bill amount: "))
 percent = float(input("Tip percent: "))
 tip = bill * percent / 100
@@ -125,7 +125,7 @@ Bill amount: 42.50
 
 | Option | Does |
 |---|---|
-| `title="tips.py"` | A file tab above the code |
+| `title="1-3-tips"` | A tab above the code naming the project (no file extension) |
 | `{3-4}` or `mark={3-4}` | Highlights lines 3 to 4 (also `{2, 5-7}`) |
 | `ins={5}` / `del={2}` | Marks lines as added / removed |
 | `showLineNumbers={false}` | Hides line numbers. They're on by default for code, because beginners follow along by line; output (`text`) and shell commands never have them. |
