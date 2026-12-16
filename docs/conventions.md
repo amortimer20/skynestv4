@@ -90,7 +90,7 @@ Seven activity kinds split into four core kinds and three optional kinds. Start 
 | **Lesson** | Introduces new ideas in guided tasks. Default kind. A lecture day is a Lesson with only a deck. | Core |
 | **Lab** | Applies taught ideas with less scaffolding: build, wire, test. | Core |
 | **Project** | Multi-day build split into one-period milestones, each ending with **Done when:** and an observable result. May include an optional `## DLC` step before Wrap up. | Core |
-| **Review** | Unit review and test prep. Teaches nothing new. | Core |
+| **Review** | Unit review and test prep. Teaches nothing new. A Review that sits after a lesson (an elective quiz's homework study guide, or an AP unit Review Set) takes the next free sub-letter after that lesson (for example, `1-10b-quiz-1-review.mdx`). | Core |
 | **Foundation** | Extra practice on one required idea in smaller steps. Teaches nothing new; later required work never depends on completing it. | Optional |
 | **Challenge** | Open-ended requirements specification (`Brief` → `Before you code` → `Sample output` → `Test cases` → `Wrap up`), or a single-page Pattern A Challenge Set packet (`templates/challenge-set.mdx`). Debugging challenges state the symptom and ask students to classify, find, fix, and test the fault. | Optional (or assigned as "any 2 of 3") |
 | **Enrichment** | Explores an idea beyond the required path, or adds an optional standalone DLC feature to an existing build, and requires no submission. No later required activity may assume it. | Optional |

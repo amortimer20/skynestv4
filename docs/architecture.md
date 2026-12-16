@@ -75,7 +75,7 @@ Each course is a folder under `src/content/`. Five collections read from those f
 | `decks` | `<course>/<unit>/<n>-<m>[a-z]-<name>.slides.mdx` | the same id as its activity |
 | `glossary` | `<course>/glossary.yaml` | `python-fundamentals` |
 
-**Folders and file names carry the structure.** An activity's course and unit come from its folders, and its order from the `n-m` at the start of its file name (optional activities may include a single lowercase sub-letter, like `1-3a`, to sit right after `1.3`; invalid filenames fail the build). A deck belongs to the activity with the same name. None of this is repeated in frontmatter, so it can't disagree with itself.
+**Folders and file names carry the structure.** An activity's course and unit come from its folders, and its order from the `n-m` at the start of its file name (optional activities, and Reviews that follow a lesson, take the next free lowercase sub-letter, like `1-3a`, to sit right after `1.3`; invalid filenames fail the build). A deck belongs to the activity with the same name. None of this is repeated in frontmatter, so it can't disagree with itself.
 
 **Generated from the collections, never written by hand:** the home page's course list, course pages, the path bar, the embedded deck on activity pages, the task steps (from the `##` headings), and glossary definitions.
 

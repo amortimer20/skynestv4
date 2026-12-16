@@ -135,7 +135,7 @@ const kinds = [
   ["lesson", "New ideas, taught in small pieces inside guided tasks. The default. A lecture day is a Lesson with only a deck.", "Core"],
   ["lab", "Apply what was taught with less hand-holding: build, wire, test.", "Core"],
   ["project", "A multi-day build. Each ## is a milestone ending in “Done when:”. May include an optional ## DLC step before Wrap up.", "Core"],
-  ["review", "Unit review and test prep. Teaches nothing new.", "Core"],
+  ["review", "Unit review and test prep. Teaches nothing new. A Review that sits after a lesson (a quiz study guide or an AP unit Review Set) takes the next free sub-letter (1.10b).", "Core"],
   ["foundation", "Extra practice on a required idea. Later work may use the idea, never depend on having done this.", "Optional"],
   ["challenge", "A brief to turn into a program (including debugging), or a single-page Challenge Set packet (templates/challenge-set.mdx).", "Optional or assigned"],
   ["enrichment", "Goes beyond the required path, or adds an optional standalone DLC feature to an existing build. No later required work may assume it.", "Optional"],
@@ -200,7 +200,7 @@ const kinds = [
 
       <h2 id="activity">Activity</h2>
       <p>
-        <code>src/content/&lt;course&gt;/unit-&lt;n&gt;/&lt;n&gt;-&lt;m&gt;-&lt;name&gt;.mdx</code>, for example <code>1-3-input-and-f-strings.mdx</code>. Optional activities add a lowercase letter after the lesson they follow: <code>&lt;n&gt;-&lt;m&gt;[a-z]-&lt;name&gt;.mdx</code> (like <code>1-3a-loops-practice.mdx</code>); invalid filenames fail the build. Start from a file in <code>templates/</code>.
+        <code>src/content/&lt;course&gt;/unit-&lt;n&gt;/&lt;n&gt;-&lt;m&gt;-&lt;name&gt;.mdx</code>, for example <code>1-3-input-and-f-strings.mdx</code>. Optional activities, and Reviews that follow a lesson, take the next free lowercase letter after that lesson: <code>&lt;n&gt;-&lt;m&gt;[a-z]-&lt;name&gt;.mdx</code> (like <code>1-3a-loops-practice.mdx</code>); invalid filenames fail the build. Start from a file in <code>templates/</code>.
       </p>
       <Code lang="mdx" code={frontmatter} />
       <p>Only those fields exist. A wrong one stops the build and names the file.</p>

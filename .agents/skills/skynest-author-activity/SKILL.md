@@ -17,7 +17,7 @@ Draft or revise `.mdx` activity pages and matching `glossary.yaml` entries in st
 1. **Confirm the activity kind and read the sources.** Pick one of the seven kinds (`lesson`, `lab`, `project`, `review` = core; `foundation`, `challenge`, `enrichment` = optional). Read the matching starter file in `templates/`, plus `docs/conventions.md` and `docs/authoring.md`.
 2. **Confirm filenames and project names.**
    - Activity path: `src/content/<course>/unit-<n>/<unit>-<num>[a-z]-<slug>.mdx`.
-   - Core activities omit the sub-letter (`1-3-input-and-f-strings.mdx`); optional activities use a single lowercase letter directly after the lesson they support (`1-3a-loops-practice.mdx` → `1.3a`). Invalid filenames fail the build.
+   - Core activities omit the sub-letter (`1-3-input-and-f-strings.mdx`), except a Review that follows a lesson (an elective quiz study guide or an AP unit Review Set). Optional activities and those Reviews take the next free lowercase letter directly after the lesson they support (`1-3a-loops-practice.mdx` → `1.3a`). Invalid filenames fail the build.
    - Project names match the activity prefix plus 1–2 words, with no file extension, bolded on the page (`**1-3-tips**`, `**1-3a-loops-practice**`).
 3. **Draft in the fixed step order.**
    - **Intro:** Frontmatter (`title`, `kind`, `minutes`, `objectives` starting with checkable action verbs; quote any YAML value containing a colon) plus at most 1–2 setup sentences before the first `##`.
