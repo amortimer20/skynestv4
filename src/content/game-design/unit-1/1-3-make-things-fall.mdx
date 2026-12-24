@@ -1,0 +1,183 @@
+---
+title: Make Things Fall
+kind: lesson
+minutes: 50
+objectives:
+  - Add components to a GameObject to give it new abilities
+  - Use a Rigidbody 2D and colliders to make objects fall and land
+  - Predict and compare two bounce settings
+  - Set up a ship that doesn't fall or spin
+draft: true
+---
+
+Unity has built-in physics, which can make objects fall, land, bounce and bump into each other. Today you'll drop some space rocks, then use what you learned to set up the ship for your game.
+
+## Drop a rock
+
+A <Term id="component">component</Term> is a part you add to a GameObject to give it an ability. A new rock only has a Transform, which says where it is, and a Sprite Renderer, which draws its picture. A <Term id="rigidbody-2d">Rigidbody 2D</Term> lets Unity's physics move it.
+
+<Steps>
+
+1. Open your **1-2-space-shooter** project.
+2. In the Project window, open **Assets > Playground** and double-click **Playground**.
+3. Choose **File > Save As**. Name the scene **Bounce Test** and save it in the **Playground** folder.
+4. Drag **Big Obstacle** from **Assets > Sprites > Arcade** into the scene. Set its Position to X `0`, Y `3`.
+5. Click **Play**. The rock doesn't move. Click **Play** again to stop.
+6. Select the rock, then click **Add Component** at the bottom of the Inspector.
+7. Search for `Rigidbody 2D` and add it.
+8. Click **Play** again.
+
+</Steps>
+
+In Play mode, the rock falls faster and faster until it drops off the bottom of the screen.
+
+<Callout type="note">
+Use the pictures in the **Sprites** folder today. The Prefabs folder has ready-made obstacles that already have components, and you'll use those later.
+</Callout>
+
+## Catch it with a floor
+
+A <Term id="collider">collider</Term> is an invisible shape that tells Unity when two GameObjects touch. The picture alone can't stop anything.
+
+<Steps>
+
+1. Stop Play mode.
+2. Drag **Wall** from **Assets > Sprites > Arcade** into the scene. Set its Position to X `0`, Y `-4`, and its Scale to X `4`.
+3. Add a **Box Collider 2D** to the wall.
+4. Predict: will the rock land on the wall now? Click **Play** to find out.
+
+</Steps>
+
+In Play mode, the rock falls straight through the wall. Stop Play mode, then work out why and fix it. Compare the components on the wall with the components on the rock.
+
+<details>
+<summary>Show the fix</summary>
+
+Two objects only bump into each other if **both** have a collider. The wall has one, but the rock doesn't. Select the rock and add a **Circle Collider 2D**.
+
+</details>
+
+Click **Play** again. In Play mode, the rock now lands on the wall. Look closely at the gap between them.
+
+<Steps>
+
+1. Stop Play mode and select the rock. The thin green circle in the Scene window is its collider. It's bigger than the picture.
+2. In the Inspector, change the Circle Collider 2D's **Radius** to `0.7`.
+3. Click **Play** and check that the gap is gone.
+
+</Steps>
+
+[STILL — the rock selected in the Scene window with its green collider circle at Radius 0.7 · from tag space-shooter/1-3]
+
+In a game, players feel cheated when they crash into something that didn't look like it touched them. Matching the collider to the picture prevents that.
+
+## Compare two bounces
+
+A <Term id="physics-material">physics material</Term> sets how bouncy a collider is. **Bounciness** runs from `0`, which is no bounce, to `1`, which keeps nearly all of its bounce.
+
+<Steps>
+
+1. Stop Play mode.
+2. In the Project window, right-click the **Playground** folder and choose **Create > 2D > Physics Material 2D**. Name it **Low Bounce**.
+3. Select **Low Bounce** and set its **Bounciness** to `0.2`.
+4. Make another one named **High Bounce** and set its Bounciness to `0.9`.
+5. Select the rock and press **Ctrl+D** to copy it.
+6. Set one rock's Position to X `-2`, Y `3`, and the other's to X `2`, Y `3`.
+7. Select the left rock. In its Circle Collider 2D, click the small circle at the end of the **Material** box and choose **Low Bounce**.
+8. Select the right rock and choose **High Bounce** the same way.
+
+</Steps>
+
+Before you press Play, write your prediction in a Google Doc named **1-3-make-things-fall**: how high will each rock bounce the first time? Use the starting height to describe it, such as "about half as high."
+
+Click **Play** and compare what happens with your prediction. In Play mode, the left rock barely bounces. The right one bounces most of the way back up.
+
+[CLIP — both rocks dropping and bouncing in Play mode · from tag space-shooter/1-3]
+
+Now make one rock feel like a real object.
+
+<Steps>
+
+1. Stop Play mode. Choose a bowling ball, a basketball or a rubber ball, but don't tell anyone which.
+2. Predict the Bounciness it needs, and set it on **High Bounce**.
+3. Click **Play** and show a classmate. Ask which ball the right rock moves like.
+4. Stop Play mode. If they guessed wrong, change the Bounciness and test again.
+5. Press **Ctrl+S** to save.
+
+</Steps>
+
+Write your final Bounciness in your Google Doc.
+
+## Set up your ship
+
+Now you'll start the real game. In this scene, the ship should only move when the player moves it.
+
+<Steps>
+
+1. Open **Assets > Levels** and double-click **Level 1**.
+2. Drag **Ship** from **Assets > Sprites > Arcade** into the scene. Set its Position to X `0`, Y `-3.5`.
+3. Add a **Rigidbody 2D**.
+4. Click **Play**. The ship falls off the screen. Stop Play mode.
+
+</Steps>
+
+The ship needs a Rigidbody 2D because your code will use it to move the ship later. It doesn't need gravity. Look through the Rigidbody 2D's settings, find the one that controls falling, and change it so the ship stays put.
+
+<details>
+<summary>Show the setting</summary>
+
+Set <Term id="gravity-scale">**Gravity Scale**</Term> to `0`. At `1`, gravity is normal. At `0`, it doesn't pull on the ship at all.
+
+</details>
+
+Two more changes will stop problems later:
+
+<Steps>
+
+1. In the Rigidbody 2D, open **Constraints** and check **Freeze Rotation Z**. This stops the ship from spinning when it bumps into something.
+2. Add a **Capsule Collider 2D**. Set its **Size** to X `0.36`, Y `0.62`.
+3. Click **Play**, then stop and press **Ctrl+S**.
+
+</Steps>
+
+In Play mode, the ship stays in place while the stars drift past.
+
+The collider is a little smaller than the ship on purpose. When an enemy just brushes a wingtip, the player gets away with it, and the game feels fair.
+
+[STILL — the ship selected in Level 1, with its capsule collider and the Rigidbody 2D settings in the Inspector · from tag space-shooter/1-3]
+
+## Wrap up
+
+<CheckYourself
+  question="A rock has a Rigidbody 2D with a Gravity Scale of `1`, but no collider. The floor below it has a collider. What happens in Play mode?"
+  choices={[
+    { text: "The rock lands on the floor", why: "Both objects need a collider before they can bump into each other." },
+    { text: "The rock falls through the floor", correct: true, why: "Gravity pulls the rock down. With no collider on the rock, Unity can't tell that it touched the floor." },
+    { text: "The rock doesn't move", why: "It has a Rigidbody 2D, and a Gravity Scale of `1` is normal gravity, so it falls." },
+  ]}
+/>
+
+<CheckYourself
+  question="Which setting stops the ship from falling?"
+  choices={[
+    { text: "Freeze Rotation Z", why: "That stops the ship from spinning. Gravity would still pull it down." },
+    { text: "Gravity Scale `0`", correct: true, why: "Gravity Scale sets how strongly gravity pulls. At `0`, it doesn't pull at all." },
+    { text: "Bounciness `0`", why: "Bounciness only matters when something lands. The ship would still fall." },
+  ]}
+/>
+
+<CheckYourself
+  question="Why make a ship's collider a little smaller than its picture?"
+  choices={[
+    { text: "Near misses don't count as crashes", correct: true, why: "Players blame the game when they crash without seeing a hit. A smaller collider gives them a little room." },
+    { text: "Smaller colliders make the ship faster", why: "Speed doesn't come from the collider. You'll set it in your code." },
+    { text: "The picture won't show without it", why: "The Sprite Renderer draws the picture. The collider is only for touching things." },
+  ]}
+/>
+
+### Reflection
+
+Answer these in your Google Doc, then submit it.
+
+1. How close were your bounce predictions? What surprised you?
+2. Think of a game where something bounces, falls or floats. How would it feel different if you changed the bounciness or gravity?

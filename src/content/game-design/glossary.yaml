@@ -1,2 +1,67 @@
 # This course uses grouped terms in Key terms (`group: Design terms` and `group: Unity terms`).
-terms: []
+terms:
+  # Activity 1.1: What Makes a Game?
+  - id: rule
+    term: rule
+    definition: Something players must do, can do or can't do in a game.
+    group: Design terms
+  - id: goal
+    term: goal
+    definition: What players are trying to do to win or finish a game.
+    group: Design terms
+  - id: core-loop
+    term: core loop
+    definition: The small set of actions players repeat for most of a game.
+    group: Design terms
+  - id: playtest
+    term: playtest
+    definition: A test where you watch people play your game to find out what to improve.
+    group: Design terms
+
+  # Activity 1.2: Tour the Editor
+  - id: focal-point
+    term: focal point
+    definition: The part of a picture people look at first.
+    group: Design terms
+  - id: scene
+    term: scene
+    definition: A Unity file that holds the GameObjects for one part of a game, such as a level.
+    group: Unity terms
+  - id: gameobject
+    term: GameObject
+    definition: Anything placed in a Unity scene, such as a ship, a wall or the camera.
+    group: Unity terms
+  - id: sprite
+    term: sprite
+    definition: A 2D picture used in a game.
+    group: Unity terms
+  - id: transform
+    term: Transform
+    definition: The settings for a GameObject's position, rotation and scale.
+    group: Unity terms
+  - id: play-mode
+    term: Play mode
+    definition: When Unity is running your game. Most changes you make in Play mode are undone when you stop it.
+    group: Unity terms
+
+  # Activity 1.3: Make Things Fall
+  - id: component
+    term: component
+    definition: A part of a GameObject that controls something about it, such as how it looks or how it moves.
+    group: Unity terms
+  - id: rigidbody-2d
+    term: Rigidbody 2D
+    definition: The component that lets Unity's physics move a GameObject.
+    group: Unity terms
+  - id: collider
+    term: collider
+    definition: The invisible shape Unity uses to tell when two GameObjects touch.
+    group: Unity terms
+  - id: gravity-scale
+    term: Gravity Scale
+    definition: A Rigidbody 2D setting for how strongly gravity pulls. 1 is normal and 0 is none.
+    group: Unity terms
+  - id: physics-material
+    term: physics material
+    definition: A file that sets how bouncy and how slippery a collider is.
+    group: Unity terms
