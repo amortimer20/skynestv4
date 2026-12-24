@@ -1,20 +1,20 @@
 # Skynest v4: 2027-28 Curriculum Blueprints
 
-**Status:** Blueprints locked in for 4 of 5 courses; Game Design is being rewritten from scratch and will be the first course built. `course.yaml` / `unit.yaml` skeletons exist for every course. | **Target Launch:** 2027-28 School Year
+**Status:** Blueprints locked in for 4 of 5 courses. Game Design is approved for a pilot starting January 2027 and is the first course being built. `course.yaml` / `unit.yaml` skeletons exist for every course. | **Target Launch:** 2027-28 School Year
 
 # 1. Cross-Course Standards & Constraints
 
 * **Audience & Scope:** Student-first delivery for sole classroom delivery (St. Edward High School). External teacher-support documentation is deferred until after all student curriculum is complete.
 * **Course Roster & Schedule:**
-  * **One-Semester Electives:** Computer Engineering, Game Design, Engineering Design & Fabrication. Each runs 2 quarters (\~8 weeks/quarter, \~27 one-hour sessions per quarter; \~54-55 usable minutes per session). Plan 23–26 core sessions per quarter, leaving 1–4 buffer sessions. Each elective quiz uses half a buffer session, so 0.5–3 catch-up sessions remain per unit after quizzes; each unit's Quizzes line shows what its quizzes use.
+  * **One-Semester Electives:** Computer Engineering, Game Design, Engineering Design & Fabrication. Each runs 2 quarters (\~8 weeks/quarter, \~27 one-hour sessions per quarter; \~54-55 usable minutes per session). Plan 23–26 core sessions per quarter, leaving 1–4 buffer sessions. Each elective quiz uses half a buffer session, so 0.5–3 catch-up sessions remain per unit after quizzes; each unit's Quizzes line shows what its quizzes use. Game Design is the exception: one checkpoint quiz per quarter, which shares a full buffer session with catch-up work.
   * **Full-Year Courses:** AP Computer Science Principles (AP CSP), AP Cybersecurity.
 * **In-Class vs. Chromebook Workflow:** Coding/hardware/Unity/makerspace labs happen in class on lab workstations and physical kits. Out-of-class work runs on student Chromebooks via Phosphor (the browser coding platform, which runs every course language), browser-based LibreSprite, and reading/debugging packets.
 * **House Style & Platform Conventions (Skynest v4):**
   * **Voice:** Clean Lab Manual + Task-First Minimalist.
-  * Optional activities attach directly beneath the core lesson they support using sub-letter numbering (e.g., 1.7a, 2.10a) with kinds: Foundation, Challenge, or Enrichment. A Review that sits after a lesson (an elective quiz study guide or an AP unit Review Set) also takes the next free sub-letter.
-  * **Pattern A Challenge Sets:** Single-page TaskPager packets (Intro -> Debug Check -> tiered "Pick N" code briefs with 1-star "Where to Start" scaffolding -> optional Enrichment). In Q1, weekly packets start in Week 2 so freshmen get an easy first week; in Q2, cadence adapts by course (weekly starting Q2 Week 1 in Game Design; targeted/occasional in Computer Engineering Unit 2). Packets pause during Group Projects.
+  * Optional activities attach directly beneath the core lesson they support using sub-letter numbering (e.g., 1.7a, 2.10a) with kinds: Foundation, Challenge, or Enrichment. Bonus games go after the quarter's group project (1.17a), and activities in an entirely optional unit take plain numbers (3.1). A Review that sits after a lesson (an elective quiz study guide or an AP unit Review Set) also takes the next free sub-letter.
+  * **Pattern A Challenge Sets:** Single-page TaskPager packets (Intro -> Debug Check -> tiered "Pick N" code briefs with 1-star "Where to Start" scaffolding -> optional Enrichment). In Q1, weekly packets start in Week 2 so freshmen get an easy first week; in Q2, cadence adapts by course (targeted/occasional in Computer Engineering Unit 2). Packets pause during Group Projects. The Game Design pilot has no packets until its homework is planned.
   * **DLC Enrichment Pattern:** Optional "DLC" add-ons ("juice" and bonus features) attached to projects so fast finishers can go deeper without overloading core pacing.
-  * **Elective Quizzes:** About 20 minutes in Blackbaud, mostly multiple choice plus one read-the-code (or read-the-drawing) question, given at the start of a session; the rest of the session continues that day's activity. Each quiz uses half a buffer session. The night before, students work through a `kind: review` activity on their Chromebook (a study guide with practice questions), so the review takes no class time. Each unit lists its quizzes under its table.
+  * **Elective Quizzes:** About 20 minutes in Blackbaud, mostly multiple choice plus one read-the-code (or read-the-drawing) question, given at the start of a session; the rest of the session continues that day's activity. Each quiz uses half a buffer session. The night before, students work through a `kind: review` activity on their Chromebook (a study guide with practice questions), so the review takes no class time. Each unit lists its quizzes under its table. Game Design gives its quiz on the checkpoint day in each unit's table, and its study guides wait until homework is planned.
   * **Group Project Grading:** One team grade per project. Each student keeps a log and writes a reflection, but those are graded as part of the team submission.
   * **Interactives:** 16 Svelte components across Computer Engineering, AP CSP and AP Cyber, none built yet. Build them in the order students first meet them (the AP courses start in August, so BinaryDataLab, FlowchartTracer, PhishingTriage, RiskMatrix and FloorplanMonitor come first), then the most reused (LogHunter, FirewallACLSim). Every lesson that uses one has a static backup (screenshots, a printed table or a worked example) so it still runs if the component isn't ready.
   * **Platform Support Ready:** Grouped glossaries (e.g., Design terms vs. Unity terms) and click-to-launch WebGL embeds via PlayableGame.
@@ -85,59 +85,145 @@
 
 # 3. Game Design (`game-design`)
 
-**Status:** Being rewritten from scratch; this blueprint will be revisited before the course is built (first course to build).
+**Status:** Approved for the pilot (starts January 2027); revise it after the pilot. Nothing in it has been run in Unity yet, so test each game first (see "Before each game is taught").
 
-* **Audience:** Ground-level one-semester elective (predominantly 9th–10th grade with some upperclassmen; treated as true beginner coding level; 2 quarters × \~27 sessions). Group summatives capped at 8 sessions each.
-* **Tech Stack & Workflow:**
-  * **2D All Semester:** Core curriculum is 100% 2D; optional Unit 3 houses bonus games and an Intro to 3D sandbox strictly as enrichment.
-  * **Engine:** Unity 6.7 LTS for 2027–28 (supported through December 2028). Revisit Unity 7 for 2028–29 once it has an LTS release.
-  * **Input System:** Modern UnityEngine.InputSystem using direct polling (`Keyboard.current`, `Mouse.current`) — skipping Input Action Maps and custom event handlers for beginners.
-  * **C# Progression:** Learn C# through Unity scripts first, reinforced with aligned weekly Pattern A out-of-class packets in Phosphor (C# on Chromebooks). Physics Launcher aiming stays strictly vector-based (no trigonometry in Week 2).
-  * **Pixel Art & Starter Packs:** Introduced in class via a dedicated 1-session lab (1.6 Pixel Art & Sprite Pipeline) between Build 1 and Build 2 so students learn browser-based LibreSprite ("mod before you make": 4 core tools, 16x16/32x32, locked 4–8 color palettes, Export as PNG) and Unity pixel-art import settings (PPU 16/32, Filter Mode: Point, Compression: None) before any at-home art tasks. Offer 3–4 rich custom theme starter packs per build (rebuilt fresh with scripts in Phase 4/5 using Antigravity and PixelLab.ai MCP / NanoBanana 3).
-  * **Chromebook Packet Cadence:** Weekly Pattern A packets (\~30–40 min total, paused during both Group Projects). Q1 Week 1: none (easy first week). Q1 Week 2 (1.4a): Phosphor C# only (no cold-start LibreSprite at home). Q1 Weeks 3–5 and Q2 Weeks 1–4: Phosphor C# + 15-minute browser LibreSprite progression (tile import covered inside 2.1; 2-frame horizontal strip slicing covered inside 2.3).
-  * **Game Design Foundation:** Explicitly pair engine/C# skills with design principles (Core Loop, Affordance, Risk vs. Reward, Silhouette/Contrast/Readability, Game Feel/"Juice", Difficulty Curves, 4-Step Level Design, Blind Playtesting & Iteration). Use v4 grouped glossaries (Design terms vs. Unity terms) and playable `<PlayableGame>` examples.
-  * **3-Lane DLC Enrichment System:** Optional add-on enrichment activities attached to the final core lesson of each build (a: Juice, b: Mechanic, c: Art/Content) so fast finishers go deeper without bloating core pacing.
+* **Goal:** By the end, each student has helped design small 2D games, watched people play them, and improved them based on what they saw. Each student can read, change and explain a short C# script.
+* **Audience:** One-semester elective, true beginners, mostly grades 9-10. 2 quarters x ~27 sessions of ~55 usable minutes. About 20 students, teams of 3-4.
+* **Approach:** Project-based. Each game is one Unity project that grows across its lessons. A new idea appears when the game needs it. Each lesson has a short student challenge before the solution is shown.
+* **Design routine, used in every tuning and design challenge:** Predict what the player will do. Watch someone play without helping. Change one thing. Test again.
+* **What gets in:** An idea is included only if the game needs it or it gives students a design choice. Anything else is a DLC or is left out.
+* **Engine:** Unity 6.7 LTS, 2D, the built-in `Rigidbody2D`/`Collider2D` components. The supplied starters are prepared without Physics 2D Core.
+* **Starter projects:** Each taught game opens from a supplied project with the art, input, text, scene list and tile palette already set up. Recovery copies at major checkpoints let an absent student, or one with a broken project, rejoin.
+* **Input:** `Keyboard.current` only, read in `Update`. `isPressed` for held keys, `wasPressedThisFrame` for single presses.
+* **Movement:** Set the player's `Rigidbody2D.linearVelocity` from `Update` in all three games. The platformer changes only the horizontal part, so gravity and jumping still work. Walls are solid colliders; enemies, bullets and pickups are triggers. This is the simplest version, and it has to pass the movement test under "Before each game is taught". If it fails, all three games switch to one supplied pattern: read input in `Update`, apply velocity in `FixedUpdate`, and remember a jump press until then.
+* **Art:** One pixel art pack per taught game. Students edit sprites in 1.16 and make their own art for group projects in browser LibreSprite.
 
-## Unit 1: Core Loops, Physics & Arcade Foundations (25 Core Sessions + 2 Buffer = 27 Sessions)
+**Simplifications**
 
-| # | Activity | Kind | Sessions | C# & Unity Focus | Design Concept & Optional Pairings |
-| :---- | :---- | :---- | :---- | :---- | :---- |
-| 1.1 | What Makes a Game? | Lesson | 1 | Playable `<PlayableGame>` dissection (zero code) | Core loop, rules, affordances, goals |
-| 1.2 | Inside Unity & First Script | Lesson | 1 | Editor layout, GameObjects, Transform, Start()/Update(), Inspector variables | Feedback & tuning via exposed values |
-| 1.3 | Physics Sandbox (Build 1: Physics Launcher) | Lab | 2 | Rigidbody2D, Collider2D, PhysicsMaterial2D, tags | Affordance, predictability, physical toys |
-| 1.4 | Aim & Launch (Build 1) | Lab | 2 | Mouse.current, Vector2, AddForce(), if statements, clamping power (vector-based aiming, no trig) | Risk vs. reward, kinesthetic feedback. Opt: 1.4a Challenge Set 1 (Wk 2: Phosphor C# Basics/If only) |
-| 1.5 | Goals, Reset & Tuning (Build 1) | Lab | 2 | OnCollisionEnter2D / OnTriggerEnter2D, score/win state, scene reset | Core loop & parameter tuning. DLCs: 1.5a Juice (Trajectory Dots & Trails), 1.5b Mechanic (Special Projectile), 1.5c Art (Custom Theme Swap & Bonus Target) |
-| 1.6 | Pixel Art & Sprite Pipeline | Lab | 1 | Browser LibreSprite ("Mod Before You Make": 4 tools, locked 4–8 color palette, Export as PNG) + Unity import settings (PPU 16/32, Filter Mode: Point, Compression: None) | Silhouette, contrast & readability (modded sprite becomes player ship in 1.7) |
-| 1.7 | Responsive Movement (Build 2: Arcade Shooter / Dodger) | Lab | 2 | Keyboard.current, Time.deltaTime, Vector2 movement, Mathf.Clamp bounds | Game feel & control responsiveness. Opt: 1.7a Challenge Set 2 (Wk 3: Phosphor C# Math/Bounds + 15-min LibreSprite 16x16 Collectible mod) |
-| 1.8 | Prefabs, Shooting & Spawning (Build 2) | Lab | 2 | Prefabs, Instantiate(), Destroy(), cooldown & spawn timers | Action economy & pacing |
-| 1.9 | Collisions, Score & Health (Build 2) | Lab | 2 | Trigger collisions, custom C# methods (TakeDamage(), AddScore()), UI text | Feedback loops & HUD clarity. Opt: 1.9a Challenge Set 3 (Wk 4: Phosphor C# Methods/Timers + 15-min LibreSprite 16x16 Hazard/Enemy) |
-| 1.10 | Waves, Difficulty & Game Over (Build 2) | Lab | 2 | Scaling spawn/speed curves, bool isGameOver state, AudioSource.PlayOneShot | Difficulty curves & flow. DLCs: 1.10a Juice (Screen Shake, Hit Flash & Particles), 1.10b Mechanic (Power-Ups & Shield), 1.10c Art (Enemy Variety & High Score). Opt: 1.10d Challenge Set 4 (Wk 5: Phosphor C# State/Debug + 15-min LibreSprite 2-Frame Idle) |
-| 1.11 | Group Project 1: Arcade Remix Jam | Project | 8 | Teams remix Build 1 or Build 2 with custom LibreSprite art + 2+ DLC-scale features | Scope discipline, Blind Playtest Day (Day 5), iteration & Showcase (Chromebook packets paused) |
+| Common extra | This course |
+|---|---|
+| Rule tiles | Paint tiles by hand |
+| Cinemachine | Make the camera a child of the player; smooth follow is a DLC |
+| Input action maps | Read the keyboard directly |
+| Animator states and transitions | Swap two sprites with a timer |
+| Coroutines | `Time.deltaTime` timers |
+| ScriptableObjects, inheritance, singletons | Not taught |
 
-**Quizzes:** Quiz 1 at the start of 1.6 (covers 1.1–1.5). Quiz 2 at the start of 1.11 (covers 1.6–1.10). Together they use 1 buffer session.
+## Unit 1 / Quarter 1 (24 core + 1 checkpoint and quiz + 2 catch-up = 27)
 
-## Unit 2: Level Design, Game Feel & Original Games (24 Core Sessions + 3 Buffer = 27 Sessions)
+| # | Activity | Kind | Sessions | C# and Unity | Design focus | Student challenge |
+|---|---|---|---|---|---|---|
+| 1.1 | What Makes a Game? (tabletop, no computers) | Lesson | 1 | None | Rules, goals, core loop; the design routine | Predict what one rule change will do, then replay |
+| | **Game 1: Space Shooter** | | **14** | | | |
+| 1.2 | Tour the Editor | Lesson | 1 | Scene, GameObjects, Transform, Play, saving | Composition | Arrange your own space scene |
+| 1.3 | Make Things Fall | Lesson | 1 | Components, Rigidbody2D, colliders, gravity scale (here the ship's gravity is set to 0 and its Z rotation is frozen) | Predictable behavior | Predict and compare two bounce settings |
+| 1.4 | Your First Script | Lesson | 1 | Attach a script, `Start`, `Update`, `Debug.Log`, reading an error | | Fix a broken script, then change its message |
+| 1.5 | Make the Ship Drift | Lesson | 1 | `float` variables, Inspector values, `Vector2`, `linearVelocity`. The Rigidbody2D field is supplied and explained | Tuning; changes made in Play are lost | Make it drift diagonally |
+| 1.6 | Fly the Ship | Lesson | 1 | `if`, held keys, stopping when no key is held | Responsive controls | Add up and down |
+| 1.7 | Stay on Screen | Lesson | 1 | Solid walls around a fixed play area | Game feel | Tune the speed after watching a classmate play |
+| 1.8 | Add an Enemy | Lesson | 1 | Reuse variables and velocity | Readable threats | Make a second, faster enemy |
+| 1.9 | Crash and Restart | Lesson | 1 | Triggers, tags, `OnTriggerEnter2D`; restart line supplied | Clear failure | Only enemies cause a restart |
+| 1.10 | Spawn an Enemy | Lesson | 1 | Prefabs, `Instantiate` inside a supplied `SpawnEnemy()` method that students call | | Spawn from a second place |
+| 1.11 | Endless Enemies | Lesson | 1 | Timer with `Time.deltaTime`, `Random.Range`; offscreen cleanup supplied | Difficulty | Compare two spawn rates |
+| | **Checkpoint: a complete dodging game.** Quiz (1.1-1.11), then finish, tune or start a DLC | | **1** (buffer) | | | |
+| 1.12 | Fire! | Lesson | 1 | Supplied bullet prefab, `wasPressedThisFrame`, writing and calling your own `Fire()` method | Risk and reward | Reuse the 1.11 timer to limit the fire rate |
+| 1.13 | Hits and Score | Lesson | 1 | Destroy on hit, `int`, passing a value to the supplied score script; score text supplied | Feedback | Give each enemy a point value |
+| 1.14 | Make It Yours | Lab | 1 | Apply 1.2-1.13 | Designing for a feeling | Choose a feeling, predict which changes will create it, then build them |
+| 1.15 | Playtest and Improve | Lab | 1 | Apply 1.2-1.13 | Evidence from silent observation | Change one thing for a reason you observed, then retest |
+| 1.16 | Pixel Art for Your Game | Lesson | 1 | LibreSprite, sprite import settings; last 10 minutes: back up and restore a project | Silhouette, contrast | Edit one sprite and use it |
+| 1.17 | Group Project 1: Arcade Remix | Project | 8 | Apply Quarter 1 | Scope, blind playtest, revision | |
 
-| # | Activity | Kind | Sessions | C# & Unity Focus | Design Concept & Optional Pairings |
-| :---- | :---- | :---- | :---- | :---- | :---- |
-| 2.1 | Tilemaps & World Building (Build 3: 2D Platformer) | Lab | 2 | 2D Tilemap, Tile Palette (including 16x16 LibreSprite tile import), TilemapCollider2D, sorting layers | Visual hierarchy, figure-ground contrast |
-| 2.2 | Jumping & Ground Checks (Build 3) | Lab | 2 | Physics2D.OverlapCircle / ground-check booleans, gravity scale | Precision platforming & spatial clarity. Opt: 2.2a Challenge Set 5 (Q2 Wk 1: Phosphor C# Booleans/Methods + 15-min LibreSprite 16x16 Ground/Wall Tile Mod) |
-| 2.3 | Game Feel & 2-Frame Animation (Build 3) | Lab | 2 | Coyote time, jump buffering / variable jump height, camera follow, sprite flip & slicing a 2-frame horizontal strip from LibreSprite | "Juice" & invisible player forgiveness |
-| 2.4 | Collectibles, Checkpoints & Hazards (Build 3) | Lab | 2 | Respawn position tracking, trigger hazards, persistent/resetting state | Risk-reward placement & checkpoint pacing. Opt: 2.4a Challenge Set 6 (Q2 Wk 2: Phosphor C# State/Timers + 15-min LibreSprite 2-Frame Hero) |
-| 2.5 | Patrolling Enemies & Lists (Build 3) | Lab | 2 | `List<Transform>` waypoints, for/foreach loops, Vector2.MoveTowards | Telegraphing & enemy readability. Opt: 2.5a Challenge Set 7 (Q2 Wk 3: Phosphor C# Lists/Loops + 15-min LibreSprite 2-Frame Enemy) |
-| 2.6 | Level Design Lab & Blind Playtest (Build 3) | Lab | 2 | Day 1: Build original platformer stage; Day 2: Blind peer playtest, observation notes & revision | 4-Step Level Design (Introduce, Develop, Twist, Climax). DLCs: 2.6a Juice (Parallax & Camera Polish), 2.6b Mechanic (Double Jump/Dash & Moving Platforms), 2.6c Art (Custom Tileset & Secret Room) |
-| 2.7 | Menus, Scene Flow & WebGL Export | Lab | 2 | Title/Win/Game Over scenes, SceneManager, UI buttons, audio polish, playable WebGL build | Onboarding, player flow & shipping a complete game. Opt: 2.7a Challenge Set 8 (Q2 Wk 4: Pre-Capstone Phosphor C# Debug + Capstone Palette & Hero Sprite Prep) |
-| 2.8 | Pre-Capstone Design Sprint | Lesson | 2 | Project setup, asset inventory, greybox scene structure | One-Page GDD, Minimum Viable Game scoping, cut-list discipline |
-| 2.9 | Group Project 2: Original 2D Game | Project | 8 | Original 2D game from pitch to playable WebGL build with custom LibreSprite art | Greybox first (Day 1), Blind Playtest Day (Day 5), polish & Arcade Showcase (Chromebook packets paused) |
+**DLCs to write first:** 1.7a Scrolling starfield. 1.13a Explosions. 1.13b Screen shake.
 
-**Quizzes:** Quiz 1 at the start of 2.5 (covers 2.1–2.4). Quiz 2 at the start of 2.8 (covers 2.5–2.7). Together they use 1 buffer session.
+**Backlog:** 1.13c Double shot. 1.13d Enemies that shoot back. 1.16a Draw your own ship and enemies.
 
-## Unit 3: Bonus Games & 3D Sandbox (100% Optional Enrichment)
+**Bonus game:** 1.17a Brick Breaker, open from 1.15 on (see "Bonus games").
 
-| # | Activity | Kind | Focus |
-| :---- | :---- | :---- | :---- |
-| 3.1 | Sokoban: Grid-Based Puzzle |  | Tile/grid coordinates, turn-based push validation, win-condition loops, undo/reset, puzzle design |
-| 3.2 | Intro to 3D in Unity |  | 3D viewport & lighting, Vector3, Rigidbody, simple 3D obstacle/collector sandbox |
+**Left out of the shooter on purpose:** waves, bosses, formations, enemy flight paths, health.
+
+## Unit 2 / Quarter 2 (23 core + 1 checkpoint and quiz + 3 catch-up = 27)
+
+| # | Activity | Kind | Sessions | C# and Unity | Design focus | Student challenge |
+|---|---|---|---|---|---|---|
+| | **Game 2: Top-Down Explorer** | | **8** | | | |
+| 2.1 | Paint a Map | Lesson | 1 | Tilemap and a supplied Tile Palette; separate floor and wall layers with merged wall colliders ready | Rooms and paths | Join two rooms with a hallway |
+| 2.2 | Explore It | Lesson | 1 | Four-way movement with `else if`, camera as child | What the player can see | Choose the camera size |
+| 2.3 | Keys and Doors | Lesson | 1 | `bool`, `else`, a visible locked state | Show the goal before the means | Let players see the door before the key |
+| 2.4 | Add a Guard | Lesson | 1 | Move between two points in a clear corridor; movement line supplied | Tension | Set a guard speed that's tense but fair |
+| 2.5 | Patrol a Path | Lesson | 1 | `List<Transform>`, index, `Count`, back to the first point | Readable patterns | Give a second guard a different route |
+| 2.6 | Collect, Escape, Win | Lesson | 1 | `foreach` over a list of gems, which are switched off when collected, not destroyed; exit display supplied | Risk and reward | Hide one gem somewhere risky |
+| 2.7 | Design Your Level | Lab | 1 | Apply 2.1-2.6 | Guiding the player | Mark the route you intend on paper, then build |
+| 2.8 | Playtest and Improve | Lab | 1 | Apply 2.1-2.6 | Finding where players get lost | Trace the route a player takes, change one cue, retest |
+| | **Checkpoint.** Quiz (2.1-2.8), then finish the explorer or start a DLC | | **1** (buffer) | | | |
+| | **Game 3: Platformer** | | **7** | | | |
+| 2.9 | Paint and Run | Lesson | 1 | Change only horizontal velocity; palette, camera, merged colliders and zero-friction material supplied | Layout | Lay out three platforms |
+| 2.10 | Jump | Lesson | 1 | Combine a supplied ground check with `wasPressedThisFrame` using `&&` | Reachable distances | Tune the jump to clear a gap |
+| 2.11 | Make It Feel Good | Lesson | 1 | Read and tune a supplied forgiving jump | Game feel, forgiveness | Test a floaty and a heavy jump on the same gap |
+| 2.12 | Bring It to Life | Lesson | 1 | Two supplied sprites swapped with a timer, `flipX` | Feedback | Add a jumping sprite (optional) |
+| 2.13 | Hazards and Checkpoints | Lesson | 1 | Store a respawn position, reset position and velocity; finish trigger supplied | Fair failure | Place a fair checkpoint |
+| 2.14 | Design Your Level | Lab | 1 | Apply 2.9-2.13 | Introduce, develop, twist, finish | Build a level around one idea; predict where players first fail |
+| 2.15 | Playtest and Improve | Lab | 1 | Apply 2.9-2.13 | Too hard or unfair? | Fix one unfair moment, retest with a new player |
+| 2.16 | Group Project 2: Original 2D Game | Project | 8 | Apply the course | The full design process | |
+
+**DLCs to write first:** 2.2a Smooth camera. 2.3a Secret room. 2.11a Double jump. 2.11b Landing dust.
+
+**Backlog:** 2.3b Pushable crate room. 2.5a New guard types. 2.6a Flashlight effect. 2.13a Moving platforms. 2.14a Parallax background.
+
+**Bonus game:** 2.16a Sokoban, open from 2.8 on (see "Bonus games").
+
+## Group projects
+
+| Day | GP1: Arcade Remix | GP2: Original 2D Game |
+|---|---|---|
+| 1 | Choose a starter, a feeling and one rule change; name one thing to cut | Pitch a player goal, one interesting decision and the smallest playable version |
+| 2 | Show the starter with the rule change begun | Show the main player action with placeholder art |
+| 3 | Rule change playable, one original sprite in | Add a goal and a way to fail or retry |
+| 4 | One complete round, one playtest question ready | One complete round, one playtest question ready |
+| 5 | Blind playtest; record what happens | Blind playtest; record what happens |
+| 6 | Fix the most important problem you saw | Fix the most important problem you saw |
+| 7 | Retest, finish, save a showcase copy | Retest, finish, save a showcase copy |
+| 8 | Showcase, individual reflection | Showcase, individual reflection |
+
+* **GP1 starters:** the shooter, a catch-and-dodge game, or a side-scrolling flyer. The last two are supplied as working projects that use only ideas taught in Quarter 1.
+* **GP1 minimum:** one rule change that affects how people play, plus one original sprite. More features are optional.
+* **GP2 starting point:** any 2D game from the course, or a finished 2D bonus game. It must add a new decision, goal or combination of rules. New graphics alone don't count.
+* **Sharing a project:** Each team keeps one main project on one PC and rotates who drives. Teammates can test ideas in their own copy of the starter on their own PC, and the team rebuilds the chosen idea in the main project. Only images, sounds and paper plans are handed over as files. At the end of each session the team zips `Assets`, `Packages` and `ProjectSettings` (not `Library`) as a dated backup, saved somewhere every teammate can reach from another lab PC. Students practice restoring one in 1.16.
+* **Grading (from section 1):** one team grade; individual logs and reflections are part of it.
+
+## Unit 3: Try 3D (100% optional)
+
+One bonus game, Marble Run (3.1), described below. The rest of the course is 2D.
+
+## Bonus games (Enrichment, 100% optional)
+
+Two to four sessions each. A starter project, goals and a few hints instead of full steps. The two 2D games are listed after their quarter's group project, but each page says when students can start it, so fast finishers can begin before the group project. All three also suit catch-up days.
+
+| # | Game | Open after | Supplied | Students build |
+|---|---|---|---|---|
+| 1.17a | Brick Breaker | 1.15 | Playable ball and paddle, one row of bricks | Brick layouts, scoring, difficulty; rows made with a loop as a guided extra |
+| 2.16a | Sokoban | 2.8 | Grid movement | The push rule, a win check over every crate, puzzles |
+| 3.1 | Marble Run (3D) | 2.15 | Rolling controls, camera, timer, junkyard pieces | A track through a junkyard: pipes, tire ramps, planks and swinging magnets, made mostly from Unity's basic 3D shapes |
+
+## Left out of the pilot
+
+Phosphor C# homework packets, quiz review pages (decide with homework), a physics launcher, menus and scene flow, web builds, playable web examples.
+
+## If the class falls behind
+
+* **Quarter 1:** supply the bullet and score scripts and teach 1.12 and 1.13 as one lesson. Students still write and call `Fire()`. Keep 1.14-1.16 and all 8 project sessions.
+* **Quarter 2:** supply the animated player in 2.12 and use that session to catch up. Keep 2.14-2.15.
+
+## Before each game is taught
+
+Run its starter on a lab PC with a student account: Unity version, keyboard input, saving, reopening, restart, two Play runs in a row, and restoring a backup.
+
+**Movement test, before any lesson uses the pattern:** at 30, 60 and 144 frames per second, the player covers the same distance in the same time, stops cleanly at walls, moves away at once when reversing direction against a wall, reaches the same jump height, and never misses a jump press.
+
+## Still to decide
+
+* **Backups:** where teams save them. Student network drives have a 1 GB limit, so measure a zipped project before choosing.
+* **Homework:** what students do outside class, and with it the quiz study guides, where they answer reflection questions, and what they submit.
+* **Rubrics** for both group projects.
 
 # 4. Engineering Design & Fabrication (`eng-design-fab`)
 

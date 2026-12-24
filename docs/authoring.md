@@ -59,7 +59,7 @@ summary: Print output, store values in variables, take input, and fix your first
 
 ## Add an activity
 
-Create `src/content/<course>/unit-<n>/<n>-<m>-<name>.mdx` (for example, `1-3-input-and-f-strings.mdx`). Optional activities (Foundation, Challenge, Enrichment), and Reviews that follow a lesson (an elective quiz study guide or an AP unit Review Set), take the next free lowercase letter after that lesson: `<n>-<m>[a-z]-<name>.mdx` (for example, `1-3a-loops-practice.mdx`, shown as `1.3a` right after `1.3`). Invalid filenames fail the build. Only these frontmatter fields exist:
+Create `src/content/<course>/unit-<n>/<n>-<m>-<name>.mdx` (for example, `1-3-input-and-f-strings.mdx`). Optional activities (Foundation, Challenge, Enrichment), and Reviews that follow a lesson (an elective quiz study guide or an AP unit Review Set), take the next free lowercase letter after that lesson: `<n>-<m>[a-z]-<name>.mdx` (for example, `1-3a-loops-practice.mdx`, shown as `1.3a` right after `1.3`). Activities in an entirely optional unit take plain numbers (`3-1-marble-run.mdx`). Invalid filenames fail the build. Only these frontmatter fields exist:
 
 ```yaml
 ---
@@ -125,7 +125,7 @@ Bill amount: 42.50
 
 | Option | Does |
 |---|---|
-| `title="1-3-tips"` | A tab above the code naming the project (no file extension) |
+| `title="1-3-tips"` | A tab above the code naming the project (no file extension). Unity scripts use their filename instead: `title="PlayerMovement.cs"` |
 | `{3-4}` or `mark={3-4}` | Highlights lines 3 to 4 (also `{2, 5-7}`) |
 | `ins={5}` / `del={2}` | Marks lines as added / removed |
 | `showLineNumbers={false}` | Hides line numbers. They're on by default for code, because beginners follow along by line; output (`text`) and shell commands never have them. |

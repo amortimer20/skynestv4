@@ -114,7 +114,7 @@ Two optional patterns from the curriculum blueprints. Both use existing kinds an
 
 A Pattern A Challenge Set is a single-page `kind: challenge` TaskPager packet placed as a sub-letter activity beneath the core lesson it follows (for example, `1-7a-challenge-set-1.mdx` → `1.7a`).
 
-- **Fixed packet steps:** **Intro** (skills practiced, how many briefs to pick, and a quick menu table linking to each brief) → **`## Debug check`** → one **`## Challenge: [Name]`** step per brief → optional **`## Enrichment`** → **`## Wrap up`**. Courses with an extra required step (such as a 15-minute LibreSprite task in Game Design) add it before `## Wrap up` as an ordinary task with an action heading (`## Draw a two-frame enemy`), which the pager numbers.
+- **Fixed packet steps:** **Intro** (skills practiced, how many briefs to pick, and a quick menu table linking to each brief) → **`## Debug check`** → one **`## Challenge: [Name]`** step per brief → optional **`## Enrichment`** → **`## Wrap up`**. Courses with an extra required step add it before `## Wrap up` as an ordinary task with an action heading (`## Draw a two-frame enemy`), which the pager numbers.
 - **Debug check:** Put 2–3 short broken cases in `## Debug check`. For each case, state what the program should do and what happens instead, then ask students to classify (syntax, runtime, or logic error), find, fix, and test the fault inside one project named `<prefix>-debug` (for example, `1-7a-debug`). For non-code debug checks (circuits or rule tables), have students answer in a Google Doc instead.
 - **Tiered "Pick N" briefs:** Give each brief its own step with a heading that starts with `Challenge:` (`## Challenge: Mail Call`). The pager labels these **Challenge 1 / 3** instead of **Task N**, so students don't read them as a list to finish. The Intro table links to each one (`#challenge-mail-call`). Keep stars out of the heading so the link stays clean, and put the pick-N rule and the three planning questions in the Intro.
 - **Difficulty stars:** Show difficulty with text-only stars plus words (`★☆☆ (1 star)`, `★★☆ (2 stars)`, `★★★ (3 stars)`) in the Intro table, under each brief heading, and at the top of standalone `templates/challenge.mdx` pages. Never use color star emojis.
@@ -126,7 +126,7 @@ A Pattern A Challenge Set is a single-page `kind: challenge` TaskPager packet pl
 DLC add-ons give fast finishers optional "juice" (visual/audio polish), extra mechanics, or custom art/content without slowing the core pace. No later required activity may depend on a DLC, and no extra submission is required.
 
 - **Inline `## DLC` (`templates/project.mdx`):** For short bonus add-ons attached to a multi-day Project, add a `## DLC` step right before `## Wrap up`. List each add-on as a `###` subsection (typically grouped by Juice, Mechanic, or Art/Content) ending with `**Done when:**` and an observable check.
-- **Standalone DLC (`templates/enrichment.mdx`, `kind: enrichment`):** When a multi-lab build has full-length add-ons (such as Game Design's 3-lane `a` Juice, `b` Mechanic, and `c` Art activities on `1.5a`–`1.5c` or `1.10a`–`1.10c`), create separate sub-letter `enrichment` files under the build's final lab. Students work inside their existing build project instead of creating a new one, and end with `**Done when:**`.
+- **Standalone DLC (`templates/enrichment.mdx`, `kind: enrichment`):** When a build that spans several activities has full-length add-ons (such as Game Design's `1.13a` Explosions and `1.13b` Screen shake), create a separate sub-letter `enrichment` file for each one, under the lesson that teaches what it needs. Students work inside their existing build project instead of creating a new one, and end with `**Done when:**`.
 
 ## Writing Tasks
 
@@ -147,6 +147,14 @@ DLC add-ons give fast finishers optional "juice" (visual/audio polish), extra me
 - **Output vs. variable snapshots:** Reserve `text` blocks (OUTPUT) strictly for real program output. Use `title="Value Trace"` for variable state snapshots.
 - **Line numbers:** On by default for code blocks (`ec.config.mjs`) and off for output and shell commands.
 - **Markers & braces:** Start labeled mark ranges on a blank line above the labeled code. In component props, write `mark={{ range: "8-13" }}`. Use Allman braces in brace languages (inline one-liners and empty `{}` stay on one line).
+
+## Unity Activities
+
+Game Design builds one Unity project per game across many lessons, so its activities differ from the rules above in these ways:
+
+- **One project per game:** Name it after the game's first activity (`1-2-space-shooter`). That activity has students open the supplied starter project instead of creating one. Later lessons and DLCs say `Open your **1-2-space-shooter** project.` instead of creating a new one. A bonus game or group project gets its own project.
+- **Whole scripts, titled by filename:** Show every script a task changes in full, with `title="PlayerMovement.cs"` and `ins` on the new lines. Don't repeat scripts the task doesn't change. If students use a supplied script without editing it, say what it does and which line they write to use it.
+- **Expected result:** End a task that changes the game with a capture, or with a sentence starting `In Play mode,` that says what students should see. Use a `text` block only for messages in the Console.
 
 ## Decks (`.slides.mdx`)
 
@@ -170,7 +178,7 @@ DLC add-ons give fast finishers optional "juice" (visual/audio polish), extra me
 
 ## Project Names, Filenames & Images
 
-- **Activity filenames:** `<unit>-<num>-<slug>.mdx` for core activities (`1-3-input-and-f-strings.mdx`) and `<unit>-<num>[a-z]-<slug>.mdx` for optional activities placed directly after the lesson they support (`1-3a-loops-practice.mdx` → `1.3a`). Invalid filenames fail the build.
+- **Activity filenames:** `<unit>-<num>-<slug>.mdx` for core activities (`1-3-input-and-f-strings.mdx`) and `<unit>-<num>[a-z]-<slug>.mdx` for optional activities placed directly after the lesson they support (`1-3a-loops-practice.mdx` → `1.3a`). A bonus game sits after its quarter's group project (`1-17a-brick-breaker.mdx`), and its page says when students can start it. In a unit that is entirely optional, activities have no lesson to follow, so they take plain numbers (`3-1-marble-run.mdx`). Invalid filenames fail the build.
 - **Project names:** Match the activity number prefix plus one or two short words, with no file extension, formatted in **bold** on the page:
 
 | Activity | Project |
@@ -181,8 +189,9 @@ DLC add-ons give fast finishers optional "juice" (visual/audio polish), extra me
 | Challenge after 1.4 (`1.4a`) | `1-4a-bmi-calculator` |
 | Challenge Set after 1.7 (`1.7a`) | `1-7a-debug`, `1-7a-mail-call`, `1-7a-display-clock` |
 | Enrichment after 1.4 (`1.4b`) | `1-4b-turtle-art` |
+| Unity game that starts in 1.2 | `1-2-space-shooter`, used through 1.16 |
 
-- **Captures not taken yet:** In a `draft: true` activity, write a shot note where the image will go, in square brackets, starting with `STILL` or `CLIP`: `[STILL — the Inspector with Speed set to 5 · from tag junkyard/1-3]`. Say what the capture shows and which project state it comes from. The build fails on a shot note in any activity that isn't a draft.
+- **Captures not taken yet:** In a `draft: true` activity, write a shot note where the image will go, in square brackets, starting with `STILL` or `CLIP`: `[STILL — the Inspector with Speed set to 5 · from tag space-shooter/1-5]`. Say what the capture shows and which project state it comes from. The build fails on a shot note in any activity that isn't a draft.
 - **Images:** Store unit images in `unit-<n>/img/` named `<unit>-<num>-<what>.<ext>` (`.jpg` photos, `.png` screenshots, `.svg` diagrams). Put course-wide images in `src/content/<course>/img/` and site-wide images in `src/assets/`. Link unit images with relative paths (`![A labeled motherboard](./img/1-1-motherboard.jpg)`).
 - **Accessible names (enforced by build):** Every `<img>` requires descriptive `alt` text. Every inline SVG diagram uses theme CSS variables (`var(--sn-accent)`, `var(--sn-surface)`, `var(--sn-heading)`, `var(--sn-muted)`, `var(--sn-font-mono)`), sets `width="100%"` and `height: auto`, includes a `<title>`, and is imported with `role="img" aria-label="…"`:
 

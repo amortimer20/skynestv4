@@ -19,7 +19,7 @@ Read the guide that covers what you're changing:
 | [`docs/design-system.md`](docs/design-system.md) | colors, fonts, shapes, effects, contrast, theme settings |
 | [`docs/authoring.md`](docs/authoring.md) | mechanics of courses, units, activities, components, code blocks, decks |
 | [`docs/conventions.md`](docs/conventions.md) | the source of truth for voice, the Anti-Slop Ban List, activity structure, decks, naming, embeds |
-| [`docs/curriculum-blueprints.md`](docs/curriculum-blueprints.md) | 2027–28 course maps and pacing. Locked in for every course except Game Design, which is being rewritten: treat that blueprint as a draft |
+| [`docs/curriculum-blueprints.md`](docs/curriculum-blueprints.md) | 2027–28 course maps and pacing. Locked in for every course except Game Design, which is approved for a January 2027 pilot and may change after it |
 | [`templates/`](templates/README.md) | starter MDX for each activity kind. Start every new activity from one |
 
 ## Commands
