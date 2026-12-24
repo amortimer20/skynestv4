@@ -95,8 +95,8 @@
 * **Engine:** Unity 6.7 LTS, 2D, the built-in `Rigidbody2D`/`Collider2D` components. The supplied starters are prepared without Physics 2D Core.
 * **Starter projects:** Each taught game opens from a supplied project with the art, input, text, scene list and tile palette already set up. Recovery copies at major checkpoints let an absent student, or one with a broken project, rejoin.
 * **Input:** `Keyboard.current` only, read in `Update`. `isPressed` for held keys, `wasPressedThisFrame` for single presses.
-* **Movement:** Set the player's `Rigidbody2D.linearVelocity` from `Update` in all three games. The platformer changes only the horizontal part, so gravity and jumping still work. Walls are solid colliders; enemies, bullets and pickups are triggers. This is the simplest version, and it has to pass the movement test under "Before each game is taught". If it fails, all three games switch to one supplied pattern: read input in `Update`, apply velocity in `FixedUpdate`, and remember a jump press until then.
-* **Art:** One pixel art pack per taught game. Students edit sprites in 1.16 and make their own art for group projects in browser LibreSprite.
+* **Movement:** Set the player's `Rigidbody2D.linearVelocity` from `Update` in all three games. The platformer changes only the horizontal part, so gravity and jumping still work. Walls and the edges of the play area are solid colliders; enemies, bullets, pickups and everything on the shooter's level strip, including its walls, are triggers. This is the simplest version, and it has to pass the movement test under "Before each game is taught". If it fails, all three games switch to one supplied pattern: read input in `Update`, apply velocity in `FixedUpdate`, and remember a jump press until then.
+* **Art:** Each taught game has a base set of pixel art. The shooter's is Arcade, and it also has two alternatives, Military and Ocean, with the same file names and sizes, so students can swap or mix them. More walls and obstacles for each set come before 1.10 is written. Students edit sprites in 1.16 and make their own art for group projects in browser LibreSprite.
 
 **Simplifications**
 
@@ -135,7 +135,7 @@
 
 **How the shooter works:** A vertical scrolling shooter in the style of 1942, made of short levels of about a minute. The ship moves in four directions and stays on screen while the level strip slides down past it. Crashing restarts the level, and the finish line loads the next one. Each level is its own scene.
 
-**How students make levels:** They drag prefabs onto the strip: enemies, asteroids, walls, mines and swarms. Obstacles stop bullets; mines can be shot. A ruler in the Scene view shows how many seconds into the level each piece arrives. To add a level, they duplicate a scene and rearrange it; it joins the scene list on its own. They can group pieces under an empty object. The Console warns them about a missing finish line, a piece placed on top of the ship, or a piece past the finish line. The strip, ruler, finish line and scene list are supplied.
+**How students make levels:** They drag prefabs onto the strip: enemies, obstacles, walls, mines and swarms. Obstacles stop bullets; mines can be shot. A ruler in the Scene view shows how many seconds into the level each piece arrives. To add a level, they duplicate a scene and rearrange it; it joins the scene list on its own. They can group pieces under an empty object. The Console warns them about a missing finish line, a piece placed on top of the ship, or a piece past the finish line. The strip, ruler, finish line and scene list are supplied.
 
 **Shooter DLCs, in writing order**
 
@@ -151,7 +151,7 @@
 | 1.12a | Enemies That Shoot Back | Enemies fire at a steady rate | Timer and `Instantiate` reuse |
 | 1.13h | Armored Enemies | Enemies that take several hits and flash | `int` reuse |
 | 1.11a | Zigzag Enemies | Enemies that weave from side to side | Timer reuse |
-| 1.10a | Moving Asteroids | Obstacles that spin and drift | Rotation |
+| 1.10a | Moving Obstacles | Obstacles that spin and drift | Rotation |
 | 1.10b | Speed Zones | Parts of a level that scroll faster or slower | Pacing; the zone script is supplied and students tune it (the ruler's times assume a steady speed) |
 | 1.7a | Engine Trail | Particles behind the ship | Particles |
 | 1.13i | Smart Bomb | Clears the screen once per level | `foreach`, a `bool` that remembers it was used; finding the enemies is supplied |
