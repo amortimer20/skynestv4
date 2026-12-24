@@ -69,7 +69,7 @@ minutes: 50             # optional
 objectives:             # optional
   - Read text from the user with input()
 tasks: false            # optional: show the whole activity as one page (see below)
-draft: true             # optional: shown in dev only
+draft: true             # optional: shown in dev and build:samples only
 ---
 ```
 
