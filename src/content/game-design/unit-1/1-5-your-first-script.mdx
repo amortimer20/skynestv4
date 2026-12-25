@@ -40,20 +40,15 @@ In Unity, you write scripts in C# (say “C sharp”). You attach a script to a 
 
 [CLIP — dragging HelloUnity from Project onto Big Obstacle in the Hierarchy so Hello Unity (Script) appears in the Inspector · from tag space-shooter/1-5]
 
-## Find the error
+## Fix three Console bugs
 
 A <Term id="method">method</Term> is a named set of instructions. When you click **Play**, Unity runs the instructions between the braces `{ }` of this rock's `Start()` method once. `Debug.Log` prints the words between the quotes in the <Term id="console">Console</Term>, Unity's window for messages and errors.
 
-<Steps>
+A <Term id="syntax-error">syntax error</Term> means the code breaks a rule for writing C#. Unity checks your scripts when you return to it after saving. You can't enter <Term id="play-mode">Play mode</Term> until you fix errors like these.
 
-1. Double-click **HelloUnity** in the Project window to open it in your code editor.
-2. Select everything in the file. Replace the 16 lines of starter code with the 9 lines below, including the mistake on line 7.
-3. Save the file.
-4. Switch back to Unity and choose **Window > General > Console**.
+Start a Google Doc named **1-5-your-first-script**. Open **HelloUnity** in your code editor, replace the 16 lines of starter code with the 11 lines below (including all three bugs), save, and open **Window > General > Console** in Unity.
 
-</Steps>
-
-```csharp title="HelloUnity.cs" ins={1-9}
+```csharp title="HelloUnity.cs" ins={1-11}
 using UnityEngine;
 
 public class HelloUnity : MonoBehaviour
@@ -61,33 +56,30 @@ public class HelloUnity : MonoBehaviour
     void Start()
     {
         Debug.Log("Rock ready")
+        Debug.log("Shields up");
+        Debug.Log("Launch sequence);
     }
 }
 ```
 
-A <Term id="syntax-error">syntax error</Term> means the code breaks a rule for writing C#. Unity checks your scripts when you return to it after saving. You can't enter <Term id="play-mode">Play mode</Term> until you fix errors like this one.
-
-Start a Google Doc named **1-5-your-first-script**. Find the first red error for `HelloUnity.cs` and write down the first number in parentheses and the message after the error code.
-
-## Fix the script
-
-The first number in parentheses tells you which line to check. The second tells you how far across that line Unity found the problem. Double-click the red error to go to that spot in your code editor.
+The first number in parentheses tells you which line to check. The second tells you how far across that line Unity found the problem. Double-click any red error to jump straight to that line in your code editor.
 
 <Steps>
 
-1. Use the message to fix line 7. Keep the script at 9 lines.
-2. Save the file and return to Unity.
-3. Wait for the red error to disappear.
-4. Click **Play**, then stop.
+1. Read the red errors in the Console. In your Google Doc, write the line number and short message for each of the three bugs.
+2. Fix one bug at a time in **HelloUnity.cs**, save, and switch back to Unity to watch its red error disappear.
+3. Keep the script at 11 lines. Once all red errors are gone, click **Play**, then stop.
 
 </Steps>
 
 <details>
-<summary>Check the fix</summary>
+<summary>Check all three fixes</summary>
 
-`; expected` means C# needs a semicolon. Put it after the closing parenthesis of `Debug.Log`.
+- **Line 7 (`; expected`):** C# needs a semicolon at the end of `Debug.Log("Rock ready");`.
+- **Line 8 (`does not contain a definition for 'log'`):** C# is case-sensitive. Change `log` to `Log`.
+- **Line 9 (`Newline in constant`):** Add the missing closing quote `"` before `);`.
 
-```csharp title="HelloUnity.cs" ins={7}
+```csharp title="HelloUnity.cs" ins={7-9}
 using UnityEngine;
 
 public class HelloUnity : MonoBehaviour
@@ -95,18 +87,22 @@ public class HelloUnity : MonoBehaviour
     void Start()
     {
         Debug.Log("Rock ready");
+        Debug.Log("Shields up");
+        Debug.Log("Launch sequence");
     }
 }
 ```
 
 </details>
 
-In Play mode, the rock stays still. Its message appears once in the Console.
+In Play mode, the rock stays still and all three messages appear once in the Console.
 
 Your run should look like this:
 
 ```text
 Rock ready
+Shields up
+Launch sequence
 ```
 
 ## Print a message every frame
@@ -119,8 +115,8 @@ If you set the score to zero in `Update()`, the player would lose their points e
 
 <Steps>
 
-1. Change the words on line 7 to a message of your own. Keep the quotes.
-2. Add lines 9–13 between the closing brace of `Start()` and the last brace. The script grows from 9 lines to 14.
+1. Replace lines 7–9 with one message of your own on line 7. Keep the quotes.
+2. Add lines 9–13 between the closing brace of `Start()` and the last brace. The script changes from 11 lines to 14.
 3. Save the file.
 4. In your Google Doc, predict how many times each message will print in about 3 seconds at 60 frames per second.
 
@@ -191,5 +187,5 @@ New frame
 
 Answer these in your **1-5-your-first-script** Google Doc, then submit it.
 
-1. What did you change to fix the error? How did you check that it worked?
+1. What were the three bugs you fixed, and how did the Console help you find each one?
 2. How did your counts compare with your predictions? Explain why one message repeated and the other didn't.
