@@ -1,0 +1,143 @@
+---
+title: What Is a Game Engine?
+kind: lesson
+minutes: 55
+objectives:
+  - Explain what a game engine handles and what the game designer decides
+  - Name the four main systems running inside a game each frame
+  - Find those systems on a character inside a finished Unity game
+  - Tune game feel and remix a level without writing code, then playtest your mod
+draft: true
+---
+
+import EngineLoop from "./img/1-2-engine-loop.svg";
+import EngineVsDesigner from "./img/1-2-engine-vs-designer.svg";
+import EngineComponents from "./img/1-2-engine-components.svg";
+import EagleForceOverview from "./img/1-2-eagle-force-overview.svg";
+
+Almost every modern video game is built on top of a <Term id="game-engine">game engine</Term>. Instead of writing math from scratch to draw pictures, simulate gravity or read a keyboard, developers let the engine handle that shared work so they can focus on the game itself.
+
+## Play Eagle Force and spot the engine's jobs
+
+Every frame of a game (usually 60 times a second), the engine runs four main jobs: reading input, updating physics and <Term id="hitbox">hitboxes</Term>, <Term id="rendering">rendering</Term> the picture to the screen, and playing audio.
+
+<EngineLoop role="img" aria-label="What a game engine does 60 times a second: read input, update physics and rules, draw the frame, play audio, then repeat" />
+
+Before you play, start opening the Unity project so it imports in the background while you play:
+
+<Steps>
+
+1. Open **Unity Hub**.
+2. Choose **Add > Add project from disk**, then select the **1-2-eagle-force** folder your teacher shows you.
+3. Click **1-2-eagle-force** so Unity begins opening it in the background. The first open can take several minutes.
+
+</Steps>
+
+While Unity loads, launch **Eagle Force** right here and play for about 3 minutes:
+
+<PlayableGame slug="eagle-force" title="Eagle Force">
+  Move with Arrow keys or A/D, jump with Space or W, shoot with Z or F, and press R to restart.
+</PlayableGame>
+
+Start a Google Doc named **1-2-what-is-a-game-engine** and write one example you noticed in Eagle Force for each system:
+
+1. **Input:** which keys controlled Eddie?
+2. **Physics:** what fell, bounced or blocked Eddie?
+3. **Rendering:** what moved in the background or animated on screen?
+4. **Audio:** which actions triggered a sound effect?
+
+<EngineVsDesigner role="img" aria-label="What the game engine handles compared with what the game designer decides" />
+
+## Inspect Eddie in Unity
+
+Inside Unity, each object in a level is a <Term id="gameobject">GameObject</Term> made of parts called <Term id="component">components</Term>. Each of the four engine systems shows up as a component you can inspect and adjust.
+
+<EngineComponents role="img" aria-label="How universal game engine systems map to Unity components on Eddie the Eagle" />
+
+[STILL — Unity Editor with Eagle Force open and Eddie selected in the Hierarchy, highlighting Sprite Renderer, Rigidbody 2D, Box Collider 2D, Eagle Player and Audio Source in the Inspector · from 1-2-eagle-force]
+
+<Steps>
+
+1. Switch to **Unity**. In the **Project** window at the bottom, open **Assets > Scenes** and double-click **RooftopRun**.
+2. Click the **Play** button at the top, play for a few seconds, then click the blue **Stop** button to leave <Term id="play-mode">Play mode</Term>.
+3. In the **Hierarchy** window on the left, click **Eddie**. Look at the **Inspector** window on the right.
+
+</Steps>
+
+In your Google Doc, write down Eddie's starting values for **Move Speed**, **Jump Force** (under **Eagle Player**) and **Gravity Scale** (under **Rigidbody 2D**).
+
+<Callout type="warning">
+Always stop **Play mode** before you change settings or move objects. Unity undoes most changes you make while the game is running.
+</Callout>
+
+## Hack how Eddie feels
+
+<Term id="game-feel">Game feel</Term> is how a game responds to the player. You can change how Eagle Force feels without writing any code by editing the numbers in the Inspector.
+
+Change **one** setting at a time, using the design routine from 1.1: predict what will happen, test in Play mode, then stop Play mode and note what actually changed.
+
+<Steps>
+
+1. With **Eddie** selected in the Hierarchy, change **Jump Force** to a much higher or lower number. Predict first, press **Play** to test, then click **Stop**.
+2. Set **Jump Force** to a number you like. Next, change **Gravity Scale** on Eddie's **Rigidbody 2D** (try `0.6` for moon gravity or `6` for heavy gravity). Predict, test, then stop.
+3. Optional: if you have time, also tune **Move Speed** or **Shot Delay** on Eddie (a smaller Shot Delay shoots faster), or select a **WildcatTrooper** and change its **Walk Speed**.
+
+</Steps>
+
+In your Google Doc, record the final values you chose for Eddie and write one sentence describing the feel you aimed for (such as "moon-gravity rooftop" or "fast speedrun").
+
+## Remix the rooftop and playtest
+
+A finished project also lets designers reshape a level by moving, copying or adding objects in the Scene window.
+
+<EagleForceOverview role="img" aria-label="Eagle Force gameplay scene showing Eddie the Eagle, Wildcat enemies, Supply Crate, Bounce Pad, Electric Spikes, Eagle Coin, and Exit Portal" />
+
+[STILL — Unity Scene view of RooftopRun showing the Move tool arrows on a BouncePad and ready-made objects in Assets > Prefabs · from 1-2-eagle-force]
+
+<Steps>
+
+1. In the **Scene** window, click any **SupplyCrate**, **BouncePad**, **EagleCoin** or **WildcatTrooper**.
+2. Press **W** and drag the arrows to move it, or press **Ctrl+D** to make a copy and drag the copy to a new spot. You can also drag ready-made objects from **Assets > Prefabs** in the Project window into the Scene.
+3. Make **one or two** changes to the rooftop layout, then test your modded level yourself to make sure it is still beatable.
+4. Press **Ctrl+S** to save.
+5. Invite a classmate to play your modded Eagle Force in Play mode while you watch silently. If everyone is busy, start Wrap up while you wait.
+
+</Steps>
+
+If you're short on time, make one change and test it yourself. In your Google Doc, write one thing you or your classmate noticed while playing your mod.
+
+## Wrap up
+
+<CheckYourself
+  question="Which of these jobs does a game engine handle for you?"
+  choices={[
+    { text: "Deciding how many points an enemy should be worth", why: "Scoring and balance are design decisions you make, not built-in engine systems." },
+    { text: "Drawing sprites, simulating gravity and checking hitboxes every frame", correct: true, why: "Rendering, physics and collision checks are core jobs a game engine runs 60 times a second." },
+    { text: "Running playtests to see whether a level is fun", why: "Only real players and designers can judge whether a level feels fun and fair." },
+  ]}
+/>
+
+<CheckYourself
+  question="You change Eddie's Jump Force while Play mode is running, and it feels great. Then you click Stop and press Play again, and the jump is back to normal. Why?"
+  choices={[
+    { text: "Unity undoes most changes made in Play mode when you stop", correct: true, why: "Play mode is for testing. Stop Play mode first, then enter your changes so they stay." },
+    { text: "Jump Force can only be changed in C# code", why: "Numbers shown in the Inspector can be changed without code, as long as Play mode is stopped first." },
+    { text: "You forgot to restart Unity Hub", why: "Unity keeps edits made outside Play mode once you press Ctrl+S." },
+  ]}
+/>
+
+<CheckYourself
+  question="Why do game developers say engine ideas transfer from Unity to Godot or Unreal?"
+  choices={[
+    { text: "All three engines use the exact same C# scripts", why: "Godot commonly uses GDScript and Unreal uses C++ and Blueprints, so the code differs." },
+    { text: "All engines rely on the same four core systems: rendering, physics, input and audio", correct: true, why: "Menu names and languages differ, while those four core systems work the same way." },
+    { text: "Unity owns Godot and Unreal", why: "They are made by different teams and organizations." },
+  ]}
+/>
+
+### Reflection
+
+Answer these in your **1-2-what-is-a-game-engine** Google Doc, then submit it.
+
+1. Which single number change had the biggest effect on how Eagle Force felt to play, and why?
+2. After watching someone play your modded rooftop (or testing it yourself), what is one thing you would change next?

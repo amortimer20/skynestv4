@@ -4,7 +4,7 @@ title: Make Things Fall
 
 <Slide>
 
-<div class="sn-label">Game Design · 1.3</div>
+<div class="sn-label">Game Design · 1.4</div>
 
 # Make Things Fall
 
@@ -16,7 +16,7 @@ title: Make Things Fall
 
 Each component gives it one ability.
 
-![The Inspector for a rock, listing four components: Transform, where it is; Sprite Renderer, draws the picture; Rigidbody 2D, lets physics move it; Circle Collider 2D, its shape for touching things](./img/1-3-components.png)
+![The Inspector for a rock, listing four components: Transform, where it is; Sprite Renderer, draws the picture; Rigidbody 2D, lets physics move it; Circle Collider 2D, its shape for touching things](./img/1-4-components.png)
 
 </Slide>
 
@@ -24,11 +24,11 @@ Each component gives it one ability.
 
 ## Will the Rock Land on the Wall?
 
-- The rock has a **Rigidbody 2D**, so it falls.
-- The wall has a **collider**, a shape that can touch things.
+- The rock has a **Rigidbody 2D**, so gravity pulls it down.
+- The wall has a **collider** (a **hitbox**), an invisible shape that detects hits.
 - The rock has no collider.
 
-<Notes>Take a vote before you click.</Notes>
+<Notes>Point out that "hitbox" is the word used in almost every game and engine; Unity calls the component a Collider. Take a vote before you click.</Notes>
 
 </Slide>
 
@@ -40,7 +40,7 @@ Each component gives it one ability.
 
 <div>
 
-![A rock falling straight through the wall](./img/1-3-falls-through.png)
+![A rock falling straight through the wall](./img/1-4-falls-through.png)
 
 **No.** Only the wall has a collider.
 
@@ -48,7 +48,7 @@ Each component gives it one ability.
 
 <Fragment>
 
-![A rock falling and landing on top of the wall](./img/1-3-lands.png)
+![A rock falling and landing on top of the wall](./img/1-4-lands.png)
 
 It lands when **both** have one.
 
@@ -60,13 +60,13 @@ It lands when **both** have one.
 
 <Slide morph restart>
 
-## Match the Collider to the Picture
+## Match the Hitbox to the Picture
 
 <div class="sn-pair">
 
 <div>
 
-![A rock resting above the wall. Its round collider is bigger than the picture, which leaves a gap.](./img/1-3-collider-big.png)
+![A rock resting above the wall. Its round collider is bigger than the picture, which leaves a gap.](./img/1-4-collider-big.png)
 
 Radius `0.833`: too big
 
@@ -74,7 +74,7 @@ Radius `0.833`: too big
 
 <div>
 
-![A rock touching the wall. Its round collider is about the same size as the picture.](./img/1-3-collider-fit.png)
+![A rock touching the wall. Its round collider is about the same size as the picture.](./img/1-4-collider-fit.png)
 
 Radius `0.7`: fits
 
@@ -84,7 +84,7 @@ Radius `0.7`: fits
 
 <Fragment>
 
-Players feel cheated when they crash into something that didn't look like it touched them.
+Players feel cheated when they crash into empty space. Many arcade games even make the player's hitbox slightly *smaller* than the sprite so close dodges feel fair.
 
 </Fragment>
 
@@ -96,7 +96,7 @@ Players feel cheated when they crash into something that didn't look like it tou
 
 1. Click **Add Component** and add a Rigidbody 2D.
 2. Add a collider to the wall and to the rock.
-3. Change the collider's radius.
+3. Resize the collider's radius to fit the sprite.
 
 <Notes>About 4 minutes in Unity. Press Play after each step and ask what will happen first. Use Small Obstacle, since students use Big Obstacle.</Notes>
 
@@ -116,7 +116,7 @@ A **physics material** sets how bouncy a collider is, from `0` (no bounce) to `1
 
 A rock with Bounciness `0.5`, dropped from the dashed line:
 
-![The rock's path over 3 seconds. The first bounce reaches about a quarter of the starting height, and the second is much lower.](./img/1-3-bounce-half.png)
+![The rock's path over 3 seconds. The first bounce reaches about a quarter of the starting height, and the second is much lower.](./img/1-4-bounce-half.png)
 
 <Notes>Ask how high it should bounce at 0.5 before you show this slide. Most people say half. It's about a quarter.</Notes>
 
@@ -128,7 +128,7 @@ A rock with Bounciness `0.5`, dropped from the dashed line:
 
 On the Rigidbody 2D. `1` is normal, and lower numbers fall more slowly.
 
-![Two rocks after one second. At Gravity Scale 1, the rock has fallen a long way. At 0.3, it has fallen about a third as far.](./img/1-3-gravity.png)
+![Two rocks after one second. At Gravity Scale 1, the rock has fallen a long way. At 0.3, it has fallen about a third as far.](./img/1-4-gravity.png)
 
 </Slide>
 
@@ -149,7 +149,7 @@ On the Rigidbody 2D. `1` is normal, and lower numbers fall more slowly.
 ## Your Turn
 
 1. Make a rock fall.
-2. Give it a floor to land on.
+2. Give it a floor to land on and fit its hitbox.
 3. Predict and compare two bounces.
 4. Make a rock move like a real ball, and see if a classmate can guess which one.
 

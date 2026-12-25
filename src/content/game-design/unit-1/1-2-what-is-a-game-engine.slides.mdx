@@ -1,0 +1,132 @@
+---
+title: What Is a Game Engine?
+---
+
+import EngineLoop from "./img/1-2-engine-loop.svg";
+import EngineVsDesigner from "./img/1-2-engine-vs-designer.svg";
+import EngineComponents from "./img/1-2-engine-components.svg";
+import EagleForceOverview from "./img/1-2-eagle-force-overview.svg";
+
+<Slide>
+
+<div class="sn-label">Game Design · 1.2</div>
+
+# What Is a Game Engine?
+
+</Slide>
+
+<Slide>
+
+## What a Game Needs Before You Add Your Ideas
+
+Before you can draw a single character, a game needs code to:
+
+- draw pictures to the screen 60 times a second
+- simulate gravity, speed and solid walls
+- read the keyboard, mouse or controller
+- mix sound effects and music
+
+<Fragment>
+
+A **game engine** gives you all four systems already built, so you can focus on designing your game.
+
+</Fragment>
+
+</Slide>
+
+<Slide>
+
+## What an Engine Does 60 Times a Second
+
+<EngineLoop role="img" aria-label="What a game engine does 60 times a second: read input, update physics and rules, draw the frame, play audio, then repeat" />
+
+<Notes>Click through all four stages. Ask students what happens if one stage is missing, such as physics with no rendering, or rendering with no input.</Notes>
+
+</Slide>
+
+<Slide>
+
+## Engine vs. Designer
+
+<EngineVsDesigner role="img" aria-label="What the game engine handles compared with what the game designer decides" />
+
+<Notes>Pause before revealing the right column. Ask: if the engine handles all four technical systems, what is left for a game designer to do?</Notes>
+
+</Slide>
+
+<Slide>
+
+## Three Engines You'll Hear About
+
+| Engine | Best known for | Language | Examples |
+|---|---|---|---|
+| **Unity** | 2D & 3D indie, mobile, school labs | C# | *Hollow Knight*, *Cuphead*, *Among Us* |
+| **Godot** | Lightweight, free open-source 2D/3D | GDScript, C# | *Brotato*, *Dome Keeper* |
+| **Unreal** | High-end 3D graphics & big studios | C++, Blueprints | *Fortnite*, *Rocket League* |
+
+<Fragment>
+
+We're using Unity in class, and these core ideas (rendering, physics, hitboxes, input, audio) work the same in any engine.
+
+</Fragment>
+
+<Notes>Emphasize that this course teaches game development, not just one company's menus. Students who learn these systems in Unity can pick up Godot or Unreal quickly.</Notes>
+
+</Slide>
+
+<Slide>
+
+## Today's Demo Game: Eagle Force
+
+<EagleForceOverview role="img" aria-label="Eagle Force gameplay scene showing Eddie the Eagle, Wildcat enemies, Supply Crate, Bounce Pad, Electric Spikes, Eagle Coin, and Exit Portal" />
+
+<Notes>Show the scene before clicking and ask what students think the goal and enemies are. Click to reveal the labels.</Notes>
+
+</Slide>
+
+<Slide>
+
+## How Engine Systems Show Up in Unity
+
+<EngineComponents role="img" aria-label="How universal game engine systems map to Unity components on Eddie the Eagle" />
+
+<Notes>Walk through each row. Point out that "hitbox" is the universal game dev word; Unity calls it a Collider.</Notes>
+
+</Slide>
+
+<Slide>
+
+## Demo: Inspect and Hack Eagle Force
+
+1. Press **Play** and run, jump and blast a Wildcat Trooper.
+2. Click **Stop** to leave Play mode.
+3. Click a **WildcatTrooper** or **BouncePad** in the Scene view and look at its Inspector.
+4. Change **Walk Speed** or **Launch Force**, predict the result, then test.
+5. Drag a **SupplyCrate** into a new spot with **W**.
+
+<Notes>Live demo in Unity (about 4 minutes). Demo a trooper or bounce pad so students discover Eddie's Jump Force and Gravity Scale themselves. Also make one deliberate edit during Play mode so they see Unity undo it on Stop.</Notes>
+
+</Slide>
+
+<Slide>
+
+## One Rule for Hacking a Game
+
+Change **one** number at a time, then test.
+
+- Predict what will happen before you press Play.
+- Stop Play mode before you edit.
+- Keep your modded level beatable for a real player.
+
+</Slide>
+
+<Slide>
+
+## Your Turn
+
+1. Start opening **1-2-eagle-force** in Unity, then play the **Eagle Force** browser build.
+2. Inspect Eddie's components in Unity and note his starting values.
+3. Hack Eddie's **Jump Force** and **Gravity Scale**, one change at a time.
+4. Remix the rooftop with one or two changes and test your mod with a classmate.
+
+</Slide>

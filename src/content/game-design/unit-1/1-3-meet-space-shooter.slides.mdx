@@ -1,0 +1,197 @@
+---
+title: Meet Space Shooter & Tour the Editor
+---
+
+import GameplayOverview from "./img/1-3-gameplay-overview.svg";
+import SpaceShooterLoop from "./img/1-3-core-loop.svg";
+
+<Slide>
+
+<div class="sn-label">Game Design · 1.3</div>
+
+# Meet Space Shooter & Tour the Editor
+
+</Slide>
+
+<Slide>
+
+## Break Down a Game Before Building It
+
+Before you build a game, play it and ask three questions:
+
+- What is on the screen?
+- What is the **core loop**?
+- What **mechanics** do we need to build?
+
+<Notes>Play 30 seconds of the Space Shooter browser build live on the projector first so students see it in motion.</Notes>
+
+</Slide>
+
+<Slide>
+
+## Gameplay Overview Screen
+
+<GameplayOverview role="img" aria-label="Space Shooter Gameplay Overview Screen labeling Player Ship, Enemies, Obstacles, Player Bullet, Score UI, and Finish Line" />
+
+<Notes>Show the screen before clicking so students can call out every object they see. Click once to reveal the yellow labels.</Notes>
+
+</Slide>
+
+<Slide>
+
+## Space Shooter's Core Loop
+
+<SpaceShooterLoop role="img" aria-label="The core loop of Space Shooter: dodge incoming threats, aim and shoot enemies, earn points, and survive to the finish line" />
+
+</Slide>
+
+<Slide>
+
+## Game Mechanics We Need
+
+- Move the player ship in four directions and stay inside the play area
+- Scroll enemies and obstacles down the screen
+- Restart the level when the ship crashes
+
+<Fragment>
+
+- Spawn waves of enemies on a timer
+- Fire bullets when the player presses Space
+- Destroy enemies on a hit and add points to the score
+- Advance to the next level at the finish line
+
+</Fragment>
+
+<Fragment>
+
+You'll build this list in lessons 1.6 through 1.14.
+
+</Fragment>
+
+<Notes>Ask students which mechanics they think are hardest. Point out that splitting a game into small mechanics is how real teams plan a project.</Notes>
+
+</Slide>
+
+<Slide>
+
+## The Unity Editor
+
+![The Unity Editor with a space scene open. Labels mark the Hierarchy, Scene, Game, Inspector and Project windows and the Play button.](./img/1-3-editor.png)
+
+<Notes>Students already poked around Unity in 1.2 with Eagle Force. Now give each of the five main windows its official name.</Notes>
+
+</Slide>
+
+<Slide morph restart>
+
+## Hierarchy
+
+Lists everything in the open scene. Each thing in it is a **GameObject**.
+
+![The Hierarchy, enlarged. It lists Main Camera, Background, Canvas, Ship, Big Obstacle and Small Obstacle.](./img/1-3-window-hierarchy.png)
+
+</Slide>
+
+<Slide morph>
+
+## Scene
+
+Where you place and arrange GameObjects.
+
+![The Scene window, enlarged, with the ship selected near the bottom](./img/1-3-window-scene.png)
+
+</Slide>
+
+<Slide morph>
+
+## Inspector
+
+Shows the settings of whatever you've selected.
+
+![The Inspector, enlarged. It shows the ship's Transform settings.](./img/1-3-window-inspector.png)
+
+</Slide>
+
+<Slide morph>
+
+## Project
+
+Holds all the files in your game, such as sprites, scenes and scripts.
+
+![The Project window, enlarged. It shows the pictures in the Arcade folder.](./img/1-3-window-project.png)
+
+</Slide>
+
+<Slide morph>
+
+## Game
+
+Shows what the player will see.
+
+![The Game window, enlarged](./img/1-3-window-game.png)
+
+</Slide>
+
+<Slide morph restart>
+
+## Transform: Position, Rotation, Scale
+
+![Three examples: Position X 2, Y 1 moves a ship right 2 and up 1. Rotation Z 90 turns it counterclockwise. Scale X 2, Y 2 makes it twice as big.](./img/1-3-transform.png)
+
+**W** moves · **E** rotates · **R** resizes
+
+</Slide>
+
+<Slide>
+
+## Demo: Open Space Shooter and Place an Obstacle
+
+1. Open **Playground** and choose **File > Save As** to make your own scene.
+2. Drag **Small Obstacle** from **Project** into the **Scene** window.
+3. Set its Position to X `2`, Y `1`, then try **W**, **E** and **R**.
+4. Press **Play**, then **Stop**, then **Ctrl+S** to save.
+
+<Notes>About 4 minutes in Unity. Use Small Obstacle at (2, 1) since students place Ship at (0, -3).</Notes>
+
+</Slide>
+
+<Slide morph restart>
+
+## Where Do You Look First?
+
+<div class="sn-pair">
+
+![Nine sprites of about the same size, evenly spaced](./img/1-3-focal-none.png)
+
+<Fragment>
+
+![A large ship in the center with small rocks spread around the edges](./img/1-3-focal-ship.png)
+
+</Fragment>
+
+</div>
+
+<Notes>Show the left picture for three seconds and ask what people looked at first. Answers will scatter. Click to reveal the right picture and ask again.</Notes>
+
+</Slide>
+
+<Slide morph restart>
+
+## Three Ways to Make a Focal Point
+
+A **focal point** is the part of a screen players notice first.
+
+![Three examples: one rock is bigger than the rest, one sprite is a different color, and one rock is on its own](./img/1-3-draw-the-eye.png)
+
+</Slide>
+
+<Slide>
+
+## Your Turn
+
+1. Start opening **1-3-space-shooter** in Unity, then play and test **Space Shooter**.
+2. Save your own copy of **Playground** and place your ship.
+3. Practice **W**, **E**, **R** and **Ctrl+D** on obstacles.
+4. Compose a space scene with a secret focal point and test it on a classmate.
+
+</Slide>

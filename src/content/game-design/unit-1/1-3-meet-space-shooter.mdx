@@ -1,0 +1,176 @@
+---
+title: Meet Space Shooter & Tour the Editor
+kind: lesson
+minutes: 55
+objectives:
+  - Play Space Shooter and test how its mechanics and core loop work
+  - Find the five main windows in the Unity Editor
+  - Place, move, turn and resize GameObjects, and save a scene
+  - Arrange a space scene with a clear focal point
+draft: true
+---
+
+import GameplayOverview from "./img/1-3-gameplay-overview.svg";
+import SpaceShooterLoop from "./img/1-3-core-loop.svg";
+
+Your first full game in this course is **Space Shooter**, a vertical-scrolling arcade shooter inspired by classics like *1942*. Before you build it, play the finished game and test each <Term id="mechanic">mechanic</Term> on our build list.
+
+## Play and test Space Shooter
+
+Before you build a game, list what it needs. You'll build Space Shooter's mechanics one piece at a time in lessons 1.6 through 1.14:
+
+- Move the player ship in four directions and stay inside the play area
+- Scroll enemies and obstacles down the screen
+- Restart the level when the ship crashes into an enemy or obstacle
+- Spawn waves of enemies on a timer
+- Fire bullets when the player presses Space
+- Destroy enemies on a hit and add points to the score
+- Advance to the next level at the finish line
+
+Start opening the Space Shooter starter project in Unity Hub first so it imports while you play:
+
+<Steps>
+
+1. Open **Unity Hub**.
+2. Choose **Add > Add project from disk**, then select the **1-3-space-shooter** folder your teacher shows you.
+3. Click **1-3-space-shooter** so Unity starts opening it in the background. The first open can take several minutes.
+
+</Steps>
+
+While Unity loads, launch **Space Shooter** below and play for 2 or 3 minutes:
+
+<PlayableGame slug="space-shooter" title="Space Shooter">
+  Move with Arrow keys or WASD, fire with Space, and press R or click to retry after a crash.
+</PlayableGame>
+
+<details>
+<summary>Review the Gameplay Overview Screen and Core Loop</summary>
+
+<GameplayOverview role="img" aria-label="Space Shooter Gameplay Overview Screen labeling Player Ship, Enemies, Obstacles, Player Bullet, Score UI, and Finish Line" />
+
+<SpaceShooterLoop role="img" aria-label="The core loop of Space Shooter: dodge incoming threats, aim and shoot enemies, earn points, and survive to the finish line" />
+
+</details>
+
+Start a Google Doc named **1-3-meet-space-shooter** and answer these from what you just tested:
+
+1. What happens when your bullet hits an enemy, compared with when it hits a rock obstacle?
+2. What happens to your score when you crash and restart Level 1?
+3. Name one part of the game that felt fair and one part that felt tricky.
+
+## Open Space Shooter and place your ship
+
+Switch to Unity now that **1-3-space-shooter** is open. A <Term id="scene">scene</Term> is a file that holds one part of a game, such as a level. Use this map whenever you need to find a window:
+
+![The Unity Editor with a space scene open. Labels mark the Hierarchy, Scene, Game, Inspector and Project windows and the Play button.](./img/1-3-editor.png)
+
+| Window | What it's for |
+|---|---|
+| **Hierarchy** | Lists every <Term id="gameobject">GameObject</Term> in the open scene |
+| **Scene** | Where you place and arrange things |
+| **Game** | Shows what the player will see |
+| **Inspector** | Shows the settings of whatever you've selected |
+| **Project** | Holds all the files in your game |
+
+A <Term id="sprite">sprite</Term> is a 2D picture used in a game. When you drag one into the scene, Unity creates a GameObject from it.
+
+<Steps>
+
+1. In the **Project** window, open **Assets > Playground** and double-click **Playground**.
+2. Choose **File > Save As**. Name your copy **Space Scene** and save it in the **Playground** folder.
+3. In the Project window, open **Assets > Sprites > Arcade**.
+4. Drag **Ship** into the Scene window.
+5. In the Inspector, find **Transform**. Set **Position** to X `0`, Y `-3`.
+6. Click **Play** to watch the stars scroll past the ship, then click the blue **Stop** button.
+
+</Steps>
+
+![The Play button is a triangle when the game is stopped and a blue Stop button when it's running](./img/1-3-play-button.png)
+
+<Callout type="warning">
+Stop <Term id="play-mode">Play mode</Term> before you change your scene. Unity undoes most changes made in Play mode when you stop.
+</Callout>
+
+## Move, turn and resize GameObjects
+
+You can type numbers into the <Term id="transform">Transform</Term>, or drag directly in the Scene window with a tool. Click a GameObject in the Scene window, then press a key:
+
+| Key | Changes | What to drag |
+|---|---|---|
+| **W** | Position | The arrows |
+| **E** | Rotation | The blue circle |
+| **R** | Scale | The center square |
+
+![Three examples: Position X 2, Y 1 moves a ship right 2 and up 1. Rotation Z 90 turns it counterclockwise. Scale X 2, Y 2 makes it twice as big.](./img/1-3-transform.png)
+
+<Steps>
+
+1. Drag a **Big Obstacle** into the scene.
+2. Try **W**, **E** and **R** on it, and watch the Transform numbers update in the Inspector.
+3. Press **Ctrl+D** to duplicate it, then press **W** and drag the copy away.
+4. Press **Ctrl+S** to save.
+
+</Steps>
+
+Press **Ctrl+Z** to undo. If you lose an object off-screen, double-click its name in the Hierarchy to jump straight to it.
+
+## Arrange your own space scene
+
+Design a scene with a clear <Term id="focal-point">focal point</Term>, the part people look at first. Designers create a focal point with size, color contrast or empty space around the subject.
+
+![Three examples: one rock is bigger than the rest, one sprite is a different color, and one rock is on its own](./img/1-3-draw-the-eye.png)
+
+Your scene needs:
+
+- at least eight sprites you add from any of the three sets in **Sprites** (not **Background**, which covers the whole screen)
+- everything placed between the two dark side panels
+- one secret focal point
+
+When it's ready, press **Ctrl+S** to save, then test it:
+
+<Steps>
+
+1. Click the **Game** tab and take a screenshot for your Google Doc.
+2. Show a classmate for three seconds, then click the **Scene** tab to hide it. If everyone is busy, start Wrap up while you wait.
+3. Ask what they looked at first.
+4. If it wasn't your focal point, change **one** thing, save, and test with someone else.
+
+</Steps>
+
+If you're short on time, one test is enough.
+
+## Wrap up
+
+<CheckYourself
+  question="Why do game developers list the mechanics a game needs before they start building?"
+  choices={[
+    { text: "So Unity can write the scripts automatically", why: "Unity can't turn a bulleted list into scripts. Developers use the list to break a big game into small, buildable parts." },
+    { text: "To break the game into clear pieces they can build and test one at a time", correct: true, why: "A mechanics checklist turns a finished game into manageable steps, like movement, collisions, shooting and score." },
+    { text: "Because players read the mechanics list on the title screen", why: "The mechanics list is a planning tool for the developer, not an instruction manual for players." },
+  ]}
+/>
+
+<CheckYourself
+  question="Which window shows the Transform and components of the GameObject you selected?"
+  choices={[
+    { text: "Hierarchy", why: "The Hierarchy lists everything in the scene. You select things there, and their settings show in the Inspector." },
+    { text: "Inspector", correct: true, why: "The Inspector shows the settings of whatever you've selected, including its Transform." },
+    { text: "Project", why: "The Project window holds the files in your game, such as sprites and scenes." },
+  ]}
+/>
+
+<CheckYourself
+  question="You move the ship during Play mode, then click Stop. What happens?"
+  choices={[
+    { text: "The ship goes back to where it was", correct: true, why: "Unity undoes most changes made in Play mode when you stop. Stop first, then edit." },
+    { text: "The ship stays in its new place", why: "Unity undoes most changes made in Play mode when you stop." },
+    { text: "Unity saves the scene", why: "Stopping Play mode doesn't save. Press Ctrl+S after you stop and make your changes." },
+  ]}
+/>
+
+### Reflection
+
+Paste your space scene screenshot into your **1-3-meet-space-shooter** Google Doc. Answer these below it, then submit it.
+
+1. Which Space Shooter mechanic from our list are you most curious to learn how to build?
+2. What was your focal point in your space scene, and did your classmate look there first?

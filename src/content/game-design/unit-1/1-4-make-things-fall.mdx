@@ -4,19 +4,19 @@ kind: lesson
 minutes: 55
 objectives:
   - Add components to a GameObject to give it new abilities
-  - Use a Rigidbody 2D and colliders to make a rock fall and land
-  - Predict and compare two bounce settings
+  - Explain how hitboxes (colliders) and physics bodies work in 2D games
+  - Predict and compare two bounce settings with physics materials
   - Tune a rock so it moves like a real ball
 draft: true
 ---
 
 ## Make a rock fall
 
-A <Term id="component">component</Term> gives a GameObject an ability. A new rock can't fall until you add a <Term id="rigidbody-2d">Rigidbody 2D</Term>, which lets Unity's physics move it.
+A <Term id="component">component</Term> gives a GameObject an ability. Gravity doesn't affect a new rock until you give it a physics body. In Unity, that's a <Term id="rigidbody-2d">Rigidbody 2D</Term> component.
 
 <Steps>
 
-1. Open your **1-2-space-shooter** project, then open **Assets > Playground > Playground**.
+1. Open your **1-3-space-shooter** project, then open **Assets > Playground > Playground**.
 2. Choose **File > Save As**. Name your copy **Bounce Test** and save it in the **Playground** folder.
 3. Drag **Big Obstacle** from **Assets > Sprites > Arcade** into the scene. Set its Position to X `0`, Y `3`.
 4. In the Inspector, click **Add Component**, search for `Rigidbody 2D`, and add it.
@@ -28,7 +28,7 @@ In Play mode, the rock falls faster and faster until it drops off the screen.
 
 ## Give it a floor
 
-A <Term id="collider">collider</Term> is an invisible shape that tells Unity when two GameObjects touch. Both objects need one, or they pass through each other.
+Most 2D games don't check every pixel of a sprite to see if two objects bumped into each other, because that would be too slow. Instead, games wrap objects in an invisible <Term id="hitbox">hitbox</Term>, which Unity calls a <Term id="collider">collider</Term>. Both objects need one, or they pass straight through each other.
 
 <Steps>
 
@@ -47,15 +47,15 @@ The thin green circle in the Scene window is the rock's collider:
 
 <div>
 
-![A rock resting above the wall. Its round collider is bigger than the picture, which leaves a gap.](./img/1-3-collider-big.png)
+![A rock resting above the wall. Its round collider is bigger than the picture, which leaves a gap.](./img/1-4-collider-big.png)
 
-Before: too big
+Before: hitbox too big
 
 </div>
 
 <div>
 
-![A rock touching the wall. Its round collider is about the same size as the picture.](./img/1-3-collider-fit.png)
+![A rock touching the wall. Its round collider is about the same size as the picture.](./img/1-4-collider-fit.png)
 
 After: Radius `0.7`
 
@@ -65,7 +65,7 @@ After: Radius `0.7`
 
 ## Compare two bounces
 
-A <Term id="physics-material">physics material</Term> sets how bouncy a collider is. Make two of them, so you can test two rocks side by side.
+A <Term id="physics-material">physics material</Term> sets how bouncy and how slippery a collider is. Make two of them, so you can test two rocks side by side.
 
 <Steps>
 
@@ -77,14 +77,14 @@ A <Term id="physics-material">physics material</Term> sets how bouncy a collider
 
 </Steps>
 
-![The Circle Collider 2D settings, with the Material box set to Low Bounce and the Radius set to 0.7](./img/1-3-collider-settings.png)
+![The Circle Collider 2D settings, with the Material box set to Low Bounce and the Radius set to 0.7](./img/1-4-collider-settings.png)
 
-Start a Google Doc named **1-3-make-things-fall**. Predict how high each rock will bounce the first time, compared with where it started. Then click **Play**, compare, and stop.
+Start a Google Doc named **1-4-make-things-fall**. Predict how high each rock will bounce the first time, compared with where it started. Then click **Play**, compare, and stop.
 
 <details>
 <summary>Check your result</summary>
 
-![The left rock barely bounces. The right rock bounces most of the way back up, a little lower each time.](./img/1-3-two-bounces.webp)
+![The left rock barely bounces. The right rock bounces most of the way back up, a little lower each time.](./img/1-4-two-bounces.webp)
 
 </details>
 
@@ -113,7 +113,7 @@ Show a classmate and ask which ball it is. If everyone is busy, start Wrap up wh
 <CheckYourself
   question="Your player crashes into a rock, but the picture shows a gap between them. What should you fix?"
   choices={[
-    { text: "The collider is bigger than the picture", correct: true, why: "Colliders decide what touches. If one sticks out past the picture, players crash into empty space." },
+    { text: "The collider (hitbox) is bigger than the picture", correct: true, why: "Hitboxes decide what touches. If one sticks out past the picture, players crash into empty space." },
     { text: "The Bounciness is too high", why: "Bounciness changes what happens after a hit. It doesn't change where the hit happens." },
     { text: "The rock needs a Rigidbody 2D", why: "A Rigidbody 2D lets physics move the rock. The collider decides where it can be touched." },
   ]}
@@ -121,7 +121,7 @@ Show a classmate and ask which ball it is. If everyone is busy, start Wrap up wh
 
 ### Reflection
 
-Answer these in your Google Doc, then submit it.
+Answer these in your **1-4-make-things-fall** Google Doc, then submit it.
 
 1. How close were your bounce predictions? What surprised you?
 2. Which setting did the most to make your rock feel like your ball? How do you know?

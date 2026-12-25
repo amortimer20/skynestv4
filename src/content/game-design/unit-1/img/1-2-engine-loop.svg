@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 340" width="100%" style="display: block; height: auto; margin: 0 auto">
+  <title>What a game engine does 60 times a second: read input, update physics and rules, draw the frame, play audio, then repeat</title>
+  <!-- The game loop inside any game engine. Uses Skynest theme CSS variables. -->
+  <rect x="295" y="130" width="230" height="80" rx="8" style="fill: var(--sn-surface); stroke: var(--sn-accent); stroke-width: 2; stroke-dasharray: 6 4" />
+  <text x="410" y="165" text-anchor="middle" style="fill: var(--sn-accent); font-family: var(--sn-font-display); font-weight: 700; font-size: 22px">60× per second</text>
+  <text x="410" y="192" text-anchor="middle" style="fill: var(--sn-muted); font-family: var(--sn-font-mono); font-size: 14px">every frame of play</text>
+
+  <!-- Step 1: Read Input (top) -->
+  <g class="fragment">
+    <rect x="285" y="16" width="250" height="82" rx="6" style="fill: var(--sn-surface); stroke: var(--sn-accent); stroke-width: 3" />
+    <text x="410" y="52" text-anchor="middle" style="fill: var(--sn-heading); font-family: var(--sn-font-display); font-weight: 700; font-size: 22px">1. Read Input</text>
+    <text x="410" y="79" text-anchor="middle" style="fill: var(--sn-muted); font-family: var(--sn-font-mono); font-size: 14px">keys, mouse, controller</text>
+  </g>
+
+  <!-- Step 2: Update Physics & Rules (right) -->
+  <g class="fragment">
+    <polyline points="537,57 680,57 680,114" style="fill: none; stroke: var(--sn-accent); stroke-width: 3" />
+    <polygon points="680,126 673,114 687,114" style="fill: var(--sn-accent)" />
+    <rect x="560" y="129" width="240" height="82" rx="6" style="fill: var(--sn-surface); stroke: var(--sn-line); stroke-width: 2" />
+    <text x="680" y="164" text-anchor="middle" style="fill: var(--sn-heading); font-family: var(--sn-font-display); font-weight: 700; font-size: 21px">2. Physics &amp; Rules</text>
+    <text x="680" y="191" text-anchor="middle" style="fill: var(--sn-muted); font-family: var(--sn-font-mono); font-size: 14px">move, gravity, hitboxes</text>
+  </g>
+
+  <!-- Step 3: Draw Frame (bottom) -->
+  <g class="fragment">
+    <polyline points="680,213 680,283 551,283" style="fill: none; stroke: var(--sn-accent); stroke-width: 3" />
+    <polygon points="539,283 551,276 551,290" style="fill: var(--sn-accent)" />
+    <rect x="285" y="242" width="250" height="82" rx="6" style="fill: var(--sn-surface); stroke: var(--sn-line); stroke-width: 2" />
+    <text x="410" y="278" text-anchor="middle" style="fill: var(--sn-heading); font-family: var(--sn-font-display); font-weight: 700; font-size: 22px">3. Draw the Frame</text>
+    <text x="410" y="305" text-anchor="middle" style="fill: var(--sn-muted); font-family: var(--sn-font-mono); font-size: 14px">sprites, backgrounds, UI</text>
+  </g>
+
+  <!-- Step 4: Play Audio (left) -->
+  <g class="fragment">
+    <polyline points="283,283 140,283 140,227" style="fill: none; stroke: var(--sn-accent); stroke-width: 3" />
+    <polygon points="140,215 133,227 147,227" style="fill: var(--sn-accent)" />
+    <rect x="20" y="129" width="240" height="82" rx="6" style="fill: var(--sn-surface); stroke: var(--sn-line); stroke-width: 2" />
+    <text x="140" y="164" text-anchor="middle" style="fill: var(--sn-heading); font-family: var(--sn-font-display); font-weight: 700; font-size: 22px">4. Play Audio</text>
+    <text x="140" y="191" text-anchor="middle" style="fill: var(--sn-muted); font-family: var(--sn-font-mono); font-size: 14px">shots, jumps, music</text>
+    <polyline points="140,127 140,57 269,57" style="fill: none; stroke: var(--sn-accent); stroke-width: 3" />
+    <polygon points="281,57 269,50 269,64" style="fill: var(--sn-accent)" />
+  </g>
+</svg>

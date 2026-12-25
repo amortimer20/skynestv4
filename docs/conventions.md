@@ -147,7 +147,7 @@ A Pattern A Challenge Set is a single-page `kind: challenge` TaskPager packet pl
 DLC add-ons give fast finishers optional "juice" (visual/audio polish), extra mechanics, or custom art/content without slowing the core pace. No later required activity may depend on a DLC, and no extra submission is required.
 
 - **Inline `## DLC` (`templates/project.mdx`):** For short bonus add-ons attached to a multi-day Project, add a `## DLC` step right before `## Wrap up`. List each add-on as a `###` subsection (typically grouped by Juice, Mechanic, or Art/Content) ending with `**Done when:**` and an observable check.
-- **Standalone DLC (`templates/enrichment.mdx`, `kind: enrichment`):** When a build that spans several activities has full-length add-ons (such as Game Design's `1.13a` Explosions and `1.13b` Screen shake), create a separate sub-letter `enrichment` file for each one, under the lesson that teaches what it needs. Students work inside their existing build project instead of creating a new one, and end with `**Done when:**`.
+- **Standalone DLC (`templates/enrichment.mdx`, `kind: enrichment`):** When a build that spans several activities has full-length add-ons (such as Game Design's `1.14a` Explosions and `1.14b` Screen shake), create a separate sub-letter `enrichment` file for each one, under the lesson that teaches what it needs. Students work inside their existing build project instead of creating a new one, and end with `**Done when:**`.
 
 ## Writing Tasks
 
@@ -173,9 +173,11 @@ DLC add-ons give fast finishers optional "juice" (visual/audio polish), extra me
 
 Game Design builds one Unity project per game across many lessons, so its activities differ from the rules above in these ways:
 
-- **One project per game:** Name it after the game's first activity (`1-2-space-shooter`). That activity has students open the supplied starter project instead of creating one. Later lessons and DLCs say `Open your **1-2-space-shooter** project.` instead of creating a new one. A bonus game or group project gets its own project.
+- **One project per game:** Name it after the game's first activity (`1-3-space-shooter`). That activity has students open the supplied starter project instead of creating one. Later lessons and DLCs say `Open your **1-3-space-shooter** project.` instead of creating a new one. A bonus game or group project gets its own project.
 - **Whole scripts, titled by filename:** Show every script a task changes in full, with `title="PlayerMovement.cs"` and `ins` on the new lines. Don't repeat scripts the task doesn't change. If students use a supplied script without editing it, say what it does and which line they write to use it.
 - **Written answers:** Use a Google Doc named after the activity (`1-3-make-things-fall`), since a Unity project has no place for them. A tabletop activity with no computer work uses paper.
+- **Visuals in Unity steps:** Pair every new editor workflow (adding a component, editing an Inspector field, dragging a prefab, fitting a collider) with a real Unity Editor screenshot or a short screencast clip (`.webp` or `.mp4`), rather than text steps alone.
+- **Game kickoffs:** Each taught game starts with a playable browser build (`<PlayableGame>`), a labeled Gameplay Overview Screen, its core loop, and a plain-English list of the mechanics the project will build.
 - **Expected result:** End a task that changes the game with a capture, or with a sentence starting `In Play mode,` that says what students should see. Use a `text` block only for messages in the Console.
 
 ## Decks (`.slides.mdx`)
@@ -221,7 +223,7 @@ Game Design builds one Unity project per game across many lessons, so its activi
 | Challenge after 1.4 (`1.4a`) | `1-4a-bmi-calculator` |
 | Challenge Set after 1.7 (`1.7a`) | `1-7a-debug`, `1-7a-mail-call`, `1-7a-display-clock` |
 | Enrichment after 1.4 (`1.4b`) | `1-4b-turtle-art` |
-| Unity game that starts in 1.2 | `1-2-space-shooter`, used through 1.16 |
+| Unity game that starts in 1.3 | `1-3-space-shooter`, used through 1.17 |
 
 - **Captures not taken yet:** In a `draft: true` activity, write a shot note where the image will go, in square brackets, starting with `STILL` or `CLIP`: `[STILL — the Inspector with Speed set to 5 · from tag space-shooter/1-5]`. Say what the capture shows and which project state it comes from. The build fails on a shot note in any activity that isn't a draft.
 - **Images:** Store unit images in `unit-<n>/img/` named `<unit>-<num>-<what>.<ext>` (`.jpg` photos, `.png` screenshots, `.svg` diagrams). Put course-wide images in `src/content/<course>/img/` and site-wide images in `src/assets/`. Link unit images with relative paths (`![A labeled motherboard](./img/1-1-motherboard.jpg)`).

@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 310" width="100%" style="display: block; height: auto; margin: 0 auto">
+  <title>How universal game engine systems map to Unity components on Eddie the Eagle</title>
+  <!-- Header labels -->
+  <text x="190" y="34" text-anchor="middle" style="fill: var(--sn-muted); font-family: var(--sn-font-mono); font-weight: 700; font-size: 16px">ANY GAME ENGINE</text>
+  <text x="615" y="34" text-anchor="middle" style="fill: var(--sn-accent); font-family: var(--sn-font-mono); font-weight: 700; font-size: 16px">IN UNITY (ON EDDIE)</text>
+
+  <!-- Row 1: Rendering -->
+  <rect x="20" y="50" width="340" height="50" rx="6" style="fill: var(--sn-surface); stroke: var(--sn-line); stroke-width: 2" />
+  <text x="190" y="82" text-anchor="middle" style="fill: var(--sn-heading); font-family: var(--sn-font-display); font-weight: 700; font-size: 20px">Rendering (drawing pictures)</text>
+  <polyline points="364,75 426,75" style="fill: none; stroke: var(--sn-accent); stroke-width: 3" />
+  <polygon points="438,75 426,68 426,82" style="fill: var(--sn-accent)" />
+  <rect x="442" y="50" width="358" height="50" rx="6" style="fill: var(--sn-surface); stroke: var(--sn-accent); stroke-width: 2" />
+  <text x="621" y="82" text-anchor="middle" style="fill: var(--sn-heading); font-family: var(--sn-font-mono); font-weight: 700; font-size: 18px">Sprite Renderer</text>
+
+  <!-- Row 2: Physics -->
+  <g class="fragment">
+    <rect x="20" y="116" width="340" height="50" rx="6" style="fill: var(--sn-surface); stroke: var(--sn-line); stroke-width: 2" />
+    <text x="190" y="148" text-anchor="middle" style="fill: var(--sn-heading); font-family: var(--sn-font-display); font-weight: 700; font-size: 20px">Physics &amp; Hitboxes</text>
+    <polyline points="364,141 426,141" style="fill: none; stroke: var(--sn-accent); stroke-width: 3" />
+    <polygon points="438,141 426,134 426,148" style="fill: var(--sn-accent)" />
+    <rect x="442" y="116" width="358" height="50" rx="6" style="fill: var(--sn-surface); stroke: var(--sn-accent); stroke-width: 2" />
+    <text x="621" y="148" text-anchor="middle" style="fill: var(--sn-heading); font-family: var(--sn-font-mono); font-weight: 700; font-size: 18px">Rigidbody 2D + Box Collider 2D</text>
+  </g>
+
+  <!-- Row 3: Input & Rules -->
+  <g class="fragment">
+    <rect x="20" y="182" width="340" height="50" rx="6" style="fill: var(--sn-surface); stroke: var(--sn-line); stroke-width: 2" />
+    <text x="190" y="214" text-anchor="middle" style="fill: var(--sn-heading); font-family: var(--sn-font-display); font-weight: 700; font-size: 20px">Input &amp; Game Logic</text>
+    <polyline points="364,207 426,207" style="fill: none; stroke: var(--sn-accent); stroke-width: 3" />
+    <polygon points="438,207 426,200 426,214" style="fill: var(--sn-accent)" />
+    <rect x="442" y="182" width="358" height="50" rx="6" style="fill: var(--sn-surface); stroke: var(--sn-accent); stroke-width: 2" />
+    <text x="621" y="214" text-anchor="middle" style="fill: var(--sn-heading); font-family: var(--sn-font-mono); font-weight: 700; font-size: 18px">EaglePlayer (C# Script)</text>
+  </g>
+
+  <!-- Row 4: Audio -->
+  <g class="fragment">
+    <rect x="20" y="248" width="340" height="50" rx="6" style="fill: var(--sn-surface); stroke: var(--sn-line); stroke-width: 2" />
+    <text x="190" y="280" text-anchor="middle" style="fill: var(--sn-heading); font-family: var(--sn-font-display); font-weight: 700; font-size: 20px">Audio Playback</text>
+    <polyline points="364,273 426,273" style="fill: none; stroke: var(--sn-accent); stroke-width: 3" />
+    <polygon points="438,273 426,266 426,280" style="fill: var(--sn-accent)" />
+    <rect x="442" y="248" width="358" height="50" rx="6" style="fill: var(--sn-surface); stroke: var(--sn-accent); stroke-width: 2" />
+    <text x="621" y="280" text-anchor="middle" style="fill: var(--sn-heading); font-family: var(--sn-font-mono); font-weight: 700; font-size: 18px">Audio Source</text>
+  </g>
+</svg>

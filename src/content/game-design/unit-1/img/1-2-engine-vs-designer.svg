@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 320" width="100%" style="display: block; height: auto; margin: 0 auto">
+  <title>What the game engine handles compared with what the game designer decides</title>
+  <!-- Left column: Engine -->
+  <rect x="20" y="16" width="390" height="288" rx="8" style="fill: var(--sn-surface); stroke: var(--sn-line); stroke-width: 2" />
+  <rect x="20" y="16" width="390" height="52" rx="8" style="fill: var(--sn-surface); stroke: var(--sn-accent); stroke-width: 2" />
+  <text x="215" y="49" text-anchor="middle" style="fill: var(--sn-heading); font-family: var(--sn-font-display); font-weight: 700; font-size: 22px">The Game Engine Handles</text>
+
+  <text x="46" y="114" style="fill: var(--sn-heading); font-family: var(--sn-font-mono); font-weight: 700; font-size: 16px">Rendering</text>
+  <text x="176" y="114" style="fill: var(--sn-muted); font-family: var(--sn-font-mono); font-size: 15px">drawing sprites &amp; UI</text>
+
+  <text x="46" y="166" style="fill: var(--sn-heading); font-family: var(--sn-font-mono); font-weight: 700; font-size: 16px">Physics</text>
+  <text x="176" y="166" style="fill: var(--sn-muted); font-family: var(--sn-font-mono); font-size: 15px">gravity &amp; hitboxes</text>
+
+  <text x="46" y="218" style="fill: var(--sn-heading); font-family: var(--sn-font-mono); font-weight: 700; font-size: 16px">Input</text>
+  <text x="176" y="218" style="fill: var(--sn-muted); font-family: var(--sn-font-mono); font-size: 15px">reading keys &amp; pads</text>
+
+  <text x="46" y="270" style="fill: var(--sn-heading); font-family: var(--sn-font-mono); font-weight: 700; font-size: 16px">Audio</text>
+  <text x="176" y="270" style="fill: var(--sn-muted); font-family: var(--sn-font-mono); font-size: 15px">mixing SFX &amp; music</text>
+
+  <!-- Right column: Designer -->
+  <g class="fragment">
+    <rect x="450" y="16" width="390" height="288" rx="8" style="fill: var(--sn-surface); stroke: var(--sn-accent); stroke-width: 3" />
+    <rect x="450" y="16" width="390" height="52" rx="8" style="fill: var(--sn-surface); stroke: var(--sn-accent); stroke-width: 3" />
+    <text x="645" y="49" text-anchor="middle" style="fill: var(--sn-accent); font-family: var(--sn-font-display); font-weight: 700; font-size: 22px">You Decide</text>
+
+    <text x="476" y="114" style="fill: var(--sn-heading); font-family: var(--sn-font-mono); font-weight: 700; font-size: 16px">Rules &amp; Goal</text>
+    <text x="620" y="114" style="fill: var(--sn-muted); font-family: var(--sn-font-mono); font-size: 15px">how you win or lose</text>
+
+    <text x="476" y="166" style="fill: var(--sn-heading); font-family: var(--sn-font-mono); font-weight: 700; font-size: 16px">Game Feel</text>
+    <text x="620" y="166" style="fill: var(--sn-muted); font-family: var(--sn-font-mono); font-size: 15px">speed, jump, weight</text>
+
+    <text x="476" y="218" style="fill: var(--sn-heading); font-family: var(--sn-font-mono); font-weight: 700; font-size: 16px">Art &amp; Sound</text>
+    <text x="620" y="218" style="fill: var(--sn-muted); font-family: var(--sn-font-mono); font-size: 15px">look, mood, feedback</text>
+
+    <text x="476" y="270" style="fill: var(--sn-heading); font-family: var(--sn-font-mono); font-weight: 700; font-size: 16px">Level Layout</text>
+    <text x="620" y="270" style="fill: var(--sn-muted); font-family: var(--sn-font-mono); font-size: 15px">risk, pacing, secrets</text>
+  </g>
+</svg>

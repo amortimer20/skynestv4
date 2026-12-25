@@ -85,18 +85,18 @@
 
 # 3. Game Design (`game-design`)
 
-**Status:** Approved for the pilot (starts January 2027); revise it after the pilot. A rough version of the space shooter is built and playable in the `unity-game-projects` repo (`1-2-space-shooter`). The explorer and platformer haven't been run in Unity yet, so test each one first (see "Before each game is taught").
+**Status:** Approved for the pilot (starts January 2027); revise it after the pilot. The 1.2 engine demo (*Eagle Force*) and the space shooter live in `unity-game-projects`, each with a playable browser build embedded on its intro page (native Unity WebGL exports follow once Web Build Support is verified on the build PC). The explorer and platformer haven't been run in Unity yet, so test each one first (see "Before each game is taught").
 
-* **Goal:** By the end, each student has helped design small 2D games, watched people play them, and improved them based on what they saw. Each student can read, change and explain a short C# script.
+* **Goal:** By the end, each student has helped design small 2D games, watched people play them, and improved them based on what they saw. Each student can read, change and explain a short C# script, and understands how core game-engine systems (rendering, physics, input, audio, scenes) work across engines—not only in Unity.
 * **Audience:** One-semester elective, true beginners, mostly grades 9-10. 2 quarters x ~27 sessions of ~55 usable minutes. About 20 students, teams of 3-4.
-* **Approach:** Project-based. Each game is one Unity project that grows across its lessons. A new idea appears when the game needs it. Each lesson has a short student challenge before the solution is shown.
+* **Approach:** Project-based. Each game opens with a playable browser build, a labeled Gameplay Overview Screen, its core loop, and a plain-English Game Mechanics checklist before students open Unity. Each taught game is one Unity project that grows across its lessons. A new idea appears when the game needs it. Each lesson has a short student challenge before the solution is shown.
 * **Design routine, used in every tuning and design challenge:** Predict what the player will do. Watch someone play without helping. Change one thing. Test again.
 * **What gets in:** An idea is included only if the game needs it or it gives students a design choice. Anything else is a DLC or is left out.
 * **Engine:** Unity 6.7 LTS, 2D, the built-in `Rigidbody2D`/`Collider2D` components. The supplied starters are prepared without Physics 2D Core.
 * **Starter projects:** Each taught game opens from a supplied project with the art, input, text, scene list and tile palette already set up. Recovery copies at major checkpoints let an absent student, or one with a broken project, rejoin.
 * **Input:** `Keyboard.current` only, read in `Update`. `isPressed` for held keys, `wasPressedThisFrame` for single presses.
 * **Movement:** Set the player's `Rigidbody2D.linearVelocity` from `Update` in all three games. The platformer changes only the horizontal part, so gravity and jumping still work. Walls and the edges of the play area are solid colliders; enemies, bullets, pickups and everything on the shooter's level strip, including its walls, are triggers. This is the simplest version, and it has to pass the movement test under "Before each game is taught". If it fails, all three games switch to one supplied pattern: read input in `Update`, apply velocity in `FixedUpdate`, and remember a jump press until then.
-* **Art:** Each taught game has a base set of pixel art. The shooter's is Arcade, and it also has two alternatives, Military and Ocean, with the same file names and sizes, so students can swap or mix them. More walls and obstacles for each set come before 1.10 is written. Students edit sprites in 1.16 and make their own art for group projects in browser LibreSprite.
+* **Art:** Each taught game has a base set of pixel art. The shooter's is Arcade, and it also has two alternatives, Military and Ocean, with the same file names and sizes, so students can swap or mix them. More walls and obstacles for each set come before 1.11 is written. Students edit sprites in 1.17 and make their own art for group projects in browser LibreSprite.
 
 **Simplifications**
 
@@ -109,29 +109,30 @@
 | Coroutines | `Time.deltaTime` timers |
 | ScriptableObjects, inheritance, singletons | Not taught |
 
-## Unit 1 / Quarter 1 (24 core + 1 checkpoint and quiz + 2 catch-up = 27)
+## Unit 1 / Quarter 1 (25 core + 1 checkpoint and quiz + 1 catch-up = 27)
 
 | # | Activity | Kind | Sessions | C# and Unity | Design focus | Student challenge |
 |---|---|---|---|---|---|---|
 | 1.1 | What Makes a Game? (tabletop, no computers) | Lesson | 1 | None | Rules, goals, core loop; the design routine | Predict what one rule change will do, then replay |
+| 1.2 | What Is a Game Engine? (*Eagle Force* demo) | Lesson | 1 | What engines handle (rendering, physics, input, audio, scenes) vs. what designers decide; Unity vs. Godot vs. Unreal; exploring and hacking a finished 2D action game in the Inspector and Scene view (no code) | How engine systems shape game feel; changing one value at a time | Play the *Eagle Force* web build, hack Eddie's feel and remix the level in Unity, then watch a classmate play your modded version |
 | | **Game 1: Space Shooter** | | **14** | | | |
-| 1.2 | Tour the Editor | Lesson | 1 | Scene, GameObjects, Transform, Play, saving | Composition | Arrange your own space scene |
-| 1.3 | Make Things Fall | Lesson | 1 | Components, Rigidbody2D, colliders, physics materials, gravity scale | Predictable behavior | Predict and compare two bounce settings, then tune a rock to move like a real ball |
-| 1.4 | Your First Script | Lesson | 1 | Attach a script, `Start`, `Update`, `Debug.Log`, reading an error | | Fix a broken script, then change its message |
-| 1.5 | Make the Ship Drift | Lesson | 1 | Set up the ship in Level 1 (Rigidbody2D, collider, gravity off, Z rotation frozen), `float` variables, Inspector values, `Vector2`, `linearVelocity`. The Rigidbody2D field is supplied and explained | Tuning; changes made in Play are lost | Make it drift diagonally |
-| 1.6 | Fly the Ship | Lesson | 1 | `if`, held keys, stopping when no key is held | Responsive controls | Add up and down |
-| 1.7 | Stay on Screen | Lesson | 1 | Solid walls around a fixed play area | Game feel | Tune the speed after watching a classmate play |
-| 1.8 | Add an Enemy | Lesson | 1 | Reuse variables and velocity | Readable threats | Make a second, faster enemy |
-| 1.9 | Crash and Restart | Lesson | 1 | Triggers, tags, `OnTriggerEnter2D`; restart line supplied | Clear failure | Only enemies cause a restart |
-| 1.10 | Build Level 1 | Lesson | 1 | Turn the enemy into a prefab and place copies on the level strip; supplied obstacles, with a second `if` so they also cause a crash; finish line supplied | Formations, gaps and rests | Build a formation, predict where players will crash, then watch someone play it |
-| 1.11 | Send in a Swarm | Lesson | 1 | Timer with `Time.deltaTime`, calling a supplied `SpawnEnemy()` method (it uses `Instantiate` and `Random.Range`, which students read but don't write); offscreen cleanup supplied | Difficulty | Compare two spawn rates |
-| | **Checkpoint: a complete dodging level.** Quiz (1.1-1.11), then finish, tune or start a DLC | | **1** (buffer) | | | |
-| 1.12 | Fire! | Lesson | 1 | Supplied bullet prefab and script (it stops at obstacles), `wasPressedThisFrame`, writing and calling your own `Fire()` method, which uses `Instantiate` | Risk and reward | Reuse the 1.11 timer to limit the fire rate |
-| 1.13 | Hits and Score | Lesson | 1 | A `Target` script on each enemy: `int points`, the 1.9 trigger and tag check for bullets, `Destroy`, passing the points to the supplied score script; score text supplied | Feedback | Choose points for each kind of enemy, so harder ones are worth more |
-| 1.14 | Build Level 2 | Lab | 1 | Apply 1.2-1.13; duplicate the level scene | Designing for a feeling | Choose a feeling, such as tense or frantic, predict which layout will create it, then build it |
-| 1.15 | Playtest and Improve | Lab | 1 | Apply 1.2-1.13 | Evidence from silent observation | Mark where players crash, change one thing in the layout for a reason you observed, then retest |
-| 1.16 | Pixel Art for Your Game | Lesson | 1 | LibreSprite, sprite import settings; last 10 minutes: back up and restore a project | Silhouette, contrast | Edit one sprite and use it |
-| 1.17 | Group Project 1: Arcade Remix | Project | 8 | Apply Quarter 1 | Scope, blind playtest, revision | |
+| 1.3 | Meet Space Shooter & Tour the Editor | Lesson | 1 | Play the Space Shooter web build; Gameplay Overview Screen and Game Mechanics checklist; Scene, GameObjects, Transform, Play, saving | Deconstructing a game; composition and focal point | Break down Space Shooter's loop and mechanics, then arrange your own space scene |
+| 1.4 | Make Things Fall | Lesson | 1 | Components, Rigidbody2D, colliders (hitboxes), physics materials, gravity scale | Predictable behavior and fair hitboxes | Predict and compare two bounce settings, then tune a rock to move like a real ball |
+| 1.5 | Your First Script | Lesson | 1 | Attach a script, `Start`, `Update`, `Debug.Log`, reading an error | | Fix a broken script, then change its message |
+| 1.6 | Make the Ship Drift | Lesson | 1 | Set up the ship in Level 1 (Rigidbody2D, collider, gravity off, Z rotation frozen), `float` variables, Inspector values, `Vector2`, `linearVelocity`. The Rigidbody2D field is supplied and explained | Tuning; changes made in Play are lost | Make it drift diagonally |
+| 1.7 | Fly the Ship | Lesson | 1 | `if`, held keys, stopping when no key is held | Responsive controls | Add up and down |
+| 1.8 | Stay on Screen | Lesson | 1 | Solid walls around a fixed play area | Game feel | Tune the speed after watching a classmate play |
+| 1.9 | Add an Enemy | Lesson | 1 | Reuse variables and velocity | Readable threats | Make a second, faster enemy |
+| 1.10 | Crash and Restart | Lesson | 1 | Triggers, tags, `OnTriggerEnter2D`; restart line supplied | Clear failure | Only enemies cause a restart |
+| 1.11 | Build Level 1 | Lesson | 1 | Turn the enemy into a prefab and place copies on the level strip; supplied obstacles, with a second `if` so they also cause a crash; finish line supplied | Formations, gaps and rests | Build a formation, predict where players will crash, then watch someone play it |
+| 1.12 | Send in a Swarm | Lesson | 1 | Timer with `Time.deltaTime`, calling a supplied `SpawnEnemy()` method (it uses `Instantiate` and `Random.Range`, which students read but don't write); offscreen cleanup supplied | Difficulty | Compare two spawn rates |
+| | **Checkpoint: a complete dodging level.** Quiz (1.1-1.12), then finish, tune or start a DLC | | **1** (buffer) | | | |
+| 1.13 | Fire! | Lesson | 1 | Supplied bullet prefab and script (it stops at obstacles), `wasPressedThisFrame`, writing and calling your own `Fire()` method, which uses `Instantiate` | Risk and reward | Reuse the 1.12 timer to limit the fire rate |
+| 1.14 | Hits and Score | Lesson | 1 | A `Target` script on each enemy: `int points`, the 1.10 trigger and tag check for bullets, `Destroy`, passing the points to the supplied score script; score text supplied | Feedback | Choose points for each kind of enemy, so harder ones are worth more |
+| 1.15 | Build Level 2 | Lab | 1 | Apply 1.3-1.14; duplicate the level scene | Designing for a feeling | Choose a feeling, such as tense or frantic, predict which layout will create it, then build it |
+| 1.16 | Playtest and Improve | Lab | 1 | Apply 1.3-1.14 | Evidence from silent observation | Mark where players crash, change one thing in the layout for a reason you observed, then retest |
+| 1.17 | Pixel Art for Your Game | Lesson | 1 | LibreSprite, sprite import settings; last 10 minutes: back up and restore a project | Silhouette, contrast | Edit one sprite and use it |
+| 1.18 | Group Project 1: Arcade Remix | Project | 8 | Apply Quarter 1 | Scope, blind playtest, revision | |
 
 **How the shooter works:** A vertical scrolling shooter in the style of 1942, made of short levels of about a minute. The ship moves in four directions and stays on screen while the level strip slides down past it. Crashing restarts the level, and the finish line loads the next one. Each level is its own scene.
 
@@ -141,26 +142,26 @@
 
 | # | DLC | Adds | Teaches |
 |---|---|---|---|
-| 1.13a | Explosions | A burst when something is destroyed | Particles |
-| 1.13b | Screen Shake | The camera shakes on big hits | Timer reuse |
-| 1.13c | Sound and Music | Sounds for shots and explosions, background music | Audio Source |
-| 1.13d | Power-Ups | Pickups; students choose triple shot, rapid fire or a force field that absorbs one crash | `bool`, using a pickup to change a variable |
-| 1.13e | Health Bar | The ship survives a few hits; students rebalance their levels | Fill bar, difficulty |
-| 1.13f | Risky Coins | Bonus points in dangerous spots | Risk and reward |
-| 1.13g | Boss Fight | A boss that stops the level until it's beaten | Boss health, changing direction at the edges; the lines that hold and release the level are supplied and explained |
-| 1.12a | Enemies That Shoot Back | Enemies fire at a steady rate | Timer and `Instantiate` reuse |
-| 1.13h | Armored Enemies | Enemies that take several hits and flash | `int` reuse |
-| 1.11a | Zigzag Enemies | Enemies that weave from side to side | Timer reuse |
-| 1.10a | Moving Obstacles | Obstacles that spin and drift | Rotation |
-| 1.10b | Speed Zones | Parts of a level that scroll faster or slower | Pacing; the zone script is supplied and students tune it (the ruler's times assume a steady speed) |
-| 1.7a | Engine Trail | Particles behind the ship | Particles |
-| 1.13i | Smart Bomb | Clears the screen once per level | `foreach`, a `bool` that remembers it was used; finding the enemies is supplied |
-| 1.13j | High Score | A best score that's still there after the game closes | Saving a value |
-| 1.16a | Draw Your Own Ship and Enemies | A full set of student sprites | Consistent style |
+| 1.14a | Explosions | A burst when something is destroyed | Particles |
+| 1.14b | Screen Shake | The camera shakes on big hits | Timer reuse |
+| 1.14c | Sound and Music | Sounds for shots and explosions, background music | Audio Source |
+| 1.14d | Power-Ups | Pickups; students choose triple shot, rapid fire or a force field that absorbs one crash | `bool`, using a pickup to change a variable |
+| 1.14e | Health Bar | The ship survives a few hits; students rebalance their levels | Fill bar, difficulty |
+| 1.14f | Risky Coins | Bonus points in dangerous spots | Risk and reward |
+| 1.14g | Boss Fight | A boss that stops the level until it's beaten | Boss health, changing direction at the edges; the lines that hold and release the level are supplied and explained |
+| 1.13a | Enemies That Shoot Back | Enemies fire at a steady rate | Timer and `Instantiate` reuse |
+| 1.14h | Armored Enemies | Enemies that take several hits and flash | `int` reuse |
+| 1.12a | Zigzag Enemies | Enemies that weave from side to side | Timer reuse |
+| 1.11a | Moving Obstacles | Obstacles that spin and drift | Rotation |
+| 1.11b | Speed Zones | Parts of a level that scroll faster or slower | Pacing; the zone script is supplied and students tune it (the ruler's times assume a steady speed) |
+| 1.8a | Engine Trail | Particles behind the ship | Particles |
+| 1.14i | Smart Bomb | Clears the screen once per level | `foreach`, a `bool` that remembers it was used; finding the enemies is supplied |
+| 1.14j | High Score | A best score that's still there after the game closes | Saving a value |
+| 1.17a | Draw Your Own Ship and Enemies | A full set of student sprites | Consistent style |
 
 **DLC rules:** Each one works on its own and doesn't change the lessons' code in a way that breaks another DLC. Test Power-Ups, Health Bar and Boss Fight together, added in different orders, because all three change what a hit does. A DLC that uses an idea the core course teaches later (`bool`, `foreach`) teaches it on its own page.
 
-**Bonus game:** 1.17a Brick Breaker, open from 1.15 on (see "Bonus games").
+**Bonus game:** 1.18a Brick Breaker, open from 1.16 on (see "Bonus games").
 
 **Kept out of the core lessons on purpose:** bosses, health, power-ups and weaving enemies. They're DLCs.
 
@@ -169,7 +170,7 @@
 | # | Activity | Kind | Sessions | C# and Unity | Design focus | Student challenge |
 |---|---|---|---|---|---|---|
 | | **Game 2: Top-Down Explorer** | | **8** | | | |
-| 2.1 | Paint a Map | Lesson | 1 | Tilemap and a supplied Tile Palette; separate floor and wall layers with merged wall colliders ready | Rooms and paths | Join two rooms with a hallway |
+| 2.1 | Meet Top-Down Explorer & Paint a Map | Lesson | 1 | Play the Explorer web build; Gameplay Overview Screen and Game Mechanics checklist; Tilemap and a supplied Tile Palette; separate floor and wall layers with merged wall colliders ready | Deconstructing a game; rooms and paths | Break down the Explorer's loop, then join two rooms with a hallway |
 | 2.2 | Explore It | Lesson | 1 | Four-way movement with `else if`, camera as child | What the player can see | Choose the camera size |
 | 2.3 | Keys and Doors | Lesson | 1 | `bool`, `else`, a visible locked state | Show the goal before the means | Let players see the door before the key |
 | 2.4 | Add a Guard | Lesson | 1 | Move between two points in a clear corridor; movement line supplied | Tension | Set a guard speed that's tense but fair |
@@ -179,7 +180,7 @@
 | 2.8 | Playtest and Improve | Lab | 1 | Apply 2.1-2.6 | Finding where players get lost | Trace the route a player takes, change one cue, retest |
 | | **Checkpoint.** Quiz (2.1-2.8), then finish the explorer or start a DLC | | **1** (buffer) | | | |
 | | **Game 3: Platformer** | | **7** | | | |
-| 2.9 | Paint and Run | Lesson | 1 | Change only horizontal velocity; palette, camera, merged colliders and zero-friction material supplied | Layout | Lay out three platforms |
+| 2.9 | Meet the Platformer & Paint and Run | Lesson | 1 | Play the Platformer web build; Gameplay Overview Screen and Game Mechanics checklist; change only horizontal velocity; palette, camera, merged colliders and zero-friction material supplied | Deconstructing a game; layout | Break down the Platformer's loop, then lay out three platforms |
 | 2.10 | Jump | Lesson | 1 | Combine a supplied ground check with `wasPressedThisFrame` using `&&` | Reachable distances | Tune the jump to clear a gap |
 | 2.11 | Make It Feel Good | Lesson | 1 | Read and tune a supplied forgiving jump | Game feel, forgiveness | Test a floaty and a heavy jump on the same gap |
 | 2.12 | Bring It to Life | Lesson | 1 | Two supplied sprites swapped with a timer, `flipX` | Feedback | Add a jumping sprite (optional) |
@@ -210,7 +211,7 @@
 * **GP1 starters:** the shooter, a catch-and-dodge game, or a side-scrolling flyer. The last two are supplied as working projects that use only ideas taught in Quarter 1. Teams that choose the shooter or the flyer can also build their own levels.
 * **GP1 minimum:** one rule change that affects how people play, plus one original sprite. More features are optional.
 * **GP2 starting point:** any 2D game from the course, or a finished 2D bonus game. It must add a new decision, goal or combination of rules. New graphics alone don't count.
-* **Sharing a project:** Each team keeps one main project on one PC and rotates who drives. Teammates can test ideas in their own copy of the starter on their own PC, and the team rebuilds the chosen idea in the main project. Only images, sounds and paper plans are handed over as files. At the end of each session the team zips `Assets`, `Packages` and `ProjectSettings` (not `Library`) as a dated backup, saved somewhere every teammate can reach from another lab PC. Students practice restoring one in 1.16.
+* **Sharing a project:** Each team keeps one main project on one PC and rotates who drives. Teammates can test ideas in their own copy of the starter on their own PC, and the team rebuilds the chosen idea in the main project. Only images, sounds and paper plans are handed over as files. At the end of each session the team zips `Assets`, `Packages` and `ProjectSettings` (not `Library`) as a dated backup, saved somewhere every teammate can reach from another lab PC. Students practice restoring one in 1.17.
 * **Grading (from section 1):** one team grade; individual logs and reflections are part of it.
 
 ## Unit 3: Try 3D (100% optional)
@@ -223,17 +224,17 @@ Two to four sessions each. A starter project, goals and a few hints instead of f
 
 | # | Game | Open after | Supplied | Students build |
 |---|---|---|---|---|
-| 1.17a | Brick Breaker | 1.15 | Playable ball and paddle, one row of bricks | Brick layouts, scoring, difficulty; rows made with a loop as a guided extra |
+| 1.18a | Brick Breaker | 1.16 | Playable ball and paddle, one row of bricks | Brick layouts, scoring, difficulty; rows made with a loop as a guided extra |
 | 2.16a | Sokoban | 2.8 | Grid movement | The push rule, a win check over every crate, puzzles |
 | 3.1 | Marble Run (3D) | 2.15 | Rolling controls, camera, timer, junkyard pieces | A track through a junkyard: pipes, tire ramps, planks and swinging magnets, made mostly from Unity's basic 3D shapes |
 
 ## Left out of the pilot
 
-Phosphor C# homework packets, quiz review pages (decide with homework), a physics launcher, programming menus or scene changes (level changes are supplied), web builds, playable web examples.
+Phosphor C# homework packets, quiz review pages (decide with homework), a physics launcher, programming menus or scene changes (level changes are supplied).
 
 ## If the class falls behind
 
-* **Quarter 1:** supply the bullet and score scripts and teach 1.12 and 1.13 as one lesson. Students still write and call `Fire()`, and change the `int points` on each kind of enemy. Keep 1.14-1.16 and all 8 project sessions.
+* **Quarter 1:** supply the bullet and score scripts and teach 1.13 and 1.14 as one lesson. Students still write and call `Fire()`, and change the `int points` on each kind of enemy. Keep 1.15-1.17 and all 8 project sessions.
 * **Quarter 2:** supply the animated player in 2.12 and use that session to catch up. Keep 2.14-2.15.
 
 ## Before each game is taught
