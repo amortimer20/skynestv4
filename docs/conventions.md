@@ -87,7 +87,7 @@ Seven activity kinds split into four core kinds and three optional kinds. Start 
 
 | Kind | Role | Path |
 |---|---|---|
-| **Lesson** | Introduces new ideas in guided tasks. Default kind. A lecture day is a Lesson with only a deck. | Core |
+| **Lesson** | Introduces new ideas in a short presentation, then has students use them in tasks at their own pace. Default kind. See "How a lesson runs". A lecture day is a Lesson with only a deck. | Core |
 | **Lab** | Applies taught ideas with less scaffolding: build, wire, test. | Core |
 | **Project** | Multi-day build split into one-period milestones, each ending with **Done when:** and an observable result. May include an optional `## DLC` step before Wrap up. | Core |
 | **Review** | Unit review and test prep. Teaches nothing new. A Review that sits after a lesson (an elective quiz's homework study guide, or an AP unit Review Set) takes the next free sub-letter after that lesson (for example, `1-10b-quiz-1-review.mdx`). | Core |
@@ -95,13 +95,34 @@ Seven activity kinds split into four core kinds and three optional kinds. Start 
 | **Challenge** | Open-ended requirements specification (`Brief` → `Before you code` → `Sample output` → `Test cases` → `Wrap up`), or a single-page Pattern A Challenge Set packet (`templates/challenge-set.mdx`). Debugging challenges state the symptom and ask students to classify, find, fix, and test the fault. | Optional (or assigned as "any 2 of 3") |
 | **Enrichment** | Explores an idea beyond the required path, or adds an optional standalone DLC feature to an existing build, and requires no submission. No later required activity may assume it. | Optional |
 
+### How a lesson runs
+
+A Lesson usually fills one class session (about 55 usable minutes), in three parts:
+
+| Part | Time | What happens |
+|---|---|---|
+| **Presentation** | 10–15 minutes | The instructor teaches the new ideas from the deck, with a guided demo when students need to see something done. |
+| **Tasks** | 30–35 minutes | Students work through the page at their own pace, alone or in their group. The instructor helps individuals and sometimes checks in with the whole class. |
+| **Wrap up** | About 5 minutes | Students answer the practice and reflection questions and submit their work. |
+
+These are defaults, so change them when a lesson needs something else. A lecture day has only the presentation: no tasks, no Wrap up, and no closing slide about tasks.
+
+- **Write the deck with the page,** and plan them together.
+- **Teach new ideas in the deck first.** Tasks have students use those ideas. The page still explains each one in 2–4 sentences, for students who were absent or need to look back.
+- **Show it as well as say it.** Give new ideas a visual in the deck when seeing them helps: a diagram, a screenshot, a photo, or a short clip. Put the most useful ones on the page too. See "Visuals".
+- **Limit the new ideas to what fits in the presentation.** If the deck runs past 15 minutes or the tasks past 35, move an idea to another lesson instead of shortening its explanation.
+- **Let students move at different speeds.** A task never waits for the whole class to reach the same step. If a task needs another student or group, say what to do while waiting.
+- **Put an open task last** when the lesson has one, and say what a student who runs short of time can leave out.
+- **Leave class routines to the instructor.** Warm-ups, sharing, and discussions happen when they're needed, so the page doesn't have to include them.
+- **Count the whole session in `minutes`,** including the presentation.
+
 ### Fixed step order
 
 The task pager shows every activity in this order:
 
 | Step | Contents | Required |
 |---|---|---|
-| **Intro** | Objectives (starting with checkable action verbs), then the embedded deck if present. Add text before the first `##` only to set up Task 1. | Objectives always; deck optional |
+| **Intro** | Objectives (starting with checkable action verbs), then the embedded deck if present. Add text before the first `##` only to set up Task 1. | Objectives always; deck expected in a Lesson, optional in other kinds |
 | **Tasks** | One `##` section per task. | Always |
 | **Wrap up** | Lesson, Lab: 2–3 `<CheckYourself>` questions, `### Reflection` questions, and the submission line. Project, Challenge: `### Reflection` and the submission line; a Challenge Set ends with `### What to submit`, and its Debug check stands in for practice questions. Review: `### Reflection` only, since its practice questions sit in each task. Foundation and Enrichment: 2–3 `<CheckYourself>` questions and nothing to submit. | Always; contents by kind |
 | **Key terms** | Every `<Term>` used on the page with its glossary definition. | Automatic |
@@ -154,11 +175,14 @@ Game Design builds one Unity project per game across many lessons, so its activi
 
 - **One project per game:** Name it after the game's first activity (`1-2-space-shooter`). That activity has students open the supplied starter project instead of creating one. Later lessons and DLCs say `Open your **1-2-space-shooter** project.` instead of creating a new one. A bonus game or group project gets its own project.
 - **Whole scripts, titled by filename:** Show every script a task changes in full, with `title="PlayerMovement.cs"` and `ins` on the new lines. Don't repeat scripts the task doesn't change. If students use a supplied script without editing it, say what it does and which line they write to use it.
+- **Written answers:** Use a Google Doc named after the activity (`1-3-make-things-fall`), since a Unity project has no place for them. A tabletop activity with no computer work uses paper.
 - **Expected result:** End a task that changes the game with a capture, or with a sentence starting `In Play mode,` that says what students should see. Use a `text` block only for messages in the Console.
 
 ## Decks (`.slides.mdx`)
 
 - **Lean for live narration:** Slides hold key phrases, comparisons, and code reveals while the instructor talks. Full written explanations belong on the activity page.
+- **Guided demos:** When the instructor needs to show something live (a tool, a dice game, the Unity Editor), give the demo its own slide with the few steps or facts students should watch for. Put the instructor's cues in `<Notes>`. Demo a different example from the one students do in the tasks when you can.
+- **Last slide:** When a deck leads into tasks, end it with a short list of what students will do in the tasks.
 - **Fuller when the deck stands alone:** A deck students review without a teacher, such as a lecture day with no tasks, explains each idea in a plain sentence or two, reveals the answer to every prediction on the next click (a fragment or the next slide), and names what any callback refers to (`In Activity 1.7…`, never `last time`). Split an idea across slides instead of crowding one.
 - **Plain headings:** Use a topic (`RAM vs. Storage`), an action (`Using an I²C Display`), or a plain factual claim (`The Screen Stays Blank Until You Call show()`, `RAM Is Erased When the Power Goes Off`). Avoid clever punchlines, riddles, and forced cliffhangers (`The CPU Is Fast, Not Smart`, `We Are Leaving This Broken`).
 - **Reveal.js choreography:**
@@ -167,6 +191,14 @@ Game Design builds one Unity project per game across many lessons, so its activi
   3. Output reveal: wrap output or `Value Trace` in `<Fragment>` so students predict first.
 - **Incremental reveals:** Never display code and its output simultaneously. Build multi-line snippets across consecutive slides instead of dumping finished code at once.
 - **No duplicate frames:** Omit Objectives and Key Terms slides; the activity page displays both.
+
+## Visuals
+
+- **Each visual does a job.** It shows a process, a layout, a comparison, a before and after, or what students should see on their screen. Skip decorative pictures and stock art.
+- **Pick the right kind:** a real screenshot for software, a real photo for hardware, a diagram for a process or an idea, and a short clip for motion (bouncing, scrolling, screen shake).
+- **Slides:** Let the picture do the explaining and keep the words to a line or two. A deck where several slides in a row are only text usually needs a diagram. Reveal a diagram in steps when students should predict the next part.
+- **Tasks:** Show a visual when a step is hard to picture from words alone, such as where a button is or who moves to which table.
+- **Reuse a diagram in the deck and on the page,** so students see the same picture when they look back.
 
 ## Glossary & Key Terms
 

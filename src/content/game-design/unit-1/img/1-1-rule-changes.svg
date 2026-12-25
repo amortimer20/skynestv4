@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 218" width="100%" style="display: block; height: auto; margin: 0 auto">
+  <title>Three rule changes: a 1 wipes out your whole score; a 1 or a 2 loses your turn total; you must stop after three rolls</title>
+  <!-- The three suggested rule changes. Colors are the site's CSS variables. In a deck, elements with class="fragment"
+       appear one click at a time; on an activity page they always show. -->
+  <rect x="10" y="14" width="240" height="190" rx="6" style="fill: var(--sn-surface); stroke: var(--sn-line); stroke-width: 2" />
+  <text x="130" y="50" text-anchor="middle" style="fill: var(--sn-heading); font-family: var(--sn-font-display); font-weight: 700; font-size: 21px">Lose it all</text>
+  <rect x="260" y="14" width="240" height="190" rx="6" style="fill: var(--sn-surface); stroke: var(--sn-line); stroke-width: 2" />
+  <text x="380" y="50" text-anchor="middle" style="fill: var(--sn-heading); font-family: var(--sn-font-display); font-weight: 700; font-size: 21px">Two bad rolls</text>
+  <rect x="510" y="14" width="240" height="190" rx="6" style="fill: var(--sn-surface); stroke: var(--sn-line); stroke-width: 2" />
+  <text x="630" y="50" text-anchor="middle" style="fill: var(--sn-heading); font-family: var(--sn-font-display); font-weight: 700; font-size: 21px">Three rolls at most</text>
+  <rect x="98" y="72" width="64" height="64" rx="10.24" style="fill: var(--sn-partner)" />
+  <g style="fill: var(--sn-on-accent)">
+    <circle cx="130" cy="104" r="6.08" />
+  </g>
+  <text x="130" y="172" text-anchor="middle" style="fill: var(--sn-muted); font-family: var(--sn-font-mono); font-size: 16px">whole score: 0</text>
+  <rect x="303" y="72" width="64" height="64" rx="10.24" style="fill: var(--sn-partner)" />
+  <g style="fill: var(--sn-on-accent)">
+    <circle cx="335" cy="104" r="6.08" />
+  </g>
+  <rect x="383" y="72" width="64" height="64" rx="10.24" style="fill: var(--sn-partner)" />
+  <g style="fill: var(--sn-on-accent)">
+    <circle cx="397.72" cy="86.72" r="6.08" />
+    <circle cx="432.28" cy="121.28" r="6.08" />
+  </g>
+  <text x="380" y="172" text-anchor="middle" style="fill: var(--sn-muted); font-family: var(--sn-font-mono); font-size: 16px">turn total: 0</text>
+  <rect x="528" y="76" width="56" height="56" rx="8.96" style="fill: var(--sn-heading)" />
+  <g style="fill: var(--sn-page)">
+    <circle cx="540.88" cy="88.88" r="5.32" />
+    <circle cx="571.12" cy="119.12" r="5.32" />
+    <circle cx="540.88" cy="119.12" r="5.32" />
+    <circle cx="571.12" cy="88.88" r="5.32" />
+    <circle cx="556" cy="104" r="5.32" />
+  </g>
+  <rect x="600" y="76" width="56" height="56" rx="8.96" style="fill: var(--sn-heading)" />
+  <g style="fill: var(--sn-page)">
+    <circle cx="612.88" cy="88.88" r="5.32" />
+    <circle cx="628" cy="104" r="5.32" />
+    <circle cx="643.12" cy="119.12" r="5.32" />
+  </g>
+  <rect x="672" y="76" width="56" height="56" rx="8.96" style="fill: var(--sn-heading)" />
+  <g style="fill: var(--sn-page)">
+    <circle cx="684.88" cy="88.88" r="5.32" />
+    <circle cx="684.88" cy="104" r="5.32" />
+    <circle cx="684.88" cy="119.12" r="5.32" />
+    <circle cx="715.12" cy="88.88" r="5.32" />
+    <circle cx="715.12" cy="104" r="5.32" />
+    <circle cx="715.12" cy="119.12" r="5.32" />
+  </g>
+  <text x="630" y="172" text-anchor="middle" style="fill: var(--sn-muted); font-family: var(--sn-font-mono); font-size: 16px">then you must stop</text>
+
+</svg>

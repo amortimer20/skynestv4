@@ -6,7 +6,7 @@ The conventions behind them are in [docs/conventions.md](../docs/conventions.md)
 
 | File | Kind |
 |---|---|
-| `lesson.mdx` | Lesson: new ideas in small pieces inside guided tasks |
+| `lesson.mdx` | Lesson: a 10–15 minute presentation (a deck beside the page), then tasks at each student's own pace |
 | `lab.mdx` | Lab: apply what was taught, less hand-holding |
 | `project.mdx` | Project: a multi-day build with milestones and optional `## DLC` add-ons |
 | `review.mdx` | Review: unit review and test prep |

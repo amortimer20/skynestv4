@@ -15,7 +15,7 @@ src/content/python-fundamentals/
   unit-1/
     unit.yaml                       the unit: title, summary
     1-1-hello-python.mdx            an activity
-    1-1-hello-python.slides.mdx     that activity's deck (optional)
+    1-1-hello-python.slides.mdx     that activity's deck
     1-2-variables-and-types.mdx
     …
 ```
@@ -65,7 +65,7 @@ Create `src/content/<course>/unit-<n>/<n>-<m>-<name>.mdx` (for example, `1-3-inp
 ---
 title: Input and f-strings
 kind: lesson            # lesson | lab | project | review | foundation | challenge | enrichment (see conventions.md)
-minutes: 50             # optional
+minutes: 55             # optional
 objectives:             # optional
   - Read text from the user with input()
 tasks: false            # optional: show the whole activity as one page (see below)
@@ -195,7 +195,7 @@ When the question itself contains double quotes, wrap it in braces and single qu
 
 ## Add a deck
 
-Put `<same-name>.slides.mdx` next to the activity. The deck plays inside the activity page, at the top (in the Intro step), with a full-screen button. On the page it uses the student's own background; opened on its own at `…/slides/`, it starts on Projector for the classroom.
+A Lesson normally has a deck, which the instructor presents before students start the tasks. Other kinds can have one. Put `<same-name>.slides.mdx` next to the activity. The deck plays inside the activity page, at the top (in the Intro step), with a full-screen button. On the page it uses the student's own background; opened on its own at `…/slides/`, it starts on Projector for the classroom.
 
 ````mdx
 ---
@@ -243,6 +243,9 @@ print("Hello, world!")
 | `<Fragment>` | Arrives on the next click |
 | `<Notes>` | Speaker notes (press S while presenting) |
 | `<div class="sn-output">` | Program output, styled as a terminal line |
+| `<div class="sn-split">` | A picture on the left and a few words on the right. Put the image first, then a `<div>` holding the words. |
+
+**Reveal a diagram in steps** by putting `class="fragment"` on a `<g>` in its SVG file. Each one appears on a click in the deck. On an activity page the whole diagram shows at once.
 
 The activity components (`Callout`, `Term`, and the others) work in decks too.
 

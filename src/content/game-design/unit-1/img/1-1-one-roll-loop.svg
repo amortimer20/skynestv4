@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 246" width="100%" style="display: block; height: auto; margin: 0 auto">
+  <title>Pig with exactly one roll per turn: the loop is only roll and add, and the decide step is crossed out</title>
+  <!-- The loop when a rule removes the decision. Colors are the site's CSS variables. In a deck, elements with class="fragment"
+       appear one click at a time; on an activity page they always show. -->
+  <rect x="20" y="30" width="200" height="110" rx="6" style="fill: var(--sn-surface); stroke: var(--sn-line); stroke-width: 2" />
+  <text x="120" y="82" text-anchor="middle" style="fill: var(--sn-heading); font-family: var(--sn-font-display); font-weight: 700; font-size: 26px">Roll</text>
+  <text x="120" y="114" text-anchor="middle" style="fill: var(--sn-muted); font-family: var(--sn-font-mono); font-size: 16px">the die</text>
+  <rect x="280" y="30" width="200" height="110" rx="6" style="fill: var(--sn-surface); stroke: var(--sn-line); stroke-width: 2" />
+  <text x="380" y="82" text-anchor="middle" style="fill: var(--sn-heading); font-family: var(--sn-font-display); font-weight: 700; font-size: 26px">Add</text>
+  <text x="380" y="114" text-anchor="middle" style="fill: var(--sn-muted); font-family: var(--sn-font-mono); font-size: 16px">unless it's a 1</text>
+  <polyline points="222,85 266,85" style="fill: none; stroke: var(--sn-accent); stroke-width: 3" />
+  <polygon points="278,85 266,78 266,92" style="fill: var(--sn-accent)" />
+  <rect x="540" y="30" width="200" height="110" rx="6" style="fill: var(--sn-surface); stroke: var(--sn-line); stroke-width: 2; stroke-dasharray: 8 7" />
+  <text x="640" y="82" text-anchor="middle" style="fill: var(--sn-muted); font-family: var(--sn-font-mono); font-size: 26px">Decide</text>
+  <text x="640" y="114" text-anchor="middle" style="fill: var(--sn-muted); font-family: var(--sn-font-mono); font-size: 16px">nothing to decide</text>
+  <line x1="588" y1="74" x2="692" y2="74" style="stroke: var(--sn-partner); stroke-width: 4" />
+  <polyline points="380,142 380,200 120,200 120,156" style="fill: none; stroke: var(--sn-accent); stroke-width: 3" />
+  <polygon points="120,144 127,156 113,156" style="fill: var(--sn-accent)" />
+  <text x="250" y="230" text-anchor="middle" style="fill: var(--sn-muted); font-family: var(--sn-font-mono); font-size: 17px">next player</text>
+
+</svg>

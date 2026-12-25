@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 242" width="100%" style="display: block; height: auto; margin: 0 auto">
+  <title>The design routine: predict, watch, change one thing, test again, then repeat</title>
+  <!-- The four steps used for every game in the course. Colors are the site's CSS variables. In a deck, elements with class="fragment"
+       appear one click at a time; on an activity page they always show. -->
+  <rect x="20" y="30" width="160" height="110" rx="6" style="fill: var(--sn-surface); stroke: var(--sn-accent); stroke-width: 3" />
+  <text x="100" y="82" text-anchor="middle" style="fill: var(--sn-heading); font-family: var(--sn-font-display); font-weight: 700; font-size: 25px">Predict</text>
+  <text x="100" y="114" text-anchor="middle" style="fill: var(--sn-muted); font-family: var(--sn-font-mono); font-size: 15px">what they'll do</text>
+  <rect x="220" y="30" width="160" height="110" rx="6" style="fill: var(--sn-surface); stroke: var(--sn-line); stroke-width: 2" />
+  <text x="300" y="82" text-anchor="middle" style="fill: var(--sn-heading); font-family: var(--sn-font-display); font-weight: 700; font-size: 25px">Watch</text>
+  <text x="300" y="114" text-anchor="middle" style="fill: var(--sn-muted); font-family: var(--sn-font-mono); font-size: 15px">without helping</text>
+  <polyline points="182,85 206,85" style="fill: none; stroke: var(--sn-accent); stroke-width: 3" />
+  <polygon points="218,85 206,78 206,92" style="fill: var(--sn-accent)" />
+  <rect x="420" y="30" width="160" height="110" rx="6" style="fill: var(--sn-surface); stroke: var(--sn-line); stroke-width: 2" />
+  <text x="500" y="82" text-anchor="middle" style="fill: var(--sn-heading); font-family: var(--sn-font-display); font-weight: 700; font-size: 25px">Change</text>
+  <text x="500" y="114" text-anchor="middle" style="fill: var(--sn-muted); font-family: var(--sn-font-mono); font-size: 15px">one thing</text>
+  <polyline points="382,85 406,85" style="fill: none; stroke: var(--sn-accent); stroke-width: 3" />
+  <polygon points="418,85 406,78 406,92" style="fill: var(--sn-accent)" />
+  <rect x="620" y="30" width="160" height="110" rx="6" style="fill: var(--sn-surface); stroke: var(--sn-line); stroke-width: 2" />
+  <text x="700" y="82" text-anchor="middle" style="fill: var(--sn-heading); font-family: var(--sn-font-display); font-weight: 700; font-size: 25px">Test again</text>
+  <text x="700" y="114" text-anchor="middle" style="fill: var(--sn-muted); font-family: var(--sn-font-mono); font-size: 15px">and compare</text>
+  <polyline points="582,85 606,85" style="fill: none; stroke: var(--sn-accent); stroke-width: 3" />
+  <polygon points="618,85 606,78 606,92" style="fill: var(--sn-accent)" />
+  <polyline points="700,142 700,196 100,196 100,156" style="fill: none; stroke: var(--sn-accent); stroke-width: 3" />
+  <polygon points="100,144 107,156 93,156" style="fill: var(--sn-accent)" />
+  <text x="400" y="226" text-anchor="middle" style="fill: var(--sn-muted); font-family: var(--sn-font-mono); font-size: 16px">repeat until it plays the way you want</text>
+
+</svg>

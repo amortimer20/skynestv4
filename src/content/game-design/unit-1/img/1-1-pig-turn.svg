@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 316" width="100%" style="display: block; height: auto; margin: 0 auto">
+  <title>A turn of Pig: rolls of 5, 6 and 4 make a turn total of 15. Stopping adds 15 to your score. Rolling a 1 loses the 15.</title>
+  <!-- One turn of Pig and its two endings. Colors are the site's CSS variables. In a deck, elements with class="fragment"
+       appear one click at a time; on an activity page they always show. -->
+  <rect x="30" y="110" width="84" height="84" rx="13.44" style="fill: var(--sn-heading)" />
+  <g style="fill: var(--sn-page)">
+    <circle cx="49.32" cy="129.32" r="7.98" />
+    <circle cx="94.68" cy="174.68" r="7.98" />
+    <circle cx="49.32" cy="174.68" r="7.98" />
+    <circle cx="94.68" cy="129.32" r="7.98" />
+    <circle cx="72" cy="152" r="7.98" />
+  </g>
+  <text x="72" y="232" text-anchor="middle" style="fill: var(--sn-heading); font-family: var(--sn-font-display); font-weight: 700; font-size: 30px">5</text>
+  <rect x="160" y="110" width="84" height="84" rx="13.44" style="fill: var(--sn-heading)" />
+  <g style="fill: var(--sn-page)">
+    <circle cx="179.32" cy="129.32" r="7.98" />
+    <circle cx="179.32" cy="152" r="7.98" />
+    <circle cx="179.32" cy="174.68" r="7.98" />
+    <circle cx="224.68" cy="129.32" r="7.98" />
+    <circle cx="224.68" cy="152" r="7.98" />
+    <circle cx="224.68" cy="174.68" r="7.98" />
+  </g>
+  <text x="202" y="232" text-anchor="middle" style="fill: var(--sn-heading); font-family: var(--sn-font-display); font-weight: 700; font-size: 30px">11</text>
+  <polyline points="122,152 140,152" style="fill: none; stroke: var(--sn-accent); stroke-width: 3" />
+  <polygon points="152,152 140,145 140,159" style="fill: var(--sn-accent)" />
+  <rect x="290" y="110" width="84" height="84" rx="13.44" style="fill: var(--sn-heading)" />
+  <g style="fill: var(--sn-page)">
+    <circle cx="309.32" cy="129.32" r="7.98" />
+    <circle cx="354.68" cy="174.68" r="7.98" />
+    <circle cx="309.32" cy="174.68" r="7.98" />
+    <circle cx="354.68" cy="129.32" r="7.98" />
+  </g>
+  <text x="332" y="232" text-anchor="middle" style="fill: var(--sn-heading); font-family: var(--sn-font-display); font-weight: 700; font-size: 30px">15</text>
+  <polyline points="252,152 270,152" style="fill: none; stroke: var(--sn-accent); stroke-width: 3" />
+  <polygon points="282,152 270,145 270,159" style="fill: var(--sn-accent)" />
+  <text x="202" y="274" text-anchor="middle" style="fill: var(--sn-muted); font-family: var(--sn-font-mono); font-size: 17px">turn total</text>
+  <g class="fragment">
+  <polyline points="384,140 420,140 420,72 456,72" style="fill: none; stroke: var(--sn-accent); stroke-width: 3" />
+  <polygon points="468,72 456,65 456,79" style="fill: var(--sn-accent)" />
+  <rect x="470" y="20" width="270" height="104" rx="6" style="fill: var(--sn-surface); stroke: var(--sn-accent); stroke-width: 3" />
+  <text x="605" y="64" text-anchor="middle" style="fill: var(--sn-heading); font-family: var(--sn-font-display); font-weight: 700; font-size: 24px">Stop</text>
+  <text x="605" y="98" text-anchor="middle" style="fill: var(--sn-muted); font-family: var(--sn-font-mono); font-size: 16px">your score goes up 15</text>
+  </g>
+  <g class="fragment">
+  <polyline points="384,164 420,164 420,244 456,244" style="fill: none; stroke: var(--sn-partner); stroke-width: 3" />
+  <polygon points="468,244 456,237 456,251" style="fill: var(--sn-partner)" />
+  <rect x="470" y="192" width="270" height="104" rx="6" style="fill: var(--sn-surface); stroke: var(--sn-partner); stroke-width: 3" />
+  <rect x="488" y="216" width="56" height="56" rx="8.96" style="fill: var(--sn-partner)" />
+  <g style="fill: var(--sn-on-accent)">
+    <circle cx="516" cy="244" r="5.32" />
+  </g>
+  <text x="645" y="236" text-anchor="middle" style="fill: var(--sn-heading); font-family: var(--sn-font-display); font-weight: 700; font-size: 24px">Roll a 1</text>
+  <text x="645" y="268" text-anchor="middle" style="fill: var(--sn-muted); font-family: var(--sn-font-mono); font-size: 16px">lose the 15</text>
+  </g>
+
+</svg>

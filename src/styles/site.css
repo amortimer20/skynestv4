@@ -576,7 +576,7 @@
     color: var(--sn-warning);
   }
 
-  .sn-steps ol {
+  .sn-steps > ol {
     list-style: none;
     counter-reset: sn-step;
     padding: 0;
@@ -586,14 +586,15 @@
   }
 
   /* A plain numbered list with accent numbers; no box around each step, so
-     a code block inside a step isn't a box inside a box. */
-  .sn-steps li {
+     a code block inside a step isn't a box inside a box. Only the steps
+     themselves are numbered, not bullets inside a step. */
+  .sn-steps > ol > li {
     counter-increment: sn-step;
     position: relative;
     padding-left: 2.5rem;
   }
 
-  .sn-steps li::before {
+  .sn-steps > ol > li::before {
     content: counter(sn-step, decimal-leading-zero);
     position: absolute;
     left: 0;

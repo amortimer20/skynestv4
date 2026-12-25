@@ -13,7 +13,7 @@ Read the companion activity if there is one, "Decks" and the Anti-Slop Ban List 
 
 ## Pick the register first
 
-- **Narrated** (the instructor presents it live): one short sentence, two to four bullets, a diagram, or a code block per slide. The full explanation stays on the activity page.
+- **Narrated** (the instructor presents it live, as in every Lesson with tasks): 10–15 minutes including any guided demo, covering every new idea the tasks use. One short sentence, two to four bullets, a diagram, or a code block per slide. The full explanation stays on the activity page.
 - **Stand-alone** (students review it without a teacher, such as a lecture day with no tasks): explain each idea in a plain sentence or two, answer every prediction on the next click, and name what a callback refers to ("In Activity 1.7…").
 
 Neither register puts a paragraph on a slide. Split the idea across slides instead.
@@ -28,9 +28,11 @@ Build longer snippets across consecutive `<Slide morph>` slides, one line or one
 
 ## Slide rules
 
+- Give an idea a visual when seeing it helps ("Visuals" in `docs/conventions.md`). Look at every slide rendered at 1280×720 before you call the deck finished.
 - A heading is a topic (`RAM vs. Storage`), an action (`Using an I²C Display`), or a plain claim (`The Screen Stays Blank Until You Call show()`).
 - Start on the topic and stop when the demonstration is done. Opening on a real limitation from the previous activity is fine, stated plainly.
 - No Objectives or Key Terms slides; the activity page shows both.
-- Use `<Notes>` only for a pacing cue or demo reminder the teacher would miss.
+- Give a guided demo its own slide. Use `<Notes>` only for a pacing cue or demo reminder the teacher would miss.
+- When a deck leads into tasks, end it with a short list of what students will do in the tasks.
 
 `npm run check` and `npm run build:samples` must pass.

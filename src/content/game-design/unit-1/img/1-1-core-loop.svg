@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 246" width="100%" style="display: block; height: auto; margin: 0 auto">
+  <title>The core loop of Pig: roll, add, decide, then back to roll</title>
+  <!-- The core loop of Pig. Colors are the site's CSS variables. In a deck, elements with class="fragment"
+       appear one click at a time; on an activity page they always show. -->
+  <rect x="20" y="30" width="200" height="110" rx="6" style="fill: var(--sn-surface); stroke: var(--sn-line); stroke-width: 2" />
+  <text x="120" y="82" text-anchor="middle" style="fill: var(--sn-heading); font-family: var(--sn-font-display); font-weight: 700; font-size: 26px">Roll</text>
+  <text x="120" y="114" text-anchor="middle" style="fill: var(--sn-muted); font-family: var(--sn-font-mono); font-size: 16px">the die</text>
+  <rect x="280" y="30" width="200" height="110" rx="6" style="fill: var(--sn-surface); stroke: var(--sn-line); stroke-width: 2" />
+  <text x="380" y="82" text-anchor="middle" style="fill: var(--sn-heading); font-family: var(--sn-font-display); font-weight: 700; font-size: 26px">Add</text>
+  <text x="380" y="114" text-anchor="middle" style="fill: var(--sn-muted); font-family: var(--sn-font-mono); font-size: 16px">to your turn total</text>
+  <polyline points="222,85 266,85" style="fill: none; stroke: var(--sn-accent); stroke-width: 3" />
+  <polygon points="278,85 266,78 266,92" style="fill: var(--sn-accent)" />
+  <rect x="540" y="30" width="200" height="110" rx="6" style="fill: var(--sn-surface); stroke: var(--sn-accent); stroke-width: 3" />
+  <text x="640" y="82" text-anchor="middle" style="fill: var(--sn-heading); font-family: var(--sn-font-display); font-weight: 700; font-size: 26px">Decide</text>
+  <text x="640" y="114" text-anchor="middle" style="fill: var(--sn-muted); font-family: var(--sn-font-mono); font-size: 16px">roll again or stop</text>
+  <polyline points="482,85 526,85" style="fill: none; stroke: var(--sn-accent); stroke-width: 3" />
+  <polygon points="538,85 526,78 526,92" style="fill: var(--sn-accent)" />
+  <polyline points="640,142 640,200 120,200 120,156" style="fill: none; stroke: var(--sn-accent); stroke-width: 3" />
+  <polygon points="120,144 127,156 113,156" style="fill: var(--sn-accent)" />
+  <text x="380" y="230" text-anchor="middle" style="fill: var(--sn-muted); font-family: var(--sn-font-mono); font-size: 17px">again and again, for the whole game</text>
+
+</svg>

@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 264" width="100%" style="display: block; height: auto; margin: 0 auto">
+  <title>Rules of Pig: roll 2 to 6 and add it to your turn total, roll a 1 and lose your turn total, or stop and add your turn total to your score</title>
+  <!-- The three things that can happen on a turn. Colors are the site's CSS variables. In a deck, elements with class="fragment"
+       appear one click at a time; on an activity page they always show. -->
+  <rect x="10" y="14" width="240" height="236" rx="6" style="fill: var(--sn-surface); stroke: var(--sn-line); stroke-width: 2" />
+  <text x="130" y="54" text-anchor="middle" style="fill: var(--sn-heading); font-family: var(--sn-font-display); font-weight: 700; font-size: 24px">Roll 2 to 6</text>
+  <rect x="260" y="14" width="240" height="236" rx="6" style="fill: var(--sn-surface); stroke: var(--sn-partner); stroke-width: 3" />
+  <text x="380" y="54" text-anchor="middle" style="fill: var(--sn-heading); font-family: var(--sn-font-display); font-weight: 700; font-size: 24px">Roll a 1</text>
+  <rect x="510" y="14" width="240" height="236" rx="6" style="fill: var(--sn-surface); stroke: var(--sn-accent); stroke-width: 3" />
+  <text x="630" y="54" text-anchor="middle" style="fill: var(--sn-heading); font-family: var(--sn-font-display); font-weight: 700; font-size: 24px">Stop</text>
+  <rect x="24" y="96" width="38" height="38" rx="6.08" style="fill: var(--sn-heading)" />
+  <g style="fill: var(--sn-page)">
+    <circle cx="32.74" cy="104.74" r="3.61" />
+    <circle cx="53.26" cy="125.26" r="3.61" />
+  </g>
+  <rect x="67" y="96" width="38" height="38" rx="6.08" style="fill: var(--sn-heading)" />
+  <g style="fill: var(--sn-page)">
+    <circle cx="75.74" cy="104.74" r="3.61" />
+    <circle cx="86" cy="115" r="3.61" />
+    <circle cx="96.26" cy="125.26" r="3.61" />
+  </g>
+  <rect x="110" y="96" width="38" height="38" rx="6.08" style="fill: var(--sn-heading)" />
+  <g style="fill: var(--sn-page)">
+    <circle cx="118.74" cy="104.74" r="3.61" />
+    <circle cx="139.26" cy="125.26" r="3.61" />
+    <circle cx="118.74" cy="125.26" r="3.61" />
+    <circle cx="139.26" cy="104.74" r="3.61" />
+  </g>
+  <rect x="153" y="96" width="38" height="38" rx="6.08" style="fill: var(--sn-heading)" />
+  <g style="fill: var(--sn-page)">
+    <circle cx="161.74" cy="104.74" r="3.61" />
+    <circle cx="182.26" cy="125.26" r="3.61" />
+    <circle cx="161.74" cy="125.26" r="3.61" />
+    <circle cx="182.26" cy="104.74" r="3.61" />
+    <circle cx="172" cy="115" r="3.61" />
+  </g>
+  <rect x="196" y="96" width="38" height="38" rx="6.08" style="fill: var(--sn-heading)" />
+  <g style="fill: var(--sn-page)">
+    <circle cx="204.74" cy="104.74" r="3.61" />
+    <circle cx="204.74" cy="115" r="3.61" />
+    <circle cx="204.74" cy="125.26" r="3.61" />
+    <circle cx="225.26" cy="104.74" r="3.61" />
+    <circle cx="225.26" cy="115" r="3.61" />
+    <circle cx="225.26" cy="125.26" r="3.61" />
+  </g>
+  <text x="130" y="188" text-anchor="middle" style="fill: var(--sn-muted); font-family: var(--sn-font-mono); font-size: 16px">add it to your</text>
+  <text x="130" y="210" text-anchor="middle" style="fill: var(--sn-muted); font-family: var(--sn-font-mono); font-size: 16px">turn total,</text>
+  <text x="130" y="232" text-anchor="middle" style="fill: var(--sn-muted); font-family: var(--sn-font-mono); font-size: 16px">then choose</text>
+  <rect x="346" y="80" width="68" height="68" rx="10.88" style="fill: var(--sn-partner)" />
+  <g style="fill: var(--sn-on-accent)">
+    <circle cx="380" cy="114" r="6.46" />
+  </g>
+  <text x="380" y="188" text-anchor="middle" style="fill: var(--sn-muted); font-family: var(--sn-font-mono); font-size: 16px">lose your turn total,</text>
+  <text x="380" y="210" text-anchor="middle" style="fill: var(--sn-muted); font-family: var(--sn-font-mono); font-size: 16px">and your turn ends</text>
+  <text x="630" y="122" text-anchor="middle" style="fill: var(--sn-accent); font-family: var(--sn-font-display); font-weight: 700; font-size: 48px">+15</text>
+  <text x="630" y="148" text-anchor="middle" style="fill: var(--sn-muted); font-family: var(--sn-font-mono); font-size: 14px">if your turn total is 15</text>
+  <text x="630" y="188" text-anchor="middle" style="fill: var(--sn-muted); font-family: var(--sn-font-mono); font-size: 16px">add your turn total</text>
+  <text x="630" y="210" text-anchor="middle" style="fill: var(--sn-muted); font-family: var(--sn-font-mono); font-size: 16px">to your score</text>
+
+</svg>

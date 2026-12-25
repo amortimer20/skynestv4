@@ -207,3 +207,26 @@ body {
   width: 100%;
   max-height: 520px;
 }
+
+/* Photos and screenshots follow the same height limit */
+.reveal section img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 520px;
+  margin: 0 auto;
+}
+
+/* <div class="sn-split">: a picture beside a few words, on one slide */
+.reveal .sn-split {
+  display: grid;
+  grid-template-columns: 2fr 3fr;
+  align-items: center;
+  gap: 48px;
+  text-align: left;
+}
+
+.reveal .sn-split p:has(> img) {
+  margin: 0;
+}

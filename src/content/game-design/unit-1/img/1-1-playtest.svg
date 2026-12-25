@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 322" width="100%" style="display: block; height: auto; margin: 0 auto">
+  <title>Two tables. At each one, a person from the home group watches silently while players from the other group read the rule sheet and play.</title>
+  <!-- Who goes where in the playtest. Colors are the site's CSS variables. In a deck, elements with class="fragment"
+       appear one click at a time; on an activity page they always show. -->
+  <rect x="20" y="20" width="330" height="250" rx="6" style="fill: var(--sn-surface); stroke: var(--sn-line); stroke-width: 2" />
+  <text x="185" y="56" text-anchor="middle" style="fill: var(--sn-heading); font-family: var(--sn-font-display); font-weight: 700; font-size: 22px">Your table</text>
+  <ellipse cx="235" cy="172" rx="78" ry="26" style="fill: var(--sn-page); stroke: var(--sn-line); stroke-width: 3" />
+  <rect x="222" y="158" width="26" height="26" rx="4.16" style="fill: var(--sn-heading)" />
+  <g style="fill: var(--sn-page)">
+    <circle cx="227.98" cy="163.98" r="2.47" />
+    <circle cx="242.02" cy="178.02" r="2.47" />
+    <circle cx="227.98" cy="178.02" r="2.47" />
+    <circle cx="242.02" cy="163.98" r="2.47" />
+    <circle cx="235" cy="171" r="2.47" />
+  </g>
+  <g style="fill: var(--sn-partner)">
+    <circle cx="175" cy="92" r="17" />
+    <path d="M 148 144 a 27 30 0 0 1 54 0 z" />
+  </g>
+  <g style="fill: var(--sn-partner)">
+    <circle cx="295" cy="92" r="17" />
+    <path d="M 268 144 a 27 30 0 0 1 54 0 z" />
+  </g>
+  <g style="fill: var(--sn-accent)">
+    <circle cx="80" cy="140" r="17" />
+    <path d="M 53 192 a 27 30 0 0 1 54 0 z" />
+  </g>
+  <text x="80" y="222" text-anchor="middle" style="fill: var(--sn-muted); font-family: var(--sn-font-mono); font-size: 16px">watches</text>
+  <text x="80" y="242" text-anchor="middle" style="fill: var(--sn-muted); font-family: var(--sn-font-mono); font-size: 16px">silently</text>
+  <text x="235" y="230" text-anchor="middle" style="fill: var(--sn-muted); font-family: var(--sn-font-mono); font-size: 16px">read the rule</text>
+  <text x="235" y="250" text-anchor="middle" style="fill: var(--sn-muted); font-family: var(--sn-font-mono); font-size: 16px">sheet and play</text>
+  <rect x="410" y="20" width="330" height="250" rx="6" style="fill: var(--sn-surface); stroke: var(--sn-line); stroke-width: 2" />
+  <text x="575" y="56" text-anchor="middle" style="fill: var(--sn-heading); font-family: var(--sn-font-display); font-weight: 700; font-size: 22px">The other group's table</text>
+  <ellipse cx="625" cy="172" rx="78" ry="26" style="fill: var(--sn-page); stroke: var(--sn-line); stroke-width: 3" />
+  <rect x="612" y="158" width="26" height="26" rx="4.16" style="fill: var(--sn-heading)" />
+  <g style="fill: var(--sn-page)">
+    <circle cx="617.98" cy="163.98" r="2.47" />
+    <circle cx="632.02" cy="178.02" r="2.47" />
+    <circle cx="617.98" cy="178.02" r="2.47" />
+    <circle cx="632.02" cy="163.98" r="2.47" />
+    <circle cx="625" cy="171" r="2.47" />
+  </g>
+  <g style="fill: var(--sn-accent)">
+    <circle cx="565" cy="92" r="17" />
+    <path d="M 538 144 a 27 30 0 0 1 54 0 z" />
+  </g>
+  <g style="fill: var(--sn-accent)">
+    <circle cx="685" cy="92" r="17" />
+    <path d="M 658 144 a 27 30 0 0 1 54 0 z" />
+  </g>
+  <g style="fill: var(--sn-partner)">
+    <circle cx="470" cy="140" r="17" />
+    <path d="M 443 192 a 27 30 0 0 1 54 0 z" />
+  </g>
+  <text x="470" y="222" text-anchor="middle" style="fill: var(--sn-muted); font-family: var(--sn-font-mono); font-size: 16px">watches</text>
+  <text x="470" y="242" text-anchor="middle" style="fill: var(--sn-muted); font-family: var(--sn-font-mono); font-size: 16px">silently</text>
+  <text x="625" y="230" text-anchor="middle" style="fill: var(--sn-muted); font-family: var(--sn-font-mono); font-size: 16px">read the rule</text>
+  <text x="625" y="250" text-anchor="middle" style="fill: var(--sn-muted); font-family: var(--sn-font-mono); font-size: 16px">sheet and play</text>
+  <circle cx="215" cy="300" r="9" style="fill: var(--sn-accent)" />
+  <text x="232" y="306" text-anchor="start" style="fill: var(--sn-muted); font-family: var(--sn-font-mono); font-size: 16px">your group</text>
+  <circle cx="415" cy="300" r="9" style="fill: var(--sn-partner)" />
+  <text x="432" y="306" text-anchor="start" style="fill: var(--sn-muted); font-family: var(--sn-font-mono); font-size: 16px">the other group</text>
+
+</svg>
