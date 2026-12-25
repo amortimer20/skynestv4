@@ -143,16 +143,13 @@ At 60 frames per second, how many times will each message print in one second?
 
 ## Count the Messages
 
-```csharp title="WallTest.cs" ins={9-13}
-using UnityEngine;
-
+```csharp title="WallTest.cs" ins={7-10}
 public class WallTest : MonoBehaviour
 {
     void Start()
     {
         Debug.Log("Wall ready");
     }
-
     void Update()
     {
         Debug.Log("Still here");
@@ -160,7 +157,7 @@ public class WallTest : MonoBehaviour
 }
 ```
 
-<Notes>Point out that Update has its own braces below Start. Take predictions for each line.</Notes>
+<Notes>Point out that Update has its own braces below Start (full file with using UnityEngine; is on the page). Take predictions for each line.</Notes>
 
 </Slide>
 
