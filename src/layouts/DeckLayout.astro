@@ -83,6 +83,13 @@ const { title, backHref } = Astro.props;
         d.snGround = d.snGround === "projector" ? "midnight" : "projector";
       });
 
+      // Load every picture up front, and center the slide again once each one
+      // arrives. Otherwise a slide opened directly is laid out without it.
+      document.querySelectorAll<HTMLImageElement>(".slides img").forEach((img) => {
+        img.loading = "eager";
+        img.addEventListener("load", () => deck.isReady() && deck.layout());
+      });
+
       deck.initialize();
     </script>
   </body>
