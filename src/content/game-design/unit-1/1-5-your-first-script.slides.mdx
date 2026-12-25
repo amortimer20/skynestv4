@@ -2,6 +2,8 @@
 title: Your First Script
 ---
 
+import PartsOfAScript from "./img/1-5-parts-of-a-script.svg";
+import ReadingAnError from "./img/1-5-reading-an-error.svg";
 import StartVsUpdate from "./img/1-5-start-vs-update.svg";
 
 <Slide>
@@ -39,6 +41,16 @@ A **script** is a file of instructions you write for the game.
 3. Find the new component in the Inspector.
 
 <Notes>About 2 minutes. Save a copy of Playground named Wall Test and drag in Wall from Sprites > Arcade. Create the script in Playground. Wait for Unity to finish checking it before you drag it. Double-click the file to show where you'll type.</Notes>
+
+</Slide>
+
+<Slide>
+
+## Parts of a Script
+
+<PartsOfAScript role="img" aria-label="HelloUnity.cs with its parts labeled. using UnityEngine loads Unity's tools. The class name matches the file name. Start runs once. Debug.Log prints text and ends in a semicolon. Matching braces group lines that belong together." />
+
+<Notes>Each label arrives on a click. Students write this exact script in Task 1. MonoBehaviour is what lets a script attach to a GameObject. Semicolons end instructions like line 7. Lines 3 and 5 don't take one because braces follow them.</Notes>
 
 </Slide>
 
@@ -91,9 +103,9 @@ public class WallTest : MonoBehaviour
 
 ## The Console
 
-Unity shows messages and errors here.
+Unity shows messages and errors here. Click the **Console** tab beside **Project**.
 
-[STILL — the Console window showing Wall ready once · from tag space-shooter/1-5]
+[STILL — the Console tab beside Project, empty before Play · from tag space-shooter/start]
 
 <Fragment>
 
@@ -105,19 +117,32 @@ One message, even after five seconds.
 
 </Fragment>
 
+<Notes>If the tab is closed, open Window > General > Console. Run WallTest for five seconds, then stop.</Notes>
+
 </Slide>
 
 <Slide>
 
-## Demo: Read a Red Error
+## Reading a Red Error
 
-1. Find the script name.
-2. Read the first number in parentheses.
+<ReadingAnError role="img" aria-label="The error HelloUnity.cs(7,32): error CS1002: ; expected, with its parts labeled. HelloUnity.cs is the script file. 7 is the line number, where you look first. 32 is the column, the spot on the line. The message says what C# expects." />
+
+<Notes>Each label arrives on a click. The column is where Unity noticed the problem, which can be just after the actual mistake. A missing semicolon is a syntax error, which means the code breaks a rule for how C# is written.</Notes>
+
+</Slide>
+
+<Slide>
+
+## Demo: Fix a Red Error
+
+1. Find the script name and line number.
+2. Read the message.
 3. Double-click the error to open that line.
+4. Fix it, save, and test again.
 
-[STILL — Console with WallTest.cs(7,15) and the red message about 'log' visible · Wall Test with a lowercase l in Debug.Log]
+[STILL — Console with WallTest.cs(7,9): error CS0103: The name 'Debag' does not exist in the current context · Wall Test with Debug misspelled as Debag]
 
-<Notes>About 3 minutes. Run the working script first. Stop, change Log to log and save. Open Window > General > Console. Read the message aloud. The second number gives the column. Fix the capital L, save and test again. Explain that a missing punctuation mark can also block Play. That's a syntax error.</Notes>
+<Notes>About 3 minutes. Change Debug to Debag on line 7, save, and return to Unity. Click Play to show that Unity won't start the game. Read the message aloud. Fix the spelling, save, and play again. One mistake can cause several red errors, so fix the first one and check again.</Notes>
 
 </Slide>
 
@@ -143,13 +168,16 @@ At 60 frames per second, how many times will each message print in one second?
 
 ## Count the Messages
 
-```csharp title="WallTest.cs" ins={7-10}
+```csharp title="WallTest.cs" ins={9-13} collapse={1-4}
+using UnityEngine;
+
 public class WallTest : MonoBehaviour
 {
     void Start()
     {
         Debug.Log("Wall ready");
     }
+
     void Update()
     {
         Debug.Log("Still here");
@@ -157,7 +185,7 @@ public class WallTest : MonoBehaviour
 }
 ```
 
-<Notes>Point out that Update has its own braces below Start (full file with using UnityEngine; is on the page). Take predictions for each line.</Notes>
+<Notes>Point out that Update has its own braces below Start. Take predictions for each message.</Notes>
 
 </Slide>
 
@@ -176,7 +204,7 @@ Turn on **Collapse** in the Console to group identical messages.
 
 </Fragment>
 
-<Notes>About 2 minutes. Clear the Console, play briefly and stop. Show the count beside Still here. The actual number depends on frame rate and time in Play mode. Turn Collapse off to show the separate messages.</Notes>
+<Notes>About 2 minutes. Clear the Console, play briefly and stop. Show the count beside Still here. The Editor can run faster or slower than 60 frames per second depending on the computer, so the real count won't match exactly. Turn Collapse off to show the separate messages.</Notes>
 
 </Slide>
 
@@ -184,9 +212,8 @@ Turn on **Collapse** in the Console to group identical messages.
 
 ## Your Turn
 
-1. Attach a script to a rock in **Script Test**.
-2. Use the Console to find and fix three bugs.
-3. Change the message in `Start()`.
-4. Add a message in `Update()` and compare the counts.
+1. Attach a script to a rock and print a message.
+2. Break the script three ways, and use the Console to fix each error.
+3. Add a message in `Update()` and compare the counts.
 
 </Slide>

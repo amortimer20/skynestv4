@@ -9,77 +9,54 @@ objectives:
 draft: true
 ---
 
+import PartsOfAScript from "./img/1-5-parts-of-a-script.svg";
+import ReadingAnError from "./img/1-5-reading-an-error.svg";
 import StartVsUpdate from "./img/1-5-start-vs-update.svg";
 
 ## Give a rock a script
 
-A <Term id="script">script</Term> is a file of instructions you write to give a game its own rules. A game engine can tell when a shot hits a rock. Your script decides how many points the player gets for that hit.
+A <Term id="script">script</Term> is a file of instructions you write to give a game its own rules. A <Term id="game-engine">game engine</Term> can tell when a shot hits a rock. Your script decides how many points the player gets for that hit.
 
-In Unity, you write scripts in C# (say “C sharp”). You attach a script to a <Term id="gameobject">GameObject</Term> as a <Term id="component">component</Term>, just like the Rigidbody 2D you added in Activity 1.4. `MonoBehaviour` is Unity's name for a script you can attach to a GameObject.
-
-<Steps>
-
-1. Open your **1-3-space-shooter** project.
-2. Open **Assets > Playground > Playground**.
-3. Choose **File > Save As** and save a copy named **Script Test** in **Assets > Playground**. Leave **Level 1** for Activity 1.6.
-4. Drag **Big Obstacle** from **Assets > Sprites > Arcade** into the scene.
-5. In the Project window, right-click inside **Assets > Playground** and choose **Create > Scripting > MonoBehaviour Script**.
-6. Name it `HelloUnity` and press **Enter**. Unity adds `.cs` for you.
-
-</Steps>
-
-[STILL — the Create > Scripting menu with MonoBehaviour Script highlighted in Assets > Playground · from tag space-shooter/1-5]
+In Unity, you write scripts in C# (say “C sharp”). You attach a script to a <Term id="gameobject">GameObject</Term> as a <Term id="component">component</Term>, just like the <Term id="rigidbody-2d">Rigidbody 2D</Term> you added in Activity 1.4. You'll work in a copy of **Playground** again so **Level 1** stays clean for Activity 1.6.
 
 <Steps>
 
-1. Once Unity finishes checking the script, drag **HelloUnity** from the Project window onto **Big Obstacle** in the Hierarchy.
-2. Select **Big Obstacle** and look for **Hello Unity (Script)** in the Inspector.
-3. Save the scene.
+1. Open your **1-3-space-shooter** project, then open **Assets > Playground > Playground**.
+2. Choose **File > Save As**. Name your copy **Script Test** and save it in the **Playground** folder.
+3. Drag **Big Obstacle** from **Assets > Sprites > Arcade** into the scene.
+4. In the Project window, right-click inside **Assets > Playground** and choose **Create > Scripting > MonoBehaviour Script**.
+5. Name it `HelloUnity`, with a capital H and U and no space, and press **Enter**. Unity adds `.cs` for you.
 
 </Steps>
 
-[CLIP — dragging HelloUnity from Project onto Big Obstacle in the Hierarchy so Hello Unity (Script) appears in the Inspector · from tag space-shooter/1-5]
-
-## Fix three Console bugs
-
-A <Term id="method">method</Term> is a named set of instructions. When you click **Play**, Unity runs the instructions between the braces `{ }` of this rock's `Start()` method once. `Debug.Log` prints the words between the quotes in the <Term id="console">Console</Term>, Unity's window for messages and errors.
-
-A <Term id="syntax-error">syntax error</Term> means the code breaks a rule for writing C#. Unity checks your scripts when you return to it after saving. You can't enter <Term id="play-mode">Play mode</Term> until you fix errors like these.
-
-Start a Google Doc named **1-5-your-first-script**. Open **HelloUnity** in your code editor, replace the 16 lines of starter code with the 11 lines below (including all three bugs), save, and open **Window > General > Console** in Unity.
-
-```csharp title="HelloUnity.cs" ins={1-11}
-using UnityEngine;
-
-public class HelloUnity : MonoBehaviour
-{
-    void Start()
-    {
-        Debug.Log("Rock ready")
-        Debug.log("Shields up");
-        Debug.Log("Launch sequence);
-    }
-}
-```
-
-The first number in parentheses tells you which line to check. The second tells you how far across that line Unity found the problem. Double-click any red error to jump straight to that line in your code editor.
+[STILL — the Create > Scripting menu with MonoBehaviour Script highlighted in Assets > Playground · from tag space-shooter/start]
 
 <Steps>
 
-1. Read the red errors in the Console. In your Google Doc, write the line number and short message for each of the three bugs.
-2. Fix one bug at a time in **HelloUnity.cs**, save, and switch back to Unity to watch its red error disappear.
-3. Keep the script at 11 lines. Once all red errors are gone, click **Play**, then stop.
+1. Once Unity finishes checking the script, drag **HelloUnity** from the Project window onto **Big Obstacle** in the <Term id="hierarchy">Hierarchy</Term>.
+2. Select **Big Obstacle** and look for **Hello Unity (Script)** in the <Term id="inspector">Inspector</Term>.
+3. Press **Ctrl+S** to save the scene.
 
 </Steps>
 
-<details>
-<summary>Check all three fixes</summary>
+[CLIP — dragging HelloUnity from Project onto Big Obstacle in the Hierarchy so Hello Unity (Script) appears in the Inspector · from tag space-shooter/start]
 
-- **Line 7 (`; expected`):** C# needs a semicolon at the end of `Debug.Log("Rock ready");`.
-- **Line 8 (`does not contain a definition for 'log'`):** C# is case-sensitive. Change `log` to `Log`.
-- **Line 9 (`Newline in constant`):** Add the missing closing quote `"` before `);`.
+### Write the script
 
-```csharp title="HelloUnity.cs" ins={7-9}
+Your script will print a message in the <Term id="console">Console</Term>, Unity's window for messages and errors. These are its parts:
+
+<PartsOfAScript role="img" aria-label="HelloUnity.cs with its parts labeled. using UnityEngine loads Unity's tools. The class name matches the file name. Start runs once. Debug.Log prints text and ends in a semicolon. Matching braces group lines that belong together." />
+
+- `using UnityEngine;` lets your script use Unity's tools, including `Debug.Log`.
+- `class HelloUnity` names the script. The name has to match the file name, `HelloUnity.cs`.
+- `MonoBehaviour` is what lets you attach the script to a GameObject.
+- `Start()` is a <Term id="method">method</Term>, a named set of instructions. Unity runs this one once, when the rock starts up.
+- `{ }` show where the class and the method begin and end. Every `{` needs a matching `}`.
+- `;` ends an instruction, like the one on line 7. Lines 3 and 5 don't need one because braces follow them.
+
+Double-click **HelloUnity** in the Project window to open it in your code editor. Replace all the starter code with the script below, then save. The file goes from 16 lines to 9.
+
+```csharp title="HelloUnity.cs" ins={1-9}
 using UnityEngine;
 
 public class HelloUnity : MonoBehaviour
@@ -87,27 +64,87 @@ public class HelloUnity : MonoBehaviour
     void Start()
     {
         Debug.Log("Rock ready");
-        Debug.Log("Shields up");
-        Debug.Log("Launch sequence");
+    }
+}
+```
+
+<Steps>
+
+1. Return to Unity and click the **Console** tab beside **Project**. If it's closed, choose **Window > General > Console**.
+2. Click **Play**, read the Console, then stop.
+
+</Steps>
+
+[STILL — the Console tab open beside Project, showing Rock ready · from tag space-shooter/start]
+
+In <Term id="play-mode">Play mode</Term>, the rock stays still and the message appears in the Console. Your run should look like this:
+
+```text
+Rock ready
+```
+
+## Fix three Console errors
+
+Unity checks your scripts each time you save and return to it. If it finds a mistake, the Console shows a red error, and you can't enter Play mode until you fix it.
+
+<ReadingAnError role="img" aria-label="The error HelloUnity.cs(7,32): error CS1002: ; expected, with its parts labeled. HelloUnity.cs is the script file. 7 is the line number, where you look first. 32 is the column, the spot on the line. The message says what C# expects." />
+
+Look at the line number first, then read the message. The column is where Unity noticed the problem, which can be just after the actual mistake. Double-click a red error to open that line in your code editor.
+
+Start a Google Doc named **1-5-your-first-script**. You'll break your working script on purpose, one bug at a time. Follow these steps for each round:
+
+<Steps>
+
+1. Make the round's change on line 7 and save.
+2. Return to Unity and read the red error in the Console.
+3. In your Google Doc, write the line number and the message.
+4. Fix line 7, save, and return to Unity.
+5. Click **Play** to check that `Rock ready` prints again, then stop.
+
+</Steps>
+
+### Round 1
+
+Delete the `;` at the end of line 7. This is a <Term id="syntax-error">syntax error</Term>, which means the code breaks a rule for how C# is written.
+
+### Round 2
+
+Change `Debug.Log` to `Debug.log`, with a lowercase `l`. The punctuation is all there this time, but Unity can't run code with errors like these either.
+
+### Round 3
+
+Delete the closing `"` on line 7, right after `ready`. This is another syntax error.
+
+One missing quote can cause several red errors at once. Write down the one with the lowest column number, since it comes first on the line. Fixing line 7 clears all of them.
+
+<details>
+<summary>Check all three fixes</summary>
+
+- **Round 1, `CS1002: ; expected`:** Put the `;` back at the end of the instruction.
+- **Round 2, `CS0117: 'Debug' does not contain a definition for 'log'`:** C# treats capital and lowercase letters as different, so change `log` back to `Log`.
+- **Round 3, `CS1010: Newline in constant`:** The line ended before the text was closed. Put the `"` back before `);`. The `) expected` and `; expected` errors go away too.
+
+After each fix, your script should match this one:
+
+```csharp title="HelloUnity.cs" {7}
+using UnityEngine;
+
+public class HelloUnity : MonoBehaviour
+{
+    void Start()
+    {
+        Debug.Log("Rock ready");
     }
 }
 ```
 
 </details>
 
-In Play mode, the rock stays still and all three messages appear once in the Console.
-
-Your run should look like this:
-
-```text
-Rock ready
-Shields up
-Launch sequence
-```
+In Play mode, `Rock ready` prints once after each fix, with no red errors.
 
 ## Print a message every frame
 
-In Activity 1.2, you saw the engine run its game loop 60 times a second. In Unity, this rock runs `Start()` once before its first `Update()`, then `Update()` once per frame.
+In Activity 1.2, you saw the engine repeat its game loop for every <Term id="frame">frame</Term>. In Unity, this rock runs `Start()` once before its first `Update()`, then runs `Update()` once per frame.
 
 <StartVsUpdate role="img" aria-label="Start runs once. Only Update repeats on each new frame." />
 
@@ -115,10 +152,9 @@ If you set the score to zero in `Update()`, the player would lose their points e
 
 <Steps>
 
-1. Replace lines 7–9 with one message of your own on line 7. Keep the quotes.
-2. Add lines 9–13 between the closing brace of `Start()` and the last brace. The script changes from 11 lines to 14.
+1. Change the message on line 7 to one of your own. Keep the quotes.
+2. Add lines 9–13 between the closing brace of `Start()` and the last brace. The script goes from 9 lines to 14.
 3. Save the file.
-4. In your Google Doc, predict how many times each message will print in about 3 seconds at 60 frames per second.
 
 </Steps>
 
@@ -139,28 +175,25 @@ public class HelloUnity : MonoBehaviour
 }
 ```
 
-In the Console, **Collapse** groups identical messages on one row. The number on the right tells you how many times the message printed.
+In your Google Doc, predict how many times each message will print in 3 seconds at 60 frames per second. Unity's Editor can run faster or slower than 60 frames per second depending on the computer, so your real count may be higher or lower than your prediction.
 
-[STILL — Console toolbar with Clear and Collapse visible and a count beside New frame · from tag space-shooter/1-5]
+**Collapse**, a button at the top of the Console, groups identical messages on one row. The number on the right of the row tells you how many times that message printed.
 
 <Steps>
 
 1. Return to Unity and turn on **Collapse** in the Console.
 2. Click **Clear** to remove the last run's messages.
 3. Click **Play** for about 3 seconds, then stop.
-4. Record both counts in your Google Doc. A count of `1` means the message printed once.
+4. Write both counts in your Google Doc.
 
 </Steps>
 
 <details>
 <summary>Check your result</summary>
 
-In Play mode, your first message appears once. The count beside `New frame` keeps climbing until you stop. Your frame rate and how long you play affect the count.
+In Play mode, your first message has a count of `1`. The count beside `New frame` keeps climbing until you stop. At exactly 60 frames per second, 3 seconds gives 180. Yours depends on your computer's speed and how long you played.
 
-```text
-Rock online
-New frame
-```
+[STILL — Console toolbar with Clear and Collapse visible and a count beside New frame · from tag space-shooter/start]
 
 </details>
 
@@ -187,5 +220,5 @@ New frame
 
 Answer these in your **1-5-your-first-script** Google Doc, then submit it.
 
-1. What were the three bugs you fixed, and how did the Console help you find each one?
+1. Which three errors did you fix, and how did the Console help you find each one?
 2. How did your counts compare with your predictions? Explain why one message repeated and the other didn't.

@@ -17,28 +17,22 @@ import EagleForceOverview from "./img/1-2-eagle-force-overview.svg";
 
 <Slide>
 
-## What a Game Needs Before You Add Your Ideas
+## Four Jobs a Game Engine Handles
 
-Before you can draw a single character, a game needs code to:
-
-- draw pictures to the screen 60 times a second
-- simulate gravity, speed and solid walls
-- read the keyboard, mouse or controller
-- mix sound effects and music
-
-<Fragment>
-
-A **game engine** gives you all four systems already built, so you can focus on designing your game.
-
-</Fragment>
+- **Input** reads keys, mouse clicks or controller buttons.
+- **Physics** handles gravity and checks which objects touch.
+- **Rendering** draws the game and its user interface (UI), like the score.
+- **Audio** plays sound effects (SFX) and music.
 
 </Slide>
 
 <Slide>
 
-## What an Engine Does 60 Times a Second
+## The Game Loop
 
-<EngineLoop role="img" aria-label="What a game engine does 60 times a second: read input, update physics and rules, draw the frame, play audio, then repeat" />
+Each picture is a <Term id="frame">frame</Term>. This example runs at about 60 frames a second.
+
+<EngineLoop role="img" aria-label="Example of a game running at 60 frames a second. The engine reads input, updates physics and rules, draws the frame and plays audio." />
 
 <Notes>Click through all four stages. Ask students what happens if one stage is missing, such as physics with no rendering, or rendering with no input.</Notes>
 
@@ -58,19 +52,17 @@ A **game engine** gives you all four systems already built, so you can focus on 
 
 ## Three Engines You'll Hear About
 
-| Engine | Best known for | Language | Examples |
-|---|---|---|---|
-| **Unity** | 2D & 3D indie, mobile, school labs | C# | *Hollow Knight*, *Cuphead*, *Among Us* |
-| **Godot** | Lightweight, free open-source 2D/3D | GDScript, C# | *Brotato*, *Dome Keeper* |
-| **Unreal** | High-end 3D graphics & big studios | C++, Blueprints | *Fortnite*, *Rocket League* |
+| Engine | Common ways to write game rules |
+|---|---|
+| **Unity** | C# |
+| **Godot** | GDScript or C# |
+| **Unreal** | C++ or Blueprints (connected blocks) |
 
 <Fragment>
 
-We're using Unity in class, and these core ideas (rendering, physics, hitboxes, input, audio) work the same in any engine.
+Input, physics, rendering and audio work in similar ways across engines.
 
 </Fragment>
-
-<Notes>Emphasize that this course teaches game development, not just one company's menus. Students who learn these systems in Unity can pick up Godot or Unreal quickly.</Notes>
 
 </Slide>
 
@@ -88,35 +80,32 @@ We're using Unity in class, and these core ideas (rendering, physics, hitboxes, 
 
 ## How Engine Systems Show Up in Unity
 
-<EngineComponents role="img" aria-label="How universal game engine systems map to Unity components on Eddie the Eagle" />
+<EngineComponents role="img" aria-label="Unity components that handle rendering, physics, input and audio for Eddie" />
 
-<Notes>Walk through each row. Point out that "hitbox" is the universal game dev word; Unity calls it a Collider.</Notes>
-
-</Slide>
-
-<Slide>
-
-## Demo: Inspect and Hack Eagle Force
-
-1. Press **Play** and run, jump and blast a Wildcat Trooper.
-2. Click **Stop** to leave Play mode.
-3. Click a **WildcatTrooper** or **BouncePad** in the Scene view and look at its Inspector.
-4. Change **Walk Speed** or **Launch Force**, predict the result, then test.
-5. Drag a **SupplyCrate** into a new spot with **W**.
-
-<Notes>Live demo in Unity (about 4 minutes). Demo a trooper or bounce pad so students discover Eddie's Jump Force and Gravity Scale themselves. Also make one deliberate edit during Play mode so they see Unity undo it on Stop.</Notes>
+<Notes>Walk through each row. Show how Unity uses a Box Collider 2D for Eddie's hitbox.</Notes>
 
 </Slide>
 
 <Slide>
 
-## One Rule for Hacking a Game
+## Demo: Inspect Eagle Force
 
-Change **one** number at a time, then test.
+1. Press **Play** to try a jump, then **Stop**.
+2. Select a **BouncePad** in the <Term id="hierarchy">Hierarchy</Term>.
+3. Change **Launch Force** in the <Term id="inspector">Inspector</Term> and test the jump.
+4. Stop and use **W** to move a crate in the <Term id="scene">scene</Term>.
 
-- Predict what will happen before you press Play.
-- Stop Play mode before you edit.
-- Keep your modded level beatable for a real player.
+<Notes>Live demo in Unity (about 4 minutes). Demo the bounce pad so students discover Eddie's Jump Force and Gravity Scale themselves. Also make one deliberate edit during Play mode so they see Unity undo it on Stop.</Notes>
+
+</Slide>
+
+<Slide>
+
+## Change One Setting at a Time
+
+1. Stop Play mode before you edit.
+2. Change one number and predict the result.
+3. Press **Play** and compare what happens with your prediction.
 
 </Slide>
 
@@ -126,7 +115,7 @@ Change **one** number at a time, then test.
 
 1. Start opening **1-2-eagle-force** in Unity, then play the **Eagle Force** browser build.
 2. Inspect Eddie's components in Unity and note his starting values.
-3. Hack Eddie's **Jump Force** and **Gravity Scale**, one change at a time.
-4. Remix the rooftop with one or two changes and test your mod with a classmate.
+3. Tune Eddie's **Jump Force** and **Gravity Scale**, one change at a time.
+4. Move one rooftop object and test the level yourself.
 
 </Slide>

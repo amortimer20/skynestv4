@@ -1,4 +1,4 @@
-# This course uses grouped terms in Key terms (`group: Design terms` and `group: Unity terms`).
+# This course uses grouped terms in Key terms (`group: Design terms`, `group: Unity terms`, and `group: Code terms`).
 terms:
   # Activity 1.1: What Makes a Game?
   - id: rule
@@ -21,7 +21,11 @@ terms:
   # Activity 1.2: What Is a Game Engine?
   - id: game-engine
     term: game engine
-    definition: Software that handles the common work of a game, such as drawing sprites, running physics, reading input and playing audio.
+    definition: Software that handles the common work of a game, such as drawing pictures, running physics, reading input and playing audio.
+    group: Design terms
+  - id: frame
+    term: frame
+    definition: One picture in the fast series that makes a game look like it is moving.
     group: Design terms
   - id: rendering
     term: rendering
@@ -33,7 +37,7 @@ terms:
     group: Design terms
   - id: hitbox
     term: hitbox
-    definition: The invisible shape around a game object that checks for hits and landings. Unity calls it a collider.
+    definition: An invisible shape a game uses to check whether two objects touch.
     group: Design terms
   - id: gameobject
     term: GameObject
@@ -42,6 +46,14 @@ terms:
   - id: component
     term: component
     definition: A part of a GameObject that controls something about it, such as how it looks or how it moves.
+    group: Unity terms
+  - id: hierarchy
+    term: Hierarchy
+    definition: The Unity window that lists every GameObject in the open scene.
+    group: Unity terms
+  - id: inspector
+    term: Inspector
+    definition: The Unity window that shows the settings and components of the selected GameObject.
     group: Unity terms
   - id: play-mode
     term: Play mode
@@ -77,7 +89,7 @@ terms:
     group: Unity terms
   - id: collider
     term: collider
-    definition: The invisible shape Unity uses to tell when two GameObjects touch.
+    definition: Unity's component for a hitbox.
     group: Unity terms
   - id: gravity-scale
     term: Gravity Scale
@@ -91,17 +103,17 @@ terms:
   # Activity 1.5: Your First Script
   - id: script
     term: script
-    definition: A file of instructions that tells a game how to behave.
+    definition: A file of instructions that the engine runs to control how a game behaves.
     group: Code terms
   - id: method
     term: method
     definition: A named set of instructions that run together.
     group: Code terms
   - id: console
-    term: console
-    definition: The Unity window that shows messages from scripts and errors in your code.
+    term: Console
+    definition: The Unity window that shows messages, warnings and errors from your scripts.
     group: Unity terms
   - id: syntax-error
     term: syntax error
-    definition: A mistake in how you write code, such as leaving out a required semicolon.
+    definition: A mistake in how you write code, such as leaving out a required semicolon or quote.
     group: Code terms

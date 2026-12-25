@@ -4,7 +4,7 @@ kind: lesson
 minutes: 55
 objectives:
   - Add components to a GameObject to give it new abilities
-  - Explain how hitboxes (colliders) and physics bodies work in 2D games
+  - Fit a collider (hitbox) to a sprite so two objects land cleanly
   - Predict and compare two bounce settings with physics materials
   - Tune a rock so it moves like a real ball
 draft: true
@@ -12,7 +12,9 @@ draft: true
 
 ## Make a rock fall
 
-A <Term id="component">component</Term> gives a GameObject an ability. Gravity doesn't affect a new rock until you give it a physics body. In Unity, that's a <Term id="rigidbody-2d">Rigidbody 2D</Term> component.
+A <Term id="component">component</Term> gives a <Term id="gameobject">GameObject</Term> an ability. Gravity doesn't pull a new rock until you add a <Term id="rigidbody-2d">Rigidbody 2D</Term> component, which lets Unity's physics move it.
+
+You'll work in a fresh copy of **Playground** again so **Level 1** stays clean for Activity 1.6.
 
 <Steps>
 
@@ -24,11 +26,15 @@ A <Term id="component">component</Term> gives a GameObject an ability. Gravity d
 
 </Steps>
 
-In Play mode, the rock falls faster and faster until it drops off the screen.
+[CLIP — clicking Add Component in the Inspector, searching Rigidbody 2D, and adding it to Big Obstacle · from tag space-shooter/start]
+
+In <Term id="play-mode">Play mode</Term>, the rock falls faster and faster until it drops off the screen.
 
 ## Give it a floor
 
-Most 2D games don't check every pixel of a sprite to see if two objects bumped into each other, because that would be too slow. Instead, games wrap objects in an invisible <Term id="hitbox">hitbox</Term>, which Unity calls a <Term id="collider">collider</Term>. Both objects need one, or they pass straight through each other.
+Checking every pixel of a <Term id="sprite">sprite</Term> takes extra work, so most 2D games wrap objects in an invisible <Term id="hitbox">hitbox</Term> instead. Unity calls that component a <Term id="collider">collider</Term>. Both objects need one, or they pass straight through each other.
+
+Players feel cheated when they crash into empty space, so fitting a collider to its sprite makes a game feel fair.
 
 <Steps>
 
@@ -77,9 +83,11 @@ A <Term id="physics-material">physics material</Term> sets how bouncy and how sl
 
 </Steps>
 
+[CLIP — creating Low Bounce with Create > 2D > Physics Material 2D and assigning it in Circle Collider 2D's Material picker · from tag space-shooter/start]
+
 ![The Circle Collider 2D settings, with the Material box set to Low Bounce and the Radius set to 0.7](./img/1-4-collider-settings.png)
 
-Start a Google Doc named **1-4-make-things-fall**. Predict how high each rock will bounce the first time, compared with where it started. Then click **Play**, compare, and stop.
+Press **Ctrl+S** to save. Start a Google Doc named **1-4-make-things-fall**. Predict how high each rock will bounce the first time, compared with where it started. Then click **Play**, compare, and stop.
 
 <details>
 <summary>Check your result</summary>

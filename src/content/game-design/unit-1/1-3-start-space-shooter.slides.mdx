@@ -20,10 +20,10 @@ import SpaceShooterLoop from "./img/1-3-core-loop.svg";
 Before you build a game, play it and ask three questions:
 
 - What is on the screen?
-- What is the **core loop**?
-- What **mechanics** do we need to build?
+- Which actions make up the <Term id="core-loop">core loop</Term>?
+- Which <Term id="mechanic">mechanics</Term> do we need to build?
 
-<Notes>Play 30 seconds of the Space Shooter browser build live on the projector first so students see it in motion.</Notes>
+<Notes>Play for 30 seconds. Use the arrow keys to move and Space to fire. Crash into a rock to show the automatic restart.</Notes>
 
 </Slide>
 
@@ -49,26 +49,20 @@ Before you build a game, play it and ask three questions:
 
 ## Game Mechanics We Need
 
-- Move the player ship in four directions and stay inside the play area
-- Scroll enemies and obstacles down the screen
-- Restart the level when the ship crashes
+- Move with the arrow keys and stay inside the play area.
+- Move enemies and rocks down the screen.
+- Restart the level automatically after a crash.
 
 <Fragment>
 
-- Spawn waves of enemies on a timer
-- Fire bullets when the player presses Space
-- Destroy enemies on a hit and add points to the score
-- Advance to the next level at the finish line
+- Send in waves of enemies on a timer.
+- Press Space to fire.
+- Destroy enemies for points. Rocks stop bullets.
+- Start the next level at the finish line.
 
 </Fragment>
 
-<Fragment>
-
-You'll build this list across Unit 1 (lessons 1.6 through 1.15).
-
-</Fragment>
-
-<Notes>Ask students which mechanics they think are hardest. Point out that splitting a game into small mechanics is how real teams plan a project.</Notes>
+<Notes>In Activities 1.6 through 1.15, students will build and test one mechanic at a time.</Notes>
 
 </Slide>
 
@@ -78,7 +72,7 @@ You'll build this list across Unit 1 (lessons 1.6 through 1.15).
 
 ![The Unity Editor with a space scene open. Labels mark the Hierarchy, Scene, Game, Inspector and Project windows and the Play button.](./img/1-3-editor.png)
 
-<Notes>Students already poked around Unity in 1.2 with Eagle Force. Now give each of the five main windows its official name.</Notes>
+<Notes>In Activity 1.2, students selected Eddie in the Hierarchy and changed his settings in the Inspector. Find those windows again.</Notes>
 
 </Slide>
 
@@ -134,7 +128,7 @@ Shows what the player will see.
 
 <Slide morph restart>
 
-## Transform: Position, Rotation, Scale
+## <Term id="transform">Transform</Term> Tools
 
 ![Three examples: Position X 2, Y 1 moves a ship right 2 and up 1. Rotation Z 90 turns it counterclockwise. Scale X 2, Y 2 makes it twice as big.](./img/1-3-transform.png)
 
@@ -144,14 +138,26 @@ Shows what the player will see.
 
 <Slide>
 
-## Demo: Open Space Shooter and Place an Obstacle
+## Position in Playground
+
+Use **Playground** for practice in Activities 1.3 through 1.5. Start **Level 1** in Activity 1.6.
+
+- The center is X `0`, Y `0`.
+- X moves left or right. Negative X goes left.
+- Y moves up or down. Negative Y goes down.
+
+</Slide>
+
+<Slide>
+
+## Demo: Place an Obstacle
 
 1. Open **Playground** and choose **File > Save As** to make your own scene.
 2. Drag **Small Obstacle** from **Project** into the **Scene** window.
 3. Set its Position to X `2`, Y `1`, then try **W**, **E** and **R**.
 4. Press **Play**, then **Stop**, then **Ctrl+S** to save.
 
-<Notes>About 4 minutes in Unity. Use Small Obstacle at (2, 1) since students place Ship at (0, -3).</Notes>
+<Notes>Allow 4 minutes in Unity. Explain that Playground is for practice in Activities 1.3 through 1.5 so Level 1 stays untouched until Activity 1.6. Use Small Obstacle at (2, 1) since students place Ship at (0, -3).</Notes>
 
 </Slide>
 
@@ -192,6 +198,6 @@ A **focal point** is the part of a screen players notice first.
 1. Start opening **1-3-space-shooter** in Unity, then play and test **Space Shooter**.
 2. Save your own copy of **Playground** and place your ship.
 3. Practice **W**, **E**, **R** and **Ctrl+D** on obstacles.
-4. Compose a space scene with a secret focal point and test it on a classmate.
+4. Test your focal point with a classmate, then capture your final scene.
 
 </Slide>

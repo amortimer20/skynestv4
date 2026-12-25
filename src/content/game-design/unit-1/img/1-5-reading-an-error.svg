@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 248" width="100%" style="display: block; height: auto; margin: 0 auto">
+  <title>How to read a Unity Console error: file name, line number, column number, and error message</title>
+  <defs>
+    <marker id="re-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" style="fill: var(--sn-accent)" />
+    </marker>
+  </defs>
+
+  <!-- Console error banner split into anchored boxes so alignment never drifts across fonts -->
+  <rect x="20" y="78" width="820" height="74" rx="8" style="fill: var(--sn-surface); stroke: var(--sn-line); stroke-width: 2" />
+  <circle cx="52" cy="115" r="13" fill="#ef4444" />
+  <text x="52" y="121" text-anchor="middle" fill="#ffffff" font-family="var(--sn-font-mono)" font-weight="700" font-size="18">!</text>
+
+  <!-- Anchored segment boxes -->
+  <rect x="82" y="92" width="176" height="46" rx="5" style="fill: none; stroke: var(--sn-accent); stroke-width: 2" />
+  <text x="170" y="122" text-anchor="middle" style="fill: var(--sn-heading); font-family: var(--sn-font-mono); font-weight: 700; font-size: 19px">HelloUnity.cs</text>
+
+  <text x="268" y="122" text-anchor="middle" style="fill: var(--sn-muted); font-family: var(--sn-font-mono); font-weight: 700; font-size: 19px">(</text>
+
+  <rect x="278" y="92" width="38" height="46" rx="5" style="fill: none; stroke: var(--sn-accent); stroke-width: 2" />
+  <text x="297" y="122" text-anchor="middle" style="fill: var(--sn-accent); font-family: var(--sn-font-mono); font-weight: 700; font-size: 19px">7</text>
+
+  <text x="326" y="122" text-anchor="middle" style="fill: var(--sn-muted); font-family: var(--sn-font-mono); font-weight: 700; font-size: 19px">,</text>
+
+  <rect x="336" y="92" width="46" height="46" rx="5" style="fill: none; stroke: var(--sn-line); stroke-width: 2" />
+  <text x="359" y="122" text-anchor="middle" style="fill: var(--sn-heading); font-family: var(--sn-font-mono); font-weight: 700; font-size: 19px">32</text>
+
+  <text x="488" y="122" text-anchor="middle" style="fill: var(--sn-muted); font-family: var(--sn-font-mono); font-size: 18px">): error CS1002:</text>
+
+  <rect x="598" y="92" width="170" height="46" rx="5" style="fill: none; stroke: var(--sn-accent); stroke-width: 2" />
+  <text x="683" y="122" text-anchor="middle" style="fill: var(--sn-heading); font-family: var(--sn-font-mono); font-weight: 700; font-size: 19px">; expected</text>
+
+  <!-- Top callout: File name -->
+  <g class="fragment">
+    <text x="170" y="34" text-anchor="middle" style="fill: var(--sn-heading); font-family: var(--sn-font-display); font-weight: 700; font-size: 18px">Script file</text>
+    <line x1="170" y1="42" x2="170" y2="84" style="stroke: var(--sn-accent); stroke-width: 2.5" marker-end="url(#re-arrow)" />
+  </g>
+
+  <!-- Bottom left callout: Line number -->
+  <g class="fragment">
+    <text x="260" y="216" text-anchor="middle" style="fill: var(--sn-heading); font-family: var(--sn-font-display); font-weight: 700; font-size: 18px">Line number (look here first)</text>
+    <line x1="297" y1="192" x2="297" y2="146" style="stroke: var(--sn-accent); stroke-width: 2.5" marker-end="url(#re-arrow)" />
+  </g>
+
+  <!-- Top middle callout: Column -->
+  <g class="fragment">
+    <text x="390" y="34" text-anchor="middle" style="fill: var(--sn-muted); font-family: var(--sn-font-display); font-weight: 700; font-size: 17px">Column (spot on the line)</text>
+    <line x1="359" y1="42" x2="359" y2="84" style="stroke: var(--sn-accent); stroke-width: 2.5" marker-end="url(#re-arrow)" />
+  </g>
+
+  <!-- Bottom right callout: Message -->
+  <g class="fragment">
+    <text x="683" y="216" text-anchor="middle" style="fill: var(--sn-heading); font-family: var(--sn-font-display); font-weight: 700; font-size: 18px">What C# expects</text>
+    <line x1="683" y1="192" x2="683" y2="146" style="stroke: var(--sn-accent); stroke-width: 2.5" marker-end="url(#re-arrow)" />
+  </g>
+</svg>

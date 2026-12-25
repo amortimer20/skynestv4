@@ -7,7 +7,7 @@
 import fs from "node:fs";
 import { around, isDraft, readableText } from "./pages.mjs";
 
-const PLACEHOLDERS = [/\bTODO\b/g, /\bTBD\b/g, /\bFIXME\b/g, /\bXXX\b/g, /\blorem ipsum\b/gi, /\[(?:STILL|CLIP)\b[^\]]*\]/g];
+const PLACEHOLDERS = [/\bTODO\b/g, /\bTBD\b/g, /\bFIXME\b/g, /\bXXX\b/g, /\blorem ipsum\b/gi, /\[(?:STILL|CLIP|PLAYABLE BUILD)\b[^\]]*\]/g];
 
 export function checkPlaceholders({ root, pages }) {
   const problems = [];

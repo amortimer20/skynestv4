@@ -246,3 +246,26 @@ body {
 .reveal .sn-pair img {
   max-height: 420px;
 }
+
+/* Tables inside Reveal slides: breathing room so columns never touch */
+.reveal table {
+  width: 100%;
+  margin: 0.5em 0 0.8em;
+  border-collapse: collapse;
+  font-size: 0.78em;
+  text-align: left;
+}
+
+.reveal table th,
+.reveal table td {
+  padding: 0.4em 0.7em;
+  border-bottom: 1px solid var(--sn-line);
+  vertical-align: top;
+}
+
+.reveal table th {
+  font-family: var(--sn-font-mono);
+  font-weight: 700;
+  color: var(--sn-heading);
+  border-bottom: 2px solid var(--sn-accent);
+}
