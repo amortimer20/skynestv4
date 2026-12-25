@@ -1,0 +1,195 @@
+---
+title: Your First Script
+---
+
+import StartVsUpdate from "./img/1-5-start-vs-update.svg";
+
+<Slide>
+
+<div class="sn-label">Game Design · 1.5</div>
+
+# Your First Script
+
+</Slide>
+
+<Slide>
+
+## Scoring a Hit
+
+![The components on a rock, including the Circle Collider 2D that detects a hit](./img/1-4-components.png)
+
+The engine detects a hit. Your script sets how many points it's worth.
+
+<Fragment>
+
+A **script** is a file of instructions you write for the game.
+
+</Fragment>
+
+<Notes>Use the rock from Activity 1.4. Two games can use the same collider but give different rewards. A designer can write custom rules in any game engine. Unity uses C#, pronounced C sharp.</Notes>
+
+</Slide>
+
+<Slide>
+
+## Demo: Attach a Script
+
+1. Create a **MonoBehaviour Script** named `WallTest`.
+2. Drag it onto **Wall** in the Hierarchy.
+3. Find the new component in the Inspector.
+
+<Notes>About 2 minutes. Save a copy of Playground named Wall Test and drag in Wall from Sprites > Arcade. Create the script in Playground. Wait for Unity to finish checking it before you drag it. Double-click the file to show where you'll type.</Notes>
+
+</Slide>
+
+<Slide morph restart>
+
+## Print One Message
+
+A **method** is a named set of instructions. Unity runs `Start()` once when this wall starts up.
+
+</Slide>
+
+<Slide morph>
+
+## Print One Message
+
+```csharp title="WallTest.cs" ins={5}
+using UnityEngine;
+
+public class WallTest : MonoBehaviour
+{
+    void Start() {}
+}
+```
+
+<Notes>Match WallTest to the file name. Point out the pair of braces for Start and the outer pair for the whole script.</Notes>
+
+</Slide>
+
+<Slide morph>
+
+## Print One Message
+
+```csharp title="WallTest.cs" ins={7}
+using UnityEngine;
+
+public class WallTest : MonoBehaviour
+{
+    void Start()
+    {
+        Debug.Log("Wall ready");
+    }
+}
+```
+
+<Notes>Debug.Log prints the text between the quotes in the Console. Point out the capital D and L, parentheses and final semicolon. Type this into WallTest.cs and save before the next slide. Ask what students will see after five seconds of play.</Notes>
+
+</Slide>
+
+<Slide>
+
+## The Console
+
+Unity shows messages and errors here.
+
+[STILL — the Console window showing Wall ready once · from tag space-shooter/1-5]
+
+<Fragment>
+
+```text
+Wall ready
+```
+
+One message, even after five seconds.
+
+</Fragment>
+
+</Slide>
+
+<Slide>
+
+## Demo: Read a Red Error
+
+1. Find the script name.
+2. Read the first number in parentheses.
+3. Double-click the error to open that line.
+
+[STILL — Console with WallTest.cs(7,15) and the red message about 'log' visible · Wall Test with a lowercase l in Debug.Log]
+
+<Notes>About 3 minutes. Run the working script first. Stop, change Log to log and save. Open Window > General > Console. Read the message aloud. The second number gives the column. Fix the capital L, save and test again. Explain that a missing punctuation mark can also block Play. That's a syntax error.</Notes>
+
+</Slide>
+
+<Slide>
+
+## Setup and the Game Loop
+
+<StartVsUpdate role="img" aria-label="Start runs once before the first frame's Update. Each new frame runs Update again." />
+
+<Notes>Recall the game loop from Activity 1.2. Set the score to zero once. Ask what happens if you set it to zero every frame. Reveal Update and give a job that needs to repeat, like checking whether a key is down. Engines use different names for these jobs.</Notes>
+
+</Slide>
+
+<Slide morph restart>
+
+## Count the Messages
+
+At 60 frames per second, how many times will each message print in one second?
+
+</Slide>
+
+<Slide morph>
+
+## Count the Messages
+
+```csharp title="WallTest.cs" ins={9-13}
+using UnityEngine;
+
+public class WallTest : MonoBehaviour
+{
+    void Start()
+    {
+        Debug.Log("Wall ready");
+    }
+
+    void Update()
+    {
+        Debug.Log("Still here");
+    }
+}
+```
+
+<Notes>Point out that Update has its own braces below Start. Take predictions for each line.</Notes>
+
+</Slide>
+
+<Slide>
+
+## Demo: Count the Messages
+
+Turn on **Collapse** in the Console to group identical messages.
+
+<Fragment>
+
+| Message | Count in 60 frames |
+| --- | --- |
+| Wall ready | 1 |
+| Still here | 60 |
+
+</Fragment>
+
+<Notes>About 2 minutes. Clear the Console, play briefly and stop. Show the count beside Still here. The actual number depends on frame rate and time in Play mode. Turn Collapse off to show the separate messages.</Notes>
+
+</Slide>
+
+<Slide>
+
+## Your Turn
+
+1. Attach a script to a rock in **Script Test**.
+2. Use the Console to find and fix a mistake.
+3. Change the message in `Start()`.
+4. Add a message in `Update()` and compare the counts.
+
+</Slide>

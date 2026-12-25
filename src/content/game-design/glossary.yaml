@@ -87,3 +87,21 @@ terms:
     term: physics material
     definition: A file that sets how bouncy and how slippery a collider is.
     group: Unity terms
+
+  # Activity 1.5: Your First Script
+  - id: script
+    term: script
+    definition: A file of instructions that tells a game how to behave.
+    group: Code terms
+  - id: method
+    term: method
+    definition: A named set of instructions that run together.
+    group: Code terms
+  - id: console
+    term: console
+    definition: The Unity window that shows messages from scripts and errors in your code.
+    group: Unity terms
+  - id: syntax-error
+    term: syntax error
+    definition: A mistake in how you write code, such as leaving out a required semicolon.
+    group: Code terms
