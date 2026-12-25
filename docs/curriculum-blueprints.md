@@ -116,7 +116,7 @@
 | 1.1 | What Makes a Game? (tabletop, no computers) | Lesson | 1 | None | Rules, goals, core loop; the design routine | Predict what one rule change will do, then replay |
 | 1.2 | What Is a Game Engine? (*Eagle Force* demo) | Lesson | 1 | What engines handle (rendering, physics, input, audio, scenes) vs. what designers decide; Unity vs. Godot vs. Unreal; exploring and hacking a finished 2D action game in the Inspector and Scene view (no code) | How engine systems shape game feel; changing one value at a time | Play the *Eagle Force* web build, hack Eddie's feel and remix the level in Unity, then watch a classmate play your modded version |
 | | **Game 1: Space Shooter** | | **14** | | | |
-| 1.3 | Meet Space Shooter & Tour the Editor | Lesson | 1 | Play the Space Shooter web build; Gameplay Overview Screen and Game Mechanics checklist; Scene, GameObjects, Transform, Play, saving | Deconstructing a game; composition and focal point | Break down Space Shooter's loop and mechanics, then arrange your own space scene |
+| 1.3 | START: Space Shooter | Lesson | 1 | Play the Space Shooter browser build; Gameplay Overview Screen and Game Mechanics checklist; Scene, GameObjects, Transform, Play, saving | Deconstructing a game; composition and focal point | Break down Space Shooter's loop and mechanics, then arrange your own space scene |
 | 1.4 | Make Things Fall | Lesson | 1 | Components, Rigidbody2D, colliders (hitboxes), physics materials, gravity scale | Predictable behavior and fair hitboxes | Predict and compare two bounce settings, then tune a rock to move like a real ball |
 | 1.5 | Your First Script | Lesson | 1 | Attach a script, `Start`, `Update`, `Debug.Log`, reading an error | | Fix a broken script, then change its message |
 | 1.6 | Make the Ship Drift | Lesson | 1 | Set up the ship in Level 1 (Rigidbody2D, collider, gravity off, Z rotation frozen), `float` variables, Inspector values, `Vector2`, `linearVelocity`. The Rigidbody2D field is supplied and explained | Tuning; changes made in Play are lost | Make it drift diagonally |
@@ -170,7 +170,7 @@
 | # | Activity | Kind | Sessions | C# and Unity | Design focus | Student challenge |
 |---|---|---|---|---|---|---|
 | | **Game 2: Top-Down Explorer** | | **8** | | | |
-| 2.1 | Meet Top-Down Explorer & Paint a Map | Lesson | 1 | Play the Explorer web build; Gameplay Overview Screen and Game Mechanics checklist; Tilemap and a supplied Tile Palette; separate floor and wall layers with merged wall colliders ready | Deconstructing a game; rooms and paths | Break down the Explorer's loop, then join two rooms with a hallway |
+| 2.1 | START: Top-Down Explorer | Lesson | 1 | Play the Explorer browser build; Gameplay Overview Screen and Game Mechanics checklist; Tilemap and a supplied Tile Palette; separate floor and wall layers with merged wall colliders ready | Deconstructing a game; rooms and paths | Break down the Explorer's loop, then join two rooms with a hallway |
 | 2.2 | Explore It | Lesson | 1 | Four-way movement with `else if`, camera as child | What the player can see | Choose the camera size |
 | 2.3 | Keys and Doors | Lesson | 1 | `bool`, `else`, a visible locked state | Show the goal before the means | Let players see the door before the key |
 | 2.4 | Add a Guard | Lesson | 1 | Move between two points in a clear corridor; movement line supplied | Tension | Set a guard speed that's tense but fair |
@@ -180,7 +180,7 @@
 | 2.8 | Playtest and Improve | Lab | 1 | Apply 2.1-2.6 | Finding where players get lost | Trace the route a player takes, change one cue, retest |
 | | **Checkpoint.** Quiz (2.1-2.8), then finish the explorer or start a DLC | | **1** (buffer) | | | |
 | | **Game 3: Platformer** | | **7** | | | |
-| 2.9 | Meet the Platformer & Paint and Run | Lesson | 1 | Play the Platformer web build; Gameplay Overview Screen and Game Mechanics checklist; change only horizontal velocity; palette, camera, merged colliders and zero-friction material supplied | Deconstructing a game; layout | Break down the Platformer's loop, then lay out three platforms |
+| 2.9 | START: Platformer | Lesson | 1 | Play the Platformer browser build; Gameplay Overview Screen and Game Mechanics checklist; change only horizontal velocity; palette, camera, merged colliders and zero-friction material supplied | Deconstructing a game; layout | Break down the Platformer's loop, then lay out three platforms |
 | 2.10 | Jump | Lesson | 1 | Combine a supplied ground check with `wasPressedThisFrame` using `&&` | Reachable distances | Tune the jump to clear a gap |
 | 2.11 | Make It Feel Good | Lesson | 1 | Read and tune a supplied forgiving jump | Game feel, forgiveness | Test a floaty and a heavy jump on the same gap |
 | 2.12 | Bring It to Life | Lesson | 1 | Two supplied sprites swapped with a timer, `flipX` | Feedback | Add a jumping sprite (optional) |
