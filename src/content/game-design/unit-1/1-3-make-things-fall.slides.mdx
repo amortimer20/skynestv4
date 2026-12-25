@@ -1,0 +1,156 @@
+---
+title: Make Things Fall
+---
+
+<Slide>
+
+<div class="sn-label">Game Design · 1.3</div>
+
+# Make Things Fall
+
+</Slide>
+
+<Slide>
+
+## A GameObject Is Made of Components
+
+Each component gives it one ability.
+
+![The Inspector for a rock, listing four components: Transform, where it is; Sprite Renderer, draws the picture; Rigidbody 2D, lets physics move it; Circle Collider 2D, its shape for touching things](./img/1-3-components.png)
+
+</Slide>
+
+<Slide morph restart>
+
+## Will the Rock Land on the Wall?
+
+- The rock has a **Rigidbody 2D**, so it falls.
+- The wall has a **collider**, a shape that can touch things.
+- The rock has no collider.
+
+<Notes>Take a vote before you click.</Notes>
+
+</Slide>
+
+<Slide morph>
+
+## Will the Rock Land on the Wall?
+
+<div class="sn-pair">
+
+<div>
+
+![A rock falling straight through the wall](./img/1-3-falls-through.png)
+
+**No.** Only the wall has a collider.
+
+</div>
+
+<Fragment>
+
+![A rock falling and landing on top of the wall](./img/1-3-lands.png)
+
+It lands when **both** have one.
+
+</Fragment>
+
+</div>
+
+</Slide>
+
+<Slide morph restart>
+
+## Match the Collider to the Picture
+
+<div class="sn-pair">
+
+<div>
+
+![A rock resting above the wall. Its round collider is bigger than the picture, which leaves a gap.](./img/1-3-collider-big.png)
+
+Radius `0.833`: too big
+
+</div>
+
+<div>
+
+![A rock touching the wall. Its round collider is about the same size as the picture.](./img/1-3-collider-fit.png)
+
+Radius `0.7`: fits
+
+</div>
+
+</div>
+
+<Fragment>
+
+Players feel cheated when they crash into something that didn't look like it touched them.
+
+</Fragment>
+
+</Slide>
+
+<Slide>
+
+## Demo: Drop a Rock
+
+1. Click **Add Component** and add a Rigidbody 2D.
+2. Add a collider to the wall and to the rock.
+3. Change the collider's radius.
+
+<Notes>About 4 minutes in Unity. Press Play after each step and ask what will happen first. Use Small Obstacle, since students use Big Obstacle.</Notes>
+
+</Slide>
+
+<Slide morph restart>
+
+## Bounciness
+
+A **physics material** sets how bouncy a collider is, from `0` (no bounce) to `1` (keeps almost all of its bounce).
+
+</Slide>
+
+<Slide morph>
+
+## Bounciness
+
+A rock with Bounciness `0.5`, dropped from the dashed line:
+
+![The rock's path over 3 seconds. The first bounce reaches about a quarter of the starting height, and the second is much lower.](./img/1-3-bounce-half.png)
+
+<Notes>Ask how high it should bounce at 0.5 before you show this slide. Most people say half. It's about a quarter.</Notes>
+
+</Slide>
+
+<Slide>
+
+## Gravity Scale
+
+On the Rigidbody 2D. `1` is normal, and lower numbers fall more slowly.
+
+![Two rocks after one second. At Gravity Scale 1, the rock has fallen a long way. At 0.3, it has fallen about a third as far.](./img/1-3-gravity.png)
+
+</Slide>
+
+<Slide>
+
+## Demo: Change the Bounce
+
+1. Create a physics material and set its Bounciness.
+2. Choose it in the rock's collider.
+3. Lower the rock's Gravity Scale.
+
+<Notes>About 3 minutes, with the same rock. Use Bounciness 0.5, since students test 0.2 and 0.9. Stop Play mode before each change, and say so.</Notes>
+
+</Slide>
+
+<Slide>
+
+## Your Turn
+
+1. Make a rock fall.
+2. Give it a floor to land on.
+3. Predict and compare two bounces.
+4. Make a rock move like a real ball, and see if a classmate can guess which one.
+
+</Slide>

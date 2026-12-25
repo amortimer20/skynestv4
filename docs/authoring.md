@@ -244,6 +244,7 @@ print("Hello, world!")
 | `<Notes>` | Speaker notes (press S while presenting) |
 | `<div class="sn-output">` | Program output, styled as a terminal line |
 | `<div class="sn-split">` | A picture on the left and a few words on the right. Put the image first, then a `<div>` holding the words. |
+| `<div class="sn-pair">` | Two pictures side by side, to compare. Wrap each picture and its caption in a `<div>` (or a `<Fragment>` in a deck). Works on activity pages too. |
 
 **Reveal a diagram in steps** by putting `class="fragment"` on a `<g>` in its SVG file. Each one appears on a click in the deck. On an activity page the whole diagram shows at once.
 

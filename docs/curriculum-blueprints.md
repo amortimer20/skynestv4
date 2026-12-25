@@ -116,9 +116,9 @@
 | 1.1 | What Makes a Game? (tabletop, no computers) | Lesson | 1 | None | Rules, goals, core loop; the design routine | Predict what one rule change will do, then replay |
 | | **Game 1: Space Shooter** | | **14** | | | |
 | 1.2 | Tour the Editor | Lesson | 1 | Scene, GameObjects, Transform, Play, saving | Composition | Arrange your own space scene |
-| 1.3 | Make Things Fall | Lesson | 1 | Components, Rigidbody2D, colliders, gravity scale (here the ship's gravity is set to 0 and its Z rotation is frozen) | Predictable behavior | Predict and compare two bounce settings |
+| 1.3 | Make Things Fall | Lesson | 1 | Components, Rigidbody2D, colliders, physics materials, gravity scale | Predictable behavior | Predict and compare two bounce settings, then tune a rock to move like a real ball |
 | 1.4 | Your First Script | Lesson | 1 | Attach a script, `Start`, `Update`, `Debug.Log`, reading an error | | Fix a broken script, then change its message |
-| 1.5 | Make the Ship Drift | Lesson | 1 | `float` variables, Inspector values, `Vector2`, `linearVelocity`. The Rigidbody2D field is supplied and explained | Tuning; changes made in Play are lost | Make it drift diagonally |
+| 1.5 | Make the Ship Drift | Lesson | 1 | Set up the ship in Level 1 (Rigidbody2D, collider, gravity off, Z rotation frozen), `float` variables, Inspector values, `Vector2`, `linearVelocity`. The Rigidbody2D field is supplied and explained | Tuning; changes made in Play are lost | Make it drift diagonally |
 | 1.6 | Fly the Ship | Lesson | 1 | `if`, held keys, stopping when no key is held | Responsive controls | Add up and down |
 | 1.7 | Stay on Screen | Lesson | 1 | Solid walls around a fixed play area | Game feel | Tune the speed after watching a classmate play |
 | 1.8 | Add an Enemy | Lesson | 1 | Reuse variables and velocity | Readable threats | Make a second, faster enemy |

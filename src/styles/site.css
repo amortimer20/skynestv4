@@ -419,6 +419,14 @@
     margin-bottom: 0;
   }
 
+  /* Pictures never run wider than the text */
+  .sn-prose img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin-inline: auto;
+  }
+
   .sn-prose h2 {
     margin: 2.75rem 0 0.75rem;
     font-size: 1.875rem;
@@ -610,6 +618,14 @@
 
   .sn-steps li > * + * {
     margin-top: 0.75rem;
+  }
+
+  /* Two pictures side by side, to compare (also in slides.css) */
+  .sn-pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    text-align: center;
   }
 
   /* Tasks: an intro step, then one ## section at a time (TaskPager.astro).

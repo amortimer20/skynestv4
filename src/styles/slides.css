@@ -230,3 +230,19 @@ body {
 .reveal .sn-split p:has(> img) {
   margin: 0;
 }
+
+/* <div class="sn-pair">: two pictures side by side, to compare */
+.reveal .sn-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  text-align: center;
+}
+
+.reveal .sn-pair p {
+  margin: 0 0 0.3em;
+}
+
+.reveal .sn-pair img {
+  max-height: 420px;
+}

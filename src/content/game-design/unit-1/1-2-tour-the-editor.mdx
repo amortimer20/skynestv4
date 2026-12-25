@@ -1,132 +1,108 @@
 ---
 title: Tour the Editor
 kind: lesson
-minutes: 50
+minutes: 55
 objectives:
   - Find the five main windows in the Unity Editor
   - Place, move, turn and resize GameObjects
   - Start and stop Play mode, and save a scene
-  - Arrange a space scene that leads people's eyes to one place
+  - Arrange a space scene with a clear focal point
 draft: true
 ---
 
-Unity is the program you'll use to make games. Over the next few weeks you'll build a space shooter with it. Today you'll learn your way around by arranging a space scene.
-
 ## Open the project
 
-A Unity project is a folder that holds everything in one game. You'll use this one for every space shooter lesson. The art and a few scripts are already in it.
+You'll use this Unity project for every space shooter lesson. The art and a few scripts are already in it.
 
 <Steps>
 
 1. Open **Unity Hub**.
 2. Choose **Add > Add project from disk**, then select the **1-2-space-shooter** folder your teacher shows you.
 3. Click the project's name to open it. The first time can take several minutes.
-4. In the **Project** window at the bottom, open **Assets > Playground**.
-5. Double-click **Playground** to open it.
+4. In the **Project** window, open **Assets > Playground** and double-click **Playground**.
+5. Choose **File > Save As**. Name your copy **Space Scene** and save it in the **Playground** folder.
 
 </Steps>
 
-Playground is a <Term id="scene">scene</Term>, which is a file that holds one part of a game, such as a level. It isn't part of the space shooter, so you can try anything in it.
+A <Term id="scene">scene</Term> is a file that holds one part of a game, such as a level. Look back at this picture whenever you need to find a window:
 
-[STILL — the Unity Editor with Playground open and the five windows labeled · from tag space-shooter/start]
-
-## Find the five windows
-
-You'll use these five windows every day:
+![The Unity Editor with a space scene open. Labels mark the Hierarchy, Scene, Game, Inspector and Project windows and the Play button.](./img/1-2-editor.png)
 
 | Window | What it's for |
 |---|---|
-| **Hierarchy** | Lists everything in the open scene |
+| **Hierarchy** | Lists every <Term id="gameobject">GameObject</Term> in the scene |
 | **Scene** | Where you place and arrange things |
 | **Game** | Shows what the player will see |
 | **Inspector** | Shows the settings of whatever you've selected |
 | **Project** | Holds all the files in your game |
 
-Everything in the Hierarchy is a <Term id="gameobject">GameObject</Term>. That includes things you can see, such as the background, and things you can't, such as the camera.
-
-<Steps>
-
-1. In the Hierarchy, click **Main Camera**, then **Background**. Watch the Inspector change.
-2. Move your mouse over the Scene window. Scroll to zoom, and hold the right mouse button and drag to move around.
-3. Click the **Play** button at the top of the editor.
-4. Click **Play** again to stop.
-
-</Steps>
-
-In Play mode, the stars drift down the screen. Unity is running your game.
-
-<Callout type="warning">
-Stop <Term id="play-mode">Play mode</Term> before you change your scene. Most changes you make in Play mode are undone when you stop.
-</Callout>
-
 ## Place your ship
 
-Start by saving a copy of the scene. Then you can build in the copy, and Playground stays empty for next time.
+A <Term id="sprite">sprite</Term> is a 2D picture used in a game. When you drag one into the scene, Unity makes a GameObject from it.
 
 <Steps>
 
-1. Choose **File > Save As**. Name the scene **Space Scene** and save it in the **Playground** folder.
-2. In the Project window, open **Assets > Sprites > Arcade**.
-3. Drag **Ship** into the Scene window.
-4. In the Inspector, find **Transform**. Set **Position** to X `0`, Y `-3`, Z `0`.
+1. In the Project window, open **Assets > Sprites > Arcade**.
+2. Drag **Ship** into the Scene window.
+3. In the Inspector, find **Transform**. Set **Position** to X `0`, Y `-3`.
+4. Click the **Play** button at the top. The stars drift, and the ship stays where you put it.
+5. Click the same button to stop. It turns into a blue Stop button while the game is running.
 
 </Steps>
 
-Ship is a <Term id="sprite">sprite</Term>, a 2D picture used in a game. Dragging it into the scene made a new GameObject, so Ship is now in the Hierarchy too.
+![The Play button is a triangle when the game is stopped and a blue Stop button when it's running](./img/1-2-play-button.png)
 
-Every GameObject has a <Term id="transform">Transform</Term> with three settings:
+<Callout type="warning">
+Stop <Term id="play-mode">Play mode</Term> before you change your scene. Unity undoes most changes you make in Play mode when you stop.
+</Callout>
 
-- **Position:** X is left and right. Y is down and up. The center of the screen is `0, 0`.
-- **Rotation:** Z turns a 2D picture.
-- **Scale:** `1` is normal size, and `2` is twice as big.
+## Move, turn and resize things
 
-Predict which way the ship will point if you set **Rotation Z** to `90`, then try it.
+You can type numbers into the <Term id="transform">Transform</Term>, or drag with a tool. Click a GameObject in the Scene window, then press a key:
 
-The ship turns to point left, because Unity turns things counterclockwise. Set Rotation Z back to `0`. In Play mode, the ship stays where you put it while the stars drift past.
-
-## Use the move, rotate and scale tools
-
-You can also change the Transform by dragging. Click the ship in the Scene window, then press a key to pick a tool.
-
-| Key | Tool | What it does |
+| Key | Changes | What to drag |
 |---|---|---|
-| **W** | Move | Drag the arrows to change Position |
-| **E** | Rotate | Drag the blue circle to turn it |
-| **R** | Scale | Drag the center square to resize it evenly |
+| **W** | Position | The arrows |
+| **E** | Rotation | The blue circle |
+| **R** | Scale | The center square |
+
+![Three examples: Position X 2, Y 1 moves a ship right 2 and up 1. Rotation Z 90 turns it counterclockwise. Scale X 2, Y 2 makes it twice as big.](./img/1-2-transform.png)
 
 <Steps>
 
-1. Drag a **Big Obstacle** and a **Small Obstacle** into the scene.
-2. Use all three tools on them, and watch the numbers in the Transform change.
-3. Press **Ctrl+Z** to undo a change you don't like.
-4. Click one obstacle and press **Ctrl+D** to make a copy. The copy appears in the same spot, so press **W** and drag it somewhere else.
+1. Drag a **Big Obstacle** into the scene.
+2. Try all three tools on it, and watch the numbers in the Transform change.
+3. Press **Ctrl+D** to copy it. The copy is in the same spot, so press **W** and drag it away.
+4. Press **Ctrl+S** to save.
 
 </Steps>
 
-If you lose something, double-click its name in the Hierarchy and the Scene window will jump to it.
-
-In Play mode, you should see your ship and three obstacles where you placed them.
+Press **Ctrl+Z** to undo a mistake. If you lose something, double-click its name in the Hierarchy to jump to it.
 
 ## Arrange your own space scene
 
-The <Term id="focal-point">focal point</Term> is the part of a picture people look at first. A big object, a bright color, or something standing alone usually wins. In a game, that tells players what matters.
+Design a scene with a <Term id="focal-point">focal point</Term>, the part people look at first. You can make something stand out with its size, its color, or empty space around it.
 
-Decide what you want people to look at first, then arrange a scene with at least eight sprites you added yourself. You can keep the ship and obstacles you already have. Use any of the three art sets in the **Sprites** folder, but skip the **Background** pictures, which can cover everything else. Keep your sprites between the two side panels.
+![Three examples: one rock is bigger than the rest, one sprite is a different color, and one rock is on its own](./img/1-2-draw-the-eye.png)
+
+Your scene needs:
+
+- at least eight sprites, from any of the three sets in the **Sprites** folder (not **Background**, which covers everything)
+- everything between the two dark side panels
+- one focal point, which you keep secret
+
+When it's ready, press **Ctrl+S** to save, then test it:
 
 <Steps>
 
-1. Start a Google Doc named **1-2-tour-the-editor**. Write down your focal point, but keep it secret.
-2. Build your scene.
-3. Click the **Game** tab to see what the player sees.
-4. Show it to a classmate for three seconds, then click the **Scene** tab to hide it. Ask what they looked at first.
-5. If they didn't pick your focal point, change **one** thing and test with someone else.
-6. Press **Ctrl+S** to save.
+1. Click the **Game** tab and take a screenshot. You'll need it for Wrap up.
+2. Show a classmate for three seconds, then click the **Scene** tab to hide it. If everyone is busy, start Wrap up while you wait.
+3. Ask what they looked at first.
+4. If it wasn't your focal point, change **one** thing, save, and test with someone else.
 
 </Steps>
 
-[STILL — a sample space scene in the Game window with the ship as the focal point · from tag space-shooter/1-2]
-
-An asterisk (`*`) next to the scene's name in the Hierarchy means you have changes you haven't saved.
+If you're short on time, one test is enough.
 
 ## Wrap up
 
@@ -136,15 +112,6 @@ An asterisk (`*`) next to the scene's name in the Hierarchy means you have chang
     { text: "Hierarchy", why: "The Hierarchy lists everything in the scene. You select things there, and their settings show in the Inspector." },
     { text: "Inspector", correct: true, why: "The Inspector shows the settings of whatever you've selected, including its Transform." },
     { text: "Project", why: "The Project window holds the files in your game, such as sprites and scenes." },
-  ]}
-/>
-
-<CheckYourself
-  question="A ship is at X `0`, Y `-3`. You change Y to `3`. Where does it go?"
-  choices={[
-    { text: "To the right", why: "X moves left and right. Y moves down and up." },
-    { text: "Toward the top of the screen", correct: true, why: "Y `0` is the center, negative numbers are below it, and positive numbers are above it." },
-    { text: "Toward the bottom of the screen", why: "Negative Y values are below the center. `3` is above it." },
   ]}
 />
 
@@ -159,7 +126,7 @@ An asterisk (`*`) next to the scene's name in the Hierarchy means you have chang
 
 ### Reflection
 
-Add a screenshot of your Game window to your Google Doc and answer these, then submit it.
+Put your screenshot in a Google Doc named **1-2-tour-the-editor**. Answer these below it, then submit it.
 
 1. What did you want people to look at first, and what did your classmates look at?
 2. What did you do to draw their eyes there, or what would you change next?
