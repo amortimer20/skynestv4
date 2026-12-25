@@ -12,9 +12,9 @@
 * **House Style & Platform Conventions (Skynest v4):**
   * **Voice:** Clean Lab Manual + Task-First Minimalist.
   * Optional activities attach directly beneath the core lesson they support using sub-letter numbering (e.g., 1.7a, 2.10a) with kinds: Foundation, Challenge, or Enrichment. Bonus games go after the quarter's group project (1.17a), and activities in an entirely optional unit take plain numbers (3.1). A Review that sits after a lesson (an elective quiz study guide or an AP unit Review Set) also takes the next free sub-letter.
-  * **Pattern A Challenge Sets:** Single-page TaskPager packets (Intro -> Debug Check -> tiered "Pick N" code briefs with 1-star "Where to Start" scaffolding -> optional Enrichment). In Q1, weekly packets start in Week 2 so freshmen get an easy first week; in Q2, cadence adapts by course (targeted/occasional in Computer Engineering Unit 2). Packets pause during Group Projects. The Game Design pilot has no packets until its homework is planned.
+  * **Pattern A Challenge Sets:** Single-page TaskPager packets (Intro -> Debug Check -> tiered "Pick N" code briefs with 1-star "Where to Start" scaffolding -> optional Enrichment). In Q1, weekly packets start in Week 2 so freshmen get an easy first week; in Q2, cadence adapts by course (targeted/occasional in Computer Engineering Unit 2). Packets pause during Group Projects. Game Design uses lighter weekly Chromebook formables instead of multi-brief Pattern A packets (see Section 3).
   * **DLC Enrichment Pattern:** Optional "DLC" add-ons ("juice" and bonus features) attached to projects so fast finishers can go deeper without overloading core pacing.
-  * **Elective Quizzes:** About 20 minutes in Blackbaud, mostly multiple choice plus one read-the-code (or read-the-drawing) question, given at the start of a session; the rest of the session continues that day's activity. Each quiz uses half a buffer session. The night before, students work through a `kind: review` activity on their Chromebook (a study guide with practice questions), so the review takes no class time. Each unit lists its quizzes under its table. Game Design gives its quiz on the checkpoint day in each unit's table, and its study guides wait until homework is planned.
+  * **Elective Quizzes:** About 20 minutes in Blackbaud, mostly multiple choice plus one read-the-code (or read-the-drawing) question, given at the start of a session; the rest of the session continues that day's activity. Each quiz uses half a buffer session. The night before, students work through a `kind: review` activity on their Chromebook (a study guide with practice questions), so the review takes no class time. Each unit lists its quizzes under its table. Game Design gives its quiz on the checkpoint day in each unit's table, and its `kind: review` study guide doubles as that week's formative homework.
   * **Group Project Grading:** One team grade per project. Each student keeps a log and writes a reflection, but those are graded as part of the team submission.
   * **Interactives:** 16 Svelte components across Computer Engineering, AP CSP and AP Cyber, none built yet. Build them in the order students first meet them (the AP courses start in August, so BinaryDataLab, FlowchartTracer, PhishingTriage, RiskMatrix and FloorplanMonitor come first), then the most reused (LogHunter, FirewallACLSim). Every lesson that uses one has a static backup (screenshots, a printed table or a worked example) so it still runs if the component isn't ready.
   * **Platform Support Ready:** Grouped glossaries (e.g., Design terms vs. Unity terms) and click-to-launch WebGL embeds via PlayableGame.
@@ -96,7 +96,7 @@
 * **Starter projects:** Each taught game opens from a supplied project with the art, input, text, scene list and tile palette already set up. Recovery copies at major checkpoints let an absent student, or one with a broken project, rejoin.
 * **Input:** `Keyboard.current` only, read in `Update`. `isPressed` for held keys, `wasPressedThisFrame` for single presses.
 * **Movement:** Set the player's `Rigidbody2D.linearVelocity` from `Update` in all three games. The platformer changes only the horizontal part, so gravity and jumping still work. Walls and the edges of the play area are solid colliders; enemies, bullets, pickups and everything on the shooter's level strip, including its walls, are triggers. This is the simplest version, and it has to pass the movement test under "Before each game is taught". If it fails, all three games switch to one supplied pattern: read input in `Update`, apply velocity in `FixedUpdate`, and remember a jump press until then.
-* **Art:** Each taught game has a base set of pixel art. The shooter's is Arcade, and it also has two alternatives, Military and Ocean, with the same file names and sizes, so students can swap or mix them. More walls and obstacles for each set come before 1.11 is written. Students edit sprites in 1.17 and make their own art for group projects in browser LibreSprite.
+* **Art:** Each taught game has a base set of pixel art. The shooter's is Arcade, and it also has two alternatives, Military and Ocean, with the same file names and sizes, so students can swap or mix them. More walls and obstacles for each set come before 1.11 is written. Students learn browser LibreSprite in 1.13 (right after Checkpoint 1) so they can drop custom art into Level 2, practice pixel-art homework in Q1/Q2, and draw original art for group projects.
 
 **Simplifications**
 
@@ -127,12 +127,12 @@
 | 1.11 | Build Level 1 | Lesson | 1 | Turn the enemy into a prefab and place copies on the level strip; supplied obstacles, with a second `if` so they also cause a crash; finish line supplied | Formations, gaps and rests | Build a formation, predict where players will crash, then watch someone play it |
 | 1.12 | Send in a Swarm | Lesson | 1 | Timer with `Time.deltaTime`, calling a supplied `SpawnEnemy()` method (it uses `Instantiate` and `Random.Range`, which students read but don't write); offscreen cleanup supplied | Difficulty | Compare two spawn rates |
 | | **Checkpoint: a complete dodging level.** Quiz (1.1-1.12), then finish, tune or start a DLC | | **1** (buffer) | | | |
-| 1.13 | Fire! | Lesson | 1 | Supplied bullet prefab and script (it stops at obstacles), `wasPressedThisFrame`, writing and calling your own `Fire()` method, which uses `Instantiate` | Risk and reward | Reuse the 1.12 timer to limit the fire rate |
-| 1.14 | Hits and Score | Lesson | 1 | A `Target` script on each enemy: `int points`, the 1.10 trigger and tag check for bullets, `Destroy`, passing the points to the supplied score script; score text supplied | Feedback | Choose points for each kind of enemy, so harder ones are worth more |
-| 1.15 | Build Level 2 | Lab | 1 | Apply 1.3-1.14; duplicate the level scene | Designing for a feeling | Choose a feeling, such as tense or frantic, predict which layout will create it, then build it |
-| 1.16 | Playtest and Improve | Lab | 1 | Apply 1.3-1.14 | Evidence from silent observation | Mark where players crash, change one thing in the layout for a reason you observed, then retest |
-| 1.17 | Pixel Art for Your Game | Lesson | 1 | LibreSprite, sprite import settings; last 10 minutes: back up and restore a project | Silhouette, contrast | Edit one sprite and use it |
-| 1.18 | Group Project 1: Arcade Remix | Project | 8 | Apply Quarter 1 | Scope, blind playtest, revision | |
+| 1.13 | Pixel Art for Your Game | Lesson | 1 | Browser LibreSprite, sprite import settings (PPU, Point filter, Uncompressed) | Silhouette, contrast | Edit one sprite and use it in your shooter |
+| 1.14 | Fire! | Lesson | 1 | Supplied bullet prefab and script (it stops at obstacles), `wasPressedThisFrame`, writing and calling your own `Fire()` method, which uses `Instantiate` | Risk and reward | Reuse the 1.12 timer to limit the fire rate |
+| 1.15 | Hits and Score | Lesson | 1 | A `Target` script on each enemy: `int points`, the 1.10 trigger and tag check for bullets, `Destroy`, passing the points to the supplied score script; score text supplied | Feedback | Choose points for each kind of enemy, so harder ones are worth more |
+| 1.16 | Build Level 2 | Lab | 1 | Apply 1.3-1.15; duplicate the level scene | Designing for a feeling | Choose a feeling, such as tense or frantic, predict which layout will create it, then build it |
+| 1.17 | Playtest and Improve | Lab | 1 | Apply 1.3-1.15 | Evidence from silent observation | Mark where players crash, change one thing in the layout for a reason you observed, then retest |
+| 1.18 | Group Project 1: Arcade Remix | Project | 8 | Apply Quarter 1; Day 1 includes 10-minute project backup & restore routine | Scope, blind playtest, revision | |
 
 **How the shooter works:** A vertical scrolling shooter in the style of 1942, made of short levels of about a minute. The ship moves in four directions and stays on screen while the level strip slides down past it. Crashing restarts the level, and the finish line loads the next one. Each level is its own scene.
 
@@ -142,26 +142,26 @@
 
 | # | DLC | Adds | Teaches |
 |---|---|---|---|
-| 1.14a | Explosions | A burst when something is destroyed | Particles |
-| 1.14b | Screen Shake | The camera shakes on big hits | Timer reuse |
-| 1.14c | Sound and Music | Sounds for shots and explosions, background music | Audio Source |
-| 1.14d | Power-Ups | Pickups; students choose triple shot, rapid fire or a force field that absorbs one crash | `bool`, using a pickup to change a variable |
-| 1.14e | Health Bar | The ship survives a few hits; students rebalance their levels | Fill bar, difficulty |
-| 1.14f | Risky Coins | Bonus points in dangerous spots | Risk and reward |
-| 1.14g | Boss Fight | A boss that stops the level until it's beaten | Boss health, changing direction at the edges; the lines that hold and release the level are supplied and explained |
-| 1.13a | Enemies That Shoot Back | Enemies fire at a steady rate | Timer and `Instantiate` reuse |
-| 1.14h | Armored Enemies | Enemies that take several hits and flash | `int` reuse |
+| 1.15a | Explosions | A burst when something is destroyed | Particles |
+| 1.15b | Screen Shake | The camera shakes on big hits | Timer reuse |
+| 1.15c | Sound and Music | Sounds for shots and explosions, background music | Audio Source |
+| 1.15d | Power-Ups | Pickups; students choose triple shot, rapid fire or a force field that absorbs one crash | `bool`, using a pickup to change a variable |
+| 1.15e | Health Bar | The ship survives a few hits; students rebalance their levels | Fill bar, difficulty |
+| 1.15f | Risky Coins | Bonus points in dangerous spots | Risk and reward |
+| 1.15g | Boss Fight | A boss that stops the level until it's beaten | Boss health, changing direction at the edges; the lines that hold and release the level are supplied and explained |
+| 1.14a | Enemies That Shoot Back | Enemies fire at a steady rate | Timer and `Instantiate` reuse |
+| 1.15h | Armored Enemies | Enemies that take several hits and flash | `int` reuse |
 | 1.12a | Zigzag Enemies | Enemies that weave from side to side | Timer reuse |
 | 1.11a | Moving Obstacles | Obstacles that spin and drift | Rotation |
 | 1.11b | Speed Zones | Parts of a level that scroll faster or slower | Pacing; the zone script is supplied and students tune it (the ruler's times assume a steady speed) |
 | 1.8a | Engine Trail | Particles behind the ship | Particles |
-| 1.14i | Smart Bomb | Clears the screen once per level | `foreach`, a `bool` that remembers it was used; finding the enemies is supplied |
-| 1.14j | High Score | A best score that's still there after the game closes | Saving a value |
-| 1.17a | Draw Your Own Ship and Enemies | A full set of student sprites | Consistent style |
+| 1.15i | Smart Bomb | Clears the screen once per level | `foreach`, a `bool` that remembers it was used; finding the enemies is supplied |
+| 1.15j | High Score | A best score that's still there after the game closes | Saving a value |
+| 1.13a | Draw Your Own Ship and Enemies | A full set of student sprites | Consistent style |
 
 **DLC rules:** Each one works on its own and doesn't change the lessons' code in a way that breaks another DLC. Test Power-Ups, Health Bar and Boss Fight together, added in different orders, because all three change what a hit does. A DLC that uses an idea the core course teaches later (`bool`, `foreach`) teaches it on its own page.
 
-**Bonus game:** 1.18a Brick Breaker, open from 1.16 on (see "Bonus games").
+**Bonus game:** 1.18a Brick Breaker, open from 1.17 on (see "Bonus games").
 
 **Kept out of the core lessons on purpose:** bosses, health, power-ups and weaving enemies. They're DLCs.
 
@@ -211,8 +211,35 @@
 * **GP1 starters:** the shooter, a catch-and-dodge game, or a side-scrolling flyer. The last two are supplied as working projects that use only ideas taught in Quarter 1. Teams that choose the shooter or the flyer can also build their own levels.
 * **GP1 minimum:** one rule change that affects how people play, plus one original sprite. More features are optional.
 * **GP2 starting point:** any 2D game from the course, or a finished 2D bonus game. It must add a new decision, goal or combination of rules. New graphics alone don't count.
-* **Sharing a project:** Each team keeps one main project on one PC and rotates who drives. Teammates can test ideas in their own copy of the starter on their own PC, and the team rebuilds the chosen idea in the main project. Only images, sounds and paper plans are handed over as files. At the end of each session the team zips `Assets`, `Packages` and `ProjectSettings` (not `Library`) as a dated backup, saved somewhere every teammate can reach from another lab PC. Students practice restoring one in 1.17.
+* **Sharing a project:** Each team keeps one main project on one PC and rotates who drives. Teammates can test ideas in their own copy of the starter on their own PC, and the team rebuilds the chosen idea in the main project. Only images, sounds and paper plans are handed over as files. At the end of each session the team zips `Assets`, `Packages` and `ProjectSettings` (not `Library`) as a dated backup, saved somewhere every teammate can reach from another lab PC. Students practice restoring one on GP1 Day 1.
 * **Grading (from section 1):** one team grade; individual logs and reflections are part of it.
+
+## Weekly formative homework (Chromebooks)
+
+Game Design is more **design-intensive** than Computer Engineering, so its weekly C# homework stays lighter and shorter—no multi-brief "Pick N" Challenge Sets. Students complete **one focused formative per week (~15–25 minutes, one tool per assignment)**, paused during both Group Projects.
+
+* **C# without console boilerplate:** C# homework runs **Unity-shaped `MonoBehaviour` scripts** in Phosphor using a small hidden Unity shim (~30 lines, never shown to students). Students never see `Console.ReadLine()` or `Main()`. Each C# formative uses the same four light steps: **Predict** output → **Run** and compare → **Fix** one planted bug → **Tweak** 2–5 lines and press **Check**. Each C# assignment also works as a predict-and-fix Google Doc fallback if Phosphor is unavailable. Build and Chromebook-test one pilot (`Ship Controls` after 1.7) before expanding.
+* **Study guides replace homework on quiz weeks** so students never get two assignments in one week.
+
+### Quarter 1 weekly formables (Weeks 1–5; paused during GP1)
+
+| Wk | Assign after | Formative | Tool | Est. time |
+|---|---|---|---|---|
+| 1 | 1.3 | **Game Breakdown:** play a short browser game, name its goal, core loop and one rule to change, and predict the effect | Google Doc | 15–20 min |
+| 2 | 1.7 | **Ship Controls (pilot):** predict velocity from held keys, fix a ship that won't stop, add one direction | Phosphor (Unity shim) | 15–20 min |
+| 3 | 1.10 | **What Did I Hit?:** trace tags through `OnTriggerEnter2D` and fix one wrong restart | Phosphor (Unity shim) | 15–20 min |
+| 4 | 1.12 | **Checkpoint 1 Study Guide (`kind: review`):** practice questions + spawn-timer trace for Quiz 1 (1.1–1.12) | SkyNest | 20–25 min |
+| 5 | 1.13 | **Custom Hazard or Enemy Sprite:** draw one readable silhouette with a limited palette to drop into Level 2 | LibreSprite (web) | 20–25 min |
+
+### Quarter 2 weekly formables (Weeks 1–5; paused during GP2)
+
+| Wk | Assign after | Formative | Tool | Est. time |
+|---|---|---|---|---|
+| 1 | 2.3 | **Locked Door:** `bool` and `else`, write and call `OpenDoor()` | Phosphor (Unity shim) | 15–20 min |
+| 2 | 2.5 | **Guard Route:** trace a waypoint list index and fix a guard that runs past its last point *(optional extra: custom key/gem sprite in LibreSprite)* | Phosphor (Unity shim) | 15–20 min |
+| 3 | 2.8 | **Checkpoint 2 Study Guide (`kind: review`):** practice questions + `foreach` gem count for Quiz 2 (2.1–2.8) | SkyNest | 20–25 min |
+| 4 | 2.11 | **Can It Jump?:** predict `&&` ground-check results and fix a mid-air jump | Phosphor (Unity shim) | 15–20 min |
+| 5 | 2.12 | **Two-Frame Hero Sprite:** draw two matching walk/idle frames + a one-sentence GP2 pitch | LibreSprite (web) | 20–25 min |
 
 ## Unit 3: Try 3D (100% optional)
 
@@ -224,17 +251,17 @@ Two to four sessions each. A starter project, goals and a few hints instead of f
 
 | # | Game | Open after | Supplied | Students build |
 |---|---|---|---|---|
-| 1.18a | Brick Breaker | 1.16 | Playable ball and paddle, one row of bricks | Brick layouts, scoring, difficulty; rows made with a loop as a guided extra |
+| 1.18a | Brick Breaker | 1.17 | Playable ball and paddle, one row of bricks | Brick layouts, scoring, difficulty; rows made with a loop as a guided extra |
 | 2.16a | Sokoban | 2.8 | Grid movement | The push rule, a win check over every crate, puzzles |
 | 3.1 | Marble Run (3D) | 2.15 | Rolling controls, camera, timer, junkyard pieces | A track through a junkyard: pipes, tire ramps, planks and swinging magnets, made mostly from Unity's basic 3D shapes |
 
 ## Left out of the pilot
 
-Phosphor C# homework packets, quiz review pages (decide with homework), a physics launcher, programming menus or scene changes (level changes are supplied).
+Multi-brief Pattern A C# packets, console C# (`Console.ReadLine`/`Console.WriteLine`), a physics launcher, programming menus or scene changes (level changes are supplied).
 
 ## If the class falls behind
 
-* **Quarter 1:** supply the bullet and score scripts and teach 1.13 and 1.14 as one lesson. Students still write and call `Fire()`, and change the `int points` on each kind of enemy. Keep 1.15-1.17 and all 8 project sessions.
+* **Quarter 1:** supply the bullet and score scripts and teach 1.14 and 1.15 as one lesson. Students still write and call `Fire()`, and change the `int points` on each kind of enemy. Keep 1.16-1.17 and all 8 project sessions.
 * **Quarter 2:** supply the animated player in 2.12 and use that session to catch up. Keep 2.14-2.15.
 
 ## Before each game is taught
@@ -250,7 +277,7 @@ Run its starter on a lab PC with a student account: Unity version, keyboard inpu
 ## Still to decide
 
 * **Backups:** where teams save them. Student network drives have a 1 GB limit, so measure a zipped project before choosing.
-* **Homework:** what students do outside class, and with it the quiz study guides, where they answer reflection questions, and what they submit.
+* **Chromebook verification:** test browser LibreSprite export + file transfer to lab PCs, and test the `1.7a Ship Controls` Phosphor Unity-shim pilot on a managed student Chromebook.
 * **Rubrics** for both group projects.
 
 # 4. Engineering Design & Fabrication (`eng-design-fab`)

@@ -147,7 +147,7 @@ A Pattern A Challenge Set is a single-page `kind: challenge` TaskPager packet pl
 DLC add-ons give fast finishers optional "juice" (visual/audio polish), extra mechanics, or custom art/content without slowing the core pace. No later required activity may depend on a DLC, and no extra submission is required.
 
 - **Inline `## DLC` (`templates/project.mdx`):** For short bonus add-ons attached to a multi-day Project, add a `## DLC` step right before `## Wrap up`. List each add-on as a `###` subsection (typically grouped by Juice, Mechanic, or Art/Content) ending with `**Done when:**` and an observable check.
-- **Standalone DLC (`templates/enrichment.mdx`, `kind: enrichment`):** When a build that spans several activities has full-length add-ons (such as Game Design's `1.14a` Explosions and `1.14b` Screen shake), create a separate sub-letter `enrichment` file for each one, under the lesson that teaches what it needs. Students work inside their existing build project instead of creating a new one, and end with `**Done when:**`.
+- **Standalone DLC (`templates/enrichment.mdx`, `kind: enrichment`):** When a build that spans several activities has full-length add-ons (such as Game Design's `1.15a` Explosions and `1.15b` Screen shake), create a separate sub-letter `enrichment` file for each one, under the lesson that teaches what it needs. Students work inside their existing build project instead of creating a new one, and end with `**Done when:**`.
 
 ## Writing Tasks
 
