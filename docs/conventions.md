@@ -173,7 +173,7 @@ DLC add-ons give fast finishers optional "juice" (visual/audio polish), extra me
 
 Game Design builds one Unity project per game across many lessons, so its activities differ from the rules above in these ways:
 
-- **One project per game:** Name it after the game's first activity (`1-3-space-shooter`). That activity has students open the supplied starter project instead of creating one. Later lessons and DLCs say `Open your **1-3-space-shooter** project.` instead of creating a new one. A bonus game or group project gets its own project.
+- **One project per game:** Name it after the game (`space-shooter`, `eagle-force`), with no activity-number prefix, so renumbering lessons never breaks project paths. That activity has students open the supplied starter project instead of creating one. Later lessons and DLCs say `Open your **space-shooter** project.` instead of creating a new one. A bonus game or group project gets its own project.
 - **Whole scripts, titled by filename:** Show every script a task changes in full, with `title="PlayerMovement.cs"` and `ins` on the new lines. Don't repeat scripts the task doesn't change. If students use a supplied script without editing it, say what it does and which line they write to use it.
 - **Written answers:** Use a Google Doc named after the activity (`1-3-make-things-fall`), since a Unity project has no place for them. A tabletop activity with no computer work uses paper.
 - **Visuals in Unity steps:** Pair every new editor workflow (adding a component, editing an Inspector field, dragging a prefab, fitting a collider) with a real Unity Editor screenshot or a short screencast clip (`.webp` or `.mp4`), rather than text steps alone.
@@ -223,9 +223,9 @@ Game Design builds one Unity project per game across many lessons, so its activi
 | Challenge after 1.4 (`1.4a`) | `1-4a-bmi-calculator` |
 | Challenge Set after 1.7 (`1.7a`) | `1-7a-debug`, `1-7a-mail-call`, `1-7a-display-clock` |
 | Enrichment after 1.4 (`1.4b`) | `1-4b-turtle-art` |
-| Unity game that starts in 1.3 | `1-3-space-shooter`, used through 1.17 |
+| Unity game | `space-shooter` or `eagle-force` (plain game name, no activity prefix) |
 
-- **Captures not taken yet:** In a `draft: true` activity, write a shot note where the image will go, in square brackets, starting with `STILL` or `CLIP`: `[STILL — the Inspector with Speed set to 5 · from tag space-shooter/1-5]`. Say what the capture shows and which project state it comes from. The build fails on a shot note in any activity that isn't a draft.
+- **Captures not taken yet:** In a `draft: true` activity, write a shot note where the image will go, in square brackets, starting with `STILL` or `CLIP`: `[STILL — the Inspector with Speed set to 5 · from tag space-shooter/02-ship-movement]`. Say what the capture shows and which project state it comes from. The build fails on a shot note in any activity that isn't a draft.
 - **Images:** Store unit images in `unit-<n>/img/` named `<unit>-<num>-<what>.<ext>` (`.jpg` photos, `.png` screenshots, `.svg` diagrams). Put course-wide images in `src/content/<course>/img/` and site-wide images in `src/assets/`. Link unit images with relative paths (`![A labeled motherboard](./img/1-1-motherboard.jpg)`).
 - **Accessible names (enforced by build):** Every `<img>` requires descriptive `alt` text. Every inline SVG diagram uses theme CSS variables (`var(--sn-accent)`, `var(--sn-surface)`, `var(--sn-heading)`, `var(--sn-muted)`, `var(--sn-font-mono)`), sets `width="100%"` and `height: auto`, includes a `<title>`, and is imported with `role="img" aria-label="…"`:
 
