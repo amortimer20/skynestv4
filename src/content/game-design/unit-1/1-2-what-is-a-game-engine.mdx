@@ -70,17 +70,24 @@ Use this map to find the windows in Unity. The <Term id="hierarchy">Hierarchy</T
 
 <EngineComponents role="img" aria-label="Unity components that handle rendering, physics, input and audio for Eddie" />
 
-[STILL — Unity Editor with Eagle Force open and Eddie selected in the Hierarchy, highlighting Sprite Renderer, Rigidbody 2D, Box Collider 2D, Eagle Player and Audio Source in the Inspector · from eagle-force]
+The **Eagle Force Tour** panel opens on the right side of Unity. It takes you through the Unity steps on this page and checks each one when you finish it. Click **Show me** if you can't find something. Keep this page open too. It explains what you're changing and what to write in your Google Doc.
+
+![Unity with Eagle Force open. Eddie is selected in the Hierarchy, his components are listed in the Inspector, and the Eagle Force Tour panel on the right shows step 4 of 11, Find Eddie.](./img/1-2-tour.png)
+
+To open the panel again, choose **Eagle Force > Open Tour** from the menu at the top of Unity. If it won't open, follow the numbered steps on this page instead.
+
+Complete **steps 1–4** of the tour. They match the steps below.
 
 <Steps>
 
 1. Switch to **Unity**. In the **Project** window at the bottom, open **Assets > Scenes** and double-click **RooftopRun**.
-2. Click the **Play** button at the top, play for a few seconds, then click the blue **Stop** button to leave <Term id="play-mode">Play mode</Term>.
-3. In the **Hierarchy** window on the left, click **Eddie**. Look at the **Inspector** window on the right.
+2. Click the **Play** button at the top. Click inside the **Game** window, then play for a few seconds.
+3. Click the blue **Stop** button to leave <Term id="play-mode">Play mode</Term>.
+4. In the **Hierarchy** window on the left, click the arrow beside **01 | Launch roof** to open the group, then click **Eddie**. Look at the **Inspector** window and scroll down to see all of Eddie's components.
 
 </Steps>
 
-In your Google Doc, write down Eddie's starting values for **Jump Force** (under **Eagle Player**) and **Gravity Scale** (under **Rigidbody 2D**).
+In your Google Doc, write down Eddie's starting values for **Gravity Scale** (under **Rigidbody 2D**) and **Jump Force** (under **Eagle Player**, near the bottom).
 
 <Callout type="warning">
 Always stop **Play mode** before you change settings or move objects. Unity undoes most changes you make while the game is running.
@@ -90,11 +97,11 @@ Always stop **Play mode** before you change settings or move objects. Unity undo
 
 <Term id="game-feel">Game feel</Term> is how a game responds to the player. You can change how Eagle Force feels without writing any code by editing the numbers in the Inspector.
 
-Change **one** setting at a time, using the design routine from Activity 1.1. Predict what will happen, test in Play mode, then stop Play mode and note what actually changed.
+Complete **steps 5–8** of the tour. Change **one** setting at a time, using the design routine from Activity 1.1. Predict what will happen, test in Play mode, then stop Play mode and note what actually changed.
 
 <Steps>
 
-1. Select **Eddie** in the Hierarchy and raise **Jump Force** under **Eagle Player**.
+1. Select **Eddie** in the Hierarchy. Scroll down to **Eagle Player** and raise **Jump Force**. Try `18`.
 2. Predict how high Eddie will jump.
 3. Press **Play**, try a jump, then click **Stop**.
 4. Keep Jump Force steady and change **Gravity Scale** under **Rigidbody 2D**. Try `0.6` for weak gravity or `6` for strong gravity.
@@ -102,7 +109,7 @@ Change **one** setting at a time, using the design routine from Activity 1.1. Pr
 
 </Steps>
 
-[STILL — Jump Force and Gravity Scale fields in Eddie's Inspector · from eagle-force]
+![The Inspector scrolled down to Eagle Player, with a box around Jump Force, which is set to 14. The tour panel beside it shows step 5, Raise Jump Force.](./img/1-2-jump-force.png)
 
 In Play mode, a higher Jump Force sends Eddie higher. Stronger gravity pulls him back down sooner.
 
@@ -110,7 +117,7 @@ Record your final values in your Google Doc and describe how the jump felt.
 
 ## Remix the rooftop
 
-Make **one change** to the rooftop. For example, move a bounce pad closer to a gap so Eddie can jump across it.
+Complete **steps 9–11** of the tour. Make **one change** to the rooftop. For example, move a bounce pad closer to a gap so Eddie can jump across it.
 
 <EagleForceOverview role="img" aria-label="Eagle Force gameplay scene showing Eddie the Eagle, Wildcat enemies, Supply Crate, Bounce Pad, Electric Spikes, Eagle Coin, and Exit Portal" />
 
@@ -118,7 +125,7 @@ Make **one change** to the rooftop. For example, move a bounce pad closer to a g
 
 <Steps>
 
-1. With Play mode stopped, click a **SupplyCrate**, **BouncePad**, **EagleCoin** or **WildcatTrooper** in the **Scene** window.
+1. With Play mode stopped, click a crate, bounce pad, coin or Wildcat in the **Scene** window.
 2. Press **W** and drag an arrow to move the object.
 3. Press **Play** and try to reach the exit. If the path is blocked, click **Stop**, adjust the object and test again.
 4. Click **Stop** and press **Ctrl+S** to save.
