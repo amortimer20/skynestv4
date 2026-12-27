@@ -13,19 +13,25 @@ draft: true
 import GameplayOverview from "./img/1-3-gameplay-overview.svg";
 import SpaceShooterLoop from "./img/1-3-core-loop.svg";
 
-In **Space Shooter**, you steer a ship through waves of enemies and rocks. You'll play the finished game first, then use the starter project to arrange your own space scene.
+In **Space Shooter**, you steer a ship through waves of enemies and rocks. You'll create your Unity project first so it loads while you play the finished game, then import the starter package and use the in-editor **Skynest Tour** to arrange your own space scene.
 
 ## Play and test Space Shooter
 
-Open the starter project first so Unity can load it while you play.
+Create your Unity project first so Unity can finish setting it up while you play.
 
 <Steps>
 
-1. Open **Unity Hub**.
-2. Choose **Add > Add project from disk**, then select the **space-shooter** folder your teacher shows you.
-3. Click **space-shooter** so Unity starts opening it in the background. The first open can take several minutes.
+1. Open **Unity Hub** and click **New project**.
+2. Pick **Unity 6.7 LTS**, choose the **Universal 2D** template, name the project **space-shooter**, and save it in your local folder on this PC.
+3. Click **Create project** so Unity starts loading it in the background. The first open can take a few minutes.
 
 </Steps>
+
+Download the starter package while Unity loads:
+
+[STILL — Unity Hub New Project dialog with Unity 6.7 LTS and Universal 2D selected]
+
+[STILL — `<ProjectDownload>` block for `space-shooter-starter.unitypackage` (~130 KB, Unity 6.7) once the download component is built]
 
 Play the finished game below for two or three minutes. Start a Google Doc named **1-3-start-space-shooter** and record what you find.
 
@@ -62,7 +68,23 @@ A <Term id="mechanic">mechanic</Term> is something the player or game can do. A 
 
 ## Open Space Shooter and place your ship
 
-Switch to Unity now that **space-shooter** is open. A <Term id="scene">scene</Term> is a file that holds one part of a game, such as a level. Use this map whenever you need to find a window:
+Switch to Unity now that **space-shooter** is open, and import your starter package.
+
+<Steps>
+
+1. In Unity, choose **Assets > Import Package > Custom Package** and select **space-shooter-starter.unitypackage** (or double-click it if only **space-shooter** is open).
+2. Leave every item checked and click **Import**.
+3. Wait a few seconds for Unity to finish importing. The **Skynest Tour** panel opens on the right. If it doesn't open, choose **Skynest > Open Tour** from the top menu.
+
+</Steps>
+
+[STILL — Import Unity Package dialog with all Space Shooter starter folders checked]
+
+<Callout type="note">
+Don't edit anything inside **Assets > Skynest**. Course updates replace that folder, while everything outside it is yours.
+</Callout>
+
+Follow the **Skynest Tour** panel in Unity for this section. A <Term id="scene">scene</Term> is a file that holds one part of a game, such as a level. Use this map whenever you need to find a window:
 
 ![The Unity Editor with a space scene open. Labels mark the Hierarchy, Scene, Game, Inspector and Project windows and the Play button.](./img/1-3-editor.png)
 
@@ -74,31 +96,27 @@ Switch to Unity now that **space-shooter** is open. A <Term id="scene">scene</Te
 | <Term id="inspector">Inspector</Term> | Shows the settings of whatever you've selected |
 | **Project** | Holds all the files in your game |
 
-**Playground** is a practice scene for Activities 1.3 through 1.5. Working in a copy keeps **Level 1** ready for you to start building the game in Activity 1.6.
+**Playground** is a practice scene for Activities 1.3 through 1.5. Saving a copy keeps **Playground** clean for the next activities and leaves **Level 1** untouched until Activity 1.6.
+
+A <Term id="sprite">sprite</Term> is a 2D picture. Drag one into the scene and Unity creates a GameObject. Its <Term id="transform">Transform</Term> controls its position, rotation and size. In this scene, X measures left and right, and Y measures up and down. The center is `0, 0`, so a negative Y puts the ship below the center.
+
+<details>
+<summary>Steps without the tour</summary>
 
 <Steps>
 
 1. In the **Project** window, open **Assets > Playground** and double-click **Playground**.
-2. Choose **File > Save As**. Name your copy **Space Scene** and save it in the **Playground** folder.
+2. Choose **File > Save As**. Name your copy **Space Scene** and save it in **Assets > Playground**.
+3. Open **Assets > Sprites > Arcade** and drag **Ship** into the Scene window.
+4. Select **Ship**. In the Inspector, find **Transform** and set **Position** to X `0`, Y `-3`.
+5. Press **Ctrl+S** to save.
+6. Click **Play** to test your scene, then click the blue **Stop** button.
 
 </Steps>
 
-A <Term id="sprite">sprite</Term> is a 2D picture. Drag one into the scene and Unity creates a GameObject. Its <Term id="transform">Transform</Term> controls its position, rotation and size.
+</details>
 
-In this scene, X measures left and right, and Y measures up and down. The center is `0, 0`. A negative Y puts the ship below the center.
-
-<Steps>
-
-1. In the Project window, open **Assets > Sprites > Arcade**.
-2. Drag **Ship** into the Scene window.
-3. In the Inspector, find **Transform** and set **Position** to X `0`, Y `-3`.
-4. Press **Ctrl+S** to save.
-
-</Steps>
-
-[CLIP — dragging Ship into Scene and setting Position to X 0, Y -3 · from tag space-shooter/01-start]
-
-Click **Play** to test your scene, then click the blue **Stop** button.
+[CLIP — dragging Ship into Scene and setting Position to X 0, Y -3 · from tag space-shooter/01-start-r2]
 
 ![The Play button is a triangle when the game is stopped and a blue Stop button when it's running](./img/1-3-play-button.png)
 
@@ -110,7 +128,7 @@ In Play mode, the ship stays near the bottom while the stars scroll past it.
 
 ## Move, turn and resize GameObjects
 
-You can type numbers into the **Transform** fields, or drag directly in the Scene window with a tool. Click a GameObject in the Scene window, then press a key:
+You can type numbers into the **Transform** fields, or drag directly in the Scene window with a tool. Follow the **Skynest Tour** panel in Unity. Click a GameObject in the Scene window, then press a key:
 
 | Key | Changes | What to drag |
 |---|---|---|
@@ -120,24 +138,29 @@ You can type numbers into the **Transform** fields, or drag directly in the Scen
 
 ![Three examples: Position X 2, Y 1 moves a ship right 2 and up 1. Rotation Z 90 turns it counterclockwise. Scale X 2, Y 2 makes it twice as big.](./img/1-3-transform.png)
 
+<details>
+<summary>Steps without the tour</summary>
+
 <Steps>
 
 1. Drag **Big Obstacle** from **Assets > Sprites > Arcade** into the scene.
-2. Try **W**, **E** and **R** on it, and watch the Transform numbers update in the Inspector.
+2. Try **W**, **E** and **R** on it while watching the Transform numbers update in the Inspector.
 3. Press **Ctrl+D** to duplicate it, then press **W** and drag the copy away.
 4. Press **Ctrl+S** to save.
 
 </Steps>
 
-[CLIP — using W, E and R tools on Big Obstacle while Transform updates · from tag space-shooter/01-start]
+</details>
 
-Press **Ctrl+Z** to undo. If you lose an object off-screen, double-click its name in the Hierarchy to jump straight to it.
+[CLIP — using W, E and R tools on Big Obstacle while Transform updates · from tag space-shooter/01-start-r2]
+
+Press **Ctrl+Z** to undo. If you lose an object off-screen, double-click its name in the Hierarchy to jump straight to it. If class is almost over after you save here, you can stop and go straight to **Wrap up**.
 
 In Play mode, the two obstacles should stay where you placed them as the stars scroll past.
 
 ## Arrange your own space scene
 
-Design a scene with a clear <Term id="focal-point">focal point</Term>, the part people look at first. Designers create a focal point with size, color contrast or empty space around the subject.
+Follow the final steps in the **Skynest Tour** panel to design a scene with a clear <Term id="focal-point">focal point</Term>, the part people look at first. Designers create a focal point with size, color contrast or empty space around the subject.
 
 ![Three examples: one rock is bigger than the rest, one sprite is a different color, and one rock is on its own](./img/1-3-draw-the-eye.png)
 
@@ -147,20 +170,34 @@ Your scene needs:
 - everything placed between the two dark side panels
 - one secret focal point
 
+<details>
+<summary>Steps without the tour</summary>
+
+<Steps>
+
+1. Drag sprites from any folder in **Assets > Sprites** (not **Background**) into your scene until you have at least eight placed between the two dark side panels.
+2. Adjust their positions, sizes, or color contrast so one secret focal point stands out first.
+3. Press **Ctrl+S** to save and click the **Game** tab.
+
+</Steps>
+
+</details>
+
 Keep your focal point secret until your classmate has seen the scene.
 
 <Steps>
 
-1. Press **Ctrl+S** to save and click the **Game** tab.
-2. Show a classmate the Game view for three seconds, then switch to **Scene**. If everyone is busy, start Wrap up while you wait.
-3. Ask what they looked at first.
-4. If they noticed something else first, change one thing to draw attention to your focal point. Test again if you have time.
-5. Press **Ctrl+S** to save your final scene.
-6. Click the **Game** tab and take a screenshot of the final scene for your Google Doc.
+1. Show a classmate the **Game** view for three seconds, then switch to **Scene**. If everyone is busy, start Wrap up while you wait.
+2. Ask what they looked at first.
+3. If they noticed something else first, change one thing to draw attention to your focal point. Test again if you have time.
+4. Press **Ctrl+S** to save your final scene.
+5. Click the **Game** tab and take a screenshot of the final scene for your Google Doc.
 
 </Steps>
 
 ## Wrap up
+
+Before you close Unity, choose **Skynest > Back Up Project** to save a dated backup of your work on this PC.
 
 <CheckYourself
   question="Why do game developers list the mechanics a game needs before they start building?"

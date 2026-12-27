@@ -122,11 +122,8 @@ Before publishing a lesson or release, test the **actual downloaded artifact** (
 
 ## 5. Pending Implementation
 
-The following items are target conventions not yet built or migrated in the repos:
+Space Shooter's starter project now uses `Assets/Skynest/` with the shared tour panel (`Skynest > Open Tour` in `Skynest.Editor.asmdef`), `Skynest > Back Up Project`, `SpaceShooterSetup`, Lesson `1.3` (`StartSpaceShooterLesson`), and `export-student-package.sh`. Remaining items not yet built or migrated:
 
-- **Shared tour panel (`Skynest > Open Tour`)** in an Editor-only `.asmdef` (Eagle Force currently uses `Eagle Force > Open Tour`).
-- **Built-in backup tool (`Skynest > Back Up Project`)**; use manual zipping until it ships.
-- **Package exporter & 1.3 setup script** for `.unitypackage` starters and updates, plus updating `export-student-zip.sh` to top-level zips and required milestone tags (including tagging `eagle-force`).
-- **Project `.gitattributes` exclusions** for teacher tools (`EagleForceSetup.cs` after moving `ScenePath`, `WebGLBuilder.cs`, and `.meta` files).
-- **Folder migration** into `Assets/Skynest/` for both Eagle Force and Space Shooter.
-- **SkyNest `<ProjectDownload>` component** and updating draft lessons `1.2–1.5` (removing step-number references in `1.2`, adding per-task collapsed `Steps without the tour`, and updating `1.3` to package import).
+- **Eagle Force migration:** move Eagle Force onto the shared `Assets/Skynest/` tour panel, move `EagleForceSetup.ScenePath` out of `EagleForceSetup.cs`, add project `.gitattributes` `export-ignore` rules for teacher tools, and tag an Eagle Force release.
+- **SkyNest `<ProjectDownload>` component** and updating draft lessons `1.2`, `1.4`, and `1.5` (removing step-number references in `1.2`, adding per-task collapsed `Steps without the tour`, and adding tours for `1.4` and `1.5`).
+- **Interactive lab PC verification:** test the `1.3` starter package and tour live on a student lab PC (including quit/cancel-quit and update-package import into a customized project).
