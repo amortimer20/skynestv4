@@ -19,13 +19,23 @@ A <Term id="game-engine">game engine</Term> handles jobs that many games have in
 
 ## Play Eagle Force and spot the engine's jobs
 
-Open the project first. Unity can take several minutes to load it the first time.
+Download and open the project first. Unity can take a couple of minutes to load it the first time.
+
+<ProjectDownload
+  file="eagle-force.zip"
+  kind="project"
+  size="1.5 MB"
+  unity="Unity 6.7 LTS"
+>
+  Move the zip into your local folder, right-click it, choose Extract All (keep the suggested folder name), then open it in Unity Hub.
+</ProjectDownload>
 
 <Steps>
 
-1. Open **Unity Hub**.
-2. Choose **Add > Add project from disk**, then select the **eagle-force** folder your teacher shows you.
-3. Click **eagle-force** so Unity begins opening it in the background.
+1. Download **eagle-force.zip** and move it into your local folder on this PC.
+2. Right-click **eagle-force.zip**, choose **Extract All**, and click **Extract** (keep the suggested `eagle-force` folder).
+3. Open **Unity Hub**, choose **Add > Add project from disk**, and select the extracted **eagle-force** folder.
+4. Click **eagle-force** so Unity begins opening it in the background.
 
 </Steps>
 
@@ -70,13 +80,14 @@ Use this map to find the windows in Unity. The <Term id="hierarchy">Hierarchy</T
 
 <EngineComponents role="img" aria-label="Unity components that handle rendering, physics, input and audio for Eddie" />
 
-The **Eagle Force Tour** panel opens on the right side of Unity. It takes you through the Unity steps on this page and checks each one when you finish it. Click **Show me** if you can't find something. Keep this page open too. It explains what you're changing and what to write in your Google Doc.
+The **Skynest Tour** panel opens on the right side of Unity. It takes you through the Unity steps on this page and checks each one when you finish it. Click **Show me** if you can't find something. Keep this page open too. It explains what you're changing and what to write in your Google Doc.
 
-![Unity with Eagle Force open. Eddie is selected in the Hierarchy, his components are listed in the Inspector, and the Eagle Force Tour panel on the right shows step 4 of 14, Find Eddie.](./img/1-2-tour.png)
+![Unity with Eagle Force open. Eddie is selected in the Hierarchy, his components are listed in the Inspector, and the tour panel on the right shows Find Eddie.](./img/1-2-tour.png)
 
-To open the panel again, choose **Eagle Force > Open Tour** from the menu at the top of Unity. If it won't open, follow the numbered steps on this page instead.
+To open the panel again, choose **Skynest > Open Tour** from the menu at the top of Unity. Follow the **Inspect Eddie in Unity** section in the tour panel.
 
-Complete **steps 1–4** of the tour. They match the steps below.
+<details>
+<summary>Steps without the tour</summary>
 
 <Steps>
 
@@ -86,6 +97,8 @@ Complete **steps 1–4** of the tour. They match the steps below.
 4. In the **Hierarchy** window on the left, click the arrow beside **01 | Launch roof** to open the group, then click **Eddie**. Look at the **Inspector** window and scroll down to see all of Eddie's components.
 
 </Steps>
+
+</details>
 
 In your Google Doc, write down Eddie's starting values for **Gravity Scale** (under **Rigidbody 2D**) and **Jump Force** (under **Eagle Player**, near the bottom).
 
@@ -97,7 +110,10 @@ Always stop **Play mode** before you change settings or move objects. Unity undo
 
 <Term id="game-feel">Game feel</Term> is how a game responds to the player. You can change how Eagle Force feels without writing any code by editing the numbers in the Inspector.
 
-Complete **steps 5–8** of the tour. Change **one** setting at a time, using the design routine from Activity 1.1. Predict what will happen, test in Play mode, then stop Play mode and note what actually changed.
+Follow the **Tune Eddie's jump** section in the **Skynest Tour** panel. Change **one** setting at a time, using the design routine from Activity 1.1. Predict what will happen, test in Play mode, then stop Play mode and note what actually changed.
+
+<details>
+<summary>Steps without the tour</summary>
 
 <Steps>
 
@@ -109,7 +125,9 @@ Complete **steps 5–8** of the tour. Change **one** setting at a time, using th
 
 </Steps>
 
-![The Inspector scrolled down to Eagle Player, with a box around Jump Force, which is set to 14. The tour panel beside it shows step 5, Raise Jump Force.](./img/1-2-jump-force.png)
+</details>
+
+![The Inspector scrolled down to Eagle Player, with a box around Jump Force, which is set to 14. The tour panel beside it shows Raise Jump Force.](./img/1-2-jump-force.png)
 
 In Play mode, a higher Jump Force sends Eddie higher. Stronger gravity pulls him back down sooner.
 
@@ -121,7 +139,10 @@ A <Term id="prefab">prefab</Term> is a saved GameObject you can reuse. The **Toy
 
 <EagleForceOverview role="img" aria-label="Eagle Force gameplay scene showing Eddie the Eagle, Wildcat enemies, Supply Crate, Bounce Pad, Electric Spikes, Eagle Coin, and Exit Portal" />
 
-Complete **steps 9–12** of the tour to add an enemy, change it and test it.
+Follow the **Build on the rooftop** section in the **Skynest Tour** panel to add an enemy, change it and test it.
+
+<details>
+<summary>Steps without the tour</summary>
 
 <Steps>
 
@@ -133,6 +154,8 @@ Complete **steps 9–12** of the tour to add an enemy, change it and test it.
 
 </Steps>
 
+</details>
+
 In Play mode, only the enemy you changed should act differently. The other Wildcats keep their original settings.
 
 <Callout type="warning">
@@ -141,9 +164,9 @@ If the rooftop disappears, you probably double-clicked a prefab and opened it. C
 
 ## Build your own section
 
-Complete **steps 13–14** of the tour. Use at least **three kinds** of pieces from the Toy Box, counting your enemy. You can also move or delete pieces that are already there. If you run short of time, leave this task out and go to Wrap up.
+Follow the **Build your own section** steps in the **Skynest Tour** panel. Use at least **three kinds** of pieces from the Toy Box, counting your enemy. You can also move or delete pieces that are already there. If you run short of time, leave this task out and go to Wrap up.
 
-![Unity with the Toy Box folder open in the Project window. A cable reel, an air conditioner, an explosive barrel and two enemies have been added to the rooftop, and the tour panel shows step 13 of 14, Build your own section.](./img/1-2-toy-box.png)
+![Unity with the Toy Box folder open in the Project window. A cable reel, an air conditioner, an explosive barrel and two enemies have been added to the rooftop, and the tour panel shows Build your own section.](./img/1-2-toy-box.png)
 
 These three pieces aren't in the original level:
 
@@ -153,19 +176,27 @@ These three pieces aren't in the original level:
 | **AirConditioner** | Slides slowly when Eddie pushes it, blocks shots, and can be stood on |
 | **ExplosiveBarrel** | Blows up when Eddie shoots it, and sets off other barrels nearby |
 
+<details>
+<summary>Steps without the tour</summary>
+
 <Steps>
 
 1. Decide what you want the player to do in your section, such as hide, climb or set off a chain of barrels.
 2. Drag in your pieces and move them into place.
 3. Press **Play** and try to reach the exit. If the path is blocked, click **Stop**, move a piece and test again.
 4. Click **Stop** and press **Ctrl+S** to save.
-5. Ask a classmate to play your rooftop while you watch. Don't give hints. If nobody's ready yet, start **Wrap up** and ask again when you finish it.
 
 </Steps>
+
+</details>
+
+Ask a classmate to play your rooftop while you watch. Don't give hints. If nobody's ready yet, start **Wrap up** and ask again when you finish it.
 
 In your Google Doc, write what you wanted the player to do and one thing you noticed while your classmate played.
 
 ## Wrap up
+
+Before you close Unity, choose **Skynest > Back Up Project** to save a dated backup of your work on this PC.
 
 <CheckYourself
   question="Which of these jobs does a game engine handle for you?"

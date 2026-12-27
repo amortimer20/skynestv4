@@ -31,7 +31,7 @@ Students keep **one Unity project per game** across all of that game's lessons a
 Students use the same lab PC each class, with no network drive assumed.
 
 - **Work locally.** Keep Unity projects in a local folder on the lab PC (not inside Downloads or an unextracted `.zip`).
-- **End-of-class backup routine.** At the end of class, save the scene and zip `Assets/`, `Packages/`, and `ProjectSettings/` (including `.meta` files; never `Library/`, `Temp/`, `Logs/`, or `obj/`) as a dated backup, keeping the last three. Once built, **Skynest > Back Up Project** will automate this step. Practice restoring a backup on Group Project 1 Day 1.
+- **End-of-class backup routine.** At the end of class, save the scene and choose **Skynest > Back Up Project**, which writes a dated zip of `Assets/`, `Packages/`, and `ProjectSettings/` (including `.meta` files; never `Library/`, `Temp/`, `Logs/`, or `obj/`) and keeps the last three. Practice restoring a backup on Group Project 1 Day 1.
 - **Group project backups.** Keep each team's main project in a local folder teammates can access on that PC, and save an off-PC copy at major milestones so a single PC failure cannot lose the project.
 
 ## 2. In-Editor Tours
@@ -49,7 +49,7 @@ In-editor tours are a core teaching surface alongside the slide deck and SkyNest
 - **One shared panel.** Every game uses one reusable, editor-only panel opened from **Skynest > Open Tour** with a lesson list, Back, Next, Skip, and Restart.
 - **Stable internal IDs.** Name each tour lesson file and internal ID by topic (`MakeTheShipDrift`), not curriculum number, and save progress by lesson ID and step ID rather than step index.
 - **Sync with the SkyNest page by heading.** Group tour steps under the same action headings as the SkyNest page. Never write "steps 5–8" on the page, so adding or removing a tour step never breaks the page.
-- **Keep guided steps bite-sized.** On Guided lessons, write one action per step, about 50 words max, and 8–14 steps per lesson.
+- **Keep guided steps bite-sized and text-only.** On Guided lessons, write one action per step, about 50 words max, and 8–14 steps per lesson. Keep the in-editor tour panel text-only (the live Unity Editor and **Show me** highlights are the visuals); screenshots and diagrams belong on the SkyNest lesson pages and slides.
 - **Written steps on SkyNest:**
   - **Guided lessons (`1.2–1.5`, `2.1`, `2.9`):** Inside **each task** that uses the tour, include a collapsed `<details><summary>Steps without the tour</summary>` block containing numbered `<Steps>` (with blank lines around the Markdown inside). Keep explanations, screenshots, and expected results visible outside the disclosure.
   - **Goals and Checklist lessons:** Keep visible `<Steps>` on the SkyNest page for new skills so absent students—or any student whose tour won't open—still have complete written instructions.
@@ -122,8 +122,7 @@ Before publishing a lesson or release, test the **actual downloaded artifact** (
 
 ## 5. Pending Implementation
 
-Space Shooter's starter project now uses `Assets/Skynest/` with the shared tour panel (`Skynest > Open Tour` in `Skynest.Editor.asmdef`), `Skynest > Back Up Project`, `SpaceShooterSetup`, Lessons `1.3–1.5`, and `export-student-package.sh`. `<ProjectDownload>` is live in SkyNest. Remaining items not yet built or migrated:
+Both Eagle Force (`1.2`) and Space Shooter (`1.3–1.5`) now use `Assets/Skynest/` with the shared tour panel (`Skynest > Open Tour` in `Skynest.Editor.asmdef`), `Skynest > Back Up Project`, `<ProjectDownload>`, and clean student exporters (`.gitattributes` `export-ignore` for Eagle Force teacher tools, `export-student-package.sh` for Space Shooter). Remaining items:
 
-- **Eagle Force migration:** move Eagle Force onto the shared `Assets/Skynest/` tour panel, move `EagleForceSetup.ScenePath` out of `EagleForceSetup.cs`, add project `.gitattributes` `export-ignore` rules for teacher tools, and tag an Eagle Force release.
-- **Lesson `1.2` sync & captures:** remove step-number references in `1.2`, add per-task collapsed `Steps without the tour`, and capture the remaining `[STILL]` / `[CLIP]` visuals for `1.2–1.5`.
-- **Interactive lab PC verification:** test the `1.3–1.5` tours and update-package import live on a student lab PC.
+- **Remaining captures:** capture the `[STILL]` / `[CLIP]` visuals for `1.2–1.5` (Unity Hub setup, **Import Anyway** dialog, and short clips) and recapture `1-2-tour.png`, `1-2-jump-force.png`, and `1-2-toy-box.png` showing the shared **Skynest Tour** panel once those lessons are finalized.
+- **Interactive lab PC verification:** test the `1.2` zip and `1.3–1.5` packages live on a student lab PC.
