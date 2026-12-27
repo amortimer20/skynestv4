@@ -18,7 +18,7 @@ Students keep **one Unity project per game** across all of that game's lessons a
 
 ### Packaging and download rules
 
-- **Pin the Unity version.** All projects and releases target the tested lab release, currently **Unity 6.7 LTS (`6000.7.1f1`)**.
+- **Pin the Unity version.** All projects and releases target the tested lab release, currently **Unity 6.7 LTS (`6000.7.1f1`)**. Locally exported `.unitypackage` files are unsigned, so Unity 6.7 shows a "no signature" notice and labels the button **Import Anyway**—use that exact button label in lesson steps and tell students it's expected.
 - **Top-level zip layout and filenames.** Put `Assets/`, `Packages/`, and `ProjectSettings/` at the top level of every project `.zip` so Windows **Extract All** creates one folder named after the zip, not a nested `space-shooter/space-shooter/`. Publish starter zips under the plain game name (`eagle-force.zip`, `space-shooter.zip`), and give catch-up zips distinct checkpoint names (`space-shooter-02-ship-movement.zip`).
 - **Project settings in starter packages.** A `.unitypackage` only carries files inside `Assets/`, not `ProjectSettings/`. When a starter package needs custom tags (`Enemy`, `Obstacle`, `Bullet`), layers, scene lists, or package changes (such as removing `com.unity.2d.physics`), include a small, transparent setup script under `Assets/Skynest/` and test it on a blank Universal 2D project. Let students do setup by hand when that setup is a learning objective.
 - **Updates never overwrite student work.** Lesson update packages may replace files under `Assets/Skynest/` and add net-new files elsewhere. The exporter must reject any update package that overwrites a student-editable file or ships a script students are meant to write.
