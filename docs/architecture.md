@@ -190,7 +190,7 @@ Frontmatter is checked by the schemas, and `npm run check` type-checks every `.a
 
 ## Hosting
 
-Firebase Hosting, project `skynestv4` (`.firebaserc`), set up by the instructor on 2026-11-13. `firebase.json` serves `dist/`, runs `npm run build` before every deploy (so samples and drafts never ship), keeps trailing slashes to match Astro's `trailingSlash: "always"`, and caches the hashed files in `/_astro/` for a year. `dist/404.html` is Firebase's not-found page automatically. Deploy with `npm run deploy` (`firebase deploy --only hosting`), which needs the Firebase CLI installed globally and a `firebase login`; it isn't a project dependency.
+Firebase Hosting, project `skynestv4` (`.firebaserc`), set up by the instructor on 2026-11-13. `firebase.json` serves `dist/`, runs `npm run build` before every deploy (so samples and drafts never ship), keeps trailing slashes to match Astro's `trailingSlash: "always"`, caches the hashed files in `/_astro/` for a year, and sets `Content-Encoding: br` plus MIME types for Brotli-compressed Unity WebGL builds under `/games/`. `dist/404.html` is Firebase's not-found page automatically. Deploy with `npm run deploy` (`firebase deploy --only hosting`), which needs the Firebase CLI installed globally and a `firebase login`; it isn't a project dependency.
 
 ## Astro features in use
 
