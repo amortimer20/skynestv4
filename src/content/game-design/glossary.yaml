@@ -59,6 +59,10 @@ terms:
     term: Play mode
     definition: When Unity is running your game. Most changes you make in Play mode are undone when you stop it.
     group: Unity terms
+  - id: prefab
+    term: prefab
+    definition: A saved GameObject you can reuse. Each one you drag into a scene is a separate copy.
+    group: Unity terms
 
   # Activity 1.3: START: Space Shooter
   - id: mechanic

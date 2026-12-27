@@ -6,7 +6,7 @@ objectives:
   - Explain what a game engine handles and what the game designer decides
   - Identify examples of input, physics, rendering and audio in a game
   - Find those systems on a character inside a finished Unity game
-  - Tune a jump and test one change to a level without writing code
+  - Tune a jump and add your own pieces to a level without writing code
 draft: true
 ---
 
@@ -72,7 +72,7 @@ Use this map to find the windows in Unity. The <Term id="hierarchy">Hierarchy</T
 
 The **Eagle Force Tour** panel opens on the right side of Unity. It takes you through the Unity steps on this page and checks each one when you finish it. Click **Show me** if you can't find something. Keep this page open too. It explains what you're changing and what to write in your Google Doc.
 
-![Unity with Eagle Force open. Eddie is selected in the Hierarchy, his components are listed in the Inspector, and the Eagle Force Tour panel on the right shows step 4 of 11, Find Eddie.](./img/1-2-tour.png)
+![Unity with Eagle Force open. Eddie is selected in the Hierarchy, his components are listed in the Inspector, and the Eagle Force Tour panel on the right shows step 4 of 14, Find Eddie.](./img/1-2-tour.png)
 
 To open the panel again, choose **Eagle Force > Open Tour** from the menu at the top of Unity. If it won't open, follow the numbered steps on this page instead.
 
@@ -115,28 +115,55 @@ In Play mode, a higher Jump Force sends Eddie higher. Stronger gravity pulls him
 
 Record your final values in your Google Doc and describe how the jump felt.
 
-## Remix the rooftop
+## Build on the rooftop
 
-Complete **steps 9–11** of the tour. Make **one change** to the rooftop. For example, move a bounce pad closer to a gap so Eddie can jump across it.
+A <Term id="prefab">prefab</Term> is a saved GameObject you can reuse. The **Toy Box** folder holds ten of them, including enemies, crates and hazards. Each time you drag one into the scene, Unity makes a new copy.
 
 <EagleForceOverview role="img" aria-label="Eagle Force gameplay scene showing Eddie the Eagle, Wildcat enemies, Supply Crate, Bounce Pad, Electric Spikes, Eagle Coin, and Exit Portal" />
 
-[STILL — Unity Scene view of RooftopRun showing the Move tool arrows on a BouncePad · from eagle-force]
+Complete **steps 9–12** of the tour to add an enemy, change it and test it.
 
 <Steps>
 
-1. With Play mode stopped, click a crate, bounce pad, coin or Wildcat in the **Scene** window.
-2. Press **W** and drag an arrow to move the object.
-3. Press **Play** and try to reach the exit. If the path is blocked, click **Stop**, adjust the object and test again.
-4. Click **Stop** and press **Ctrl+S** to save.
+1. With Play mode stopped, click the **Scene** tab. In the **Project** window, open **Assets > Toy Box**.
+2. Drag **WildcatTrooper** or **WildcatDrone** onto the rooftop near Eddie. To move it, press **W** and drag an arrow. To remove it, press **Delete**.
+3. Keep the enemy selected. In the **Inspector**, scroll down to **Wildcat Trooper** or **Wildcat Drone** and change **Health** or **Shot Delay**. A smaller delay means faster shots. Then predict how the fight will be different.
+4. Press **Play**, fight the enemy, then click **Stop**.
+5. Press **Ctrl+S** to save.
 
 </Steps>
 
-In Play mode, you should be able to reach the exit with the object in its new spot.
+In Play mode, only the enemy you changed should act differently. The other Wildcats keep their original settings.
 
-If you have time, try a second change or ask a classmate to play your edited version while you watch. Both are optional.
+<Callout type="warning">
+If the rooftop disappears, you probably double-clicked a prefab and opened it. Click the back arrow at the top of the **Hierarchy** to go back.
+</Callout>
 
-In your Google Doc, write one thing you or your classmate noticed while playing.
+## Build your own section
+
+Complete **steps 13–14** of the tour. Use at least **three kinds** of pieces from the Toy Box, counting your enemy. You can also move or delete pieces that are already there. If you run short of time, leave this task out and go to Wrap up.
+
+![Unity with the Toy Box folder open in the Project window. A cable reel, an air conditioner, an explosive barrel and two enemies have been added to the rooftop, and the tour panel shows step 13 of 14, Build your own section.](./img/1-2-toy-box.png)
+
+These three pieces aren't in the original level:
+
+| Piece | What it does |
+|---|---|
+| **CableReel** | Rolls when it's pushed or shot, and knocks out Wildcats |
+| **AirConditioner** | Slides slowly when Eddie pushes it, blocks shots, and can be stood on |
+| **ExplosiveBarrel** | Blows up when Eddie shoots it, and sets off other barrels nearby |
+
+<Steps>
+
+1. Decide what you want the player to do in your section, such as hide, climb or set off a chain of barrels.
+2. Drag in your pieces and move them into place.
+3. Press **Play** and try to reach the exit. If the path is blocked, click **Stop**, move a piece and test again.
+4. Click **Stop** and press **Ctrl+S** to save.
+5. Ask a classmate to play your rooftop while you watch. Don't give hints. If nobody's ready yet, start **Wrap up** and ask again when you finish it.
+
+</Steps>
+
+In your Google Doc, write what you wanted the player to do and one thing you noticed while your classmate played.
 
 ## Wrap up
 
@@ -172,4 +199,4 @@ In your Google Doc, write one thing you or your classmate noticed while playing.
 Answer these in your **1-2-what-is-a-game-engine** Google Doc, then submit it.
 
 1. Which single number change had the biggest effect on how Eagle Force felt to play, and why?
-2. Based on your rooftop test, what would you change next?
+2. Based on your tests, what would you change next on your rooftop?
