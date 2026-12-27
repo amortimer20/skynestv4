@@ -122,8 +122,8 @@ Before publishing a lesson or release, test the **actual downloaded artifact** (
 
 ## 5. Pending Implementation
 
-Space Shooter's starter project now uses `Assets/Skynest/` with the shared tour panel (`Skynest > Open Tour` in `Skynest.Editor.asmdef`), `Skynest > Back Up Project`, `SpaceShooterSetup`, Lesson `1.3` (`StartSpaceShooterLesson`), and `export-student-package.sh`. Remaining items not yet built or migrated:
+Space Shooter's starter project now uses `Assets/Skynest/` with the shared tour panel (`Skynest > Open Tour` in `Skynest.Editor.asmdef`), `Skynest > Back Up Project`, `SpaceShooterSetup`, Lessons `1.3–1.5`, and `export-student-package.sh`. `<ProjectDownload>` is live in SkyNest. Remaining items not yet built or migrated:
 
 - **Eagle Force migration:** move Eagle Force onto the shared `Assets/Skynest/` tour panel, move `EagleForceSetup.ScenePath` out of `EagleForceSetup.cs`, add project `.gitattributes` `export-ignore` rules for teacher tools, and tag an Eagle Force release.
-- **SkyNest `<ProjectDownload>` component** and updating draft lessons `1.2`, `1.4`, and `1.5` (removing step-number references in `1.2`, adding per-task collapsed `Steps without the tour`, and adding tours for `1.4` and `1.5`).
-- **Interactive lab PC verification:** test the `1.3` starter package and tour live on a student lab PC (including quit/cancel-quit and update-package import into a customized project).
+- **Lesson `1.2` sync & captures:** remove step-number references in `1.2`, add per-task collapsed `Steps without the tour`, and capture the remaining `[STILL]` / `[CLIP]` visuals for `1.2–1.5`.
+- **Interactive lab PC verification:** test the `1.3–1.5` tours and update-package import live on a student lab PC.

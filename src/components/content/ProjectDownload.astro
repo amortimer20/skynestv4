@@ -1,0 +1,163 @@
+---
+// Download card for student project zips, Unity starter/update packages,
+// asset packs, and catch-up checkpoints.
+//
+//   <ProjectDownload
+//     file="space-shooter-starter.unitypackage"
+//     kind="package"
+//     size="131 KB"
+//     unity="Unity 6.7 LTS"
+//   >
+//     Import into your new Universal 2D project and click Import Anyway.
+//   </ProjectDownload>
+//
+// Generated files live in public/downloads/game-design/ (gitignored; copied
+// from unity-game-projects/exports/ before deploy). When kind="catch-up" or
+// catchUpLabel is set, the card is wrapped in a collapsed <details> disclosure.
+
+interface Props {
+  file: string;
+  href?: string;
+  kind?: "project" | "package" | "update" | "assets" | "catch-up";
+  size: string;
+  unity?: string;
+  catchUpLabel?: string;
+}
+
+const LABELS: Record<NonNullable<Props["kind"]>, string> = {
+  project: "STARTER PROJECT",
+  package: "STARTER PACKAGE",
+  update: "LESSON UPDATE",
+  assets: "ASSET PACK",
+  "catch-up": "CATCH-UP PROJECT",
+};
+
+const { file, href, kind = "package", size, unity, catchUpLabel } = Astro.props;
+const downloadHref = href ?? `/downloads/game-design/${file}`;
+const label = LABELS[kind];
+const meta = [size, unity].filter(Boolean).join(" · ");
+const hasNotes = Astro.slots.has("default");
+const wrapInDetails = kind === "catch-up" || Boolean(catchUpLabel);
+const summaryText = catchUpLabel ?? `Need to catch up? (${file})`;
+---
+
+{
+  wrapInDetails ? (
+    <details class="sn-download-disclosure">
+      <summary>{summaryText}</summary>
+      <div class="sn-download">
+        <div class="sn-download-info">
+          <span class="sn-label">{label}</span>
+          <div class="sn-download-file">{file}</div>
+          <div class="sn-download-meta">{meta}</div>
+          {hasNotes && (
+            <div class="sn-download-notes">
+              <slot />
+            </div>
+          )}
+        </div>
+        <a
+          class="btn-solid theme-primary sn-cut sn-download-btn"
+          href={downloadHref}
+          download
+          aria-label={`Download ${file} (${size})`}
+        >
+          Download
+        </a>
+      </div>
+    </details>
+  ) : (
+    <section class="sn-download" aria-label={`Download ${file}`}>
+      <div class="sn-download-info">
+        <span class="sn-label">{label}</span>
+        <div class="sn-download-file">{file}</div>
+        <div class="sn-download-meta">{meta}</div>
+        {hasNotes && (
+          <div class="sn-download-notes">
+            <slot />
+          </div>
+        )}
+      </div>
+      <a
+        class="btn-solid theme-primary sn-cut sn-download-btn"
+        href={downloadHref}
+        download
+        aria-label={`Download ${file} (${size})`}
+      >
+        Download
+      </a>
+    </section>
+  )
+}
+
+<style>
+  .sn-download-disclosure {
+    margin-block: 1.25rem;
+  }
+
+  .sn-download-disclosure > .sn-download {
+    margin-block: 0.75rem 0;
+  }
+
+  .sn-download {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem 1.25rem;
+    margin-block: 1.25rem;
+    padding: 1rem 1.25rem;
+    border: 1px solid var(--sn-line);
+    background: var(--sn-surface);
+  }
+
+  .sn-download-info {
+    flex: 1 1 16rem;
+    min-width: 0;
+  }
+
+  .sn-download-file {
+    margin-top: 0.25rem;
+    font-family: var(--sn-font-mono);
+    font-weight: 700;
+    font-size: 1rem;
+    color: var(--sn-heading);
+    overflow-wrap: anywhere;
+  }
+
+  .sn-download-meta {
+    margin-top: 0.2rem;
+    font-family: var(--sn-font-mono);
+    font-size: 0.875rem;
+    color: var(--sn-muted);
+  }
+
+  .sn-download-notes {
+    margin-top: 0.5rem;
+    font-size: 0.9375rem;
+    color: var(--sn-text);
+  }
+
+  .sn-download-notes :global(p) {
+    margin: 0;
+  }
+
+  .sn-download-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.75rem;
+    padding: 0 1.25rem;
+    font-family: var(--sn-font-mono);
+    font-weight: 700;
+    font-size: 0.9375rem;
+    text-decoration: none;
+    border-radius: 0;
+    flex-shrink: 0;
+  }
+
+  .sn-download-btn:focus-visible {
+    outline: 2px solid var(--sn-heading);
+    outline-offset: -4px;
+  }
+</style>

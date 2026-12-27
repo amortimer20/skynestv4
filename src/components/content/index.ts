@@ -6,6 +6,7 @@ import BitToggler from "./BitToggler.astro";
 import Callout from "./Callout.astro";
 import CheckYourself from "./CheckYourself.astro";
 import PlayableGame from "./PlayableGame.astro";
+import ProjectDownload from "./ProjectDownload.astro";
 import Steps from "./Steps.astro";
 import Table from "./Table.astro";
 import Term from "./Term.astro";
@@ -18,6 +19,7 @@ export const contentComponents = {
   Callout,
   CheckYourself,
   PlayableGame,
+  ProjectDownload,
   Steps,
   Term,
   // Plain Markdown elements

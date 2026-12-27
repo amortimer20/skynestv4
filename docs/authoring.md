@@ -163,6 +163,7 @@ These work in any activity or deck with no import:
 | `<CheckYourself question="…" choices={[…]} />` | A practice question with feedback on every choice |
 | `<BitToggler />` | Bit switches students flip, showing the pattern, number and (at 8 bits) letter; with 1–3 bits it lists the patterns found. `start={8}` starts on 8 bits. |
 | `<PlayableGame slug="…" title="…" />` | Click-to-launch WebGL build from `public/games/<slug>/index.html` (gitignored; optional `src`, `aspect`, and controls or notes between the tags) |
+| `<ProjectDownload file="…" kind="package" size="…" unity="…" />` | Student download card for files in `public/downloads/game-design/` (gitignored; kinds: `project`, `package`, `update`, `assets`, `catch-up`; pass `catchUpLabel` for a custom `<details>` summary) |
 
 Leave a blank line after an opening tag and before a closing tag whenever the content inside is Markdown (lists, code blocks, several paragraphs):
 

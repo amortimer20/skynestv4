@@ -14,19 +14,24 @@ draft: true
 
 A <Term id="component">component</Term> gives a <Term id="gameobject">GameObject</Term> an ability. Gravity doesn't pull a new rock until you add a <Term id="rigidbody-2d">Rigidbody 2D</Term> component, which lets Unity's physics move it.
 
-You'll work in a fresh copy of **Playground** again so **Level 1** stays clean for Activity 1.6.
+Work in a copy so the original **Playground** stays clean and **Level 1** stays untouched until Activity 1.6. Open your **space-shooter** project in Unity, choose **Skynest > Open Tour**, click **Lessons**, and pick **Make Things Fall**.
+
+<details>
+<summary>Steps without the tour</summary>
 
 <Steps>
 
 1. Open your **space-shooter** project, then open **Assets > Playground > Playground**.
-2. Choose **File > Save As**. Name your copy **Bounce Test** and save it in the **Playground** folder.
+2. Choose **File > Save As**. Name your copy **Bounce Test** and save it in **Assets > Playground**.
 3. Drag **Big Obstacle** from **Assets > Sprites > Arcade** into the scene. Set its Position to X `0`, Y `3`.
 4. In the Inspector, click **Add Component**, search for `Rigidbody 2D`, and add it.
 5. Click **Play**, watch, then stop.
 
 </Steps>
 
-[CLIP — clicking Add Component in the Inspector, searching Rigidbody 2D, and adding it to Big Obstacle · from tag space-shooter/01-start]
+</details>
+
+[CLIP — clicking Add Component in the Inspector, searching Rigidbody 2D, and adding it to Big Obstacle · from tag space-shooter/01-start-r2]
 
 In <Term id="play-mode">Play mode</Term>, the rock falls faster and faster until it drops off the screen.
 
@@ -34,7 +39,10 @@ In <Term id="play-mode">Play mode</Term>, the rock falls faster and faster until
 
 Checking every pixel of a <Term id="sprite">sprite</Term> takes extra work, so most 2D games wrap objects in an invisible <Term id="hitbox">hitbox</Term> instead. Unity calls that component a <Term id="collider">collider</Term>. Both objects need one, or they pass straight through each other.
 
-Players feel cheated when they crash into empty space, so fitting a collider to its sprite makes a game feel fair.
+Players feel cheated when they crash into empty space, so fitting a collider to its sprite makes a game feel fair. Follow the **Skynest Tour** panel in Unity.
+
+<details>
+<summary>Steps without the tour</summary>
 
 <Steps>
 
@@ -46,6 +54,8 @@ Players feel cheated when they crash into empty space, so fitting a collider to 
 6. Click **Play** again to check that the gap is gone, then stop.
 
 </Steps>
+
+</details>
 
 The thin green circle in the Scene window is the rock's collider:
 
@@ -71,7 +81,10 @@ After: Radius `0.7`
 
 ## Compare two bounces
 
-A <Term id="physics-material">physics material</Term> sets how bouncy and how slippery a collider is. Make two of them, so you can test two rocks side by side.
+A <Term id="physics-material">physics material</Term> sets how bouncy and how slippery a collider is. Make two of them using the **Skynest Tour** panel so you can test two rocks side by side.
+
+<details>
+<summary>Steps without the tour</summary>
 
 <Steps>
 
@@ -83,7 +96,9 @@ A <Term id="physics-material">physics material</Term> sets how bouncy and how sl
 
 </Steps>
 
-[CLIP — creating Low Bounce with Create > 2D > Physics Material 2D and assigning it in Circle Collider 2D's Material picker · from tag space-shooter/01-start]
+</details>
+
+[CLIP — creating Low Bounce with Create > 2D > Physics Material 2D and assigning it in Circle Collider 2D's Material picker · from tag space-shooter/01-start-r2]
 
 ![The Circle Collider 2D settings, with the Material box set to Low Bounce and the Radius set to 0.7](./img/1-4-collider-settings.png)
 
@@ -103,11 +118,25 @@ Secretly choose a **bowling ball**, a **basketball** or a **beach ball**. Change
 - **Bounciness:** click **High Bounce** in the Project window.
 - **<Term id="gravity-scale">Gravity Scale</Term>:** select the rock and look in its Rigidbody 2D. `1` is normal, and a lower number makes it fall more slowly.
 
-Stop Play mode before each change, and predict what the change will do. When it feels right, stop and press **Ctrl+S** to save, then write your ball and its settings in your Google Doc.
+Stop Play mode before each change, and predict what the change will do. Follow the final step in the **Skynest Tour** panel, then write your ball and its settings in your Google Doc.
+
+<details>
+<summary>Steps without the tour</summary>
+
+<Steps>
+
+1. With Play mode stopped, adjust **High Bounce**'s **Bounciness** or the right rock's **Gravity Scale** until it moves like your chosen ball.
+2. Click **Play** to test, click **Stop**, and press **Ctrl+S** to save.
+
+</Steps>
+
+</details>
 
 Show a classmate and ask which ball it is. If everyone is busy, start Wrap up while you wait. If they guess wrong, change **one** setting and test again. If you're short on time, one test is enough.
 
 ## Wrap up
+
+Before you close Unity, choose **Skynest > Back Up Project** to save a dated backup of your work on this PC.
 
 <CheckYourself
   question="A rock has a Rigidbody 2D with a Gravity Scale of `1`, but no collider. The floor below it has a collider. What happens in Play mode?"

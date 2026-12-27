@@ -51,7 +51,11 @@ export function checkLinks({ distDir, pages }) {
         report(`add the trailing slash: ${pathname}/`);
         continue;
       } else {
-        report("no such page or file");
+        if (pathname.startsWith("/downloads/game-design/")) {
+          report("missing download file — export it from unity-game-projects and copy it to public/downloads/game-design/");
+        } else {
+          report("no such page or file");
+        }
         continue;
       }
 

@@ -17,29 +17,31 @@ import StartVsUpdate from "./img/1-5-start-vs-update.svg";
 
 A <Term id="script">script</Term> is a file of instructions you write to give a game its own rules. A <Term id="game-engine">game engine</Term> can tell when a shot hits a rock. Your script decides how many points the player gets for that hit.
 
-In Unity, you write scripts in C# (say “C sharp”). You attach a script to a <Term id="gameobject">GameObject</Term> as a <Term id="component">component</Term>, just like the <Term id="rigidbody-2d">Rigidbody 2D</Term> you added in Activity 1.4. You'll work in a copy of **Playground** again so **Level 1** stays clean for Activity 1.6.
+In Unity, you write scripts in C# (say “C sharp”). You attach a script to a <Term id="gameobject">GameObject</Term> as a <Term id="component">component</Term>, just like the <Term id="rigidbody-2d">Rigidbody 2D</Term> you added in Activity 1.4. Work in a copy so the original **Playground** stays clean and **Level 1** stays untouched until Activity 1.6.
+
+Open your **space-shooter** project in Unity, choose **Skynest > Open Tour**, click **Lessons**, and pick **Your First Script**.
+
+<details>
+<summary>Steps without the tour</summary>
 
 <Steps>
 
 1. Open your **space-shooter** project, then open **Assets > Playground > Playground**.
-2. Choose **File > Save As**. Name your copy **Script Test** and save it in the **Playground** folder.
+2. Choose **File > Save As**. Name your copy **Script Test** and save it in **Assets > Playground**.
 3. Drag **Big Obstacle** from **Assets > Sprites > Arcade** into the scene.
 4. In the Project window, right-click inside **Assets > Playground** and choose **Create > Scripting > MonoBehaviour Script**.
 5. Name it `HelloUnity`, with a capital H and U and no space, and press **Enter**. Unity adds `.cs` for you.
+6. Once Unity finishes checking the script, drag **HelloUnity** from the Project window onto **Big Obstacle** in the <Term id="hierarchy">Hierarchy</Term>.
+7. Select **Big Obstacle** and look for **Hello Unity (Script)** in the <Term id="inspector">Inspector</Term>.
+8. Press **Ctrl+S** to save the scene.
 
 </Steps>
 
-[STILL — the Create > Scripting menu with MonoBehaviour Script highlighted in Assets > Playground · from tag space-shooter/01-start]
+</details>
 
-<Steps>
+[STILL — the Create > Scripting menu with MonoBehaviour Script highlighted in Assets > Playground · from tag space-shooter/01-start-r2]
 
-1. Once Unity finishes checking the script, drag **HelloUnity** from the Project window onto **Big Obstacle** in the <Term id="hierarchy">Hierarchy</Term>.
-2. Select **Big Obstacle** and look for **Hello Unity (Script)** in the <Term id="inspector">Inspector</Term>.
-3. Press **Ctrl+S** to save the scene.
-
-</Steps>
-
-[CLIP — dragging HelloUnity from Project onto Big Obstacle in the Hierarchy so Hello Unity (Script) appears in the Inspector · from tag space-shooter/01-start]
+[CLIP — dragging HelloUnity from Project onto Big Obstacle in the Hierarchy so Hello Unity (Script) appears in the Inspector · from tag space-shooter/01-start-r2]
 
 ### Write the script
 
@@ -75,7 +77,7 @@ public class HelloUnity : MonoBehaviour
 
 </Steps>
 
-[STILL — the Console tab open beside Project, showing Rock ready · from tag space-shooter/01-start]
+[STILL — the Console tab open beside Project, showing Rock ready · from tag space-shooter/01-start-r2]
 
 In <Term id="play-mode">Play mode</Term>, the rock stays still and the message appears in the Console. Your run should look like this:
 
@@ -91,7 +93,10 @@ Unity checks your scripts each time you save and return to it. If it finds a mis
 
 Look at the line number first, then read the message. The column is where Unity noticed the problem, which can be just after the actual mistake. Double-click a red error to open that line in your code editor.
 
-Start a Google Doc named **1-5-your-first-script**. You'll break your working script on purpose, one bug at a time. Follow these steps for each round:
+Start a Google Doc named **1-5-your-first-script**. Follow the three error-fixing rounds in the **Skynest Tour** panel—you'll break your working script on purpose, one bug at a time.
+
+<details>
+<summary>Steps without the tour</summary>
 
 <Steps>
 
@@ -102,6 +107,8 @@ Start a Google Doc named **1-5-your-first-script**. You'll break your working sc
 5. Click **Play** to check that `Rock ready` prints again, then stop.
 
 </Steps>
+
+</details>
 
 ### Round 1
 
@@ -177,7 +184,10 @@ public class HelloUnity : MonoBehaviour
 
 In your Google Doc, predict how many times each message will print in 3 seconds at 60 frames per second. Unity's Editor can run faster or slower than 60 frames per second depending on the computer, so your real count may be higher or lower than your prediction.
 
-**Collapse**, a button at the top of the Console, groups identical messages on one row. The number on the right of the row tells you how many times that message printed.
+**Collapse**, a button at the top of the Console, groups identical messages on one row. The number on the right of the row tells you how many times that message printed. Follow the final step in the **Skynest Tour** panel.
+
+<details>
+<summary>Steps without the tour</summary>
 
 <Steps>
 
@@ -188,16 +198,20 @@ In your Google Doc, predict how many times each message will print in 3 seconds 
 
 </Steps>
 
+</details>
+
 <details>
 <summary>Check your result</summary>
 
 In Play mode, your first message has a count of `1`. The count beside `New frame` keeps climbing until you stop. At exactly 60 frames per second, 3 seconds gives 180. Yours depends on your computer's speed and how long you played.
 
-[STILL — Console toolbar with Clear and Collapse visible and a count beside New frame · from tag space-shooter/01-start]
+[STILL — Console toolbar with Clear and Collapse visible and a count beside New frame · from tag space-shooter/01-start-r2]
 
 </details>
 
 ## Wrap up
+
+Before you close Unity, choose **Skynest > Back Up Project** to save a dated backup of your work on this PC.
 
 <CheckYourself
   question="You want the ship to start each game with three lives. Where should you set that number?"
