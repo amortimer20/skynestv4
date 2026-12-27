@@ -171,12 +171,12 @@ DLC add-ons give fast finishers optional "juice" (visual/audio polish), extra me
 
 ## Unity Activities
 
-Game Design builds one Unity project per game across many lessons, so its activities differ from the rules above in these ways:
+Game Design builds one Unity project per game across many lessons, using SkyNest pages alongside in-editor Unity tours. See [game-design-conventions.md](game-design-conventions.md) for the full sharing, tour, folder, and testing rules. The core differences from other courses are:
 
-- **One project per game:** Name it after the game (`space-shooter`, `eagle-force`), with no activity-number prefix, so renumbering lessons never breaks project paths. That activity has students open the supplied starter project instead of creating one. Later lessons and DLCs say `Open your **space-shooter** project.` instead of creating a new one. A bonus game or group project gets its own project.
+- **One project per game:** Name it after the game (`space-shooter`, `eagle-force`), with no activity-number prefix, so renumbering lessons never breaks project paths. Games start from either a starter project `.zip` (such as Eagle Force) or a new Universal 2D project plus a starter `.unitypackage` (Space Shooter and later main games). Later lessons and DLCs say `Open your **space-shooter** project.` instead of creating a new one. A bonus game or group project gets its own project.
 - **Whole scripts, titled by filename:** Show every script a task changes in full, with `title="PlayerMovement.cs"` and `ins` on the new lines. Don't repeat scripts the task doesn't change. If students use a supplied script without editing it, say what it does and which line they write to use it.
-- **Written answers:** Use a Google Doc named after the activity (`1-3-make-things-fall`), since a Unity project has no place for them. A tabletop activity with no computer work uses paper.
-- **Visuals in Unity steps:** Pair every new editor workflow (adding a component, editing an Inspector field, dragging a prefab, fitting a collider) with a real Unity Editor screenshot or a short screencast clip (`.webp` or `.mp4`), rather than text steps alone.
+- **Written answers:** Use a Google Doc named after the activity (`1-4-make-things-fall`), since a Unity project has no place for them. A tabletop activity with no computer work uses paper.
+- **In-editor tours and visuals:** Pair every new editor workflow (adding a component, editing an Inspector field, dragging a prefab, fitting a collider) with a real Unity Editor screenshot or a short screencast clip (`.webp` or `.mp4`), rather than text steps alone. Match tour section headings to the page's action headings, include a collapsed `Steps without the tour` block inside each task that uses the tour on early guided lessons, and keep visible `<Steps>` for new skills on later lessons.
 - **Game kickoffs:** Each taught game starts with a playable browser build (`<PlayableGame>`), a labeled Gameplay Overview Screen, its core loop, and a plain-English list of the mechanics the project will build.
 - **Expected result:** End a task that changes the game with a capture, or with a sentence starting `In Play mode,` that says what students should see. Use a `text` block only for messages in the Console.
 

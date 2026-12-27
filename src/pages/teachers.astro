@@ -329,15 +329,18 @@ const kinds = [
       </ul>
 
       <h3>Unity activities</h3>
+      <p>
+        Full Game Design rules for project sharing, in-editor tours, folder ownership, and testing live in <code>docs/game-design-conventions.md</code>.
+      </p>
       <ul>
         <li>
-          <strong>One project per game</strong>, named after the game (<code>space-shooter</code>, <code>eagle-force</code>) with no activity-number prefix. The first activity opens the supplied starter project. Later lessons and DLCs open the same one instead of creating a new project. A bonus game or group project gets its own.
+          <strong>One project per game</strong>, named after the game (<code>space-shooter</code>, <code>eagle-force</code>) with no activity-number prefix. Games start from a starter project <code>.zip</code> (Eagle Force, bonus and group starters) or a new Universal 2D project plus a starter <code>.unitypackage</code> (Space Shooter and later main games). Later lessons and DLCs open the same project. A bonus game or group project gets its own.
         </li>
         <li>
           <strong>Show each changed script in full</strong>, titled with its filename (<code>title="PlayerMovement.cs"</code>), with <code>ins</code> on the new lines. Leave out scripts the task doesn't change. For a supplied script students don't edit, say what it does and which line they write to use it.
         </li>
         <li>
-          <strong>Visuals in Unity steps:</strong> pair every new editor workflow with a real Unity screenshot or a short screencast clip, and start each taught game with a playable browser build, a labeled Gameplay Overview Screen, and a list of the mechanics it will build.
+          <strong>In-editor tours and visuals:</strong> pair every new editor workflow with a real Unity screenshot or a short screencast clip, sync tour section headings to the page's action headings, include a collapsed <code>Steps without the tour</code> block inside each task that uses the tour on early guided lessons, and keep visible <code>&lt;Steps&gt;</code> for new skills on later lessons. Start each taught game with a playable browser build, a labeled Gameplay Overview Screen, and a list of the mechanics it will build.
         </li>
         <li>
           <strong>End a task that changes the game</strong> with a capture, or a sentence starting “In Play mode,” that says what students should see. A <code>text</code> block is only for Console messages.

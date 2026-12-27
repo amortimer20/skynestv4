@@ -27,7 +27,7 @@ description: >-
 - Add up the time for each task. If the tasks pass about 35 minutes, consider moving something to another lesson.
 - When tasks build one program, every block shows the whole program from line 1. Separate short programs (predict-and-run, a bug hunt) are each shown complete.
 - When code is replaced or deleted, state the line count before and after. Never collapse lines being added.
-- Game Design follows "Unity Activities" in `docs/conventions.md`: one project per game, and whole scripts titled with their filename.
+- Game Design follows "Unity Activities" in `docs/conventions.md` and the full Unity sharing, tour, and testing rules in `docs/game-design-conventions.md`: one project per game, whole scripts titled with their filename, and tour headings synced to page headings.
 - Keep the phrases "your code editor" and "run your program" word for word. They'll be replaced once the class editor is named.
 - Reflection and non-code answers go in the project as comments, or in a Google Doc when the activity has no program.
 - Submission lines stay general ("then submit it").

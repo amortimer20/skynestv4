@@ -19,6 +19,7 @@ Read the guide that covers what you're changing:
 | [`docs/design-system.md`](docs/design-system.md) | colors, fonts, shapes, effects, contrast, theme settings |
 | [`docs/authoring.md`](docs/authoring.md) | mechanics of courses, units, activities, components, code blocks, decks |
 | [`docs/conventions.md`](docs/conventions.md) | the source of truth for voice, the Anti-Slop Ban List, activity structure, decks, naming, embeds |
+| [`docs/game-design-conventions.md`](docs/game-design-conventions.md) | Game Design rules for Unity project/asset sharing, in-editor tours, folder ownership, and release checks |
 | [`docs/curriculum-blueprints.md`](docs/curriculum-blueprints.md) | 2027–28 course maps and pacing. Locked in for every course except Game Design, which is approved for a January 2027 pilot and may change after it |
 | [`templates/`](templates/README.md) | starter MDX for each activity kind. Start every new activity from one |
 
@@ -41,7 +42,7 @@ Before committing, `npm run check` and `npm run build:samples` must pass. `npm r
 - **Bootstrap 6 CSS only.** Use Bootstrap 6 class names and theme through CSS variables. No Sass, no Tailwind.
 - **Ask before adding dependencies,** runtime or dev.
 - **Keep docs and `/teachers/` in sync.** When a convention, component, or build check changes, update the matching doc and `src/pages/teachers.astro` in the same change.
-- **Protect private and large files.** Never commit instructor-only material, graded answer keys, or exported builds under `public/games/` (gitignored). `<CheckYourself>` ships answers to students' browsers and is for practice only.
+- **Protect private and large files.** Never commit instructor-only material, graded answer keys, exported builds under `public/games/`, or generated student downloads under `public/downloads/game-design/` (both gitignored). `<CheckYourself>` ships answers to students' browsers and is for practice only.
 - **v4 stands alone.** Work on v4 never edits `skynest-nexus` (v3), and v3 pages are not a reference or a justification for v4 content.
 
 ## Content rules

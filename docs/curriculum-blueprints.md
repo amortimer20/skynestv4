@@ -93,7 +93,7 @@
 * **Design routine, used in every tuning and design challenge:** Predict what the player will do. Watch someone play without helping. Change one thing. Test again.
 * **What gets in:** An idea is included only if the game needs it or it gives students a design choice. Anything else is a DLC or is left out.
 * **Engine:** Unity 6.7 LTS, 2D, the built-in `Rigidbody2D`/`Collider2D` components. The supplied starters are prepared without Physics 2D Core.
-* **Starter projects:** Each taught game opens from a supplied project with the art, input, text, scene list and tile palette already set up. Recovery copies at major checkpoints let an absent student, or one with a broken project, rejoin.
+* **Starter projects & packages:** Eagle Force (`1.2`), bonus games, and group project starters open from a supplied project `.zip`. Space Shooter (`1.3`) and later main games start from a new Universal 2D project plus a starter `.unitypackage` (with a small setup script for tags and project settings), and later lessons/tours arrive as update `.unitypackage` files. Catch-up `.zip` copies at major checkpoints let an absent student, or one with a broken project, rejoin. See `docs/game-design-conventions.md`.
 * **Input:** `Keyboard.current` only, read in `Update`. `isPressed` for held keys, `wasPressedThisFrame` for single presses.
 * **Movement:** Set the player's `Rigidbody2D.linearVelocity` from `Update` in all three games. The platformer changes only the horizontal part, so gravity and jumping still work. Walls and the edges of the play area are solid colliders; enemies, bullets, pickups and everything on the shooter's level strip, including its walls, are triggers. This is the simplest version, and it has to pass the movement test under "Before each game is taught". If it fails, all three games switch to one supplied pattern: read input in `Update`, apply velocity in `FixedUpdate`, and remember a jump press until then.
 * **Art:** Each taught game has a base set of pixel art. The shooter's is Arcade, and it also has two alternatives, Military and Ocean, with the same file names and sizes, so students can swap or mix them. More walls and obstacles for each set come before 1.11 is written. Students learn browser LibreSprite in 1.13 (right after Checkpoint 1) so they can drop custom art into Level 2, practice pixel-art homework in Q1/Q2, and draw original art for group projects.
@@ -116,7 +116,7 @@
 | 1.1 | What Makes a Game? (tabletop, no computers) | Lesson | 1 | None | Rules, goals, core loop; the design routine | Predict what one rule change will do, then replay |
 | 1.2 | What Is a Game Engine? (*Eagle Force* demo) | Lesson | 1 | What engines handle (rendering, physics, input, audio, scenes) vs. what designers decide; Unity vs. Godot vs. Unreal; exploring and hacking a finished 2D action game in the Inspector and Scene view (no code) | How engine systems shape game feel; changing one value at a time | Play the *Eagle Force* web build, hack Eddie's feel, drop in enemies and obstacles from the Toy Box prefabs, build a section of the level in Unity, then watch a classmate play it |
 | | **Game 1: Space Shooter** | | **14** | | | |
-| 1.3 | START: Space Shooter | Lesson | 1 | Play the Space Shooter browser build; Gameplay Overview Screen and Game Mechanics checklist; Scene, GameObjects, Transform, Play, saving | Deconstructing a game; composition and focal point | Break down Space Shooter's loop and mechanics, then arrange your own space scene |
+| 1.3 | START: Space Shooter | Lesson | 1 | Play the Space Shooter browser build; Gameplay Overview Screen and Game Mechanics checklist; create a Universal 2D project and import the starter package (trim move/turn/resize warmup to fit 55 min); Scene, GameObjects, Transform, Play, saving | Deconstructing a game; composition and focal point | Break down Space Shooter's loop and mechanics, then arrange your own space scene |
 | 1.4 | Make Things Fall | Lesson | 1 | Components, Rigidbody2D, colliders (hitboxes), physics materials, gravity scale | Predictable behavior and fair hitboxes | Predict and compare two bounce settings, then tune a rock to move like a real ball |
 | 1.5 | Your First Script | Lesson | 1 | Attach a script, `Start`, `Update`, `Debug.Log`, reading an error | | Fix a broken script, then change its message |
 | 1.6 | Make the Ship Drift | Lesson | 1 | Set up the ship in Level 1 (Rigidbody2D, collider, gravity off, Z rotation frozen), `float` variables, Inspector values, `Vector2`, `linearVelocity`. The Rigidbody2D field is supplied and explained | Tuning; changes made in Play are lost | Make it drift diagonally |
@@ -211,7 +211,7 @@
 * **GP1 starters:** the shooter, a catch-and-dodge game, or a side-scrolling flyer. The last two are supplied as working projects that use only ideas taught in Quarter 1. Teams that choose the shooter or the flyer can also build their own levels.
 * **GP1 minimum:** one rule change that affects how people play, plus one original sprite. More features are optional.
 * **GP2 starting point:** any 2D game from the course, or a finished 2D bonus game. It must add a new decision, goal or combination of rules. New graphics alone don't count.
-* **Sharing a project:** Each team keeps one main project on one PC and rotates who drives. Teammates can test ideas in their own copy of the starter on their own PC, and the team rebuilds the chosen idea in the main project. Only images, sounds and paper plans are handed over as files. At the end of each session the team zips `Assets`, `Packages` and `ProjectSettings` (not `Library`) as a dated backup, saved somewhere every teammate can reach from another lab PC. Students practice restoring one on GP1 Day 1.
+* **Sharing a project:** Each team keeps one main project on one PC and rotates who drives. Teammates can test ideas in their own copy of the starter on their own PC, and the team rebuilds the chosen idea in the main project. Only images, sounds and paper plans are handed over as files. At the end of each session the team zips `Assets`, `Packages` and `ProjectSettings` (not `Library`) as a dated local backup (automated by **Skynest > Back Up Project** once built), keeping the last three backups plus an off-PC copy at milestones. Students practice restoring one on GP1 Day 1.
 * **Grading (from section 1):** one team grade; individual logs and reflections are part of it.
 
 ## Weekly formative homework (Chromebooks)
@@ -276,7 +276,7 @@ Run its starter on a lab PC with a student account: Unity version, keyboard inpu
 
 ## Still to decide
 
-* **Backups:** where teams save them. Student network drives have a 1 GB limit, so measure a zipped project before choosing.
+* **Backups:** students use the same lab PC each class with no network drive assumed. Confirm the local folder path teammates can access on a lab PC, plus where teams keep off-PC milestone copies.
 * **Chromebook verification:** test browser LibreSprite export + file transfer to lab PCs, and test the `1.7a Ship Controls` Phosphor Unity-shim pilot on a managed student Chromebook.
 * **Rubrics** for both group projects.
 
