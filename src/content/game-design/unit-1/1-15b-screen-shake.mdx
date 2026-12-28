@@ -1,0 +1,133 @@
+---
+title: "DLC: Screen Shake"
+kind: enrichment
+minutes: 30
+objectives:
+  - Reuse the Time.deltaTime timer pattern to shake Main Camera briefly and return it to its starting position
+  - Use else, method parameters, and FindAnyObjectByType to trigger ScreenShake on hits
+draft: true
+---
+
+This optional DLC builds on Activity 1.12 (**Send in a Swarm**) and Activity 1.15 (**Hits and Score**) by reusing a <Term id="delta-time">Time.deltaTime</Term> <Term id="timer">timer</Term> to give **Main Camera** a short jolt on big hits.
+
+## Three new C# pieces you will use
+
+- **`else`:** pairs with an `if` block and runs whenever the `if` condition is false. Here, while `shakeTimer > 0f`, the camera shakes; `else`, it snaps back to `startPosition`.
+- **Method parameters:** `public void Trigger(float duration, float strength)` accepts two numbers from whoever calls it—how long to shake and how far to jump.
+- **`FindAnyObjectByType<ScreenShake>()`:** asks Unity to find the **Screen Shake** component currently in the scene (on **Main Camera**) so any target can call `Trigger(...)` without wiring a slot on every prefab.
+
+## Write ScreenShake.cs
+
+Instead of counting up like `Swarm.cs`, a screen-shake timer counts **down** toward zero. Saving `startPosition` in `Start()` keeps the camera's `Z` value (`-10`) intact so the camera always returns cleanly to center.
+
+<Steps>
+
+1. Open your **space-shooter** project and open **Assets > Levels > Level 1**.
+2. In **Assets > Scripts**, create a new **MonoBehaviour Script** named **ScreenShake** (`ScreenShake.cs`).
+3. Replace the whole file with the code below and save. The file goes from 16 lines to 34.
+
+</Steps>
+
+```csharp title="ScreenShake.cs" ins={1-34}
+using UnityEngine;
+
+public class ScreenShake : MonoBehaviour
+{
+    Vector3 startPosition;
+    float shakeTimer = 0f;
+    float shakeStrength = 0f;
+
+    void Start()
+    {
+        startPosition = transform.position;
+    }
+
+    public void Trigger(float duration, float strength)
+    {
+        shakeTimer = duration;
+        shakeStrength = strength;
+    }
+
+    void Update()
+    {
+        if (shakeTimer > 0f)
+        {
+            shakeTimer -= Time.deltaTime;
+            float offsetX = Random.Range(-shakeStrength, shakeStrength);
+            float offsetY = Random.Range(-shakeStrength, shakeStrength);
+            transform.position = startPosition + new Vector3(offsetX, offsetY, 0f);
+        }
+        else
+        {
+            transform.position = startPosition;
+        }
+    }
+}
+```
+
+## Attach ScreenShake and trigger it on big hits
+
+If you have already completed another DLC that edits `Target.cs`, add only the highlighted lines directly above `Destroy(other.gameObject);`—do not replace the whole file.
+
+<Steps>
+
+1. In **Level 1**, select **Main Camera** in the **Hierarchy**, click **Add Component**, and add **Screen Shake**. Press **Ctrl+S**.
+2. Open **Assets > Levels > Level 2** (if you built it), add **Screen Shake** to its **Main Camera**, and press **Ctrl+S**.
+3. Open **Assets > Scripts > Target.cs** and add the highlighted lines above `Destroy(other.gameObject);`, then save. Starting from the base 1.15 script, the file goes from 16 lines to 21. *(To shake only on big targets instead of every enemy, wrap the shake call in `if (points >= 20)`.)*
+
+</Steps>
+
+```csharp title="Target.cs" ins={12-16}
+using UnityEngine;
+
+public class Target : MonoBehaviour
+{
+    public int points = 10;
+
+    void OnTriggerEnter2D(Collider2D other)
+    {
+        if (other.CompareTag("Bullet"))
+        {
+            ScoreKeeper.Add(points);
+            ScreenShake shaker = FindAnyObjectByType<ScreenShake>();
+            if (shaker != null)
+            {
+                shaker.Trigger(0.12f, 0.12f);
+            }
+            Destroy(other.gameObject);
+            Destroy(gameObject);
+        }
+    }
+}
+```
+
+[CLIP — Game view showing Main Camera jolting briefly when a target is destroyed and snapping back to center · from 1.15b DLC]
+
+<Steps>
+
+1. Return to **Level 1** and click **Play**.
+2. Shoot enemies and feel the camera jolt. Try tuning the two numbers in `shaker.Trigger(0.12f, 0.12f)`—for example a light `0.08f, 0.08f` vs. a heavy `0.2f, 0.25f`—until it feels crisp without making it hard to dodge. Click **Stop**.
+
+</Steps>
+
+**Done when:** shooting a target shakes the screen briefly and **Main Camera** always returns cleanly to `(0, 0, -10)` afterward.
+
+## Wrap up
+
+<CheckYourself
+  question="Why does ScreenShake.cs save startPosition in Start() and snap back to it in the else block?"
+  choices={[
+    { text: "So the camera never drifts off-center after several shakes", correct: true, why: "Offsetting from a saved startPosition guarantees the camera returns to its exact original spot." },
+    { text: "Because Unity deletes Main Camera if it moves without Start()", why: "Unity won't delete the camera, but random offsets would drift away from the play area." },
+    { text: "To pause the Level strip during the shake", why: "ScreenShake only moves Main Camera; Level.cs keeps scrolling." },
+  ]}
+/>
+
+<CheckYourself
+  question="What happens if you pass 0.5f for strength in shaker.Trigger(0.12f, 0.5f)?"
+  choices={[
+    { text: "The camera jumps much farther on each frame during the 0.12-second shake", correct: true, why: "The second argument sets shakeStrength, which controls the Random.Range distance." },
+    { text: "The shake lasts half a second instead of 0.12 seconds", why: "The first argument (0.12f) controls duration; the second controls strength." },
+    { text: "The bullets fly twice as fast", why: "ScreenShake only affects Main Camera's Transform." },
+  ]}
+/>

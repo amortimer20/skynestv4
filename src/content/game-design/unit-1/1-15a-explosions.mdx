@@ -1,0 +1,106 @@
+---
+title: "DLC: Explosions"
+kind: enrichment
+minutes: 30
+objectives:
+  - Build a one-shot Particle System explosion prefab that fades out and deletes itself when finished
+  - Spawn the explosion prefab from Target.cs whenever a bullet destroys an enemy or mine
+draft: true
+---
+
+This optional DLC builds on Activity 1.15 (**Hits and Score**) by spawning a short burst of particles whenever you destroy a target.
+
+## Build an explosion prefab
+
+Unity's <Term id="particle-system">Particle System</Term> spawns dozens of small dots that fly outward and fade out. Turning off **Looping** and setting **Stop Action** to **Destroy** makes each explosion clean itself up automatically once its particles finish.
+
+<Steps>
+
+1. Open your **space-shooter** project and open **Assets > Levels > Level 1**.
+2. In the **Hierarchy**, right-click an empty area and choose **Effects > Particle System**. Rename it **Explosion**.
+3. In the **Transform** component, set **Rotation X** to `0` so the particle burst faces the 2D camera cleanly.
+4. In the top section of the **Particle System** Inspector, set:
+   - **Duration:** `0.4`
+   - **Looping:** unchecked
+   - **Start Lifetime:** `0.35`
+   - **Start Speed:** `3`
+   - **Start Size:** `0.18`
+   - **Start Color:** bright orange or yellow (or a color that fits your art set)
+   - **Stop Action:** `Destroy`
+5. Open the **Emission** module: set **Rate over Time** to `0`, click **+** under **Bursts**, and set **Count** to `18` at Time `0.00`.
+6. Open the **Shape** module and set **Shape** to **Circle** with **Radius** `0.15` so particles burst outward in 2D.
+7. Check the **Color over Lifetime** module, click its color bar, and set the top-right alpha stop to `0` so particles fade away as they disappear.
+8. Open the **Renderer** module and set **Order in Layer** to `5` so explosions draw in front of the background and enemies.
+9. Drag **Explosion** from the **Hierarchy** into **Assets > Prefabs** to turn it into a <Term id="prefab">prefab</Term>, then delete the copy from the **Hierarchy**.
+
+</Steps>
+
+[STILL — Inspector for Explosion.prefab showing Stop Action Destroy, Emission Burst of 18, Circle shape, and Color over Lifetime fade · from 1.15a DLC]
+
+## Spawn the explosion on hit
+
+Add an optional `explosionPrefab` slot to `Target.cs` and call <Term id="instantiate">Instantiate</Term> when a bullet hits. Checking `if (explosionPrefab != null)` means any target without an explosion assigned still works with no errors.
+
+If you have already completed another DLC that edits `Target.cs`, add only the highlighted lines (the field at the top and the `if` block directly above `Destroy(other.gameObject);`)—do not replace the whole file.
+
+<Steps>
+
+1. Open **Assets > Scripts > Target.cs**.
+2. Add the `explosionPrefab` field and the `if (explosionPrefab != null)` block above `Destroy(other.gameObject);`, then save. Starting from the base 1.15 script, the file goes from 16 lines to 21.
+
+</Steps>
+
+```csharp title="Target.cs" ins={6,13-16}
+using UnityEngine;
+
+public class Target : MonoBehaviour
+{
+    public int points = 10;
+    public GameObject explosionPrefab;
+
+    void OnTriggerEnter2D(Collider2D other)
+    {
+        if (other.CompareTag("Bullet"))
+        {
+            ScoreKeeper.Add(points);
+            if (explosionPrefab != null)
+            {
+                Instantiate(explosionPrefab, transform.position, Quaternion.identity);
+            }
+            Destroy(other.gameObject);
+            Destroy(gameObject);
+        }
+    }
+}
+```
+
+<Steps>
+
+1. In **Assets > Prefabs**, double-click **Enemy** to open Prefab Mode and drag **Assets > Prefabs > Explosion** into **Target > Explosion Prefab**.
+2. Press **Ctrl+S** to save **Enemy**, then click the left arrow at the top of the **Hierarchy** to exit Prefab Mode.
+3. Repeat for **Mine** (and **Fast Enemy** if you built one).
+4. Click **Play** in **Level 1**, shoot several targets, and watch the **Hierarchy** to confirm each `Explosion(Clone)` deletes itself after its burst fades out. Click **Stop**.
+
+</Steps>
+
+**Done when:** shooting an enemy or mine spawns a particle burst that fades out at its position, and no leftover `Explosion(Clone)` objects pile up in the Hierarchy.
+
+## Wrap up
+
+<CheckYourself
+  question="Why did you set Stop Action to Destroy on the Explosion Particle System?"
+  choices={[
+    { text: "So Unity deletes each spawned Explosion(Clone) automatically once its particles finish", correct: true, why: "Without Stop Action = Destroy, finished explosion objects stay in the Hierarchy until the level ends." },
+    { text: "So the explosion destroys nearby enemies", why: "Particles are visual only unless you add colliders or scripts." },
+    { text: "So Looping turns back on", why: "Looping stays off so the explosion plays once." },
+  ]}
+/>
+
+<CheckYourself
+  question="Why does Target.cs check if (explosionPrefab != null) before calling Instantiate?"
+  choices={[
+    { text: "So a target with an empty Explosion Prefab slot still works without throwing a Console error", correct: true, why: "Checking for null prevents UnassignedReferenceException if you leave the slot blank on one prefab." },
+    { text: "Because Instantiate only works inside an if statement", why: "Instantiate works anywhere; the null check is a safety guard." },
+    { text: "To make the particles fly faster", why: "Start Speed on the Particle System controls particle speed." },
+  ]}
+/>

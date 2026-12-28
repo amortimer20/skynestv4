@@ -203,3 +203,17 @@ terms:
     term: feedback
     definition: Visual, audio, or score cues that show the player what their action just did.
     group: Design terms
+
+  # Space Shooter DLCs
+  - id: particle-system
+    term: Particle System
+    definition: A Unity component that spawns and animates many small visual particles for effects like explosions or trails.
+    group: Unity terms
+  - id: audio-source
+    term: Audio Source
+    definition: A Unity component that plays sound effects or looping music in a scene.
+    group: Unity terms
+  - id: bool
+    term: bool
+    definition: A variable type that stores only true or false, used as a yes-or-no switch in code.
+    group: Code terms

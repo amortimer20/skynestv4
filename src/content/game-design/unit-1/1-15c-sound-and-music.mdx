@@ -1,0 +1,146 @@
+---
+title: "DLC: Sound and Music"
+kind: enrichment
+minutes: 30
+objectives:
+  - Add looping background music with an Audio Source component
+  - Play sound effects for firing shots and destroying targets using AudioSource.PlayClipAtPoint
+draft: true
+---
+
+This optional DLC builds on Activity 1.14 (**Fire!**) and Activity 1.15 (**Hits and Score**) by adding sound effects and background music with Unity's <Term id="audio-source">Audio Source</Term>.
+
+## Import your audio clips
+
+You need three audio files (`.wav`, `.ogg`, or `.mp3`): a **laser shot**, an **explosion/hit**, and a **music loop**. You can generate retro shot and hit effects in a browser synth such as `sfxr.me`, and pick a looping background track from the class audio pack (or royalty-free music approved by your teacher).
+
+<Steps>
+
+1. Inside your **space-shooter** project's **Assets** folder, create a folder named **Audio**.
+2. Drag your shot, hit, and music audio files into **Assets > Audio**.
+3. Click any clip in the **Project** window and press the small Play button in the bottom-right preview pane to verify it plays cleanly.
+
+</Steps>
+
+## Add looping background music
+
+<Steps>
+
+1. Open **Assets > Levels > Level 1** and select **Main Camera** in the **Hierarchy**.
+2. Click **Add Component** and add an **Audio Source**.
+3. Drag your music clip into the **Audio Generator** (or **Audio Clip**) slot.
+4. Check **Play On Awake** and **Loop**, and set **Volume** to `0.35` so sound effects stand out over the music.
+5. Press **Ctrl+S** to save **Level 1**. Repeat these steps on **Main Camera** in **Level 2** if you built it.
+
+</Steps>
+
+[STILL — Main Camera Inspector showing Audio Source with music assigned, Play On Awake and Loop checked, and Volume at 0.35 · from 1.15c DLC]
+
+## Play shot and hit sound effects
+
+When a target is destroyed by `Destroy(gameObject);`, any Audio Source attached to that target disappears immediately before its sound can finish. `AudioSource.PlayClipAtPoint(clip, position)` spawns a temporary sound player that finishes playing and deletes itself—and playing it at `Camera.main.transform.position` puts the sound right on the camera's Audio Listener so it plays at full volume.
+
+If you have already completed another DLC that edits `PlayerShooting.cs` or `Target.cs`, add only the highlighted lines—do not replace the whole file.
+
+<Steps>
+
+1. Open **Assets > Scripts > PlayerShooting.cs**, add `public AudioClip shotSound;` at the top and the `if (shotSound != null)` block inside `Fire()`, then save. Starting from the base 1.14 script, the file goes from 29 lines to 34.
+
+</Steps>
+
+```csharp title="PlayerShooting.cs" ins={8,29-32}
+using UnityEngine;
+using UnityEngine.InputSystem;
+
+public class PlayerShooting : MonoBehaviour
+{
+    public GameObject bulletPrefab;
+    public float fireDelay = 0.25f;
+    public AudioClip shotSound;
+
+    float timer = 1f;
+
+    void Update()
+    {
+        timer += Time.deltaTime;
+
+        if (Keyboard.current.spaceKey.wasPressedThisFrame)
+        {
+            if (timer > fireDelay)
+            {
+                Fire();
+                timer = 0f;
+            }
+        }
+    }
+
+    void Fire()
+    {
+        Instantiate(bulletPrefab, transform.position, Quaternion.identity);
+        if (shotSound != null)
+        {
+            AudioSource.PlayClipAtPoint(shotSound, Camera.main.transform.position);
+        }
+    }
+}
+```
+
+<Steps>
+
+1. Open **Assets > Scripts > Target.cs**, add `public AudioClip hitSound;` at the top and the `if (hitSound != null)` block directly above `Destroy(other.gameObject);`, then save. Starting from the base 1.15 script, the file goes from 16 lines to 21.
+
+</Steps>
+
+```csharp title="Target.cs" ins={6,13-16}
+using UnityEngine;
+
+public class Target : MonoBehaviour
+{
+    public int points = 10;
+    public AudioClip hitSound;
+
+    void OnTriggerEnter2D(Collider2D other)
+    {
+        if (other.CompareTag("Bullet"))
+        {
+            ScoreKeeper.Add(points);
+            if (hitSound != null)
+            {
+                AudioSource.PlayClipAtPoint(hitSound, Camera.main.transform.position);
+            }
+            Destroy(other.gameObject);
+            Destroy(gameObject);
+        }
+    }
+}
+```
+
+<Steps>
+
+1. Select **Ship** in **Level 1**, drag your shot clip into **Player Shooting > Shot Sound**, and press **Ctrl+S**. (Set **Shot Sound** on **Ship** in **Level 2** too if you built it.)
+2. Open your **Enemy** <Term id="prefab">prefab</Term> in **Assets > Prefabs**, drag your hit clip into **Target > Hit Sound**, press **Ctrl+S**, and exit Prefab Mode. Repeat for **Mine** (and **Fast Enemy** if you built one).
+3. Click **Play** in **Level 1**, fire shots, and destroy enemies to test the volume balance. Click **Stop**, then adjust **Volume** on **Main Camera**'s **Audio Source** while stopped and press **Ctrl+S** so your change is saved.
+
+</Steps>
+
+**Done when:** background music loops during Play mode, firing plays your shot sound, and destroying an enemy plays the full hit sound even though the enemy disappears immediately.
+
+## Wrap up
+
+<CheckYourself
+  question="Why does Target.cs use AudioSource.PlayClipAtPoint instead of calling Play() on an Audio Source attached to the enemy?"
+  choices={[
+    { text: "Because Destroy(gameObject) removes the enemy immediately, which would cut off any Audio Source attached to it", correct: true, why: "PlayClipAtPoint creates a temporary Audio Source that finishes playing even after the enemy is destroyed." },
+    { text: "Because Unity only allows one Audio Source per scene", why: "Unity allows many Audio Sources; the issue is destroying the enemy right as the sound starts." },
+    { text: "Because PlayClipAtPoint automatically loops the sound forever", why: "PlayClipAtPoint plays the clip once and then deletes its temporary object." },
+  ]}
+/>
+
+<CheckYourself
+  question="Why do we lower the background music Volume to around 0.35?"
+  choices={[
+    { text: "So important gameplay feedback like shots and hits can be heard clearly over the music", correct: true, why: "Good audio mixing keeps feedback sounds louder than background loops." },
+    { text: "Because Unity mutes any Audio Source above 0.5", why: "Unity plays volumes up to 1.0; lowering music is a mixing choice." },
+    { text: "To make the music loop faster", why: "Volume changes loudness, not pitch or speed." },
+  ]}
+/>
