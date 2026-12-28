@@ -1,0 +1,103 @@
+---
+title: "DLC: High Score"
+kind: enrichment
+minutes: 30
+objectives:
+  - Save and load a persistent High Score across Play sessions using Unity's PlayerPrefs
+  - Display the best score on a UI Text object inside Canvas
+draft: true
+---
+
+This optional DLC builds on Activity 1.15 (**Hits and Score**) by remembering the player's **best score** even after Play mode stops or Unity closes, using `PlayerPrefs`.
+
+## Add a High Score label to Canvas
+
+<Steps>
+
+1. Open your **space-shooter** project and open **Assets > Levels > Level 1**.
+2. In the **Hierarchy**, expand **Canvas**, select the existing **Score** text object, and press **Ctrl+D** to duplicate it. Rename the copy **High Score Text**.
+3. Move **High Score Text** below **Score** on the right-hand HUD panel—lower its **Pos Y** by `180` in **Rect Transform** so the two multi-line labels do not overlap.
+4. Change its default text to `BEST` so you can spot it cleanly in the **Game** view, and press **Ctrl+S**.
+
+</Steps>
+
+## Write `HighScore.cs`
+
+New C# pieces used here:
+
+- **`using UnityEngine.UI;` and `Text`:** gives the script access to Unity's UI `Text` component so it can update `bestText.text`.
+- **`"BEST\n" + best`:** `\n` inserts a line break, and `+` joins the text label with the `best` number.
+- **`PlayerPrefs`:** stores small saved values on the PC under a key name (`"HighScore"`). `PlayerPrefs.GetInt("HighScore", 0)` reads the saved value (or `0` if none exists yet), `PlayerPrefs.SetInt("HighScore", best)` writes the new record, and `PlayerPrefs.Save()` flushes it to disk.
+
+Because supplied `ScoreKeeper` exposes `ScoreKeeper.Score`, `HighScore.cs` can watch the live score without editing `ScoreKeeper.cs` at all.
+
+<Steps>
+
+1. In **Assets > Scripts**, create a new **MonoBehaviour Script** named **HighScore** (`HighScore.cs`).
+2. Replace the whole file with the code below and save. The file goes from 16 lines to 26.
+
+</Steps>
+
+```csharp title="HighScore.cs" ins={1-26}
+using UnityEngine;
+using UnityEngine.UI;
+
+public class HighScore : MonoBehaviour
+{
+    public Text bestText;
+
+    int best = 0;
+
+    void Start()
+    {
+        best = PlayerPrefs.GetInt("HighScore", 0);
+        bestText.text = "BEST\n" + best;
+    }
+
+    void Update()
+    {
+        if (ScoreKeeper.Score > best)
+        {
+            best = ScoreKeeper.Score;
+            PlayerPrefs.SetInt("HighScore", best);
+            PlayerPrefs.Save();
+            bestText.text = "BEST\n" + best;
+        }
+    }
+}
+```
+
+## Wire and test High Score
+
+<Steps>
+
+1. Select **High Score Text** in **Level 1**, click **Add Component**, and add **High Score**.
+2. Drag **High Score Text** into its own **Best Text** slot, and press **Ctrl+S**. (If you built **Level 2**, copy **High Score Text**, open **Level 2**, select **Canvas**, paste it inside **Canvas**, and press **Ctrl+S**.)
+3. Click **Play**, shoot a few enemies so **SCORE** and **BEST** climb together, then click **Stop**.
+4. Click **Play** a second time and verify that **SCORE** starts back at `0` while **BEST** still remembers your previous high score. Click **Stop**. *(To reset your saved test high score back to `0`, choose **Edit > Clear All PlayerPrefs** in Unity.)*
+
+</Steps>
+
+[STILL — Game view showing SCORE at 0 and BEST showing the saved high score from the previous Play run · from 1.15j DLC]
+
+**Done when:** **BEST** updates live whenever you beat your record, and still shows your best score after stopping and restarting Play mode.
+
+## Wrap up
+
+<CheckYourself
+  question="What does the 0 do in PlayerPrefs.GetInt(&quot;HighScore&quot;, 0)?"
+  choices={[
+    { text: "It resets the saved high score to 0 every time the game starts", why: "GetInt only reads; it uses 0 only if no HighScore has ever been saved." },
+    { text: "It is the default value returned the very first time the game runs before any HighScore is saved", correct: true, why: "The second argument is the fallback when the key does not exist yet." },
+    { text: "It limits the maximum score to 0", why: "There is no maximum limit set here." },
+  ]}
+/>
+
+<CheckYourself
+  question="Why does HighScore.cs only call PlayerPrefs.SetInt and PlayerPrefs.Save inside if (ScoreKeeper.Score > best)?"
+  choices={[
+    { text: "Because PlayerPrefs can only save numbers bigger than 100", why: "PlayerPrefs saves any int." },
+    { text: "So ScoreKeeper stops counting", why: "ScoreKeeper keeps counting normally." },
+    { text: "So it only overwrites the saved record when the player actually beats it, rather than writing to disk every frame", correct: true, why: "Saving only on a new record keeps the best score intact and avoids unnecessary disk writes." },
+  ]}
+/>

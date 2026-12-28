@@ -1,0 +1,60 @@
+---
+title: "DLC: Engine Trail"
+kind: enrichment
+minutes: 25
+objectives:
+  - Attach a looping Particle System as a child of Ship so exhaust particles trail behind it as you fly
+  - Configure Simulation Space to World so particles stay behind the ship's flight path
+draft: true
+---
+
+This optional DLC builds on Activity 1.8 (**Stay on Screen**) by adding a glowing thruster trail behind your ship with a <Term id="particle-system">Particle System</Term>.
+
+## Attach a thruster Particle System to Ship
+
+Placing the Particle System **inside** **Ship** (as a child object) makes the emitter follow your ship everywhere. Setting **Simulation Space** to **World** leaves each emitted particle behind in space as the ship flies away, creating a curving trail.
+
+<Steps>
+
+1. Open your **space-shooter** project and open **Assets > Levels > Level 1**.
+2. In the **Hierarchy**, right-click **Ship** and choose **Effects > Particle System**. Rename the new child **Engine Trail**.
+3. Set **Engine Trail**'s **Position** to X `0`, Y `-0.45`, Z `0` (right behind the ship's thruster) and **Rotation** to X `90`, Y `0`, Z `0` so particles shoot straight downward.
+4. In the top section of the **Particle System** Inspector, set:
+   - **Looping:** checked
+   - **Start Lifetime:** `0.25`
+   - **Start Speed:** `2.5`
+   - **Start Size:** `0.15`
+   - **Start Color:** bright cyan or orange (pick a color that contrasts with your background)
+   - **Simulation Space:** `World`
+5. Open the **Emission** module and set **Rate over Time** to `35`.
+6. Open the **Shape** module and set **Shape** to **Cone** with **Angle** `12` and **Radius** `0.08` for a tight thruster stream.
+7. Check **Color over Lifetime**, click its color bar, and fade the top-right alpha stop to `0` so the tail fades smoothly away.
+8. Open **Renderer** and set **Order in Layer** to `-1` (behind **Ship**, which defaults to `0`, and in front of the background at `-10`).
+9. Press **Ctrl+S** to save **Level 1** (if you built **Level 2**, copy **Engine Trail** onto **Ship** in **Level 2** too).
+10. Click **Play**, fly left, right, up, and down to watch the exhaust curve behind your ship, then click **Stop**.
+
+</Steps>
+
+[CLIP — Game view showing Ship weaving left and right with a glowing thruster trail curving behind it · from 1.8a DLC]
+
+**Done when:** flying **Ship** leaves a fading thruster trail behind its tail that curves as you steer, and the particles draw behind the ship rather than covering it.
+
+## Wrap up
+
+<CheckYourself
+  question="What happens if you leave Simulation Space on Local instead of changing it to World?"
+  choices={[
+    { text: "The Particle System stops emitting particles", why: "Particles still emit in Local space—they just stay locked to the ship." },
+    { text: "The entire trail slides rigidly with the ship instead of curving behind the path you just flew", correct: true, why: "Local space moves existing particles along with the parent Ship; World space leaves emitted particles behind in the scene." },
+    { text: "Ship loses its collider", why: "Simulation Space only affects particle positions." },
+  ]}
+/>
+
+<CheckYourself
+  question="Why do we place Engine Trail as a child of Ship instead of at the root of the Hierarchy?"
+  choices={[
+    { text: "So the Particle System automatically deletes enemies", why: "Particles are visual only." },
+    { text: "Because Unity won't render a Particle System at the root of a scene", why: "Root Particle Systems render fine; parenting keeps it glued to Ship's tail." },
+    { text: "So the emitter moves with Ship automatically without needing any code", correct: true, why: "Child objects inherit their parent's Transform position." },
+  ]}
+/>

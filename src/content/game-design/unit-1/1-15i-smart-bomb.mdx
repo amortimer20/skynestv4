@@ -1,0 +1,92 @@
+---
+title: "DLC: Smart Bomb"
+kind: enrichment
+minutes: 30
+objectives:
+  - Use a foreach loop to destroy every active enemy on screen in one press
+  - Use a bool variable to limit the Smart Bomb to once per level
+draft: true
+---
+
+This optional DLC builds on Activity 1.14 (**Fire!**) and Activity 1.15 (**Hits and Score**) by giving your ship a once-per-level **Smart Bomb** (`B` key) that clears every active enemy on screen.
+
+## Two new C# ideas you will use
+
+- **`GameObject[]` and `foreach`:** `GameObject[]` (with square brackets) is an **array**—a list holding multiple GameObjects. Unity's supplied `GameObject.FindGameObjectsWithTag("Enemy")` returns an array of every active object tagged `"Enemy"`, and `foreach (GameObject enemy in enemies)` runs the code inside its braces once for each item.
+- **<Term id="bool">bool</Term> switch:** `bool used = false;` remembers whether the player has already fired their bomb in this level. Once pressed, `used = true;` prevents firing it again until the next level (or a restart).
+
+## Write `SmartBomb.cs`
+
+<Steps>
+
+1. Open your **space-shooter** project and open **Assets > Levels > Level 1**.
+2. In **Assets > Scripts**, create a new **MonoBehaviour Script** named **SmartBomb** (`SmartBomb.cs`).
+3. Replace the whole file with the code below and save. The file goes from 16 lines to 24.
+
+</Steps>
+
+```csharp title="SmartBomb.cs" ins={1-24}
+using UnityEngine;
+using UnityEngine.InputSystem;
+
+public class SmartBomb : MonoBehaviour
+{
+    public int pointsPerEnemy = 10;
+
+    bool used = false;
+
+    void Update()
+    {
+        if (!used && Keyboard.current.bKey.wasPressedThisFrame)
+        {
+            used = true;
+            GameObject[] enemies = GameObject.FindGameObjectsWithTag("Enemy");
+
+            foreach (GameObject enemy in enemies)
+            {
+                ScoreKeeper.Add(pointsPerEnemy);
+                Destroy(enemy);
+            }
+        }
+    }
+}
+```
+
+Notice `!used`: the `!` means **not**, so `!used && Keyboard.current.bKey.wasPressedThisFrame` is `true` only when the bomb has **not** been used yet **and** the player just pressed **B**.
+
+Because Smart Bomb looks only for the `"Enemy"` tag, it clears regular enemies, mines, and enemy shots (awarding a flat `pointsPerEnemy` for each object it destroys), and does **not** destroy obstacles or a **Boss** (which is tagged `Obstacle`).
+
+## Attach Smart Bomb to Ship and test it
+
+<Steps>
+
+1. Select **Ship** in **Level 1**, click **Add Component**, and add **Smart Bomb**.
+2. Press **Ctrl+S** to save **Level 1** (add **Smart Bomb** to **Ship** in **Level 2** too if you built it).
+3. Click **Play**, wait until a swarm or formation of enemies is on screen, and press **B** to clear them all at once.
+4. Wait for the next wave and press **B** again to confirm it only works once per level. Click **Stop**.
+
+</Steps>
+
+[CLIP — Game view showing Ship pressing B during a swarm to clear every active enemy on screen and add points · from 1.15i DLC]
+
+**Done when:** pressing **B** clears every active enemy (and mine or enemy shot tagged `Enemy`) on screen, awards points for each one, and refuses to fire a second time until the level restarts or loads the next level.
+
+## Wrap up
+
+<CheckYourself
+  question="What does foreach (GameObject enemy in enemies) do in SmartBomb.cs?"
+  choices={[
+    { text: "It destroys only the first enemy in the Hierarchy", why: "foreach visits every item in the array, not just the first." },
+    { text: "It repeats the code inside its braces once for every active GameObject found with the Enemy tag", correct: true, why: "foreach loops over the entire array returned by FindGameObjectsWithTag." },
+    { text: "It spawns a new wave of enemies", why: "Inside the loop it calls Destroy(enemy), not Instantiate." },
+  ]}
+/>
+
+<CheckYourself
+  question="Why does SmartBomb.cs skip enemies that are still waiting further up the Level strip?"
+  choices={[
+    { text: "Because waiting enemies are tagged Obstacle", why: "Enemies keep the Enemy tag—they are simply inactive until they scroll in." },
+    { text: "Because foreach stops after five items", why: "foreach visits every active item in the array regardless of count." },
+    { text: "Level.cs keeps waiting pieces switched off until they reach the top of the screen, and FindGameObjectsWithTag only finds active objects", correct: true, why: "Inactive children on the strip are safely ignored until they enter the play area." },
+  ]}
+/>

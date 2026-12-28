@@ -1,0 +1,72 @@
+---
+title: "DLC: Draw Your Own Ship and Enemies"
+kind: enrichment
+minutes: 40
+objectives:
+  - Design a cohesive custom art set (Ship, Enemy, and at least two other sprites such as Fast Enemy, Mine, or Obstacle) in browser LibreSprite using a shared palette and pixel scale
+  - Import your full set into Assets/Sprites/Custom and apply it cleanly with fitted colliders
+draft: true
+---
+
+This optional DLC builds on Activity 1.13 (**Pixel Art for Your Game**) by expanding your single custom sprite into a complete, matching art set for your Space Shooter.
+
+## Plan a consistent style
+
+A matching art set uses the same colors and pixel scale throughout:
+
+- **Shared palette:** pick **6 to 8 colors** total for your whole game (for example, 2 cool colors for your ship and bullets, 2 warm/bright colors for enemies and mines, and 2 muted shades for obstacles and walls).
+- **Consistent scale:** match the starter pixel sizes so every sprite imports cleanly at `48` <Term id="pixels-per-unit">Pixels Per Unit</Term>:
+  - **Ship**, **Enemy**, **Fast Enemy**, **Small Obstacle:** `48 × 48`
+  - **Mine:** `32 × 32`
+  - **Big Obstacle:** `80 × 80`
+  - **Wall:** `96 × 48`
+- **Clear silhouettes:** keep player ships pointing **up**, enemies pointing **down**, and obstacles blocky or rounded so every role reads instantly in motion.
+
+## Draw your custom set in LibreSprite
+
+<Steps>
+
+1. Open browser **LibreSprite** (`libresprite.github.io`) and choose a theme for your shooter (for example deep-sea submarines, desert biplanes, neon synthwave, or insect hive).
+2. Draw or redesign at least **four** matching sprites using your shared palette on **transparent** backgrounds:
+   - **Ship** (`48 × 48`)
+   - **Enemy** (`48 × 48`)
+   - **Fast Enemy** (`48 × 48`, if you built one) **or** **Big Obstacle** (`80 × 80`)
+   - **Mine** (`32 × 32`) **or** **Small Obstacle** (`48 × 48`)
+3. Export each finished sprite as a `.png` with a clear custom filename (such as `Custom Ship.png`, `Custom Enemy.png`, `Custom Mine.png`, `Custom Obstacle.png`) and move all of them into **Assets > Sprites > Custom**.
+
+</Steps>
+
+[STILL — Four custom Space Shooter sprites shown side by side on a dark background demonstrating a shared palette and distinct silhouettes · from 1.13a DLC]
+
+## Apply your set and check readability
+
+<Steps>
+
+1. Click back into Unity and open **Assets > Sprites > Custom**. Select each new sprite and confirm its import settings (`Sprite (2D and UI)`, **Pixels Per Unit** `48`, **Filter Mode** `Point (no filter)`, **Compression** `None`). If any setting differs, change it and click **Apply**.
+2. Swap your custom **Ship** sprite onto **Ship** in **Level 1** (and **Level 2** if you built it) and check its green <Term id="collider">collider</Term> outline.
+3. Open **Enemy**, **Mine** (or **Small Obstacle**), and **Fast Enemy** (or **Big Obstacle**) in **Assets > Prefabs** in Prefab Mode, swap in your custom sprites, refit each collider if needed, press **Ctrl+S**, and exit Prefab Mode.
+4. Press **Ctrl+S** to save your level, click **Play**, and check that your ship, enemies, obstacles, and bullets all stand out clearly from each other and from the background. Click **Stop**.
+
+</Steps>
+
+**Done when:** at least four custom sprites sharing one color palette are active in **Level 1** with crisp pixel edges (`Point` filter, `48` PPU), fair colliders, and clear readability in Play mode.
+
+## Wrap up
+
+<CheckYourself
+  question="Why should a custom art set use muted colors for obstacles and brighter colors for Ship and enemies?"
+  choices={[
+    { text: "Because Unity refuses to import bright obstacle sprites", why: "Unity imports any color; value and saturation hierarchy is a visual design choice." },
+    { text: "So active threats and the player's ship stand out immediately against scenery and obstacles", correct: true, why: "Color contrast guides the player's eye to the most important moving objects first." },
+    { text: "To make obstacles move faster", why: "Colors do not affect speed." },
+  ]}
+/>
+
+<CheckYourself
+  question="You draw a custom Enemy at 96 × 96 pixels instead of 48 × 48 and drop it into Assets/Sprites/Custom (48 PPU). How big will it appear in Unity?"
+  choices={[
+    { text: "Half as wide as a normal enemy", why: "96 pixels at 48 PPU is 2 units wide, which is twice as wide, not half." },
+    { text: "Exactly the same size as a 48 × 48 enemy", why: "At the same PPU, double the pixels means double the size in Unity units." },
+    { text: "Twice as wide and twice as tall as a normal 48 × 48 enemy", correct: true, why: "96 divided by 48 Pixels Per Unit equals 2 Unity units on each side instead of 1." },
+  ]}
+/>

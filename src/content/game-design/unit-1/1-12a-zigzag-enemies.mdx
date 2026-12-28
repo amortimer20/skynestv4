@@ -1,0 +1,97 @@
+---
+title: "DLC: Zigzag Enemies"
+kind: enrichment
+minutes: 25
+objectives:
+  - Reuse the Time.deltaTime timer pattern to flip an enemy's horizontal drift on a steady schedule
+  - Build a Zigzag Enemy prefab that weaves across the play area
+draft: true
+---
+
+This optional DLC builds on Activity 1.9 (**Add an Enemy**) and Activity 1.12 (**Send in a Swarm**) by reusing a <Term id="delta-time">Time.deltaTime</Term> <Term id="timer">timer</Term> to make an enemy weave side to side as it flies down.
+
+## Write `Zigzag.cs`
+
+Because `Enemy.cs` already has a `public float drift` variable, a separate `Zigzag.cs` script can flip `enemy.drift` between positive and negative every `turnTime` seconds without changing `Enemy.cs` at all.
+
+Three small C# pieces used here:
+
+- **`GetComponent<Enemy>()`:** finds the `Enemy` script on the same GameObject so `Zigzag` can change its `drift`.
+- **`&&` and `!= null`:** `if (timer > turnTime && enemy != null)` requires both conditions to be true so the script does nothing if `Enemy` is missing.
+- **Multiplying by `-1f`:** flips the sign (`2.5f * -1f` becomes `-2.5f`, and `-2.5f * -1f` becomes `2.5f` again).
+
+<Steps>
+
+1. Open your **space-shooter** project and open **Assets > Levels > Level 1** (or **Level 2**).
+2. In **Assets > Scripts**, create a new **MonoBehaviour Script** named **Zigzag** (`Zigzag.cs`).
+3. Replace the whole file with the code below and save. The file goes from 16 lines to 26.
+
+</Steps>
+
+```csharp title="Zigzag.cs" ins={1-26}
+using UnityEngine;
+
+public class Zigzag : MonoBehaviour
+{
+    public float turnTime = 0.8f;
+
+    Enemy enemy;
+    float timer = 0f;
+
+    void Start()
+    {
+        enemy = GetComponent<Enemy>();
+        timer = turnTime / 2f;
+    }
+
+    void Update()
+    {
+        timer += Time.deltaTime;
+
+        if (timer > turnTime && enemy != null)
+        {
+            enemy.drift = enemy.drift * -1f;
+            timer = 0f;
+        }
+    }
+}
+```
+
+Starting `timer` at `turnTime / 2f` in `Start()` makes the enemy turn after half a beat on its first leg, so it weaves symmetrically around its starting X lane instead of weaving between its lane and 2 units to the right.
+
+## Build the Zigzag Enemy prefab
+
+<Steps>
+
+1. In **Assets > Prefabs**, select **Enemy**, press **Ctrl+D** to duplicate it, and rename the copy **Zigzag Enemy**.
+2. Double-click **Zigzag Enemy** to open Prefab Mode.
+3. On its **Enemy** component, set **Speed** to `2.5` and **Drift** to `2.5` (if **Drift** is `0`, `0 * -1` stays `0` and it will not weave).
+4. Click **Add Component** and add **Zigzag**. Leave **Turn Time** at `0.8`.
+5. Give **Zigzag Enemy** a custom sprite from LibreSprite (or a distinct scale/rotation) so players recognize its weaving pattern right away. *(Tinting **Sprite Renderer > Color** only darkens the existing sprite colors.)*
+6. Press **Ctrl+S** to save **Zigzag Enemy**, exit Prefab Mode, place copies on your **Level** strip, press **Ctrl+S**, and test in **Play** mode. Click **Stop**.
+
+</Steps>
+
+[CLIP — Game view showing Zigzag Enemies weaving left and right as they descend · from 1.12a DLC]
+
+**Done when:** **Zigzag Enemy** weaves back and forth symmetrically as it flies down the screen, and regular **Enemy** prefabs still fly straight.
+
+## Wrap up
+
+<CheckYourself
+  question="Your Zigzag Enemy flies straight down without weaving at all. What is the most likely cause?"
+  choices={[
+    { text: "Turn Time must be negative", why: "Turn Time should be a positive number of seconds." },
+    { text: "Its Enemy > Drift value is still 0, and 0 multiplied by -1 is still 0", correct: true, why: "Zigzag flips the sign of drift, so drift needs a non-zero starting value like 2.5." },
+    { text: "Zigzag.cs only works on obstacles", why: "Zigzag uses GetComponent<Enemy>() and is built for enemies." },
+  ]}
+/>
+
+<CheckYourself
+  question="Why does Start() set timer = turnTime / 2f; instead of 0f?"
+  choices={[
+    { text: "To double the enemy's downward speed", why: "Downward speed is set by Enemy.speed, not timer." },
+    { text: "Because Unity won't compile float timer = 0f;", why: "0f compiles fine; half-beat centering is a movement design choice." },
+    { text: "So the first turn happens halfway through, keeping the zigzag centered around its starting X position", correct: true, why: "Without the half-beat offset, the enemy moves a full leg to the right before ever turning left." },
+  ]}
+/>

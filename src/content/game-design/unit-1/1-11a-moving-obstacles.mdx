@@ -1,0 +1,84 @@
+---
+title: "DLC: Moving Obstacles"
+kind: enrichment
+minutes: 25
+objectives:
+  - Rotate an obstacle continuously using transform.Rotate and Time.deltaTime
+  - Combine spinning and sideways drift on a reusable Moving Obstacle prefab
+draft: true
+---
+
+This optional DLC builds on Activity 1.11 (**Build Level 1**) by making rocks spin and drift sideways across the level strip so players have to read moving cover and shifting lanes.
+
+## Write `SpinAndDrift.cs`
+
+Two small C# pieces keep the motion steady on every computer:
+
+- **<Term id="delta-time">Time.deltaTime</Term>:** the tiny fraction of a second since the last frame. Multiplying `spinSpeed` and `driftSpeed` by `Time.deltaTime` makes the obstacle turn and drift at the same speed at 60 FPS and 144 FPS.
+- **`+=`:** `transform.position += ...` adds an offset onto the current position (shorthand for `transform.position = transform.position + ...`).
+
+Unity's `transform.Rotate(0f, 0f, spinSpeed * Time.deltaTime)` turns a 2D object around the **Z** axis (pointing out of the screen), while the **Level** strip keeps sliding it downward.
+
+<Steps>
+
+1. Open your **space-shooter** project and open **Assets > Levels > Level 1** (or **Level 2**).
+2. In **Assets > Scripts**, create a new **MonoBehaviour Script** named **SpinAndDrift** (`SpinAndDrift.cs`).
+3. Replace the whole file with the code below and save. The file goes from 16 lines to 13.
+
+</Steps>
+
+```csharp title="SpinAndDrift.cs" ins={1-13}
+using UnityEngine;
+
+public class SpinAndDrift : MonoBehaviour
+{
+    public float spinSpeed = 90f;
+    public float driftSpeed = 1f;
+
+    void Update()
+    {
+        transform.Rotate(0f, 0f, spinSpeed * Time.deltaTime);
+        transform.position += new Vector3(driftSpeed * Time.deltaTime, 0f, 0f);
+    }
+}
+```
+
+- `spinSpeed = 90f` spins 90 degrees per second (one full turn every 4 seconds). Use a negative number like `-90f` to spin clockwise.
+- `driftSpeed = 1f` drifts right; `-1f` drifts left; `0f` spins in place without drifting.
+
+## Build a Moving Obstacle prefab
+
+<Steps>
+
+1. In **Assets > Prefabs**, select **Big Obstacle** (or **Small Obstacle**), press **Ctrl+D** to duplicate it, and rename the copy **Moving Obstacle**.
+2. Double-click **Moving Obstacle** to open Prefab Mode.
+3. Click **Add Component** and add **Spin And Drift**. Leave **Spin Speed** at `90` and **Drift Speed** at `1`.
+4. Press **Ctrl+S** to save **Moving Obstacle**, then exit Prefab Mode.
+5. Drag two copies of **Moving Obstacle** into **Level** on your strip—try starting one on the left (`X = -3`) with **Drift Speed** `1`, and another further up on the right (`X = 3`) with **Drift Speed** `-1` so they cross the play area from opposite sides.
+6. Press **Ctrl+S**, click **Play** to watch them spin and drift across the lanes, then click **Stop**.
+
+</Steps>
+
+[CLIP — Game view showing rotating obstacles drifting across the play area from left and right · from 1.11a DLC]
+
+**Done when:** **Moving Obstacle** spins steadily around its center and drifts sideways while sliding down with the **Level** strip, and still crashes the ship and stops bullets like a normal obstacle.
+
+## Wrap up
+
+<CheckYourself
+  question="Why does SpinAndDrift.cs pass spinSpeed * Time.deltaTime as the third (Z) value in transform.Rotate(0f, 0f, ...)?"
+  choices={[
+    { text: "Because Unity ignores the first two numbers in Rotate", why: "X and Y rotate in 3D, which squashes a flat 2D sprite." },
+    { text: "Because rotating on X or Y flips a 2D sprite flat like a coin, while Z spins it in the 2D screen plane", correct: true, why: "In 2D games, the Z axis points toward the camera, so Z rotation turns sprites clockwise or counterclockwise." },
+    { text: "So the obstacle moves faster downward", why: "Rotate only changes angle, not downward speed." },
+  ]}
+/>
+
+<CheckYourself
+  question="How do you make a Moving Obstacle spin in place without moving left or right?"
+  choices={[
+    { text: "Remove its Circle Collider 2D", why: "Colliders don't control drifting." },
+    { text: "Delete the Level object", why: "Level scrolls the obstacle into view." },
+    { text: "Set Drift Speed to 0 in the Inspector", correct: true, why: "With driftSpeed at 0, the X offset added each frame is 0 while spinSpeed keeps turning it." },
+  ]}
+/>

@@ -1,0 +1,82 @@
+---
+title: "DLC: Speed Zones"
+kind: enrichment
+minutes: 25
+objectives:
+  - Use a supplied SpeedZone script on the Level strip to change Level.scrollSpeed mid-level
+  - Shape level pacing by alternating fast sprints and calm stretches
+draft: true
+---
+
+This optional DLC builds on Activity 1.11 (**Build Level 1**) by adding invisible **Speed Zones** to your **Level** strip so parts of a level scroll faster (a high-speed trench run) or slower (a tight dodging section).
+
+## Add the supplied `SpeedZone.cs` script
+
+A **Speed Zone** is an empty GameObject placed inside **Level** with no sprite and no Rigidbody 2D. `Level.cs` draws a yellow wire box for it in the **Scene** view and turns it on the moment it reaches the top of the screen (`0 s` line), which runs `Start()`. Inside `Start()`, `FindAnyObjectByType<Level>()` locates the scene's **Level** component, and `if (level != null)` makes sure it was found before setting `level.scrollSpeed`.
+
+<Callout type="note" label="About the Scene-view ruler">
+The white `5 s`, `10 s`, `15 s` ruler lines assume the default scroll speed of `2`. Once a Speed Zone changes the speed, pieces above it arrive faster or slower than the ruler's labels.
+</Callout>
+
+<Steps>
+
+1. Open your **space-shooter** project and open **Assets > Levels > Level 1** (or **Level 2**).
+2. In **Assets > Scripts**, create a new **MonoBehaviour Script** named **SpeedZone** (`SpeedZone.cs`).
+3. Replace the whole file with the supplied script below and save. The file stays at 16 lines.
+
+</Steps>
+
+```csharp title="SpeedZone.cs" ins={1-16}
+// Supplied.
+using UnityEngine;
+
+public class SpeedZone : MonoBehaviour
+{
+    public float newScrollSpeed = 4f;
+
+    void Start()
+    {
+        Level level = FindAnyObjectByType<Level>();
+        if (level != null)
+        {
+            level.scrollSpeed = newScrollSpeed;
+        }
+    }
+}
+```
+
+## Place fast and normal zones on your strip
+
+<Steps>
+
+1. In the **Hierarchy**, right-click **Level** and choose **Create Empty**. Rename it **Speed Up**.
+2. Move **Speed Up** to where you want the fast section to begin (for example `Y = 18`), click **Add Component**, add **Speed Zone**, and set **New Scroll Speed** to `4`.
+3. Create a second empty child inside **Level** named **Normal Speed** further up the strip (for example `Y = 34`), add **Speed Zone**, and set **New Scroll Speed** to `2` so the level returns to normal pace before the next section.
+4. Check the formations inside your fast zone: widen any narrow wall gaps, remember that obstacles at speed `4` catch up to regular enemies flying at speed `3` (so leave extra vertical space between them), and note that any **Swarm** inside a double-speed zone lasts about half as long.
+5. Press **Ctrl+S** to save, click **Play** to feel the speed shift when **Speed Up** reaches the top of the screen and slows back down at **Normal Speed**, then click **Stop**.
+
+</Steps>
+
+[STILL — Scene view showing Speed Up and Normal Speed yellow wire boxes on the Level strip · from 1.11b DLC]
+
+**Done when:** the level strip visibly accelerates when **Speed Up** enters the top of the screen, slows back down at **Normal Speed**, and every obstacle gap in the fast zone is still fair to dodge.
+
+## Wrap up
+
+<CheckYourself
+  question="Why does SpeedZone change scrollSpeed inside Start() instead of Update()?"
+  choices={[
+    { text: "Because Unity won't let Update() read public floats", why: "Update() can read public floats; using Update() would keep overwriting later SpeedZones every frame." },
+    { text: "Level.cs keeps SpeedZone switched off until it reaches the top of the screen, so Start() fires once at the exact moment that section arrives", correct: true, why: "Running once in Start() lets a later SpeedZone change scrollSpeed again without fighting the first one." },
+    { text: "So the speed only changes in Edit mode", why: "Start() runs in Play mode." },
+  ]}
+/>
+
+<CheckYourself
+  question="If you double scrollSpeed from 2 to 4 in a Speed Zone, what should you check about the obstacle gaps in that section?"
+  choices={[
+    { text: "Make the gaps narrower so they are harder to see", why: "Faster scrolling already reduces reaction time; narrower gaps can become unfair." },
+    { text: "Remove the Finish Line", why: "Every level still needs a Finish Line." },
+    { text: "Widen tight gaps and give more vertical space between walls and enemies so players have enough reaction time at double speed", correct: true, why: "Players cover twice the vertical distance per second, and obstacles at speed 4 catch up to speed-3 enemies." },
+  ]}
+/>

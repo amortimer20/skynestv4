@@ -1,0 +1,119 @@
+---
+title: "DLC: Armored Enemies"
+kind: enrichment
+minutes: 30
+objectives:
+  - Reuse int variables to give an enemy prefab multiple hit points
+  - Blink the enemy's SpriteRenderer briefly on each hit as visual feedback
+draft: true
+---
+
+This optional DLC builds on Activity 1.15 (**Hits and Score**) by creating a tougher armored enemy that takes multiple shots to destroy and blinks briefly on every hit so players know their shots are landing.
+
+## Write `ArmoredTarget.cs`
+
+Instead of modifying `Target.cs` for every normal enemy, you write a separate `ArmoredTarget.cs` script for your armored prefab so regular enemies and mines keep working unchanged. *(Because Explosions, Screen Shake, and Hit Sound live in `Target.cs`, add those lines to `ArmoredTarget.cs` too if you want them on Armored Enemy.)*
+
+New C# pieces used here:
+
+- **`Color` and `SpriteRenderer`:** `public SpriteRenderer spriteRenderer;` lets the script save `startColor` and set `spriteRenderer.color = Color.clear;` for `0.1` seconds on each hit (a brief blink works on any sprite color, whereas tinting only darkens existing colors).
+- **`&&`, `else if`, and `!= null`:** `&&` requires both conditions to be true (checking `health > 0` stops two simultaneous bullets from scoring twice); `else if` runs only when the `if` above it is false; `!= null` guards against an empty Inspector slot.
+
+<Steps>
+
+1. Open your **space-shooter** project and open **Assets > Levels > Level 1** (or **Level 2**).
+2. In **Assets > Scripts**, create a new **MonoBehaviour Script** named **ArmoredTarget** (`ArmoredTarget.cs`).
+3. Replace the whole file with the code below and save. The file goes from 16 lines to 51.
+
+</Steps>
+
+```csharp title="ArmoredTarget.cs" ins={1-51}
+using UnityEngine;
+
+public class ArmoredTarget : MonoBehaviour
+{
+    public int health = 3;
+    public int points = 40;
+    public SpriteRenderer spriteRenderer;
+
+    Color startColor;
+    float flashTimer = 0f;
+
+    void Start()
+    {
+        if (spriteRenderer != null)
+        {
+            startColor = spriteRenderer.color;
+        }
+    }
+
+    void Update()
+    {
+        if (flashTimer > 0f)
+        {
+            flashTimer -= Time.deltaTime;
+            if (flashTimer <= 0f && spriteRenderer != null)
+            {
+                spriteRenderer.color = startColor;
+            }
+        }
+    }
+
+    void OnTriggerEnter2D(Collider2D other)
+    {
+        if (health > 0 && other.CompareTag("Bullet"))
+        {
+            health -= 1;
+            Destroy(other.gameObject);
+
+            if (health <= 0)
+            {
+                ScoreKeeper.Add(points);
+                Destroy(gameObject);
+            }
+            else if (spriteRenderer != null)
+            {
+                spriteRenderer.color = Color.clear;
+                flashTimer = 0.1f;
+            }
+        }
+    }
+}
+```
+
+## Build the Armored Enemy prefab
+
+<Steps>
+
+1. In **Assets > Prefabs**, select **Enemy**, press **Ctrl+D** to duplicate it, and rename the copy **Armored Enemy**.
+2. Double-click **Armored Enemy** to open Prefab Mode.
+3. Remove the **Target** component (click its three-dot menu and choose **Remove Component**) so it does not die in one hit.
+4. Click **Add Component**, add **Armored Target**, and drag **Armored Enemy** from the **Hierarchy** into its **Sprite Renderer** slot.
+5. Make **Armored Enemy** easy to recognize at a glance—swap in a custom armored sprite from LibreSprite or scale it up to `1.3` (note that **Sprite Renderer > Color** only darkens existing sprite colors). Lower **Enemy > Speed** to `2` so players have time to land three shots.
+6. Press **Ctrl+S** to save **Armored Enemy**, exit Prefab Mode, drag copies onto your **Level** strip, press **Ctrl+S**, and test in **Play** mode. Click **Stop**.
+
+</Steps>
+
+[STILL — Game view showing a larger Armored Enemy blinking on hit before breaking apart on the third shot · from 1.15h DLC]
+
+**Done when:** shooting **Armored Enemy** destroys each bullet and blinks the enemy for `0.1` seconds on hits 1 and 2, then destroys the enemy and awards `40` points on hit 3.
+
+## Wrap up
+
+<CheckYourself
+  question="Why did we remove the regular Target component from Armored Enemy before adding ArmoredTarget?"
+  choices={[
+    { text: "Unity refuses to put two scripts on one prefab", why: "Prefabs can have many scripts; the conflict is that Target destroys the enemy on the first bullet." },
+    { text: "Because Target.cs would still destroy the enemy on the very first bullet hit", correct: true, why: "Both scripts listen for Bullet triggers, so keeping Target would kill the enemy before ArmoredTarget's health runs out." },
+    { text: "So bullets pass straight through Armored Enemy", why: "ArmoredTarget still checks for Bullet and destroys each bullet." },
+  ]}
+/>
+
+<CheckYourself
+  question="Why does ArmoredTarget blink the sprite on hits that don't destroy the enemy?"
+  choices={[
+    { text: "To make the enemy move faster", why: "Changing SpriteRenderer.color does not affect velocity." },
+    { text: "So ScoreKeeper knows when to reset the score", why: "ScoreKeeper only runs when ScoreKeeper.Add(points) is called." },
+    { text: "To give the player immediate feedback that their shot counted even though the enemy is still alive", correct: true, why: "Without a hit blink, players might think their bullets aren't damaging the enemy." },
+  ]}
+/>
