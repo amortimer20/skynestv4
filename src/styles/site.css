@@ -389,17 +389,17 @@
   /* One centered reading column; the breadcrumbs are the way back */
   .sn-activity {
     max-width: 56rem;
-    padding-block: 2.75rem 4.5rem;
+    padding-block: 1.75rem 4.5rem;
   }
 
   .sn-activity-title {
-    margin: 0.625rem 0;
+    margin: 0.375rem 0 0.75rem;
     font-size: clamp(2.25rem, 1.75rem + 2vw, 3.125rem);
     line-height: 1.05;
   }
 
   .sn-objectives {
-    margin-block: 1.75rem 2.5rem;
+    margin-block: 1.5rem 2rem;
   }
 
   .sn-objectives ul {
@@ -632,7 +632,7 @@
      Without JavaScript every task shows; .is-paged is added by its script. */
 
   .sn-tasks-top {
-    margin-bottom: 2rem;
+    margin-bottom: 1.25rem;
   }
 
   .sn-tasks-top[hidden] {
@@ -765,7 +765,7 @@
   /* Deck embedded at the top of an activity */
 
   .sn-deck-embed {
-    margin-block: 0.5rem 2rem;
+    margin-block: 0.5rem 1.5rem;
   }
 
   .sn-deck-embed iframe {

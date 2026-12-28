@@ -1,6 +1,6 @@
 ---
 // An activity: the calm reading page, one centered column. The frame (title,
-// objectives, the embedded deck) comes from the collections; the body is the
+// the embedded deck, objectives) comes from the collections; the body is the
 // activity's MDX, followed by the automatic Key terms step (KeyTerms.astro). There are no previous/next activity links: students pick
 // activities from the course page, and the breadcrumbs are the way back
 // (the unit crumb opens that unit on the course page).
@@ -61,6 +61,8 @@ const { title, kind, minutes, objectives, tasks } = activity.data;
       </div>
       <h1 class="sn-activity-title">{title}</h1>
 
+      {deck && <DeckEmbed src={deckUrl(activity.id)} title={deck.data.title} />}
+
       {
         objectives.length > 0 && (
           <section class="sn-objectives sn-brackets" aria-label="Objectives">
@@ -73,8 +75,6 @@ const { title, kind, minutes, objectives, tasks } = activity.data;
           </section>
         )
       }
-
-      {deck && <DeckEmbed src={deckUrl(activity.id)} title={deck.data.title} />}
     </header>
 
     {
