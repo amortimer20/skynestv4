@@ -1,0 +1,91 @@
+---
+title: Stay on Screen
+---
+
+<Slide>
+
+<div class="sn-label">Game Design · 1.8</div>
+
+# Stay on Screen
+
+</Slide>
+
+<Slide>
+
+## Invisible Walls Use Empty GameObjects
+
+- A <Term id="collider">collider</Term> blocks the ship even with no <Term id="sprite">sprite</Term>.
+- Group **Left**, **Right**, **Top**, and **Bottom** under one empty parent named **Edges**.
+- Grouping keeps the <Term id="hierarchy">Hierarchy</Term> tidy as Level 1 grows.
+
+<Notes>Remind students of Activity 1.4: hitboxes are separate from pictures. Here we want the hitbox without any picture.</Notes>
+
+</Slide>
+
+<Slide>
+
+## Framing the Play Area
+
+| Wall | Position (X, Y) | Collider Size (X, Y) |
+|---|---|---|
+| **Left** | `-4.3, 0` | `1, 12` |
+| **Right** | `4.3, 0` | `1, 12` |
+| **Top** | `0, 5.3` | `10, 1` |
+| **Bottom** | `0, -5.3` | `10, 1` |
+
+<Notes>Point out why X is ±4.3 (right inside the dark side panels) and Y is ±5.3 (just past the camera edges).</Notes>
+
+</Slide>
+
+<Slide>
+
+## Why Walls Need Zero Friction
+
+- Default colliders have **friction**.
+- Holding **Up + Right** against a side wall makes the ship drag and move up noticeably slower.
+
+<Fragment>
+
+- Assigning **Assets > Settings > Slippery** (0 friction) lets the ship glide smoothly along every edge.
+
+</Fragment>
+
+<Notes>Ask students what component from Activity 1.4 controls slipperiness before clicking to reveal Slippery.</Notes>
+
+</Slide>
+
+<Slide>
+
+## Demo: Test Wall Friction in Playground
+
+1. Place a movable rock and one invisible empty GameObject with a **Box Collider 2D** in **Playground**.
+2. Press **Play** and hold diagonal keys against the wall to show the slowdown.
+3. Stop, assign **Slippery** to the collider's **Material**, and test again.
+
+<Notes>Demo takes about 3 minutes in Playground so students build Edges and all four walls in Level 1 themselves.</Notes>
+
+</Slide>
+
+<Slide>
+
+## Silent Playtesting for Game Feel
+
+1. **Predict** how your speed will feel.
+2. **Watch silently** while a classmate flies—don't give hints.
+3. **Change one thing** (**Speed** in the Inspector) based on what you saw.
+4. **Test again** and compare.
+
+<Notes>Emphasize watching their hands and the ship on screen, not just asking "is it good?".</Notes>
+
+</Slide>
+
+<Slide>
+
+## Your Turn
+
+1. Open **space-shooter**, choose **Skynest > Open Tour**, and pick **Stay on Screen**.
+2. Add **Edges** with four invisible walls (**Left**, **Right**, **Top**, **Bottom**).
+3. Assign **Slippery** to all four walls and test sliding against them.
+4. Playtest your ship's speed with a classmate, tune it, and back up your project.
+
+</Slide>

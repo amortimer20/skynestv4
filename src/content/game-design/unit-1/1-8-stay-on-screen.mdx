@@ -1,0 +1,112 @@
+---
+title: Stay on Screen
+kind: lesson
+minutes: 55
+objectives:
+  - Build invisible solid walls around the play area with Box Collider 2D components
+  - Group related GameObjects under an empty parent object to keep the Hierarchy tidy
+  - Apply a zero-friction physics material so the ship slides smoothly along the edges
+  - Tune ship speed using silent observation from a classmate playtest
+draft: true
+---
+
+Right now, your ship can fly straight off the screen or hide behind the dark side panels. Today you frame the play area with four invisible solid walls so the ship always stays in view, then tune its speed with a classmate.
+
+## Frame the play area with invisible walls
+
+A wall doesn't need a <Term id="sprite">sprite</Term> to block the ship—it only needs a solid <Term id="collider">collider</Term>. An empty <Term id="gameobject">GameObject</Term> has no picture, just a <Term id="transform">Transform</Term> and whatever components you add.
+
+Grouping the four walls under one parent object named **Edges** keeps your <Term id="hierarchy">Hierarchy</Term> organized as your level grows. Use these positions and collider sizes to frame the play area cleanly:
+
+| Wall | Position (X, Y) | Box Collider 2D Size (X, Y) |
+|---|---|---|
+| **Left** | `-4.3, 0` | `1, 12` |
+| **Right** | `4.3, 0` | `1, 12` |
+| **Top** | `0, 5.3` | `10, 1` |
+| **Bottom** | `0, -5.3` | `10, 1` |
+
+Open your **space-shooter** project in Unity, choose **Skynest > Open Tour**, click **Lessons**, and pick **Stay on Screen**.
+
+<Steps>
+
+1. Open **Assets > Levels > Level 1** in Unity.
+2. Right-click an empty spot in the **Hierarchy** and choose **Create Empty**. Name it **Edges** and make sure its Position is X `0`, Y `0`, Z `0`.
+3. Right-click **Edges** and choose **Create Empty**. Name this child **Left** and add a **Box Collider 2D**.
+4. Set **Left**'s Position and Box Collider 2D **Size** from the table above.
+5. Duplicate **Left** with **Ctrl+D**, name the copy **Right**, and set its Position from the table.
+6. Repeat inside **Edges** to create **Top** and duplicate it for **Bottom**, using their Position and Size values from the table.
+7. Press **Ctrl+S** to save **Level 1**.
+
+</Steps>
+
+[STILL — Level 1 in the Scene view showing the four green Box Collider 2D outlines framing the play area between the side panels · from completed 1.8 state]
+
+Click **Play**, fly into all four edges, and try sliding up and down while holding against a side wall. Notice how the ship behaves along the wall, then click **Stop**.
+
+In <Term id="play-mode">Play mode</Term>, the ship stops at all four edges instead of flying off-screen, but it slows down noticeably when you slide along a wall.
+
+## Make the walls slippery
+
+Unity's default physics gives colliders friction, which makes your ship drag when you hold diagonal keys against a wall. The starter project already includes a zero-friction <Term id="physics-material">physics material</Term> named **Slippery** in **Assets > Settings**.
+
+<Steps>
+
+1. In the **Hierarchy**, select **Left**, **Right**, **Top**, and **Bottom** (hold **Ctrl** or **Shift** to select all four at once).
+2. In the **Inspector**, find **Box Collider 2D > Material**, click the small circle picker, and choose **Slippery**.
+3. Press **Ctrl+S** to save **Level 1**.
+4. Click **Play**, hold diagonal keys (such as Up + Right) against the side and top walls, then click **Stop**.
+
+</Steps>
+
+[CLIP — ship sliding smoothly up and down while pressed against the right wall with Slippery assigned · from completed 1.8 state]
+
+In Play mode, the ship slides smoothly along every wall without slowing down or sticking.
+
+If class is almost over after you save here, you can stop and go straight to **Wrap up**.
+
+## Tune speed with a classmate playtest
+
+Speed shapes <Term id="game-feel">game feel</Term>. Too slow feels sluggish when dodging; too fast makes small adjustments hard.
+
+Start a Google Doc named **1-8-stay-on-screen**. Use the design routine from Activity 1.1: **predict → watch silently → change one thing → test again**.
+
+<Steps>
+
+1. In your Google Doc, write your current **Speed** (`6`) and predict whether a classmate will say it feels too slow, too fast, or right.
+2. Click **Play** and let a classmate fly your ship around the boxed-in play area for 20–30 seconds. Watch silently—don't give hints or explain the controls. (If everyone is busy, start **Wrap up** while you wait.)
+3. Watch for signs: do they overshoot where they want to stop, or struggle to cross the screen quickly? Ask how the speed felt.
+4. Click **Stop**. Change **Speed** on **Ship** in the Inspector based on what you observed (if `6` already felt right, test one nearby speed like `5` or `7` to compare, then keep the better one) and press **Ctrl+S** to save.
+5. Have your classmate test the new speed and compare. Record both speeds and what you noticed in your Google Doc.
+
+</Steps>
+
+In Play mode, your ship stays inside the play area and moves at the speed you tuned.
+
+## Wrap up
+
+Before you close Unity, choose **Skynest > Back Up Project** to save a dated backup of your work on this PC.
+
+<CheckYourself
+  question="Why do we use empty GameObjects with Box Collider 2D components for the screen edges instead of visible wall sprites?"
+  choices={[
+    { text: "A collider blocks the ship even without a Sprite Renderer, so the walls stay invisible", correct: true, why: "Physics uses colliders, not sprites. Empty GameObjects with colliders block the ship without cluttering the screen." },
+    { text: "Visible sprites can't have colliders", why: "Sprites can have colliders too, as you saw with Wall in Activity 1.4." },
+    { text: "Empty GameObjects don't need a Transform", why: "Every GameObject in Unity has a Transform." },
+  ]}
+/>
+
+<CheckYourself
+  question="Your ship stops cleanly at the right wall, but when you hold Up and Right together, it moves up noticeably slower. What's the most likely fix?"
+  choices={[
+    { text: "Set Gravity Scale to 1 on the ship", why: "Gravity pulls the ship down and wouldn't remove wall friction." },
+    { text: "Assign the zero-friction Slippery physics material to the wall colliders", correct: true, why: "Default collider friction slows the ship when sliding along a wall; Slippery has 0 friction." },
+    { text: "Turn on Is Trigger on the wall colliders", why: "A trigger lets the ship pass straight through the wall." },
+  ]}
+/>
+
+### Reflection
+
+Answer these in your **1-8-stay-on-screen** Google Doc, then submit it.
+
+1. What difference did you feel after assigning **Slippery** to the four walls?
+2. What speed did you end up choosing after watching a classmate play, and what did you observe that led to that number? (If you stopped before the playtest, predict whether `6` will feel too fast or too slow once enemies appear, and explain why.)
