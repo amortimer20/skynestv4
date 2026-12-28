@@ -1,0 +1,128 @@
+---
+title: Crash and Restart
+kind: lesson
+minutes: 55
+objectives:
+  - Set up enemy colliders as triggers and label enemies with the Enemy tag
+  - Write OnTriggerEnter2D in PlayerCrash.cs to detect overlaps with tagged objects
+  - Call the supplied LevelLoader.RestartLevel() method when the ship hits an enemy
+  - Verify that only objects tagged Enemy cause a restart
+draft: true
+---
+
+Right now, enemies fly straight through your ship with no consequence. Today you make the level restart when the ship touches an enemy, while other objects don't cause a restart.
+
+## Set up enemy triggers and tags
+
+A solid <Term id="collider">collider</Term> pushes objects apart, like the walls around the play area. A <Term id="trigger">trigger</Term> is a collider with **Is Trigger** checked: objects pass through it, and Unity calls `OnTriggerEnter2D` in your script the moment they overlap.
+
+A <Term id="tag">tag</Term> is a short label on a GameObject (such as `Enemy` or `Obstacle`). Checking tags lets your script tell an enemy apart from a harmless object or a finish line.
+
+Open your **space-shooter** project in Unity, choose **Skynest > Open Tour**, click **Lessons**, and pick **Crash and Restart**.
+
+<Steps>
+
+1. Open **Assets > Levels > Level 1** in Unity.
+2. Select **Enemy** in the **Hierarchy**. At the top of the **Inspector**, change **Tag** from `Untagged` to **Enemy**.
+3. Add a **Circle Collider 2D** to **Enemy**, fit its **Radius** snugly around the sprite, and check **Is Trigger**.
+4. Select **Fast Enemy**, set its **Tag** to **Enemy**, add a **Capsule Collider 2D** (or **Circle Collider 2D**) fitted to its sprite, and check **Is Trigger**. (If you didn't add **Fast Enemy** in Activity 1.9, skip this step.)
+5. Press **Ctrl+S** to save **Level 1**.
+
+</Steps>
+
+[STILL — Enemy's Inspector showing Tag set to Enemy and Circle Collider 2D with Is Trigger checked · from completed 1.10 state]
+
+## Write PlayerCrash.cs
+
+The starter project includes a supplied `LevelLoader` script on the **Level Loader** GameObject in **Level 1**. Calling `levelLoader.RestartLevel();` reloads the current level right away.
+
+<Steps>
+
+1. In **Assets > Scripts**, create a new MonoBehaviour Script named `PlayerCrash` and drag it onto **Ship** in the **Hierarchy**.
+2. Double-click the **PlayerCrash** script in **Assets > Scripts** to open it in your code editor, replace the starter code with the script below, and save. The file goes from 16 lines to 14.
+
+</Steps>
+
+```csharp title="PlayerCrash.cs" ins={1-14}
+using UnityEngine;
+
+public class PlayerCrash : MonoBehaviour
+{
+    public LevelLoader levelLoader;
+
+    void OnTriggerEnter2D(Collider2D other)
+    {
+        if (other.CompareTag("Enemy"))
+        {
+            levelLoader.RestartLevel();
+        }
+    }
+}
+```
+
+`other` is the collider that touched your ship. `other.CompareTag("Enemy")` is true only when that GameObject's **Tag** is set to `Enemy` (capital `E`, exact spelling).
+
+<Steps>
+
+1. Return to Unity and select **Ship** in the **Hierarchy**.
+2. In the **Player Crash** component, drag **Level Loader** from the **Hierarchy** into the **Level Loader** box.
+3. Press **Ctrl+S** to save **Level 1**.
+4. Click **Play**. **Enemy** starts directly above **Ship**, so staying still (or flying into an enemy) restarts **Level 1** right away. Click **Stop**.
+
+</Steps>
+
+[CLIP — ship colliding with an Enemy trigger and Level 1 restarting immediately · from completed 1.10 state]
+
+<Callout type="warning">
+If nothing happens when you touch an enemy, check that **PlayerCrash** is attached to **Ship**, `OnTriggerEnter2D` is spelled with exact capitalization, **Is Trigger** is checked on the enemy, and the enemy's **Tag** is `Enemy`. If the Console shows a red `UnassignedReferenceException`, drag **Level Loader** into the **Level Loader** slot on **Ship**.
+</Callout>
+
+In <Term id="play-mode">Play mode</Term>, touching an enemy restarts **Level 1** immediately.
+
+If class is almost over after you save here, you can stop and go straight to **Wrap up**.
+
+## Prove that only enemies cause a restart
+
+To test the tag check, add an object that should **not** cause a restart.
+
+Start a Google Doc named **1-10-crash-and-restart**. Predict what will happen if your ship touches a trigger collider whose **Tag** is still `Untagged`.
+
+<Steps>
+
+1. With Play mode stopped, drag **Small Obstacle** from **Assets > Sprites > Arcade** into **Level 1** near X `2`, Y `-3` (right beside your ship).
+2. Add a **Circle Collider 2D** to it and check **Is Trigger**, leaving its **Tag** as `Untagged`.
+3. Click **Play** and fly right into the untagged rock, then fly into an **Enemy**. (If the enemies have already left the screen, click **Stop** and **Play** again.) Compare both results with your prediction, then click **Stop**.
+4. Delete the temporary test rock from **Level 1** and press **Ctrl+S** to save.
+
+</Steps>
+
+In Play mode, the ship flies safely through the untagged trigger rock, and only enemies tagged `Enemy` restart the level.
+
+## Wrap up
+
+Before you close Unity, choose **Skynest > Back Up Project** to save a dated backup of your work on this PC.
+
+<CheckYourself
+  question="Why do enemies use a trigger collider instead of a solid collider?"
+  choices={[
+    { text: "A trigger detects the overlap and calls OnTriggerEnter2D without bouncing the ship away", correct: true, why: "Triggers notify your script on overlap instead of pushing objects apart." },
+    { text: "Solid colliders can't have tags", why: "Any GameObject can have a tag regardless of its collider." },
+    { text: "Triggers automatically restart the level without any script", why: "Your PlayerCrash script decides what happens inside OnTriggerEnter2D." },
+  ]}
+/>
+
+<CheckYourself
+  question={'Your ship flies straight through Enemy without restarting. Enemy\'s Tag is set to `Enemy`, but your script says `other.CompareTag("enemy")` with a lowercase `e`. Why didn\'t it match?'}
+  choices={[
+    { text: "Tags in Unity are case-sensitive, so `enemy` does not match `Enemy`", correct: true, why: "CompareTag checks exact capitalization and spelling." },
+    { text: "CompareTag only works on solid walls", why: "CompareTag works on any GameObject, trigger or solid." },
+    { text: "OnTriggerEnter2D only runs once per game", why: "It runs every time a collider enters a trigger." },
+  ]}
+/>
+
+### Reflection
+
+Answer these in your **1-10-crash-and-restart** Google Doc (start one if you stopped early), then submit it.
+
+1. What is the difference between a solid collider (like the screen walls in Activity 1.8) and a trigger collider (like the enemies today)?
+2. Why did we check `other.CompareTag("Enemy")` inside `OnTriggerEnter2D` instead of restarting on every trigger overlap? (Think about pickups, bullets, or a finish line you'll add later.)

@@ -149,3 +149,13 @@ terms:
     term: input
     definition: Signals from the player, such as pressing a key, moving a mouse or tilting a controller.
     group: Design terms
+
+  # Activity 1.10: Crash and Restart
+  - id: trigger
+    term: trigger
+    definition: A collider with Is Trigger checked, which detects overlaps without pushing objects apart.
+    group: Unity terms
+  - id: tag
+    term: tag
+    definition: A short label on a GameObject, such as Enemy or Bullet, that scripts check with CompareTag.
+    group: Unity terms
