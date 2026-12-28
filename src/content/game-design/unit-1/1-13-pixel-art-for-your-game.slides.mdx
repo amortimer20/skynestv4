@@ -1,0 +1,69 @@
+---
+title: Pixel Art for Your Game
+---
+
+<Slide>
+
+<div class="sn-label">Game Design · 1.13</div>
+
+# Pixel Art for Your Game
+
+</Slide>
+
+<Slide>
+
+## Why Silhouette and Contrast Matter
+
+- Players have **less than a second** to tell their ship, enemies, and obstacles apart.
+- **Silhouette:** could you recognize the object if it were filled solid black?
+  - Ship points **up**; enemies point **down**.
+- **Contrast:** bright or clearly rimmed shapes pop off a dark scrolling background.
+- **Limited palette:** 3–5 colors read cleaner at game size than 20 noisy shades.
+
+[STILL — Side-by-side silhouette and contrast comparison of Arcade Ship, Enemy, and Big Obstacle against the dark background]
+
+<Notes>Show a quick squint test on the projector: squint at Arcade Ship, Enemy, and Big Obstacle—if you can still tell them apart while squinting, the silhouettes and contrast are doing their job.</Notes>
+
+</Slide>
+
+<Slide>
+
+## Unity's Three Pixel-Art Import Settings
+
+| Setting | Space Shooter Value | What It Prevents |
+|---|---|---|
+| **Pixels Per Unit** | `48` | Oversized or tiny sprites (`48 px = 1 Unity unit`) |
+| **Filter Mode** | `Point (no filter)` | Blurry, smeared edges |
+| **Compression** | `None` | Muddy colors and artifacts |
+
+- Supplied `PixelArtImport` sets all three automatically for any `.png` dropped into **Assets > Sprites**.
+
+<Notes>Ask students why knowing these three settings still matters even though PixelArtImport automates them—when they start a fresh Unity project later (or bring art into another folder), Unity defaults to Bilinear + Compressed + 100 PPU.</Notes>
+
+</Slide>
+
+<Slide>
+
+## Demo: LibreSprite to Unity
+
+1. Open a `48 × 48` starter sprite (such as **Small Obstacle.png**) in browser **LibreSprite**.
+2. Reshape the silhouette and recolor with 3–5 high-contrast colors on a **transparent** background.
+3. Export as a new `.png` into **Assets > Sprites > Custom**.
+4. Inspect the imported sprite in Unity (`Point`, `48 PPU`, `None`), swap it onto a **Sprite Renderer**, and check the collider fit.
+
+<Notes>Demo on Small Obstacle rather than Ship so students still design their own Ship or Enemy. Show what happens if you accidentally leave a solid white background behind the sprite.</Notes>
+
+</Slide>
+
+<Slide>
+
+## Your Turn
+
+1. Open **Pixel Art for Your Game** on SkyNest and in **Skynest > Open Tour**.
+2. Inspect a starter sprite's import settings in Unity.
+3. Redesign **Ship**, **Enemy**, or **Fast Enemy** in browser **LibreSprite** and save it in **Assets > Sprites > Custom**.
+4. Apply it in **Level 1**, check collider fit, run a 5-second readability check with a classmate, and back up your project.
+
+<Notes>Remind students never to overwrite the original files in Arcade, Military, or Ocean—always export with a new filename into Assets/Sprites/Custom.</Notes>
+
+</Slide>

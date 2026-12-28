@@ -169,3 +169,17 @@ terms:
     term: Time.deltaTime
     definition: The fraction of a second since the last frame, used to keep timers and movement steady on any computer.
     group: Code terms
+
+  # Activity 1.13: Pixel Art for Your Game
+  - id: silhouette
+    term: silhouette
+    definition: The outer shape of a sprite, as if it were filled with one solid color. A clear silhouette helps players recognize an object at a glance.
+    group: Design terms
+  - id: contrast
+    term: contrast
+    definition: How clearly a sprite stands out from its background in brightness or color.
+    group: Design terms
+  - id: pixels-per-unit
+    term: Pixels Per Unit
+    definition: How many image pixels span one Unity unit. It controls how large a sprite appears in the scene.
+    group: Unity terms

@@ -1,0 +1,136 @@
+---
+title: Pixel Art for Your Game
+kind: lesson
+minutes: 55
+objectives:
+  - Check Unity's three pixel-art import settings (Pixels Per Unit, Point filter, Compression None) and explain what each controls
+  - Redesign one Space Shooter sprite in browser LibreSprite with a clear silhouette and strong contrast
+  - Import your custom PNG into Assets/Sprites/Custom and use it on Ship or an Enemy in Level 1
+  - Check your sprite's readability in motion with a classmate and adjust contrast or collider fit if needed
+draft: true
+---
+
+In a fast space shooter, players have less than a second to tell their ship, incoming enemies, and solid obstacles apart. Two visual choices do most of that work: <Term id="silhouette">silhouette</Term> (a distinct outer shape) and <Term id="contrast">contrast</Term> (standing out clearly from the background). Today you edit one of your game's <Term id="sprite">sprites</Term> in browser LibreSprite and bring it into Unity with crisp pixel-art settings.
+
+## Inspect a starter sprite's import settings
+
+Unity's default texture settings are built for smooth photos, not pixel art—they blur hard pixel edges and compress colors into muddy blocks. Space Shooter uses three specific settings on every sprite:
+
+- **<Term id="pixels-per-unit">Pixels Per Unit</Term> (`48`):** every 48 image pixels span 1 Unity unit. Because `Ship.png` and `Enemy.png` are `48 × 48` pixels, each one is 1 Unity unit wide and 1 Unity unit tall.
+- **Filter Mode (`Point (no filter)`):** keeps every pixel crisp and sharp instead of blurring edges together.
+- **Compression (`None`):** preserves your exact colors without compression artifacts.
+
+The starter project includes a supplied script (`PixelArtImport`) that applies these three settings automatically to any new `.png` you drop into **Assets > Sprites**. Checking them on an existing sprite shows you what to look for if you ever start a blank Unity project.
+
+Open your **space-shooter** project in Unity, choose **Skynest > Open Tour**, click **Lessons**, and pick **Pixel Art for Your Game**.
+
+<Steps>
+
+1. Open **Assets > Levels > Level 1** in Unity.
+2. In the **Project** window, open **Assets > Sprites > Arcade** and click **Ship** (do not drag it into the scene).
+3. In the **Inspector**, find **Pixels Per Unit** (`48`), **Filter Mode** (`Point (no filter)`), and **Compression** (`None`).
+
+</Steps>
+
+[STILL — Inspector for Arcade/Ship.png highlighting Pixels Per Unit 48, Filter Mode Point (no filter), and Compression None · from space-shooter starter]
+
+## Edit a Space Shooter sprite in LibreSprite
+
+You will redesign **one** `48 × 48` sprite—either **Ship**, **Enemy**, or **Fast Enemy**—starting from a copy of a starter file so you never overwrite the original.
+
+Keep three pixel-art habits in mind as you draw:
+
+- **Silhouette first:** make the outline recognizable even if it were filled solid black. Point **Ship** upward and point **Enemy** sprites downward so players read direction instantly.
+- **Strong contrast:** compare your sprite with your level's background. Arcade is dark, so bright colors or a light outline stand out.
+- **Limited palette:** stick to 3–5 colors (a main color, a darker shade, a bright highlight, and one accent).
+
+<Steps>
+
+1. Open browser **LibreSprite** (`libresprite.github.io`).
+2. In your **space-shooter** project folder on this PC, open **Assets > Sprites > Arcade** (or **Military** / **Ocean**) and load **Ship.png**, **Enemy.png**, or **Fast Enemy.png** into LibreSprite.
+3. Zoom in and edit the silhouette and colors using the **Pencil**, **Eraser**, and **Paint Bucket** tools. Keep the background **transparent** (checkerboard), not solid white or black.
+4. Export your finished art as a **PNG** with a new name (such as `Custom Ship.png` or `Custom Enemy.png`); the browser saves it to your **Downloads** folder.
+5. Inside your project's **Assets > Sprites** folder, create a subfolder named **Custom** and move your exported `.png` from **Downloads** into **Assets > Sprites > Custom**.
+
+</Steps>
+
+[STILL — Browser LibreSprite zoomed in on a 48 × 48 Space Shooter sprite over a transparent checkerboard grid · from 1.13 demo]
+
+<Callout type="warning" label="Keep the canvas size at 48 × 48">
+Do not resize the canvas unless you want a bigger or smaller object in Unity. At `48` Pixels Per Unit, a `48 × 48` image matches the size of the original ship and enemies without breaking your level gaps.
+</Callout>
+
+## Use your custom sprite in Level 1
+
+Because you saved your `.png` inside **Assets > Sprites > Custom**, Unity imports it automatically with `Pixels Per Unit = 48`, `Point (no filter)`, and `Compression = None`.
+
+<Steps>
+
+1. Click back into Unity and open **Assets > Sprites > Custom** in the **Project** window.
+2. Select your new sprite and check the **Inspector** to confirm **Texture Type** is `Sprite (2D and UI)`, **Pixels Per Unit** is `48`, **Filter Mode** is `Point (no filter)`, and **Compression** is `None`. If a setting is different, change it and click **Apply**.
+3. Apply your custom sprite and check its green <Term id="collider">collider</Term> outline so the <Term id="hitbox">hitbox</Term> still fits fairly:
+   - **If you edited Ship:** select **Ship** in the **Hierarchy**, drag your custom sprite into **Sprite Renderer > Sprite**, and adjust its collider in the **Scene** view if your new silhouette is wider or narrower.
+   - **If you edited Enemy or Fast Enemy:** double-click that prefab in **Assets > Prefabs** to open Prefab Mode, select the root object in the **Hierarchy**, drag your custom sprite into **Sprite Renderer > Sprite**, adjust its collider if needed, press **Ctrl+S**, and click the left arrow at the top of the **Hierarchy** to exit Prefab Mode.
+4. Press **Ctrl+S** to save **Level 1**, click **Play** to watch your custom sprite in motion, then click **Stop**.
+
+</Steps>
+
+In Play mode, your custom sprite renders with sharp pixel edges at the right scale and stands out cleanly against the scrolling background.
+
+[STILL — Inspector showing Sprite Renderer with custom sprite assigned and fitted green collider outline in Scene view · from completed 1.13 state]
+
+[STILL — Game view in Play mode showing custom sprite flying cleanly against the scrolling background · from completed 1.13 state]
+
+If class is almost over after you test your custom sprite and save, you can stop here and go straight to **Wrap up**.
+
+## Check readability with a classmate
+
+When you stare at your own art zoomed in at 800%, every tiny detail looks obvious. Players only see your sprite small and moving fast.
+
+Start a Google Doc named **1-13-pixel-art-for-your-game**.
+
+<Steps>
+
+1. Click **Play** and let a classmate watch your game for five seconds without telling them which sprite you edited.
+2. Ask them two questions and write down their answers in your Google Doc: which sprite did they spot first, and was anything hard to see against the background?
+3. Click **Stop**. If anything looked blurry, too dark, or mismatched its hitbox, make one focused fix—tweak contrast in LibreSprite and replace the file in **Assets > Sprites > Custom** using the exact same filename so Unity updates it automatically, or adjust the collider in Unity—and press **Ctrl+S**.
+
+</Steps>
+
+## Wrap up
+
+Before you close Unity, press **Ctrl+S** and choose **Skynest > Back Up Project** to save a dated backup zip on this PC.
+
+<CheckYourself
+  question="Your new pixel-art sprite looks blurry and smeared in Unity's Game view. Which import setting should you change?"
+  choices={[
+    { text: "Change Filter Mode to Point (no filter)", correct: true, why: "Bilinear filtering blends neighboring pixels together; Point keeps crisp pixel edges." },
+    { text: "Raise Gravity Scale to 1", why: "Gravity Scale controls physics falling, not how a sprite is drawn." },
+    { text: "Check Is Trigger on its collider", why: "Is Trigger controls collision behavior, not sprite sharpness." },
+  ]}
+/>
+
+<CheckYourself
+  question="Your custom ship is 48 × 48 pixels, and Pixels Per Unit is set to 48. How wide is the ship in Unity units?"
+  choices={[
+    { text: "1 Unity unit wide", correct: true, why: "48 pixels divided by 48 Pixels Per Unit equals 1 Unity unit." },
+    { text: "48 Unity units wide", why: "That would only happen if Pixels Per Unit were set to 1." },
+    { text: "0.25 Unity units wide", why: "A 48-pixel sprite is 1 Unity unit wide at 48 PPU, not a quarter unit." },
+  ]}
+/>
+
+<CheckYourself
+  question="Why should Ship and Enemy sprites have different silhouettes, not just different colors?"
+  choices={[
+    { text: "Players read shape faster than small color details—and distinct shapes stay clear for colorblind players too", correct: true, why: "Strong silhouettes (such as pointing up vs. pointing down) make threats readable in a split second." },
+    { text: "Unity requires every GameObject to have a unique outline before Play mode works", why: "Unity can run with identical sprites; distinct silhouettes are a design choice for readability." },
+    { text: "Different shapes automatically add RemoveOffscreen to enemies", why: "Sprites are visuals only and do not add scripts." },
+  ]}
+/>
+
+### Reflection
+
+Answer both questions in your **1-13-pixel-art-for-your-game** Google Doc (start one if you haven't), then submit it:
+
+1. Which sprite did you redesign, and what silhouette or color choices did you make so players can recognize it quickly?
+2. What did your classmate notice during the five-second readability check, and did you change anything afterward? *(If you stopped before the readability check, test your own sprite in Play mode and write one thing that reads clearly and one thing you would improve.)*
