@@ -21,9 +21,9 @@ The supplied `LevelList` script automatically places `Assets/Levels/Start Screen
 3. Right-click in the **Hierarchy** and choose **UI (Canvas) > Canvas**. In **Canvas Scaler**, set **UI Scale Mode** to **Scale With Screen Size** and **Reference Resolution** to `1920 × 1080`.
 4. Right-click **Canvas**, choose **UI (Canvas) > Image**, and rename it **Backdrop**.
 5. Drag **Assets > Sprites > Start Screen** (or your own custom title art) into **Backdrop > Source Image**. In **Rect Transform**, click the Anchor Presets square, hold **Alt**, and pick **stretch-stretch** (bottom-right) so the artwork fills the screen.
-6. Right-click **Canvas**, choose **UI (Canvas) > Legacy > Text**, and rename it **Title Text**. Set its text to your game's title (such as `SPACE SHOOTER`), **Font Size** `110`, **Alignment** center/middle, bright white or cyan color, and position it in the upper-center (`Pos Y = 160`, `Width = 1200`, `Height = 200`).
-7. Right-click **Canvas**, choose **UI (Canvas) > Legacy > Button**, and rename it **Play Button**. Position it below the title (`Pos Y = -180`, `Width = 360`, `Height = 90`).
-8. Expand **Play Button** in the **Hierarchy**, select its child **Text**, change the text to `PLAY (ENTER)`, and set **Font Size** to `36` so it is easy to read.
+6. Right-click **Canvas**, choose **UI (Canvas) > Image**, and rename it **Title Logo**. Drag **Assets > Sprites > Title Logo** into **Source Image**, check **Preserve Aspect**, and position it in the upper-center (`Pos Y = 160`, `Width = 960`, `Height = 320`). *(If you renamed your game, use **UI (Canvas) > Legacy > Text** instead and type your own title.)*
+7. Right-click **Canvas**, choose **UI (Canvas) > Legacy > Button**, and rename it **Play Button**. Drag **Assets > Sprites > Play Button** into its **Image > Source Image**, check **Preserve Aspect**, and position it below the logo (`Pos Y = -180`, `Width = 420`, `Height = 140`).
+8. Expand **Play Button** in the **Hierarchy** and delete its default child **Text** object (since `PLAY` is already drawn on the pixel-art button).
 9. Press **Ctrl+S** to save **Start Screen**.
 
 </Steps>
