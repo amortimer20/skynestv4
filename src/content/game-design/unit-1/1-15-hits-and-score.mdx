@@ -66,7 +66,7 @@ Because your enemies on the **Level** strip (and spawned by **Swarm**) all come 
 
 In Play mode, every bullet that hits an enemy destroys both the enemy and the bullet and adds `10` to **SCORE**. If your ship crashes and restarts **Level 1**, the supplied `ScoreKeeper` resets the score back to what it was when the level started.
 
-[STILL — Game view in Play mode showing bullets destroying an enemy and SCORE updating on the right side of the screen · from completed 1.15 state]
+![Game view in Play mode showing bullets destroying an enemy and SCORE updating on the right side of the screen](./img/1-15-hits-and-score.png)
 
 <Callout type="warning" label="Bullets still pass through enemies?">
 - Check the spelling and capitalization of `OnTriggerEnter2D(Collider2D other)` and `"Bullet"` in `Target.cs`.
