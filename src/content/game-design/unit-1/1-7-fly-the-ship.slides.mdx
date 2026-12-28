@@ -1,0 +1,173 @@
+---
+title: Fly the Ship
+---
+
+<Slide>
+
+<div class="sn-label">Game Design · 1.7</div>
+
+# Fly the Ship
+
+</Slide>
+
+<Slide morph restart>
+
+## An if Statement Checks a Condition
+
+An <Term id="if-statement">if statement</Term> runs the code inside its braces only when its condition is true.
+
+<Notes>Connect to everyday game rules: if the player presses Jump, launch upward; if health reaches 0, restart.</Notes>
+
+</Slide>
+
+<Slide morph>
+
+## An if Statement Checks a Condition
+
+```csharp
+if (Keyboard.current.leftArrowKey.isPressed)
+{
+    x = -1f;
+}
+```
+
+<Fragment>
+
+`isPressed` stays true on every frame the player holds the key down.
+
+</Fragment>
+
+<Notes>Point out the parentheses around the condition, the Allman braces, and that there is no semicolon after the if line.</Notes>
+
+</Slide>
+
+<Slide morph restart>
+
+## Resetting Direction Makes the Ship Stop
+
+If `x` starts at `0f` every frame:
+
+- Hold Left → `x` is `-1f` → `-1f * 6f = -6` (left)
+- Hold Right → `x` is `1f` → `1f * 6f = 6` (right)
+- Let go → `x` stays `0f` → `0f * 6f = 0` (stop)
+
+<Notes>Walk through the multiplication with speed = 6f so students see how direction times speed gives velocity.</Notes>
+
+</Slide>
+
+<Slide morph>
+
+## Resetting Direction Makes the Ship Stop
+
+```csharp title="PlayerMovement.cs" ins={2,6,11}
+using UnityEngine;
+using UnityEngine.InputSystem;
+
+public class PlayerMovement : MonoBehaviour
+{
+    public float speed = 6f;
+    public Rigidbody2D body;
+
+    void Update()
+    {
+        float x = 0f;
+    }
+}
+```
+
+<Notes>Point out `using UnityEngine.InputSystem;` on line 2 and resetting `float x = 0f;` at the top of Update().</Notes>
+
+</Slide>
+
+<Slide morph>
+
+## Resetting Direction Makes the Ship Stop
+
+```csharp title="PlayerMovement.cs" ins={13-21}
+using UnityEngine;
+using UnityEngine.InputSystem;
+
+public class PlayerMovement : MonoBehaviour
+{
+    public float speed = 6f;
+    public Rigidbody2D body;
+
+    void Update()
+    {
+        float x = 0f;
+
+        if (Keyboard.current.leftArrowKey.isPressed)
+        {
+            x = -1f;
+        }
+
+        if (Keyboard.current.rightArrowKey.isPressed)
+        {
+            x = 1f;
+        }
+    }
+}
+```
+
+<Notes>Show the two separate `if` statements—one for Left Arrow, one for Right Arrow.</Notes>
+
+</Slide>
+
+<Slide morph>
+
+## Resetting Direction Makes the Ship Stop
+
+```csharp title="PlayerMovement.cs" ins={23}
+using UnityEngine;
+using UnityEngine.InputSystem;
+
+public class PlayerMovement : MonoBehaviour
+{
+    public float speed = 6f;
+    public Rigidbody2D body;
+
+    void Update()
+    {
+        float x = 0f;
+
+        if (Keyboard.current.leftArrowKey.isPressed)
+        {
+            x = -1f;
+        }
+
+        if (Keyboard.current.rightArrowKey.isPressed)
+        {
+            x = 1f;
+        }
+
+        body.linearVelocity = new Vector2(x * speed, 0f);
+    }
+}
+```
+
+<Notes>Remind students to update Speed to 6 in the Inspector too, since Inspector values override code defaults.</Notes>
+
+</Slide>
+
+<Slide>
+
+## Demo: Steer a Rock Left and Right
+
+1. Add `using UnityEngine.InputSystem;` and the left/right `if` statements to a test script.
+2. Click inside the **Game** window, hold Left, hold Right, and let go.
+3. Show how the rock stops as soon as the key is released.
+
+<Notes>Demo on a rock in Playground (about 4 minutes) so students write PlayerMovement.cs in Level 1 themselves. Do NOT hold both keys during the demo—students predict that in Task 2.</Notes>
+
+</Slide>
+
+<Slide>
+
+## Your Turn
+
+1. Open **space-shooter**, choose **Skynest > Open Tour**, and pick **Fly the Ship**.
+2. Add left and right arrow controls to **PlayerMovement.cs** and set **Speed** to `6`.
+3. Predict and test holding both arrow keys at once.
+4. Add up and down controls on your own, test all four directions, and back up your project.
+
+</Slide>

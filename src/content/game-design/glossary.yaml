@@ -139,3 +139,13 @@ terms:
     term: velocity
     definition: How fast an object moves and in which direction.
     group: Unity terms
+
+  # Activity 1.7: Fly the Ship
+  - id: if-statement
+    term: if statement
+    definition: Code that runs only when a condition is true.
+    group: Code terms
+  - id: input
+    term: input
+    definition: Signals from the player, such as pressing a key, moving a mouse or tilting a controller.
+    group: Design terms

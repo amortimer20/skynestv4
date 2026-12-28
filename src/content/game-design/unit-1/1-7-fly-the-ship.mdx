@@ -1,0 +1,184 @@
+---
+title: Fly the Ship
+kind: lesson
+minutes: 55
+objectives:
+  - Read held keyboard keys with Keyboard.current and if statements
+  - Stop a ship immediately when no movement key is held
+  - Extend horizontal controls to full four-direction movement
+draft: true
+---
+
+In Activity 1.6, your ship drifted on its own. Today you replace that drift with player <Term id="input">input</Term> so you can steer the ship with the arrow keys.
+
+## Read left and right arrow keys
+
+An <Term id="if-statement">if statement</Term> runs a block of code only when its condition is true. To read the keyboard in Unity's Input System, add `using UnityEngine.InputSystem;` at the top of the script. `Keyboard.current.leftArrowKey.isPressed` stays true on every frame the player holds the Left Arrow key down.
+
+Setting `float x = 0f;` at the start of `Update()` resets the horizontal direction every frame. Multiplying with `*` combines direction and speed: `-1f * 6f` gives `-6` (moving left), `1f * 6f` gives `6` (moving right), and `0f * 6f` gives `0` so the ship stops right away when you let go.
+
+Open your **space-shooter** project in Unity, choose **Skynest > Open Tour**, click **Lessons**, and pick **Fly the Ship**.
+
+<Steps>
+
+1. Open **Assets > Levels > Level 1** in Unity.
+2. Double-click **PlayerMovement** in **Assets > Scripts** to open it in your code editor.
+3. Update **PlayerMovement.cs** to match the script below and save. The file goes from 12 lines to 25.
+4. Return to Unity, select **Ship**, and set **Speed** to `6` in the Inspector (changing the script doesn't overwrite the value already stored in the Inspector).
+5. Press **Ctrl+S** to save **Level 1**.
+6. Click **Play**, click inside the **Game** window, and fly left and right with the arrow keys. Let go to confirm the ship stops, then click **Stop**.
+
+</Steps>
+
+```csharp title="PlayerMovement.cs" ins={2,6,11-23}
+using UnityEngine;
+using UnityEngine.InputSystem;
+
+public class PlayerMovement : MonoBehaviour
+{
+    public float speed = 6f;
+    public Rigidbody2D body;
+
+    void Update()
+    {
+        float x = 0f;
+
+        if (Keyboard.current.leftArrowKey.isPressed)
+        {
+            x = -1f;
+        }
+
+        if (Keyboard.current.rightArrowKey.isPressed)
+        {
+            x = 1f;
+        }
+
+        body.linearVelocity = new Vector2(x * speed, 0f);
+    }
+}
+```
+
+[CLIP — pressing Left Arrow, Right Arrow, and releasing keys in Play mode to show immediate stops · from completed 1.7 state]
+
+<Callout type="warning">
+If your ship doesn't move when you press the arrow keys, click inside the **Game** window once so Unity sends keyboard input to the game. Level 1 doesn't have walls yet (you'll add them in Activity 1.8), so the ship can fly behind the side panels—clicking **Stop** resets it.
+</Callout>
+
+In <Term id="play-mode">Play mode</Term>, holding Left Arrow moves the ship left, holding Right Arrow moves it right, and letting go stops it immediately.
+
+## Test responsive controls
+
+Responsive controls react as soon as you press or release a key.
+
+Start a Google Doc named **1-7-fly-the-ship**. Predict both answers in your Google Doc first:
+
+1. **Predict and test:** What happens if you hold **both** Left Arrow and Right Arrow at the same time? Why?
+2. **Predict only (don't change your script):** What would happen to the ship if `float x = 0f;` were moved out of `Update()` so it didn't reset each frame?
+
+<Steps>
+
+1. Press **Play**, hold both Left Arrow and Right Arrow together, and compare what happens with your first prediction.
+2. Click **Stop** and record your results in your Google Doc.
+
+</Steps>
+
+<details>
+<summary>Check your predictions</summary>
+
+1. The ship moves **right**. Both `if` statements run from top to bottom every frame: the first sets `x = -1f`, and the second overwrites it with `x = 1f`.
+2. Without `float x = 0f;` resetting every frame, `x` would keep its last value (`-1f` or `1f`) after you let go, so the ship would keep gliding instead of stopping.
+
+</details>
+
+If class is almost over after this task, you can stop here and go straight to **Wrap up**.
+
+## Add up and down movement
+
+Right now, `new Vector2(x * speed, 0f)` keeps the Y velocity at `0f`, so the ship only moves sideways.
+
+Use your left and right code as a model to add **up** (`upArrowKey`) and **down** (`downArrowKey`) movement to **PlayerMovement.cs**.
+
+<Steps>
+
+1. Add a vertical direction variable (`y`) that resets to `0f` every frame, two `if` statements for `downArrowKey` and `upArrowKey`, and pass the Y velocity into `new Vector2(...)`.
+2. Save the script, return to Unity, press **Play**, and test all four directions plus diagonals. Make sure the ship still stops when you let go.
+3. Click **Stop** and press **Ctrl+S** to save **Level 1**.
+
+</Steps>
+
+<details>
+<summary>Check your code</summary>
+
+Your finished **PlayerMovement.cs** goes from 25 lines to 36:
+
+```csharp title="PlayerMovement.cs" ins={12,24-34}
+using UnityEngine;
+using UnityEngine.InputSystem;
+
+public class PlayerMovement : MonoBehaviour
+{
+    public float speed = 6f;
+    public Rigidbody2D body;
+
+    void Update()
+    {
+        float x = 0f;
+        float y = 0f;
+
+        if (Keyboard.current.leftArrowKey.isPressed)
+        {
+            x = -1f;
+        }
+
+        if (Keyboard.current.rightArrowKey.isPressed)
+        {
+            x = 1f;
+        }
+
+        if (Keyboard.current.downArrowKey.isPressed)
+        {
+            y = -1f;
+        }
+
+        if (Keyboard.current.upArrowKey.isPressed)
+        {
+            y = 1f;
+        }
+
+        body.linearVelocity = new Vector2(x * speed, y * speed);
+    }
+}
+```
+
+</details>
+
+In Play mode, the ship flies in all four directions (and diagonally when two keys are held) and stops immediately when you let go.
+
+## Wrap up
+
+Before you close Unity, choose **Skynest > Back Up Project** to save a dated backup of your work on this PC.
+
+<CheckYourself
+  question="Why does `PlayerMovement.cs` set `float x = 0f;` at the top of `Update()`?"
+  choices={[
+    { text: "So the ship stops immediately on any frame where no left or right key is held", correct: true, why: "Resetting x to 0 every frame means linearVelocity becomes 0 as soon as you release the key." },
+    { text: "Because Unity won't let you change a variable more than once", why: "You can change variables every frame; resetting to 0 is what makes the ship stop." },
+    { text: "So the ship always moves to X = 0 on the screen", why: "x controls velocity (direction), not the ship's position." },
+  ]}
+/>
+
+<CheckYourself
+  question="What happens if you leave out `using UnityEngine.InputSystem;` at the top of `PlayerMovement.cs`?"
+  choices={[
+    { text: "The ship moves twice as fast", why: "Without that line, the script won't compile." },
+    { text: "Unity shows a Console error because it can't find `Keyboard`", correct: true, why: "`Keyboard` lives inside `UnityEngine.InputSystem`, so the script needs that `using` line." },
+    { text: "Only the left arrow key works", why: "Every `Keyboard.current` check depends on `UnityEngine.InputSystem`." },
+  ]}
+/>
+
+### Reflection
+
+Answer these in your **1-7-fly-the-ship** Google Doc, then submit it.
+
+1. Why do `x` and `y` both need to start at `0f` inside `Update()` instead of being set once in `Start()`?
+2. How does your ship feel at Speed `6`? (If you stopped before adding up and down movement, write the `if` statement you would use for `upArrowKey`.)
