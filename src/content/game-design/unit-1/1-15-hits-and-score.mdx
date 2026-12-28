@@ -1,0 +1,136 @@
+---
+title: Hits and Score
+kind: lesson
+minutes: 55
+objectives:
+  - Write Target.cs with a public int points variable, a Bullet trigger check, ScoreKeeper.Add(points), and Destroy
+  - Attach Target to your Enemy prefab and verify that shooting enemies destroys them and raises the score
+  - Add Target to Mine (and Fast Enemy if you built one) and choose different point values so harder targets pay more
+draft: true
+---
+
+In Activity 1.14, your ship started firing bullets—but bullets pass straight through enemies with no <Term id="feedback">feedback</Term>. Today you write a reusable `Target` script that destroys an enemy and the bullet on impact and adds its points to the **SCORE** on screen.
+
+## Write Target.cs
+
+So far, your numeric variables have been `float` values with decimal points (`6f`, `0.25f`). Scores use whole numbers, so `Target.cs` uses an <Term id="int">int</Term>: `public int points = 10;` (no `f` at the end).
+
+Inside `OnTriggerEnter2D(Collider2D other)`, you reuse the <Term id="trigger">trigger</Term> and <Term id="tag">tag</Term> check from Activity 1.10—this time checking for `"Bullet"`, which is already set on **Assets > Prefabs > Bullet**:
+
+- `ScoreKeeper.Add(points);` passes this target's `points` value to the supplied `ScoreKeeper` script in **Level 1**.
+- `Destroy(other.gameObject);` deletes the bullet so one shot cannot pierce through an entire column of enemies.
+- `Destroy(gameObject);` deletes the enemy itself.
+
+Open your **space-shooter** project in Unity, choose **Skynest > Open Tour**, click **Lessons**, and pick **Hits and Score**.
+
+<Steps>
+
+1. Open **Assets > Levels > Level 1** in Unity.
+2. In **Assets > Scripts**, create a new **MonoBehaviour Script** named **Target** (`Target.cs`).
+3. Double-click the **Target** script in **Assets > Scripts** to open it in your code editor.
+4. Replace the whole file with the code below and save. The file stays at 16 lines.
+
+</Steps>
+
+```csharp title="Target.cs" ins={1-16}
+using UnityEngine;
+
+public class Target : MonoBehaviour
+{
+    public int points = 10;
+
+    void OnTriggerEnter2D(Collider2D other)
+    {
+        if (other.CompareTag("Bullet"))
+        {
+            ScoreKeeper.Add(points);
+            Destroy(other.gameObject);
+            Destroy(gameObject);
+        }
+    }
+}
+```
+
+## Add Target to your Enemy prefab and test scoring
+
+Because your enemies on the **Level** strip (and spawned by **Swarm**) all come from **Assets > Prefabs > Enemy**, adding `Target` to the prefab updates every enemy at once.
+
+<Steps>
+
+1. In the **Project** window, open **Assets > Prefabs** and double-click **Enemy** to open Prefab Mode.
+2. In the **Inspector**, click **Add Component**, search for **Target**, and add it. Leave **Points** at `10`.
+3. Press **Ctrl+S** to save the prefab, then click the left arrow at the top of the **Hierarchy** to return to **Level 1**.
+4. Click **Play**, press **Space** to shoot incoming enemies, and watch the **SCORE** display on the right side of the screen. Click **Stop**.
+
+</Steps>
+
+In Play mode, every bullet that hits an enemy destroys both the enemy and the bullet and adds `10` to **SCORE**. If your ship crashes and restarts **Level 1**, the supplied `ScoreKeeper` resets the score back to what it was when the level started.
+
+[STILL — Game view in Play mode showing bullets destroying an enemy and SCORE updating on the right side of the screen · from completed 1.15 state]
+
+<Callout type="warning" label="Bullets still pass through enemies?">
+- Check the spelling and capitalization of `OnTriggerEnter2D(Collider2D other)` and `"Bullet"` in `Target.cs`.
+- Make sure your **Enemy** prefab has a **Collider 2D** and the **Target** component.
+- Confirm you edited the **Enemy** prefab in **Assets > Prefabs** and saved it with **Ctrl+S**.
+</Callout>
+
+If class is almost over after you shoot enemies and see the score increase, you can stop here and go straight to **Wrap up**.
+
+## Set different point values for harder targets
+
+When every target is worth `10` points, players have no reason to chase faster or riskier targets. Giving different targets different point values turns score into clear risk-and-reward feedback.
+
+**Assets > Prefabs** also includes a supplied **Mine** prefab. Mines slide down the strip like obstacles, carry the **Enemy** tag (so touching one crashes your ship), and can be destroyed once you add **Target** to them. For example, you might set **Mine** to `5` (slower), **Enemy** to `10`, and **Fast Enemy** to `25`—or give **Mine** a higher value if you treat it as a small target to pick off.
+
+Start a Google Doc named **1-15-hits-and-score** and write down the **Points** value you plan to give each target and why.
+
+<Steps>
+
+1. In **Assets > Prefabs**, double-click **Mine** to open Prefab Mode.
+2. Click **Add Component**, add **Target**, and set **Points** to a value different from **Enemy** (such as `5` or `20`).
+3. Press **Ctrl+S** to save **Mine**, then click the left arrow at the top of the **Hierarchy** to exit Prefab Mode.
+4. Repeat those steps for **Fast Enemy** if you built one, giving it your highest **Points** value (such as `25`).
+5. Drag at least one **Mine** (or **Fast Enemy**) onto your **Level 1** strip inside **Level** if you do not have one there yet, then press **Ctrl+S**.
+6. Click **Play**, shoot both kinds of targets to verify each one adds its own point value, then click **Stop**.
+
+</Steps>
+
+In Play mode, shooting a regular enemy, a mine, or a fast enemy each destroys the target and adds its own point value to **SCORE**.
+
+## Wrap up
+
+Before you close Unity, press **Ctrl+S** and choose **Skynest > Back Up Project** to save a dated backup zip on this PC.
+
+<CheckYourself
+  question="Why does Target.cs use int points = 10; instead of float points = 10f;?"
+  choices={[
+    { text: "Scores are whole numbers, and int stores whole numbers with no decimal part", correct: true, why: "Use int for whole-number counts like points and float for decimal values like speed or timers." },
+    { text: "Unity's Inspector cannot show float variables", why: "The Inspector shows both int and float fields—you used public float for speed and fireDelay." },
+    { text: "int variables automatically double when you destroy a Fast Enemy", why: "You set each prefab's points value yourself in the Inspector." },
+  ]}
+/>
+
+<CheckYourself
+  question="What happens in Play mode if you delete the line Destroy(other.gameObject); from Target.cs?"
+  choices={[
+    { text: "The enemy disappears and you score points, but the bullet keeps flying and can hit more enemies behind it", correct: true, why: "other.gameObject is the bullet; without destroying it, the bullet continues upward." },
+    { text: "The ship is destroyed when you fire", why: "other.gameObject is the Bullet, not the Ship." },
+    { text: "The script will not compile", why: "Removing that line still compiles; it changes how bullets behave on hit." },
+  ]}
+/>
+
+<CheckYourself
+  question="Why does Target.cs call ScoreKeeper.Add(points); instead of ScoreKeeper.Add(10);?"
+  choices={[
+    { text: "So one Target script can give different point values on Enemy, Mine, and Fast Enemy prefabs in the Inspector", correct: true, why: "Passing the public points variable lets you tune each prefab without writing separate scripts." },
+    { text: "Because C# does not allow numbers inside parentheses", why: "ScoreKeeper.Add(10); is valid C#, but it locks every target to 10 points." },
+    { text: "Because ScoreKeeper ignores numbers smaller than 100", why: "ScoreKeeper.Add accepts any int." },
+  ]}
+/>
+
+### Reflection
+
+Answer both questions in your **1-15-hits-and-score** Google Doc (start one if you haven't), then submit it:
+
+1. List the `Points` values you chose for **Enemy**, **Mine**, and (if you have it) **Fast Enemy**. Why is each one worth that amount? *(If you stopped before setting different values, propose point values for Enemy, Mine, and Fast Enemy and explain your reasoning.)*
+2. Besides the score number going up, what other feedback would make destroying an enemy feel even better?

@@ -193,3 +193,13 @@ terms:
     term: cooldown
     definition: A short wait time before an action, such as firing a shot, can happen again.
     group: Design terms
+
+  # Activity 1.15: Hits and Score
+  - id: int
+    term: int
+    definition: A whole number with no decimal point, such as 10 or 25.
+    group: Code terms
+  - id: feedback
+    term: feedback
+    definition: Visual, audio, or score cues that show the player what their action just did.
+    group: Design terms

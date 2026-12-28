@@ -1,0 +1,122 @@
+---
+title: Hits and Score
+---
+
+<Slide>
+
+<div class="sn-label">Game Design · 1.15</div>
+
+# Hits and Score
+
+</Slide>
+
+<Slide>
+
+## Why Feedback Matters
+
+- Right now, bullets fly straight through enemies with no reaction.
+- **Feedback** tells the player immediately that their action worked:
+  - The target disappears.
+  - The bullet disappears on impact.
+  - **SCORE** jumps by the target's point value.
+
+[STILL — Before-and-after comparison of a bullet hitting an enemy and SCORE increasing on the right side of the screen]
+
+<Notes>Ask students how it felt at the end of 1.14 when bullets passed right through enemies. Removing the enemy and updating the score gives players immediate confirmation that their shot landed.</Notes>
+
+</Slide>
+
+<Slide>
+
+## Whole Numbers with `int`
+
+| Type | Stores | Example |
+|---|---|---|
+| `float` | Numbers with decimals | `public float fireDelay = 0.25f;` |
+| `int` | Whole numbers only | `public int points = 10;` |
+
+- No `f` suffix on an `int`.
+- Each prefab (**Enemy**, **Mine**, **Fast Enemy**) gets its own **Points** value in the Inspector.
+
+<Notes>Remind students that one script with a public variable can power many different prefabs—the same pattern they used for Enemy speed and drift in 1.9.</Notes>
+
+</Slide>
+
+<Slide morph restart>
+
+## Building `Target.cs`
+
+```csharp title="Target.cs"
+using UnityEngine;
+
+public class Target : MonoBehaviour
+{
+    public int points = 10;
+
+    void OnTriggerEnter2D(Collider2D other)
+    {
+        if (other.CompareTag("Bullet"))
+        {
+        }
+    }
+}
+```
+
+<Notes>Point out that this is the exact same trigger + CompareTag pattern from PlayerCrash.cs in Activity 1.10, now checking for "Bullet".</Notes>
+
+</Slide>
+
+<Slide morph>
+
+## Building `Target.cs`
+
+```csharp title="Target.cs" ins={11-13}
+using UnityEngine;
+
+public class Target : MonoBehaviour
+{
+    public int points = 10;
+
+    void OnTriggerEnter2D(Collider2D other)
+    {
+        if (other.CompareTag("Bullet"))
+        {
+            ScoreKeeper.Add(points);
+            Destroy(other.gameObject);
+            Destroy(gameObject);
+        }
+    }
+}
+```
+
+- `other.gameObject` is the **bullet**.
+- `gameObject` is the **target** this script sits on.
+
+<Notes>Pause and ask what happens if you leave out Destroy(other.gameObject);—let students predict piercing bullets before testing.</Notes>
+
+</Slide>
+
+<Slide>
+
+## Demo: Shooting a Target in Playground
+
+1. Open **Playground** with a test shooter, a **Bullet** prefab, and two stacked **untagged** rock sprites with trigger colliders and `Target` attached (not Obstacle prefabs, since `Bullet.cs` stops on the `Obstacle` tag).
+2. Show the first shot destroying the front rock and the bullet cleanly. *(Playground has no ScoreKeeper, so no score text appears here.)*
+3. Briefly comment out `Destroy(other.gameObject);` to show one bullet piercing both rocks.
+
+<Notes>Demo on untagged rocks in Playground so students still wire Target onto Enemy and Mine prefabs in Level 1.</Notes>
+
+</Slide>
+
+<Slide>
+
+## Your Turn
+
+1. Open **Hits and Score** on SkyNest and in **Skynest > Open Tour**.
+2. Write `Target.cs` and attach it to your **Enemy** prefab.
+3. Test shooting enemies in **Level 1** and watch **SCORE** climb.
+4. Add **Target** to **Mine** (and **Fast Enemy**), set different point values so harder targets pay more, save, and back up your project.
+
+<Notes>Point out that Space Shooter now has its full core loop—move, dodge, shoot, destroy targets, score points, and reach the Finish Line.</Notes>
+
+</Slide>
