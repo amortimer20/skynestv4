@@ -1,0 +1,134 @@
+---
+title: Add an Enemy
+kind: lesson
+minutes: 55
+objectives:
+  - Reuse variables and linearVelocity in a new Enemy script to move enemies down the screen
+  - Use the same script on two different GameObjects with different Inspector settings
+  - Design a faster enemy that players can recognize at a glance
+draft: true
+---
+
+Your ship can fly around the play area and stay on screen, but space is empty. Today you add enemies that fly down toward the player, using the same `float`, `Vector2`, and `linearVelocity` ideas from Activity 1.6.
+
+## Build your first enemy
+
+You can use one script on many enemies. Each enemy keeps its own **Speed** and **Drift** values in the Inspector, so you don't need a new script for every enemy type.
+
+Open your **space-shooter** project in Unity, choose **Skynest > Open Tour**, click **Lessons**, and pick **Add an Enemy**.
+
+<Steps>
+
+1. Open **Assets > Levels > Level 1** in Unity.
+2. Open **Assets > Sprites > Arcade** and drag **Enemy** into the Scene window near X `0`, Y `4`.
+3. Add a **Rigidbody 2D** to **Enemy**. Set **Gravity Scale** to `0` and check **Constraints > Freeze Rotation > Z**.
+4. In **Assets > Scripts**, create a new MonoBehaviour Script named `Enemy` and drag it onto **Enemy** in the Hierarchy.
+5. Double-click the **Enemy** script in **Assets > Scripts** to open it in your code editor, replace the starter code with the script below, and save. The file goes from 16 lines to 13.
+
+</Steps>
+
+```csharp title="Enemy.cs" ins={1-13}
+using UnityEngine;
+
+public class Enemy : MonoBehaviour
+{
+    public float speed = 3f;
+    public float drift = 0f;
+    public Rigidbody2D body;
+
+    void Update()
+    {
+        body.linearVelocity = new Vector2(drift, -speed);
+    }
+}
+```
+
+Notice `-speed` in the Y slot of `new Vector2(drift, -speed)`. Putting a minus sign in front of `speed` makes the enemy move **down** even when you type a positive speed like `3` in the Inspector.
+
+<Steps>
+
+1. Return to Unity, select **Enemy** in the **Hierarchy**, and drag **Enemy** from the **Hierarchy** (or its Rigidbody 2D header) into the **Body** box on the **Enemy (Script)** component.
+2. Press **Ctrl+S** to save **Level 1**.
+3. Click **Play**, watch the enemy fly straight down past your ship, then click **Stop**.
+
+</Steps>
+
+[CLIP — Enemy flying straight down from the top of Level 1 while the ship moves · from completed 1.9 state]
+
+In <Term id="play-mode">Play mode</Term>, the enemy flies straight down from the top of the screen and passes right through your ship (you'll add crashing in Activity 1.10).
+
+## Test drift
+
+Because `drift` is a `public float`, you can make an enemy fly at an angle without changing any code.
+
+Start a Google Doc named **1-9-add-an-enemy**. Predict what will happen before you test:
+
+1. If **Speed** is `3` and **Drift** is `2`, which direction will the enemy move?
+2. What if **Drift** is `-2` instead?
+
+<Steps>
+
+1. With Play mode stopped, select **Enemy** and set **Drift** to `2`. Click **Play**, compare with your prediction, then click **Stop**.
+2. Set **Drift** to `-2`, click **Play**, compare, then click **Stop**.
+3. Set **Drift** back to `0` so your basic enemy flies straight down, and press **Ctrl+S** to save.
+
+</Steps>
+
+In Play mode, the enemy moves at an angle whenever **Drift** is non-zero.
+
+<details>
+<summary>Check your predictions</summary>
+
+1. With **Drift** at `2`, the enemy angles **down and right**.
+2. With **Drift** at `-2`, the enemy angles **down and left**.
+
+</details>
+
+If class is almost over after you save here, you can stop and go straight to **Wrap up**.
+
+## Make a second, faster enemy
+
+Players need readable threats. If two enemies look identical, players can't tell which one is faster before it reaches them. Using a different <Term id="sprite">sprite</Term> for a faster enemy gives players a clear visual warning.
+
+Create a second enemy in **Level 1** using the **Fast Enemy** sprite and the **same** `Enemy` script—no new script needed.
+
+<Steps>
+
+1. Drag **Fast Enemy** from **Assets > Sprites > Arcade** into **Level 1** near X `-2`, Y `4`.
+2. Give **Fast Enemy** a **Rigidbody 2D** (Gravity Scale `0`, Freeze Rotation Z) and attach your existing **Enemy** script from **Assets > Scripts**.
+3. Drag **Fast Enemy** from the **Hierarchy** into its own **Body** box in the Inspector.
+4. Set **Fast Enemy**'s **Speed** to `6` (twice as fast as your regular enemy). Try adding a slight **Drift** if you want it to cut across the screen, or leave **Drift** at `0`.
+5. Press **Ctrl+S** to save **Level 1**, click **Play** to watch both enemies fly down side by side, then click **Stop**.
+
+</Steps>
+
+In Play mode, **Fast Enemy** zips down the screen noticeably faster than **Enemy**, and both use the exact same `Enemy.cs` script.
+
+## Wrap up
+
+Before you close Unity, choose **Skynest > Back Up Project** to save a dated backup of your work on this PC.
+
+<CheckYourself
+  question="Why does `Enemy.cs` write `-speed` in `new Vector2(drift, -speed)`?"
+  choices={[
+    { text: "So you can type a positive Speed like 3 in the Inspector and still have the enemy fly down", correct: true, why: "Negative Y moves down in Unity, so putting a minus sign on speed lets designers work with positive speed numbers." },
+    { text: "Because Unity doesn't allow negative numbers in the Inspector", why: "You can type negative numbers in the Inspector, as you did in Activity 1.6." },
+    { text: "So the enemy moves left", why: "The second number in Vector2 controls Y (up and down), not X." },
+  ]}
+/>
+
+<CheckYourself
+  question="You want Fast Enemy to move twice as fast as Enemy. What is the cleanest way to do it?"
+  choices={[
+    { text: "Copy Enemy.cs into a new script called FastEnemy.cs and write 6f directly into the code", why: "Duplicating scripts means every future bug fix has to be made twice." },
+    { text: "Attach the same Enemy script to Fast Enemy and set Speed to 6 in the Inspector", correct: true, why: "Public variables let one script drive many different enemy types with different Inspector values." },
+    { text: "Set Gravity Scale to 6 on Fast Enemy", why: "Gravity accelerates the enemy instead of giving it a steady speed." },
+  ]}
+/>
+
+### Reflection
+
+Answer these in your **1-9-add-an-enemy** Google Doc, then submit it.
+
+1. Why is it better to reuse one `Enemy.cs` script with `public` variables instead of writing separate scripts for every enemy speed?
+2. Why should **Fast Enemy** use a different sprite from **Enemy**? (If you stopped before adding **Fast Enemy**, describe how you would make a fast enemy look different from a slow one so players can spot it right away.)

@@ -1,0 +1,109 @@
+---
+title: Add an Enemy
+---
+
+<Slide>
+
+<div class="sn-label">Game Design · 1.9</div>
+
+# Add an Enemy
+
+</Slide>
+
+<Slide morph restart>
+
+## One Script Can Drive Many Enemies
+
+With `public` tuning variables, one `Enemy.cs` script can power:
+
+- A slow enemy (`Speed = 3`, `Drift = 0`)
+- A fast enemy (`Speed = 6`, `Drift = 0`)
+- A diagonal enemy (`Speed = 3`, `Drift = 2`)
+
+<Notes>Connect back to Activity 1.2 (changing one Wildcat's Health in the Inspector) and Activity 1.6 (public float speed).</Notes>
+
+</Slide>
+
+<Slide morph>
+
+## One Script Can Drive Many Enemies
+
+```csharp title="Enemy.cs"
+using UnityEngine;
+
+public class Enemy : MonoBehaviour
+{
+    public float speed = 3f;
+    public float drift = 0f;
+    public Rigidbody2D body;
+}
+```
+
+<Notes>Show the three public fields: speed, drift, and body. Ask students why drift starts at 0f.</Notes>
+
+</Slide>
+
+<Slide morph>
+
+## One Script Can Drive Many Enemies
+
+```csharp title="Enemy.cs" ins={9-12}
+using UnityEngine;
+
+public class Enemy : MonoBehaviour
+{
+    public float speed = 3f;
+    public float drift = 0f;
+    public Rigidbody2D body;
+
+    void Update()
+    {
+        body.linearVelocity = new Vector2(drift, -speed);
+    }
+}
+```
+
+<Fragment>
+
+`-speed` in the Y slot moves the enemy **down** while keeping **Speed** positive in the Inspector.
+
+</Fragment>
+
+<Notes>Keep the focus on how `-speed` moves down. Let students predict positive and negative drift values in Task 2.</Notes>
+
+</Slide>
+
+<Slide>
+
+## Readable Threats
+
+- Players decide how to dodge in a fraction of a second.
+- If a fast enemy looks identical to a slow enemy, the surprise feels unfair.
+- Different behavior → different <Term id="sprite">sprite</Term> (**Enemy** vs. **Fast Enemy**).
+
+<Notes>Open Assets > Sprites > Arcade in Unity if needed to point out the shape and color contrast between Enemy and Fast Enemy.</Notes>
+
+</Slide>
+
+<Slide>
+
+## Demo: One Script, Two Rocks
+
+1. Give two rocks in **Playground** a **Rigidbody 2D** (**Gravity Scale `0`**, **Freeze Rotation Z**) and attach a downward-drift script.
+2. Drag **each rock into its own Body slot** in the Inspector.
+3. Set one rock's **Speed** to `2` and the other's to `5`, then press **Play**.
+
+<Notes>Demo takes about 3 minutes in Playground so students build Enemy and Fast Enemy in Level 1 themselves. Emphasize dragging each object into its own Body slot so they don't accidentally wire both to the same Rigidbody 2D.</Notes>
+
+</Slide>
+
+<Slide>
+
+## Your Turn
+
+1. Open **space-shooter**, choose **Skynest > Open Tour**, and pick **Add an Enemy**.
+2. Place **Enemy** in **Level 1**, write **Enemy.cs**, and wire its **Body** slot.
+3. Predict and test positive and negative **Drift** values, then reset **Drift** to `0`.
+4. Add **Fast Enemy** using the same **Enemy** script at **Speed `6`**, then back up your project.
+
+</Slide>
