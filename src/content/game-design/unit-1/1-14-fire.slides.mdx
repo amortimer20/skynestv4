@@ -1,0 +1,128 @@
+---
+title: Fire!
+---
+
+<Slide>
+
+<div class="sn-label">Game Design · 1.14</div>
+
+# Fire!
+
+</Slide>
+
+<Slide>
+
+## Held Keys vs. Single Presses
+
+```text title="Holding Space for 4 Frames"
+Frame:                 1      2      3      4
+isPressed:           true   true   true   true
+wasPressedThisFrame: true   false  false  false
+```
+
+- Use `isPressed` for **flying the ship** (continuous motion).
+- Use `wasPressedThisFrame` for **firing a shot** (one tap = one shot).
+
+<Notes>Ask students what would happen if PlayerMovement used wasPressedThisFrame instead of isPressed—each tap would move the ship for only one frame.</Notes>
+
+</Slide>
+
+<Slide morph restart>
+
+## Writing and Calling `Fire()`
+
+```csharp title="PlayerShooting.cs"
+using UnityEngine;
+using UnityEngine.InputSystem;
+
+public class PlayerShooting : MonoBehaviour
+{
+    public GameObject bulletPrefab;
+
+    void Update()
+    {
+        if (Keyboard.current.spaceKey.wasPressedThisFrame)
+        {
+            Fire();
+        }
+    }
+}
+```
+
+<Notes>In 1.12, SpawnEnemy() was supplied. Today students write their own method—Fire()—and call it from Update().</Notes>
+
+</Slide>
+
+<Slide morph>
+
+## Writing and Calling `Fire()`
+
+```csharp title="PlayerShooting.cs" ins={16-19}
+using UnityEngine;
+using UnityEngine.InputSystem;
+
+public class PlayerShooting : MonoBehaviour
+{
+    public GameObject bulletPrefab;
+
+    void Update()
+    {
+        if (Keyboard.current.spaceKey.wasPressedThisFrame)
+        {
+            Fire();
+        }
+    }
+
+    void Fire()
+    {
+        Instantiate(bulletPrefab, transform.position, Quaternion.identity);
+    }
+}
+```
+
+- `transform.position` spawns the bullet at the ship; `Quaternion.identity` means no rotation.
+- Supplied `Bullet.cs` flies it upward and destroys it on **Obstacles**.
+
+<Notes>Point out how clean Update() stays when the spawning work lives in its own Fire() method.</Notes>
+
+</Slide>
+
+<Slide>
+
+## Demo: Spawning on Spacebar
+
+1. Open **Playground** with a test object, a falling rock prefab, and an obstacle above it.
+2. Attach a short `TestFire` script with `wasPressedThisFrame` and `Instantiate`, using the rock prefab first.
+3. Click **Play**: tap **Space** (one spawn), then hold **Space** (still one spawn).
+4. Swap the prefab slot to **Assets > Prefabs > Bullet** and show a bullet flying up and stopping at the **Obstacle**.
+
+<Notes>Keep the demo in Playground so students still write and wire PlayerShooting.cs on Ship in Level 1.</Notes>
+
+</Slide>
+
+<Slide>
+
+## Challenge: Add a Fire-Rate Cooldown
+
+- Without a limit, fast tapping floods the screen with bullets.
+- Reuse your Activity 1.12 **timer pattern** (`Swarm.cs`) inside `PlayerShooting.cs`:
+  - Add a public `fireDelay` (`0.25f`) for the Inspector.
+  - Count real seconds every frame, whether or not **Space** is pressed.
+  - Fire only when enough time has passed, then restart the count.
+
+<Notes>Don't show the final 29-line script on the slide; let students adapt Swarm.cs on their own and check their code on SkyNest.</Notes>
+
+</Slide>
+
+<Slide>
+
+## Your Turn
+
+1. Open **Fire!** on SkyNest and in **Skynest > Open Tour**.
+2. Write `PlayerShooting.cs` with `wasPressedThisFrame` and `Fire()`.
+3. Attach it to **Ship**, assign **Assets > Prefabs > Bullet**, and test firing.
+4. Add the `fireDelay` cooldown timer, compare `0.8` vs. `0.15`, save, and back up your project.
+
+<Notes>Remind students that bullets don't destroy enemies yet—that's Activity 1.15 (Hits and Score).</Notes>
+
+</Slide>

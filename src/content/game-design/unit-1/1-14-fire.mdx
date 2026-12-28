@@ -1,0 +1,185 @@
+---
+title: Fire!
+kind: lesson
+minutes: 55
+objectives:
+  - Read a single key press with Keyboard.current.spaceKey.wasPressedThisFrame instead of isPressed
+  - Write and call your own Fire() method that spawns the supplied Bullet prefab with Instantiate
+  - Attach PlayerShooting to Ship and test bullets stopping at obstacles in Level 1
+  - Reuse the Activity 1.12 timer pattern to add a fire-rate cooldown and tune it for risk and reward
+draft: true
+---
+
+So far, your ship can only dodge. Today you give it a blaster: pressing **Space** calls your own `Fire()` <Term id="method">method</Term> to spawn the supplied **Bullet** <Term id="prefab">prefab</Term>, and then you reuse your Activity 1.12 <Term id="timer">timer</Term> to add a <Term id="cooldown">cooldown</Term> between shots. (Bullets will destroy enemies and award points in Activity 1.15.)
+
+## Write your Fire() method
+
+In Activity 1.7, you used `isPressed` for movement because the ship should keep flying as long as you hold an arrow key. Firing works differently: one tap of **Space** should fire **one** shot, not a shot every frame while the key is held down.
+
+Unity's `wasPressedThisFrame` is `true` only on the single <Term id="frame">frame</Term> a key goes down. In Activity 1.12, `SpawnEnemy()` was supplied for you; today you write your own method:
+
+- `void Fire() { ... }` **defines** the method.
+- `Fire();` inside `Update()` **calls** it, which runs the code inside.
+- Inside `Fire()`, <Term id="instantiate">Instantiate</Term> spawns a copy of `bulletPrefab` at the ship's position (`transform.position`) with `Quaternion.identity` (no rotation).
+
+The starter project already includes **Assets > Prefabs > Bullet** and its supplied **Bullet** script. Each bullet flies straight up at speed `12`, destroys itself when it hits an **Obstacle**, and cleans itself up with **Remove Offscreen**.
+
+Open your **space-shooter** project in Unity, choose **Skynest > Open Tour**, click **Lessons**, and pick **Fire!**.
+
+<Steps>
+
+1. Open **Assets > Levels > Level 1** in Unity.
+2. In **Assets > Scripts**, create a new **MonoBehaviour Script** named **PlayerShooting** (`PlayerShooting.cs`).
+3. Double-click the **PlayerShooting** script in **Assets > Scripts** to open it in your code editor.
+4. Replace the whole file with the code below and save. The file goes from 16 lines to 20.
+
+</Steps>
+
+```csharp title="PlayerShooting.cs" ins={1-20}
+using UnityEngine;
+using UnityEngine.InputSystem;
+
+public class PlayerShooting : MonoBehaviour
+{
+    public GameObject bulletPrefab;
+
+    void Update()
+    {
+        if (Keyboard.current.spaceKey.wasPressedThisFrame)
+        {
+            Fire();
+        }
+    }
+
+    void Fire()
+    {
+        Instantiate(bulletPrefab, transform.position, Quaternion.identity);
+    }
+}
+```
+
+## Attach PlayerShooting and test firing
+
+<Steps>
+
+1. Select **Ship** in the **Hierarchy**, click **Add Component**, and add **Player Shooting**.
+2. Drag **Bullet** from **Assets > Prefabs** into the **Bullet Prefab** slot on **Player Shooting**.
+3. Press **Ctrl+S** to save **Level 1**.
+4. Click **Play**, tap **Space** several times, and try holding **Space** down to see how `wasPressedThisFrame` differs from `isPressed`.
+5. Fire into an obstacle to see what happens, then click **Stop**.
+
+</Steps>
+
+In Play mode, each tap of **Space** spawns one bullet at the ship that flies straight up and disappears when it hits an obstacle or leaves the top of the screen. Holding **Space** down fires only once until you release and press it again. (Bullets pass straight through enemies for now—you will add hits and scoring in Activity 1.15.)
+
+[STILL — Ship Inspector showing Player Shooting with Bullet prefab assigned, and Game view showing bullets firing up and stopping at an obstacle · from completed 1.14 state]
+
+<Callout type="warning" label="Nothing fires, or red Console errors?">
+- Make sure **Player Shooting** is attached to **Ship** and checked (enabled), not on **Level** or **Bullet**.
+- Drag **Bullet** from **Assets > Prefabs** into **Bullet Prefab**—an empty slot throws `UnassignedReferenceException` when you press **Space**.
+- If **Space** doesn't respond, click once inside the **Game** view so it has keyboard focus.
+</Callout>
+
+If class is almost over after you test firing and save, you can stop here and go straight to **Wrap up**.
+
+## Limit the fire rate with a timer
+
+Right now, a player who taps **Space** as fast as possible can flood the screen with bullets. A **fire-rate cooldown** adds risk and reward: if every shot counts, players have to line up their shots instead of mashing **Space**.
+
+Your challenge is to reuse the <Term id="delta-time">Time.deltaTime</Term> timer pattern from Activity 1.12 (`Swarm.cs`) inside `PlayerShooting.cs`:
+
+- Add a public float named `fireDelay` defaulting to `0.25f` so you can tune it in the Inspector.
+- Add a private float `timer` starting at `1f` (think about why `1f` works better than `0f` here!).
+- Count real seconds every frame, whether or not **Space** is pressed.
+- When **Space** is pressed, fire only if enough time has passed since the last shot, then restart the count.
+
+Start a Google Doc named **1-14-fire**. Before you test in Unity, predict in your doc how a slow delay (`0.8`) and a quick delay (`0.15`) will change how you play **Level 1**.
+
+<Steps>
+
+1. Open **PlayerShooting.cs** (use `Swarm.cs` as a model), add the `fireDelay` cooldown timer using the four goals above, and save.
+2. While Play mode is stopped, select **Ship** and set **Fire Delay** to `0.8`.
+3. Click **Play**, tap **Space** quickly to feel the slower cooldown, then click **Stop**.
+4. Set **Fire Delay** to `0.15`, click **Play** to test tapping **Space** with the faster cooldown, then click **Stop**.
+5. Pick the **Fire Delay** value that feels best for your game (such as `0.25`), then press **Ctrl+S** to save **Level 1**.
+
+</Steps>
+
+<details>
+<summary>Check your code</summary>
+
+The file goes from 20 lines to 29:
+
+```csharp title="PlayerShooting.cs" ins={7,9,13,17-21}
+using UnityEngine;
+using UnityEngine.InputSystem;
+
+public class PlayerShooting : MonoBehaviour
+{
+    public GameObject bulletPrefab;
+    public float fireDelay = 0.25f;
+
+    float timer = 1f;
+
+    void Update()
+    {
+        timer += Time.deltaTime;
+
+        if (Keyboard.current.spaceKey.wasPressedThisFrame)
+        {
+            if (timer > fireDelay)
+            {
+                Fire();
+                timer = 0f;
+            }
+        }
+    }
+
+    void Fire()
+    {
+        Instantiate(bulletPrefab, transform.position, Quaternion.identity);
+    }
+}
+```
+
+</details>
+
+In Play mode, tapping **Space** faster than **Fire Delay** ignores extra presses until the timer catches up; `0.8` forces deliberate single shots while `0.15` lets you fire rapid bursts.
+
+## Wrap up
+
+Before you close Unity, press **Ctrl+S** and choose **Skynest > Back Up Project** to save a dated backup zip on this PC.
+
+<CheckYourself
+  question="Why does PlayerShooting.cs use wasPressedThisFrame instead of isPressed?"
+  choices={[
+    { text: "wasPressedThisFrame is true only on the single frame Space is pressed, so one tap fires one shot", correct: true, why: "isPressed stays true every frame while held, which would fire continuously." },
+    { text: "isPressed only works with arrow keys, not the Spacebar", why: "isPressed works on any key; wasPressedThisFrame is chosen for single-tap behavior." },
+    { text: "wasPressedThisFrame automatically adds a 0.25-second cooldown", why: "The cooldown comes from your timer and fireDelay, not from wasPressedThisFrame." },
+  ]}
+/>
+
+<CheckYourself
+  question="Why does PlayerShooting.cs start float timer = 1f; instead of 0f?"
+  choices={[
+    { text: "So timer is already above fireDelay (for delays under 1 second) and your first shot fires without waiting", correct: true, why: "If timer started at 0f, pressing Space right as the level starts would do nothing until fireDelay elapsed." },
+    { text: "Because Unity won't compile a float variable set to 0f", why: "Swarm.cs uses float timer = 0f; and compiles fine." },
+    { text: "To make bullets fly 1 unit faster", why: "Bullet speed is set on Bullet.cs, not by timer." },
+  ]}
+/>
+
+<CheckYourself
+  question="In PlayerShooting.cs, timer += Time.deltaTime; sits above the Spacebar if statement instead of inside it. Why?"
+  choices={[
+    { text: "So the cooldown keeps counting between key presses, not only on frames when Space is pressed", correct: true, why: "If timer only counted when Space was pressed, you would have to press Space many times just to recharge one shot." },
+    { text: "Because C# does not allow math inside an if block", why: "C# allows any statement inside an if block; placement here is about when the timer should advance." },
+    { text: "So bullets destroy obstacles on contact", why: "Bullet.cs handles obstacle collisions." },
+  ]}
+/>
+
+### Reflection
+
+Answer both questions in your **1-14-fire** Google Doc (start one if you haven't), then submit it:
+
+1. Compare how `Fire Delay = 0.8` and `Fire Delay = 0.15` changed the way you moved and aimed. Which value did you pick for your ship, and why? *(If you stopped before adding the timer, predict how a slow `0.8` delay and a fast `0.15` delay would change how players aim.)*
+2. Bullets stop when they hit an **Obstacle** instead of passing through. How does that rule create risk and reward when you design levels?
