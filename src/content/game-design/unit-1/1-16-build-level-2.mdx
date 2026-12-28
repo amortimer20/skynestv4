@@ -1,0 +1,96 @@
+---
+title: Build Level 2
+kind: lab
+minutes: 55
+objectives:
+  - Duplicate Level 1 in Assets/Levels to create Level 2 and confirm the game transitions automatically from Level 1 to Level 2
+  - Choose a target feeling (such as tense, frantic, or sneaky) and predict which layout choices will create it
+  - Build a complete, playable Level 2 strip with formations, rests, mines or swarms, and a Finish Line
+draft: true
+---
+
+Your game now has its full <Term id="core-loop">core loop</Term>—moving, dodging, shooting, scoring, and reaching a finish line. Today you design **Level 2** around a specific player feeling instead of placing pieces at random.
+
+## Plan your feeling and duplicate Level 1
+
+Before you open Unity, start a Google Doc named **1-16-build-level-2** and write two short lines:
+
+1. **Target feeling:** pick one feeling you want players to experience in Level 2—for example **tense** (tight corridors and mines), **frantic** (swarms and fast enemies), or **rhythmic** (alternating intense bursts and clean rests).
+2. **Layout prediction:** name two specific layout choices (wall gaps, swarm rates, obstacle cover, or enemy mixes) that you predict will create that feeling.
+
+When you duplicate a scene inside **Assets > Levels**, the supplied `LevelList` script automatically adds it to the game's level order—so crossing the **Finish Line** in **Level 1** loads **Level 2** and carries your score forward.
+
+Open your **space-shooter** project in Unity, choose **Skynest > Open Tour**, click **Lessons**, and pick **Build Level 2**.
+
+<Steps>
+
+1. In the **Project** window, open **Assets > Levels** and click **Level 1** once to select it.
+2. Press **Ctrl+D** to duplicate it—Unity names the copy **Level 2**.
+3. Double-click **Level 2** to open it, and confirm the **Hierarchy** header shows **Level 2** (not **Level 1**).
+
+</Steps>
+
+## Build your Level 2 strip
+
+Delete only the old pieces inside **Level** so Level 2 starts with a fresh strip. Leave everything outside **Level** alone (and keep one **Finish Line** inside **Level**, or drag in a fresh one from **Assets > Prefabs**).
+
+Aim for a **30–45 second** level on the white Scene-view ruler that creates your chosen feeling:
+
+- Place at least **8** hazards inside **Level**—mix **Enemy**, **Mine**, **Big Obstacle**, **Small Obstacle**, **Wall**, plus **Fast Enemy** and **Swarm** (from **Assets > Prefabs** if you saved them as prefabs, or by keeping and duplicating the **Swarm** object already on your strip).
+- Use **Obstacles** and **Walls** intentionally: remember bullets stop at obstacles, so obstacles can block firing lanes and force the player to reposition.
+- Give players short **rests** (open stretches) between hard waves so the pacing rises and falls.
+- If you want a different look, expand **Background** in the **Hierarchy**, swap the sprite on both **Picture** children (for example from **Assets > Sprites > Military** or **Ocean**), and set **Scrolling Background > Speed** to `2` for Military or Ocean.
+- Keep exactly one **Finish Line** inside **Level** above your final wave.
+
+<Steps>
+
+1. Rearrange or replace the pieces inside **Level** in **Level 2** to build your planned formations, rests, and swarms.
+2. Place **Finish Line** above your last wave and make sure no loose hazards sit outside **Level**.
+3. Press **Ctrl+S** to save **Level 2**.
+
+</Steps>
+
+[STILL — Scene view zoomed out on a completed Level 2 strip showing varied formations, rests, a yellow Swarm box, and Finish Line at the top · from 1.16 example]
+
+If class is almost over after you save your Level 2 strip, you can stop here and go straight to **Wrap up**.
+
+## Test Level 2 and the Level 1 transition
+
+<Steps>
+
+1. In **Level 2**, click **Play**, fly through your entire level from start to **Finish Line**, and check the **Console** for any level warnings. Click **Stop**.
+2. Adjust any impossible gap or slow stretch while Play mode is stopped, and press **Ctrl+S** to save **Level 2**.
+3. Open **Assets > Levels > Level 1**, click **Play**, and reach its **Finish Line** to confirm **Level 2** loads automatically with your score carried over. Click **Stop**.
+
+</Steps>
+
+In Play mode, **Level 2** is playable from start to finish with no Console warnings, and crossing the **Finish Line** in **Level 1** loads **Level 2** with your score intact.
+
+## Wrap up
+
+Before you close Unity, press **Ctrl+S** and choose **Skynest > Back Up Project** to save a dated backup zip on this PC.
+
+<CheckYourself
+  question="You duplicate Level 1 inside Assets > Levels and name it Level 2. What do you need to do so Level 1's Finish Line loads Level 2?"
+  choices={[
+    { text: "Nothing extra—the supplied LevelList script automatically adds scenes in Assets > Levels to the level order", correct: true, why: "LevelList.cs watches Assets/Levels and sorts scenes in natural order so FinishLine's call to LevelLoader loads the next level." },
+    { text: "Write a new FinishLine2.cs script for Level 1", why: "FinishLine.cs already calls LevelLoader to load the next scene in the list." },
+    { text: "Delete Level 1 so only Level 2 remains", why: "Keep Level 1 so players progress from Level 1 into Level 2." },
+  ]}
+/>
+
+<CheckYourself
+  question="You want Level 2 to feel tense and deliberate rather than chaotic. Which layout choice fits that feeling best?"
+  choices={[
+    { text: "Narrow obstacle corridors with mines and well-spaced enemies that reward careful positioning", correct: true, why: "Tight spaces and clear threats create tension without overwhelming the screen." },
+    { text: "Three overlapping Swarms set to Time Between = 0.15", why: "Overlapping fast swarms create frantic chaos rather than deliberate tension." },
+    { text: "An empty strip with only a Finish Line", why: "Without hazards or decisions, there is no tension." },
+  ]}
+/>
+
+### Reflection
+
+Answer both questions in your **1-16-build-level-2** Google Doc, then submit it:
+
+1. Did your finished **Level 2** create the feeling you aimed for, or did playing it feel different from what you predicted? Give one specific example from your layout.
+2. What is one spot in **Level 2** you want to watch closely when a classmate playtests it in Activity 1.17?

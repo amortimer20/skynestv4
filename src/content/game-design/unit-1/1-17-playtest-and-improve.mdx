@@ -1,0 +1,95 @@
+---
+title: Playtest and Improve
+kind: lab
+minutes: 55
+objectives:
+  - Run a silent playtest of your two-level Space Shooter and record where players actually crash or hesitate
+  - Diagnose one specific layout or tuning problem using evidence from your observation
+  - Change one thing to fix that problem, then retest with a classmate to check whether the change worked
+draft: true
+---
+
+Because you built your own levels, you already know where every swarm starts, which side of a wall is safe, and when to stop shooting—information a first-time player does not have. Today you run a real <Term id="playtest">playtest</Term> using the design routine from Activity 1.1: **predict → watch silently → change one thing → test again**.
+
+## Run a silent playtest
+
+Start a Google Doc named **1-17-playtest-and-improve**. Before anyone touches your keyboard, write down **one prediction**: the exact spot in **Level 1** or **Level 2** where you expect a classmate to crash first, and why.
+
+Open your **space-shooter** project in Unity, choose **Skynest > Open Tour**, click **Lessons**, and pick **Playtest and Improve**.
+
+<Steps>
+
+1. Open **Assets > Levels > Level 1** in Unity so your playtester starts from the beginning of your game.
+2. Click **Play** and hand the keyboard to a classmate. *(If everyone is busy, start **Wrap up** while you wait.)*
+3. Watch **silently**—do not warn them about upcoming waves, do not tell them which key fires unless they ask, and do not explain what you meant to build.
+4. In your Google Doc, record every spot where they crashed, hesitated, or got stuck (note the level and approximate time or formation, such as "Level 2, right after the first Wall").
+5. When they finish or after a few attempts, click **Stop** and ask one question: *"Which moment felt unfair, confusing, or too easy?"* Write down their answer.
+
+</Steps>
+
+<Callout type="warning" label="Why silence matters">
+If you say "watch out for the Fast Enemy on the left!", you hide the exact readability problem your level has. Let players make mistakes so you can see where the level itself needs work.
+</Callout>
+
+## Change one thing for an observed reason
+
+Resist the urge to rebuild half the level at once. If you change five things at the same time, you cannot tell which edit actually fixed the problem.
+
+Pick the **single most important issue** you observed—for example:
+
+- An **unfair crash** where a fast enemy overlapped an obstacle gap with no safe lane.
+- A **blind wall** that arrived too fast after a swarm.
+- A **dead stretch** where nothing happened for too long and the player got bored.
+- A **swarm rate** or **fire delay** that felt frustratingly tight or too easy.
+
+<Steps>
+
+1. In your Google Doc, write one sentence stating the exact change you will make and the observation that caused it.
+2. Open **Level 1** or **Level 2** (or the prefab you are tuning) while Play mode is stopped and make that **one** focused change.
+3. Press **Ctrl+S** to save your scene (and exit Prefab Mode after saving if you edited a prefab).
+
+</Steps>
+
+If class is almost over after you save your change, you can stop here and go straight to **Wrap up**.
+
+## Retest and verify your change
+
+<Steps>
+
+1. Click **Play** and have a classmate play through the changed section again (a fresh playtester is best if someone is available). *(If everyone is busy, start **Wrap up** while you wait.)*
+2. Watch silently and note in your Google Doc whether the original problem disappeared, improved, or stayed the same.
+3. Click **Stop**. If you made any final polish tweak, press **Ctrl+S** to save.
+
+</Steps>
+
+In Play mode, your playtester handles the revised section more cleanly—or reveals a clearer next step for revision.
+
+## Wrap up
+
+Before you close Unity, press **Ctrl+S** and choose **Skynest > Back Up Project** to save a dated backup zip on this PC. If you finish early, try one of the optional Space Shooter DLCs.
+
+<CheckYourself
+  question="During a playtest, a classmate is about to fly straight into a surprise Fast Enemy you placed behind a wall. What should you do?"
+  choices={[
+    { text: "Stay quiet, let it happen, and write down that the enemy was hard to read in time", correct: true, why: "Seeing where players genuinely get caught off guard gives you real evidence to fix the level." },
+    { text: "Shout 'Move right!' so they survive and reach the Finish Line", why: "Coaching the player hides the exact readability issue you need to discover." },
+    { text: "Stop Play mode immediately and explain why you put the enemy there", why: "Defending your layout interrupts the test and prevents you from observing how players react." },
+  ]}
+/>
+
+<CheckYourself
+  question="Why should you change only one thing between playtest rounds instead of fixing five things at once?"
+  choices={[
+    { text: "So you can tell for sure whether that specific change solved the problem you observed", correct: true, why: "Changing one variable at a time makes cause and effect clear." },
+    { text: "Because Unity only saves one edit per scene", why: "Unity saves any number of edits; changing one thing is a design testing habit." },
+    { text: "So your classmate finishes faster", why: "The goal is clear evidence, not a shorter test." },
+  ]}
+/>
+
+### Reflection
+
+Answer all three questions in your **1-17-playtest-and-improve** Google Doc, then submit it:
+
+1. How did your prediction compare to what actually happened during the first silent playtest?
+2. What **one** change did you make, and what observed evidence led to it?
+3. What happened during the retest—did your change solve the problem, and what would you tweak next if you had one more round? *(If you stopped before the retest, predict how your change will affect the next player and what you would watch for.)*
