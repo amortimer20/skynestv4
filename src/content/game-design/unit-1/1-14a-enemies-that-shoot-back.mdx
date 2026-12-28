@@ -1,0 +1,99 @@
+---
+title: "DLC: Enemies That Shoot Back"
+kind: enrichment
+minutes: 30
+objectives:
+  - Reuse the Time.deltaTime timer and Instantiate patterns so enemies fire downward on a steady schedule
+  - Create an Enemy Shot prefab that crashes Ship and cleans itself up offscreen
+draft: true
+---
+
+This optional DLC builds on Activity 1.12 (**Send in a Swarm**) and Activity 1.14 (**Fire!**) by giving selected enemies a timer that fires downward shots back at your ship.
+
+## Build the Enemy Shot prefab
+
+*(If you already built **Assets > Prefabs > Enemy Shot** in DLC 1.15g Boss Fight, skip straight to **Write `EnemyShooting.cs`**.)*
+
+The starter project includes **Enemy Shot.png** in **Assets > Sprites > Arcade** (and **Military** / **Ocean**). Giving it the `Enemy` <Term id="tag">tag</Term> and your existing `Enemy` script makes it fly downward and crash your ship automatically.
+
+<Steps>
+
+1. Open your **space-shooter** project and open **Assets > Levels > Level 1** (or **Level 2**).
+2. Drag **Assets > Sprites > Arcade > Enemy Shot** into the root of the **Hierarchy** (not inside **Level**).
+3. Set its **Tag** to **Enemy**.
+4. Add a **Rigidbody 2D** (**Gravity Scale** `0`, **Freeze Rotation Z** checked), a **Circle Collider 2D** (**Is Trigger** checked), **Enemy** (**Speed** `5`—or higher than your fastest shooting enemy, such as `8` if **Fast Enemy** shoots—**Drift** `0`, and drag **Enemy Shot** into **Body**), and **Remove Offscreen**.
+5. Drag **Enemy Shot** into **Assets > Prefabs** to save it as a <Term id="prefab">prefab</Term>, then delete the loose copy from the **Hierarchy**.
+
+</Steps>
+
+## Write `EnemyShooting.cs`
+
+This script reuses the exact <Term id="delta-time">Time.deltaTime</Term> <Term id="timer">timer</Term> from `Swarm.cs` and the <Term id="instantiate">Instantiate</Term> call from `PlayerShooting.cs`. Spawning at `transform.position + Vector3.down * 0.6f` places each shot just below the enemy's nose.
+
+<Steps>
+
+1. In **Assets > Scripts**, create a new **MonoBehaviour Script** named **EnemyShooting** (`EnemyShooting.cs`).
+2. Replace the whole file with the code below and save. The file goes from 16 lines to 20.
+
+</Steps>
+
+```csharp title="EnemyShooting.cs" ins={1-20}
+using UnityEngine;
+
+public class EnemyShooting : MonoBehaviour
+{
+    public GameObject shotPrefab;
+    public float timeBetweenShots = 1.5f;
+
+    float timer = 0.5f;
+
+    void Update()
+    {
+        timer += Time.deltaTime;
+
+        if (timer > timeBetweenShots)
+        {
+            Instantiate(shotPrefab, transform.position + Vector3.down * 0.6f, Quaternion.identity);
+            timer = 0f;
+        }
+    }
+}
+```
+
+## Attach `EnemyShooting` to an enemy prefab
+
+Rather than making *every* enemy shoot, you can either add `EnemyShooting` to **Enemy** with a slow `timeBetweenShots` (such as `2.0`), or duplicate **Enemy.prefab** as **Shooter Enemy.prefab** (with a distinct tint or custom sprite) so players can spot which enemies fire back.
+
+<Steps>
+
+1. Open your chosen enemy prefab in **Assets > Prefabs** in Prefab Mode.
+2. Click **Add Component** and add **Enemy Shooting**.
+3. Drag **Assets > Prefabs > Enemy Shot** into **Shot Prefab** and set **Time Between Shots** to `1.5` (or `2.0` for an easier start).
+4. Press **Ctrl+S** to save the prefab and exit Prefab Mode. If you created a new **Shooter Enemy** prefab, drag copies of it onto your **Level** strip (or assign it to a **Swarm**) and press **Ctrl+S**.
+5. Click **Play** to test dodging and shooting back, then click **Stop**.
+
+</Steps>
+
+[STILL — Game view showing enemies firing downward Enemy Shots while Ship dodges and returns fire · from 1.14a DLC]
+
+**Done when:** enemies with **Enemy Shooting** fire downward shots at a steady interval, getting hit by an enemy shot restarts the level (or reduces health/shield), and missed shots clean themselves up offscreen.
+
+## Wrap up
+
+<CheckYourself
+  question="Why does Enemy Shot use the Enemy script with Speed = 5 instead of the supplied Bullet script?"
+  choices={[
+    { text: "Because Bullet.cs cannot be added to prefabs", why: "Bullet.cs is on Bullet.prefab; it just moves up instead of down." },
+    { text: "Because Enemy.cs makes shots bounce off walls", why: "Enemy.cs sets a steady downward linearVelocity." },
+    { text: "Bullet.cs flies upward, while Enemy.cs already flies downward at the speed you set", correct: true, why: "Reusing Enemy.cs moves the shot down toward the player without writing another movement script." },
+  ]}
+/>
+
+<CheckYourself
+  question="Why is it helpful to give shooting enemies a different color or sprite than non-shooting enemies?"
+  choices={[
+    { text: "Because Unity requires shooting scripts to use a separate sprite", why: "Unity allows any sprite; visual distinction is a game design choice." },
+    { text: "So players can read at a glance which enemies will fire back and prioritize dodging or shooting them", correct: true, why: "Visual readability lets players make smart decisions instead of getting surprised." },
+    { text: "So EnemyShooting.cs runs twice as fast", why: "Sprites do not affect script timing." },
+  ]}
+/>

@@ -156,9 +156,11 @@ public class RapidFirePickup : MonoBehaviour
 
 ### Option C: Force Field
 
+If you have already completed **DLC 1.15e (Health Bar)**, use the combined Force Field + Health Bar version of `PlayerCrash.cs` on the Health Bar page instead of pasting this block.
+
 <Steps>
 
-1. Open **Assets > Scripts > PlayerCrash.cs**, add `public bool hasShield = false;` and the `HandleHit(Collider2D other)` method so the shield absorbs one hit instead of restarting the level, and save. Starting from the base 1.11 script, the file goes from 19 lines to 34.
+1. Open **Assets > Scripts > PlayerCrash.cs**, add `public bool hasShield = false;` and the `HandleHit(Collider2D other)` method so the shield absorbs one hit instead of restarting the level, and save. Starting from the base 1.11 script, the file goes from 19 lines to 35.
 2. In **Assets > Scripts**, create a new **MonoBehaviour Script** named **ForceFieldPickup** (`ForceFieldPickup.cs`), replace it with the second script below (16 lines to 13), and save.
 
 </Steps>

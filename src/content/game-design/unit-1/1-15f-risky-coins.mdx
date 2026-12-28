@@ -1,0 +1,81 @@
+---
+title: "DLC: Risky Coins"
+kind: enrichment
+minutes: 25
+objectives:
+  - Build a collectible Coin prefab that awards bonus points through ScoreKeeper.Add
+  - Place coins in dangerous spots to create risk-and-reward choices on your level strip
+draft: true
+---
+
+This optional DLC builds on Activity 1.15 (**Hits and Score**) by adding bonus coins that reward players for flying into risky parts of your level.
+
+## Write `Coin.cs`
+
+Unlike enemies, a coin should never crash your ship or stop your bullets—so it stays **Untagged** and checks for the `"Player"` <Term id="tag">tag</Term> inside `OnTriggerEnter2D`.
+
+<Steps>
+
+1. Open your **space-shooter** project and open **Assets > Levels > Level 1**.
+2. In **Assets > Scripts**, create a new **MonoBehaviour Script** named **Coin** (`Coin.cs`).
+3. Replace the whole file with the code below and save. The file goes from 16 lines to 15.
+
+</Steps>
+
+```csharp title="Coin.cs" ins={1-15}
+using UnityEngine;
+
+public class Coin : MonoBehaviour
+{
+    public int points = 50;
+
+    void OnTriggerEnter2D(Collider2D other)
+    {
+        if (other.CompareTag("Player"))
+        {
+            ScoreKeeper.Add(points);
+            Destroy(gameObject);
+        }
+    }
+}
+```
+
+## Build the Coin prefab and place risky rewards
+
+Draw a small gold coin sprite in browser **LibreSprite** (`32 × 32`, saved in **Assets > Sprites > Custom**), or drag **Assets > Sprites > Arcade > Mine** onto the strip and tint its **Sprite Renderer > Color** bright gold and scale it to `0.7` so it looks distinct from mines.
+
+<Steps>
+
+1. Drag your coin sprite into **Level** (above the `0 s` ruler line) in **Level 1** and rename it **Coin**.
+2. Confirm its **Tag** is **Untagged** (not `Enemy` and not `Obstacle`).
+3. Click **Add Component**, add a **Circle Collider 2D**, and check **Is Trigger**.
+4. Click **Add Component** again and attach **Coin**. Leave **Points** at `50` (or pick a value larger than a normal enemy so it feels worth chasing).
+5. Drag **Coin** into **Assets > Prefabs** to save it as a <Term id="prefab">prefab</Term>.
+6. Place three coins in **risky** spots on your strip—for example, tucked near a wall corner, just in front of a mine, or off to the edge during a swarm—so players must decide whether to stay safe or chase the bonus.
+7. Press **Ctrl+S** to save, click **Play** to test collecting a coin and watching **SCORE** jump by `50`, then click **Stop**.
+
+</Steps>
+
+[STILL — Scene view showing golden Coin prefabs placed in risky lanes near walls and mines on the Level strip · from 1.15f DLC]
+
+**Done when:** flying into a **Coin** destroys the coin, adds its bonus points to **SCORE**, and never restarts the level or blocks your bullets.
+
+## Wrap up
+
+<CheckYourself
+  question="Why should Coin keep the Untagged tag instead of Enemy or Obstacle?"
+  choices={[
+    { text: "Because Unity won't let tagged objects call ScoreKeeper.Add", why: "Target.cs is tagged Enemy and calls ScoreKeeper.Add fine." },
+    { text: "PlayerCrash restarts on Enemy and Obstacle, and Bullet stops on Obstacle—leaving Coin Untagged avoids both", correct: true, why: "Coin only needs to check if other.CompareTag(\"Player\") touched it." },
+    { text: "So Coin does not scroll with the Level strip", why: "Scrolling depends on being a child of Level, not on tags." },
+  ]}
+/>
+
+<CheckYourself
+  question="What makes a coin a risk-and-reward choice instead of free points?"
+  choices={[
+    { text: "Putting it directly in front of the ship at the start of the level", why: "A coin right on the safe path requires no decision." },
+    { text: "Setting its Points value to 0", why: "Without a reward, there is no reason to take the risk." },
+    { text: "Placing it slightly off the safest path so the player has to move closer to a hazard to grab it", correct: true, why: "Risk and reward means the player weighs danger against a higher score." },
+  ]}
+/>

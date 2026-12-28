@@ -1,0 +1,153 @@
+---
+title: "DLC: Boss Fight"
+kind: enrichment
+minutes: 40
+objectives:
+  - Build an Enemy Shot prefab that Boss fires downward on a timer
+  - Write Boss.cs using direction checks at the edges and the supplied level.Hold() and level.Release() methods
+draft: true
+---
+
+This optional DLC builds on Activity 1.12 (**Send in a Swarm**) and Activity 1.15 (**Hits and Score**) by adding a multi-hit boss that halts the level strip until you destroy it.
+
+## Build the Enemy Shot prefab
+
+*(If you already built **Assets > Prefabs > Enemy Shot** in DLC 1.14a Enemies That Shoot Back, skip straight to **Write `Boss.cs`**.)*
+
+The starter project includes **Enemy Shot.png** in **Assets > Sprites > Arcade** (and **Military** / **Ocean**). Because **Enemy Shot** uses your existing `Enemy` script and the `Enemy` <Term id="tag">tag</Term>, it already works with `PlayerCrash.cs` (including Force Field or Health Bar if you added those DLCs).
+
+<Steps>
+
+1. Open your **space-shooter** project and open **Assets > Levels > Level 1** (or **Level 2**).
+2. Drag **Assets > Sprites > Arcade > Enemy Shot** into the **Hierarchy** (at the root, not inside **Level**).
+3. Set its **Tag** to **Enemy**.
+4. Add a **Rigidbody 2D** (set **Gravity Scale** to `0` and check **Freeze Rotation Z**), a **Circle Collider 2D** (check **Is Trigger**), **Enemy** (set **Speed** to `5`, **Drift** to `0`, and drag **Enemy Shot** into **Body**), and **Remove Offscreen**.
+5. Drag **Enemy Shot** into **Assets > Prefabs** to save it as a <Term id="prefab">prefab</Term>, then delete the loose copy from the **Hierarchy**.
+
+</Steps>
+
+## Write `Boss.cs`
+
+`Boss.cs` combines four ideas:
+
+- **`FindAnyObjectByType<Level>()`:** finds the active **Level** component in the scene so `Boss` can call **`level.Hold();`** in `Start()` (pausing the strip when the boss arrives) and **`level.Release();`** once `health <= 0` (letting **Finish Line** scroll in).
+- **Changing direction at the edges:** `float direction = 1f;` starts the boss moving right. When `transform.position.x > 2.3f`, `direction` flips to `-1f` (left); when `x < -2.3f`, it flips back to `1f` (right).
+- **Stopping near the top:** while `transform.position.y > 3f`, `down` is `-2f` so the boss glides into view, then settles at `Y = 3`.
+- **Double-hit guard (`&&`):** `if (health > 0 && other.CompareTag("Bullet"))` requires **both** conditions to be true, preventing two bullets arriving on the same frame from calling `level.Release()` or awarding `500` points twice.
+
+<Steps>
+
+1. In **Assets > Scripts**, create a new **MonoBehaviour Script** named **Boss** (`Boss.cs`).
+2. Replace the whole file with the code below and save. The file goes from 16 lines to 65.
+
+</Steps>
+
+```csharp title="Boss.cs" ins={1-65}
+using UnityEngine;
+
+public class Boss : MonoBehaviour
+{
+    public int health = 20;
+    public float speed = 3f;
+    public float timeBetweenShots = 0.7f;
+    public GameObject shotPrefab;
+    public Rigidbody2D body;
+
+    Level level;
+    float direction = 1f;
+    float timer = 0f;
+
+    void Start()
+    {
+        level = FindAnyObjectByType<Level>();
+        level.Hold();
+    }
+
+    void Update()
+    {
+        if (transform.position.x > 2.3f)
+        {
+            direction = -1f;
+        }
+
+        if (transform.position.x < -2.3f)
+        {
+            direction = 1f;
+        }
+
+        float down = 0f;
+
+        if (transform.position.y > 3f)
+        {
+            down = -2f;
+        }
+
+        body.linearVelocity = new Vector2(direction * speed, down);
+
+        timer += Time.deltaTime;
+
+        if (timer > timeBetweenShots)
+        {
+            Instantiate(shotPrefab, transform.position + Vector3.down, Quaternion.identity);
+            timer = 0f;
+        }
+    }
+
+    void OnTriggerEnter2D(Collider2D other)
+    {
+        if (health > 0 && other.CompareTag("Bullet"))
+        {
+            health -= 1;
+
+            if (health <= 0)
+            {
+                level.Release();
+                ScoreKeeper.Add(500);
+                Destroy(gameObject);
+            }
+        }
+    }
+}
+```
+
+## Build the Boss prefab and place it before Finish Line
+
+Tagging **Boss** as **Obstacle** does two jobs at once: your ship crashes if it flies into the boss, and the supplied `Bullet.cs` destroys your bullets on impact with the boss while `Boss.cs` subtracts `1` from `health`.
+
+<Callout type="warning" label="Leave clear space below Boss">
+Because `level.Hold()` freezes everything currently on the strip, leave about **15 units** below **Boss** empty of walls, obstacles, mines, and swarms—otherwise a wall can block your shots for the entire fight or an active swarm will keep spawning forever.
+</Callout>
+
+<Steps>
+
+1. Drag **Assets > Sprites > Arcade > Boss** into **Level** in your chosen level scene, just **below** your **Finish Line** (for example `2` to `3` units below **Finish Line**, with about `15` clear units beneath **Boss**).
+2. Set **Boss**'s **Tag** to **Obstacle**.
+3. Add a **Rigidbody 2D** (**Gravity Scale** `0`, **Freeze Rotation Z** checked) and a **Box Collider 2D** (**Is Trigger** checked, fitted to the boss sprite).
+4. Add **Boss** (`Boss.cs`), drag **Boss** from the **Hierarchy** into its **Body** slot, and drag **Assets > Prefabs > Enemy Shot** into **Shot Prefab**.
+5. Drag **Boss** into **Assets > Prefabs** so you can reuse it on any level, press **Ctrl+S**, and test fighting it in **Play** mode. Click **Stop**.
+
+</Steps>
+
+[STILL — Game view showing Boss patrolling across the top of the screen and firing Enemy Shots while the Level strip is held · from 1.15g DLC]
+
+**Done when:** when **Boss** enters from the top of the screen, the strip pauses, **Boss** patrols side to side firing downward, and destroying it after 20 hits awards `500` points and lets **Finish Line** scroll into view.
+
+## Wrap up
+
+<CheckYourself
+  question="Why is Boss tagged Obstacle instead of Enemy?"
+  choices={[
+    { text: "Because Boss.cs only compiles on objects tagged Obstacle", why: "Scripts compile regardless of tags." },
+    { text: "PlayerCrash crashes on Obstacle and supplied Bullet.cs destroys bullets on Obstacle, so bullets don't pass through the boss while Boss.cs counts hits", correct: true, why: "Tagging Boss as Obstacle lets Bullet.cs clean up each bullet automatically without needing Destroy(other.gameObject) inside Boss.cs." },
+    { text: "So Boss cannot move left and right", why: "Boss.cs moves Boss with Rigidbody2D.linearVelocity." },
+  ]}
+/>
+
+<CheckYourself
+  question="What happens if you delete level.Release(); from Boss.cs?"
+  choices={[
+    { text: "The game immediately skips to Level 2 as soon as the boss appears", why: "Only crossing Finish Line loads the next level." },
+    { text: "The boss stops firing shots", why: "level.Release() only controls the strip's scroll speed." },
+    { text: "The boss dies and awards 500 points, but the Level strip stays paused forever so Finish Line never arrives", correct: true, why: "level.Hold() increments holds in Level.cs; without level.Release(), scroll speed stays 0." },
+  ]}
+/>

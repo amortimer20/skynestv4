@@ -1,0 +1,237 @@
+---
+title: "DLC: Health Bar"
+kind: enrichment
+minutes: 35
+objectives:
+  - Give Ship multiple hit points with a brief grace period after each hit
+  - Display remaining health on a UI Image fill bar inside Canvas and rebalance your level difficulty
+draft: true
+---
+
+This optional DLC builds on Activity 1.11 (**Build Level 1**) and Activity 1.15 (**Hits and Score**) by letting your ship survive multiple hits and showing remaining health on a UI fill bar.
+
+## Build the Health Bar UI
+
+Unity's **Image** component has a **Filled** mode whose `fillAmount` runs from `1` (full) down to `0` (empty). Placing it inside your scene's existing **Canvas** puts it right on the HUD below **SCORE**.
+
+<Steps>
+
+1. Open your **space-shooter** project and open **Assets > Levels > Level 1**.
+2. In the **Hierarchy**, right-click **Canvas** and choose **UI (Canvas) > Image**. Rename it **Health Fill**.
+3. In **Rect Transform**, place **Health Fill** on the right-hand HUD panel below **SCORE**—try **Pos X** `700`, **Pos Y** `-150`, **Width** `240`, **Height** `30`, and check its placement in the **Game** view.
+4. In the **Image** component, set **Source Image** to any solid white sprite (such as Unity's built-in **UISprite** or **Background**), set **Color** to bright green or red, set **Image Type** to **Filled**, **Fill Method** to **Horizontal**, and **Fill Origin** to **Left**.
+5. Press **Ctrl+S** to save **Level 1**.
+
+</Steps>
+
+[STILL — Canvas Hierarchy and Inspector for Health Fill showing Image Type Filled, Fill Method Horizontal, and Fill Amount 1 · from 1.15e DLC]
+
+## Update `PlayerCrash.cs` with health and a grace period
+
+Three small C# ideas make this script work cleanly:
+
+- **`HandleHit(Collider2D other)` parameter:** passing `other` into our helper method lets both the `Enemy` and `Obstacle` checks share the same hit logic without duplicating code.
+- **`return;`:** exits `HandleHit` early when `invulnerableTimer > 0f`, skipping the health loss below it.
+- **`if (healthBar != null)`:** checks that the **Health Bar** slot is wired before updating `fillAmount`, preventing errors if you forget to wire a level.
+
+Using `OnTriggerStay2D` instead of `OnTriggerEnter2D` keeps the player from sitting safely inside a wall or boss after one hit, while `invulnerableTimer` (counted down with <Term id="delta-time">Time.deltaTime</Term>) gives a 1-second grace period so overlapping hazards cannot drain all three hits at once.
+
+Notice `(float)health / maxHealth` when setting `fillAmount`: because both `health` and `maxHealth` are <Term id="int">int</Term> values, dividing `2 / 3` in C# rounds down to `0`. Putting `(float)` in front turns `health` into a decimal first so `2f / 3f` equals `0.67`.
+
+<Steps>
+
+1. Open **Assets > Scripts > PlayerCrash.cs**.
+2. Update the file with the highlighted lines below and save. Starting from the base 1.11 script, the file goes from 19 lines to 68. *(If you also built **Force Field** from DLC 1.15d, expand **Using Health Bar with Force Field** below instead.)*
+
+</Steps>
+
+```csharp title="PlayerCrash.cs" ins={2,7-28,30,34,39,43-67}
+using UnityEngine;
+using UnityEngine.UI;
+
+public class PlayerCrash : MonoBehaviour
+{
+    public LevelLoader levelLoader;
+    public int maxHealth = 3;
+    public Image healthBar;
+
+    int health;
+    float invulnerableTimer = 0f;
+
+    void Start()
+    {
+        health = maxHealth;
+        if (healthBar != null)
+        {
+            healthBar.fillAmount = 1f;
+        }
+    }
+
+    void Update()
+    {
+        if (invulnerableTimer > 0f)
+        {
+            invulnerableTimer -= Time.deltaTime;
+        }
+    }
+
+    void OnTriggerStay2D(Collider2D other)
+    {
+        if (other.CompareTag("Enemy"))
+        {
+            HandleHit(other);
+        }
+
+        if (other.CompareTag("Obstacle"))
+        {
+            HandleHit(other);
+        }
+    }
+
+    void HandleHit(Collider2D other)
+    {
+        if (invulnerableTimer > 0f)
+        {
+            return;
+        }
+
+        health -= 1;
+        invulnerableTimer = 1f;
+
+        if (healthBar != null)
+        {
+            healthBar.fillAmount = (float)health / maxHealth;
+        }
+
+        if (other.CompareTag("Enemy"))
+        {
+            Destroy(other.gameObject);
+        }
+
+        if (health <= 0)
+        {
+            levelLoader.RestartLevel();
+        }
+    }
+}
+```
+
+<details>
+<summary>Using Health Bar with Force Field (DLC 1.15d)</summary>
+
+If your project includes **ForceFieldPickup.cs** from DLC 1.15d, use this combined 81-line `PlayerCrash.cs` so the shield absorbs a hit and starts the grace period before health drops:
+
+```csharp title="PlayerCrash.cs"
+using UnityEngine;
+using UnityEngine.UI;
+
+public class PlayerCrash : MonoBehaviour
+{
+    public LevelLoader levelLoader;
+    public int maxHealth = 3;
+    public Image healthBar;
+    public bool hasShield = false;
+
+    int health;
+    float invulnerableTimer = 0f;
+
+    void Start()
+    {
+        health = maxHealth;
+        if (healthBar != null)
+        {
+            healthBar.fillAmount = 1f;
+        }
+    }
+
+    void Update()
+    {
+        if (invulnerableTimer > 0f)
+        {
+            invulnerableTimer -= Time.deltaTime;
+        }
+    }
+
+    void OnTriggerStay2D(Collider2D other)
+    {
+        if (other.CompareTag("Enemy"))
+        {
+            HandleHit(other);
+        }
+
+        if (other.CompareTag("Obstacle"))
+        {
+            HandleHit(other);
+        }
+    }
+
+    void HandleHit(Collider2D other)
+    {
+        if (invulnerableTimer > 0f)
+        {
+            return;
+        }
+
+        invulnerableTimer = 1f;
+
+        if (hasShield)
+        {
+            hasShield = false;
+            if (other.CompareTag("Enemy"))
+            {
+                Destroy(other.gameObject);
+            }
+            return;
+        }
+
+        health -= 1;
+
+        if (healthBar != null)
+        {
+            healthBar.fillAmount = (float)health / maxHealth;
+        }
+
+        if (other.CompareTag("Enemy"))
+        {
+            Destroy(other.gameObject);
+        }
+
+        if (health <= 0)
+        {
+            levelLoader.RestartLevel();
+        }
+    }
+}
+```
+
+</details>
+
+<Steps>
+
+1. Select **Ship** in **Level 1**, drag **Health Fill** from **Canvas** into **Player Crash > Health Bar**, and press **Ctrl+S**.
+2. Click **Play** and test taking hits from enemies and obstacles—watch the bar shrink by one-third per hit until the third hit restarts the level. Click **Stop**.
+3. Rebalance **Level 1** now that players can survive three hits (for example, tighten a swarm's **Time Between** or add a harder wave), then press **Ctrl+S**. If you built **Level 2**, copy **Health Fill** into Level 2's **Canvas**, wire it to **Ship**, and press **Ctrl+S**.
+
+</Steps>
+
+**Done when:** the first two hits shrink **Health Fill** without restarting **Level 1**, the third hit restarts the level with a full bar, overlapping hazards do not drain multiple hits instantly, and you have rebalanced **Level 1** for 3 health.
+
+## Wrap up
+
+<CheckYourself
+  question="Why does PlayerCrash.cs write (float)health / maxHealth instead of health / maxHealth?"
+  choices={[
+    { text: "Because Unity won't compile division without parentheses", why: "health / maxHealth compiles, but produces the wrong value (0 instead of 0.67)." },
+    { text: "Dividing two ints rounds down to a whole number (2 / 3 becomes 0), so converting to float keeps the decimal for fillAmount", correct: true, why: "Integer division drops the fraction, which would make the bar look empty after the first hit." },
+    { text: "To make the bar fill from right to left", why: "Fill Origin on the Image component controls direction." },
+  ]}
+/>
+
+<CheckYourself
+  question="Why does HandleHit use a 1-second invulnerableTimer after a hit?"
+  choices={[
+    { text: "So ScoreKeeper has time to add points", why: "ScoreKeeper.Add runs immediately." },
+    { text: "So bullets stop firing for one second", why: "invulnerableTimer only guards HandleHit in PlayerCrash.cs." },
+    { text: "So touching overlapping hazards or staying against a wall doesn't drain all your health in a few frames", correct: true, why: "A brief grace period gives the player time to move away from the hazard." },
+  ]}
+/>
