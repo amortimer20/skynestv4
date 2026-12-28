@@ -121,3 +121,21 @@ terms:
     term: syntax error
     definition: A mistake in how you write code, such as leaving out a required semicolon or quote.
     group: Code terms
+
+  # Activity 1.6: Make the Ship Drift
+  - id: variable
+    term: variable
+    definition: A named value your script stores and can change while the game runs.
+    group: Code terms
+  - id: float
+    term: float
+    definition: A number that can include a decimal point, such as 6f or 0.5f.
+    group: Code terms
+  - id: vector2
+    term: Vector2
+    definition: A pair of X and Y numbers in Unity, used for 2D positions and velocities.
+    group: Unity terms
+  - id: velocity
+    term: velocity
+    definition: How fast an object moves and in which direction.
+    group: Unity terms

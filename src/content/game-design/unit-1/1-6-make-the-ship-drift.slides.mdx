@@ -1,0 +1,126 @@
+---
+title: Make the Ship Drift
+---
+
+<Slide>
+
+<div class="sn-label">Game Design · 1.6</div>
+
+# Make the Ship Drift
+
+</Slide>
+
+<Slide>
+
+## Moving from Playground to Level 1
+
+- **Playground** was for practice in Activities 1.3–1.5.
+- **Level 1** is the first level of your game.
+- A spaceship needs **Gravity Scale `0`** (no falling) and **Freeze Rotation Z** (no spinning).
+
+<Notes>Remind students that Level 1 is now their real game scene. Keep Playground for quick experiments only.</Notes>
+
+</Slide>
+
+<Slide morph restart>
+
+## Variables Store Tuning Numbers
+
+A <Term id="variable">variable</Term> is a named value your script stores.
+
+A <Term id="float">float</Term> holds numbers with decimals, written with an `f` at the end.
+
+<Notes>Connect `float` to Inspector decimals they already tuned in 1.2 and 1.4, such as Gravity Scale 0.6 and Radius 0.7.</Notes>
+
+</Slide>
+
+<Slide morph>
+
+## Variables Store Tuning Numbers
+
+```csharp title="PlayerMovement.cs"
+using UnityEngine;
+
+public class PlayerMovement : MonoBehaviour
+{
+    public float speed = 2f;
+    public Rigidbody2D body;
+}
+```
+
+<Fragment>
+
+`public` puts **Speed** and **Body** in the Inspector so you can tune numbers and connect components without editing code.
+
+</Fragment>
+
+<Notes>Point out the `f` on `2f`. Explain that `body` starts empty until we drag Ship into the Body box in the Inspector.</Notes>
+
+</Slide>
+
+<Slide morph restart>
+
+## Velocity Uses a Vector2
+
+<Term id="velocity">Velocity</Term> is how fast an object moves and in which direction.
+
+A <Term id="vector2">Vector2</Term> holds a pair of numbers: `(X, Y)`.
+
+- Positive X → right · Negative X → left
+- Positive Y → up · Negative Y → down
+
+<Notes>Ask students: what direction is (0, 2)? What direction is (-2, 0)? What about (2, 2)?</Notes>
+
+</Slide>
+
+<Slide morph>
+
+## Velocity Uses a Vector2
+
+```csharp title="PlayerMovement.cs"
+using UnityEngine;
+
+public class PlayerMovement : MonoBehaviour
+{
+    public float speed = 2f;
+    public Rigidbody2D body;
+
+    void Update()
+    {
+        body.linearVelocity = new Vector2(speed, 0f);
+    }
+}
+```
+
+<Fragment>
+
+`body.linearVelocity` sets the ship's physics velocity every frame, in units per second.
+
+</Fragment>
+
+<Notes>Highlight that Update() runs every frame, so setting linearVelocity keeps the ship moving at a steady speed.</Notes>
+
+</Slide>
+
+<Slide>
+
+## Demo: Make a Rock Drift
+
+1. Add a **Rigidbody 2D** with **Gravity Scale `0`** and **Freeze Rotation Z**.
+2. Attach a short `RockDrift` script and drag the rock into its **Body** slot.
+3. Change **Speed** in the Inspector while stopped, then once during Play mode.
+
+<Notes>Demo on a rock in Playground (about 4 minutes) so students build Ship in Level 1 themselves. Show what happens when the Body slot is left empty (UnassignedReferenceException) and how to fix it in 5 seconds.</Notes>
+
+</Slide>
+
+<Slide>
+
+## Your Turn
+
+1. Open **space-shooter**, open **Skynest > Open Tour**, and pick **Make the Ship Drift**.
+2. Set up **Ship** in **Level 1** and write **PlayerMovement.cs**.
+3. Test `1`, `-2`, and a Play-mode edit in the Inspector.
+4. Change your `Vector2` to make the ship drift diagonally, then back up your project.
+
+</Slide>
