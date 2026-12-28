@@ -1,0 +1,106 @@
+---
+title: "DLC: Start Screen"
+kind: enrichment
+minutes: 30
+objectives:
+  - Build a dedicated Start Screen scene in Assets/Levels with title artwork, game title text, and a Play button
+  - Write StartScreen.cs using SceneManager.LoadScene to launch Level 1 on Enter, Space, or a UI Button click
+draft: true
+---
+
+This optional DLC builds on Activity 1.16 (**Build Level 2**) and Activity 1.17 (**Playtest and Improve**) by giving your Space Shooter a **Start Screen** scene that opens before Level 1 and lets players press **Enter**, **Space**, or click **PLAY** to start.
+
+## Create the Start Screen scene
+
+The supplied `LevelList` script automatically places `Assets/Levels/Start Screen.unity` first in your game's scene list (`buildIndex = 0`) whenever it exists—so the game opens on your Start Screen, and winning the final level and pressing **Enter** brings players right back to it.
+
+<Steps>
+
+1. Open your **space-shooter** project in Unity.
+2. In the **Project** window, right-click **Assets > Levels** and choose **Create > Scene > Scene**. Name the new scene **Start Screen** (`Assets/Levels/Start Screen.unity`) and double-click it to open it.
+3. Right-click in the **Hierarchy** and choose **UI (Canvas) > Canvas**. In **Canvas Scaler**, set **UI Scale Mode** to **Scale With Screen Size** and **Reference Resolution** to `1920 × 1080`.
+4. Right-click **Canvas**, choose **UI (Canvas) > Image**, and rename it **Backdrop**.
+5. Drag **Assets > Sprites > Start Screen** (or your own custom title art) into **Backdrop > Source Image**. In **Rect Transform**, click the Anchor Presets square, hold **Alt**, and pick **stretch-stretch** (bottom-right) so the artwork fills the screen.
+6. Right-click **Canvas**, choose **UI (Canvas) > Legacy > Text**, and rename it **Title Text**. Set its text to your game's title (such as `SPACE SHOOTER`), **Font Size** `110`, **Alignment** center/middle, bright white or cyan color, and position it in the upper-center (`Pos Y = 160`, `Width = 1200`, `Height = 200`).
+7. Right-click **Canvas**, choose **UI (Canvas) > Legacy > Button**, and rename it **Play Button**. Position it below the title (`Pos Y = -180`, `Width = 360`, `Height = 90`).
+8. Expand **Play Button** in the **Hierarchy**, select its child **Text**, change the text to `PLAY (ENTER)`, and set **Font Size** to `36` so it is easy to read.
+9. Press **Ctrl+S** to save **Start Screen**.
+
+</Steps>
+
+## Write `StartScreen.cs`
+
+Two new C# pieces launch Level 1:
+
+- **`using UnityEngine.SceneManagement;` and `SceneManager.LoadScene(1);`:** loads the scene at index `1` in your scene list (**Level 1**).
+- **`||` (logical OR):** `enterKey.wasPressedThisFrame || spaceKey.wasPressedThisFrame` is `true` if the player presses **either** key.
+
+Making `StartGame()` `public` lets Unity's **Play Button** call it from the Inspector too.
+
+<Steps>
+
+1. In **Assets > Scripts**, create a new **MonoBehaviour Script** named **StartScreen** (`StartScreen.cs`).
+2. Replace the whole file with the code below and save. The file goes from 16 lines to 21.
+
+</Steps>
+
+```csharp title="StartScreen.cs" ins={1-21}
+using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
+
+public class StartScreen : MonoBehaviour
+{
+    void Update()
+    {
+        if (Keyboard.current.enterKey.wasPressedThisFrame ||
+            Keyboard.current.spaceKey.wasPressedThisFrame)
+        {
+            StartGame();
+        }
+    }
+
+    public void StartGame()
+    {
+        ScoreKeeper.ResetGame();
+        SceneManager.LoadScene(1);
+    }
+}
+```
+
+## Wire the Play Button and test
+
+<Steps>
+
+1. In **Start Screen**, select **Canvas**, click **Add Component**, and add **Start Screen**.
+2. Select **Play Button**, scroll to **Button > On Click ()**, and click **+** to add a listener.
+3. Drag **Canvas** from the **Hierarchy** into the object slot, then choose **StartScreen > StartGame ()** from the function dropdown.
+4. Press **Ctrl+S** to save **Start Screen**.
+5. Click **Play**, test starting with **Enter**, **Space**, or clicking **PLAY**, and verify **Level 1** loads with **SCORE** at `0`.
+6. Play through to the final **Finish Line** (or test from your last level), wait for the win screen, and press **Enter** to verify the game returns to **Start Screen**. Click **Stop**.
+
+</Steps>
+
+[STILL — Start Screen scene in Game view showing pixel-art space backdrop, SPACE SHOOTER title, and PLAY button · from 1.17a DLC]
+
+**Done when:** pressing **Enter**, pressing **Space**, or clicking **PLAY** on **Start Screen** resets the score to `0` and loads **Level 1**, and winning the final level returns to **Start Screen** when you press **Enter**.
+
+## Wrap up
+
+<CheckYourself
+  question="Why does StartScreen.cs call SceneManager.LoadScene(1); instead of LoadScene(0);?"
+  choices={[
+    { text: "Unity does not allow scene index 0", why: "Scene index 0 is valid—it's Start Screen itself." },
+    { text: "Start Screen sits at index 0 in the scene list, so Level 1 is at index 1", correct: true, why: "Loading index 0 would just reload Start Screen; index 1 launches Level 1." },
+    { text: "LoadScene(1) always loads the last level", why: "Scene indices count up from 0 in order." },
+  ]}
+/>
+
+<CheckYourself
+  question="Why does StartGame() call ScoreKeeper.ResetGame(); before loading Level 1?"
+  choices={[
+    { text: "Because SceneManager.LoadScene won't compile without it", why: "LoadScene works on its own; ResetGame() ensures a new run starts fresh." },
+    { text: "So a new run always starts with SCORE at 0 instead of keeping points from an earlier run", correct: true, why: "ScoreKeeper keeps static score values across scene loads until ResetGame() clears them." },
+    { text: "So the player skips straight to Level 2", why: "ResetGame() only resets the current run's score." },
+  ]}
+/>

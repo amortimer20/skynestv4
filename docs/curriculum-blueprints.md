@@ -158,6 +158,7 @@
 | 1.15i | Smart Bomb | Clears the screen once per level | `foreach`, a `bool` that remembers it was used; finding the enemies is supplied |
 | 1.15j | High Score | A best score that's still there after the game closes | Saving a value |
 | 1.13a | Draw Your Own Ship and Enemies | A full set of student sprites | Consistent style |
+| 1.17a | Start Screen | A title screen scene with pixel-art backdrop and Play button | UI Canvas, `SceneManager.LoadScene` |
 
 **DLC rules:** Each one works on its own and doesn't change the lessons' code in a way that breaks another DLC. Test Power-Ups, Health Bar and Boss Fight together, added in different orders, because all three change what a hit does. A DLC that uses an idea the core course teaches later (`bool`, `foreach`) teaches it on its own page.
 
