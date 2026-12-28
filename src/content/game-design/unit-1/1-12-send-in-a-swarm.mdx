@@ -1,0 +1,168 @@
+---
+title: Send in a Swarm
+kind: lesson
+minutes: 55
+objectives:
+  - Add the supplied RemoveOffscreen script to your Enemy prefab so spawned enemies clean themselves up
+  - Build a timer with Time.deltaTime in Swarm.cs and call the supplied SpawnEnemy() method
+  - Place a Swarm on your Level 1 strip and watch it spawn waves of enemies
+  - Compare a slow spawn rate and a fast spawn rate, then choose the pacing that fits Level 1
+draft: true
+---
+
+Placing every enemy by hand works for tight formations, but a space shooter also needs sudden waves that keep players moving. Today you build a <Term id="timer">timer</Term> script that spawns enemies at random spots along the top of the screen, then tune its spawn rate to shape your level's difficulty.
+
+## Add offscreen cleanup to your Enemy prefab
+
+A swarm spawns new enemies every fraction of a second. Without cleanup, every enemy that flies past the bottom of the screen stays in the **Hierarchy** until the level restarts or you stop Play mode.
+
+The starter project includes a supplied **RemoveOffscreen** script in **Assets > Skynest > Scripts**. Adding it to your **Enemy** <Term id="prefab">prefab</Term> automatically deletes any enemy after it leaves the screen.
+
+Open your **space-shooter** project in Unity, choose **Skynest > Open Tour**, click **Lessons**, and pick **Send in a Swarm**.
+
+<Steps>
+
+1. Open **Assets > Levels > Level 1** in Unity.
+2. In the **Project** window, open **Assets > Prefabs** and double-click **Enemy** to open it in Prefab Mode.
+3. In the **Inspector**, click **Add Component**, search for **Remove Offscreen**, and add it.
+4. Press **Ctrl+S** to save the prefab, then click the left arrow at the top of the **Hierarchy** to return to **Level 1**.
+5. If you also made a **Fast Enemy** prefab, add **Remove Offscreen** to it too.
+
+</Steps>
+
+## Write the Swarm script
+
+`Update()` runs once every <Term id="frame">frame</Term>—about 60 times a second on one computer and 144 times a second on another. If you spawned an enemy on every frame, the screen would fill in half a second.
+
+Instead, you count real seconds using <Term id="delta-time">Time.deltaTime</Term>—the tiny fraction of a second since the previous frame (about `0.017` at 60 FPS). Each frame, you add `Time.deltaTime` to a `timer` variable:
+
+- `timer += Time.deltaTime;` is shorthand for `timer = timer + Time.deltaTime;`.
+- Once `timer > timeBetween`, you call the supplied `SpawnEnemy()` method and reset `timer = 0f;` so the count starts over.
+
+Read the supplied `SpawnEnemy()` method at the bottom of the script too: `Random.Range(-3.5f, 3.5f)` picks a random X position inside the play area, and `Instantiate(...)` spawns a copy of `enemyPrefab` at the top of the screen (`Y = 6`).
+
+<Steps>
+
+1. In **Assets > Scripts**, create a new **MonoBehaviour Script** named **Swarm** (`Swarm.cs`).
+2. Double-click the **Swarm** script in **Assets > Scripts** to open it in your code editor.
+3. Replace the whole file with the code below and save. The file goes from 16 lines to 26.
+
+</Steps>
+
+```csharp title="Swarm.cs" ins={1-26}
+using UnityEngine;
+
+public class Swarm : MonoBehaviour
+{
+    public GameObject enemyPrefab;
+    public float timeBetween = 0.5f;
+
+    float timer = 0f;
+
+    void Update()
+    {
+        timer += Time.deltaTime;
+
+        if (timer > timeBetween)
+        {
+            SpawnEnemy();
+            timer = 0f;
+        }
+    }
+
+    void SpawnEnemy()
+    {
+        Vector3 position = new Vector3(Random.Range(-3.5f, 3.5f), 6f, 0f);
+        Instantiate(enemyPrefab, position, Quaternion.identity);
+    }
+}
+```
+
+Before you test it in Unity, make a quick prediction: what would happen in <Term id="play-mode">Play mode</Term> if you forgot the line `timer = 0f;`?
+
+<details>
+<summary>Check your prediction</summary>
+
+Once `timer` passes `timeBetween`, `timer > timeBetween` stays true on **every** frame after that. Instead of one enemy every half second, Unity spawns a solid stream of 60+ enemies per second.
+
+</details>
+
+## Place a Swarm on your Level 1 strip
+
+A `Swarm` object needs no sprite and no Rigidbody 2D. Because you place it inside **Level**, the supplied **Level** strip draws a yellow box in the **Scene** view showing where the swarm sits, turns it on when it reaches the top of the screen, and removes it about seven seconds later when it slides off the bottom.
+
+<Steps>
+
+1. In the **Hierarchy**, right-click **Level** and choose **Create Empty**. Rename the new child object **Swarm**.
+2. Move **Swarm** to an open stretch near the start of your strip—for example around X `0`, Y `8` (above the `0 s` line at Y `6.5` and below your **Finish Line**) so it activates quickly without overlapping a busy formation.
+3. With **Swarm** selected, click **Add Component** and add your **Swarm** script.
+4. Drag your **Enemy** prefab from **Assets > Prefabs** (not from the Hierarchy) into the **Enemy Prefab** slot on **Swarm**. Leave **Time Between** at `0.5`.
+5. Press **Ctrl+S** to save **Level 1**, click **Play** to watch the swarm, then click **Stop**.
+
+</Steps>
+
+In Play mode, a steady stream of enemies spawns from random spots along the top of the screen while **Swarm** passes through, and each enemy vanishes from the **Hierarchy** after leaving the bottom.
+
+[STILL — Scene view showing the yellow Swarm wire box inside the Level strip and Inspector with Enemy Prefab assigned · from completed 1.12 state]
+
+<Callout type="warning" label="No enemies spawning, or console errors?">
+- Make sure **Swarm** is a child of **Level** and sits **below** your **Finish Line** (above Y `6.5`).
+- Drag **Enemy** from **Assets > Prefabs** into **Enemy Prefab**. If you leave the slot empty, Unity logs `UnassignedReferenceException` when `Instantiate` runs.
+- Do not add a **Rigidbody 2D** to **Swarm**—`Level` unparents objects with a Rigidbody 2D instead of sliding them down.
+</Callout>
+
+If class is almost over after you save here, you can stop and go straight to **Wrap up**. You can finish tuning the spawn rate during Checkpoint 1.
+
+## Compare two spawn rates
+
+Start a Google Doc named **1-12-send-in-a-swarm**. Before you change **Time Between**, write a prediction in your doc: which value will feel harder—`0.3` or `1.2`—and roughly how many enemies do you expect during a seven-second swarm for each one?
+
+<Steps>
+
+1. While Play mode is stopped, select **Swarm** inside **Level** and set **Time Between** to `1.2`.
+2. Click **Play**, dodge through the swarm, and notice how much space you have between enemies. Click **Stop**.
+3. Set **Time Between** to `0.3`, click **Play**, and try to survive the swarm. Click **Stop**.
+4. Pick the **Time Between** value (and position on the strip) that best fits your **Level 1** pacing, then press **Ctrl+S** to save.
+5. Optional: drag **Swarm** into **Assets > Prefabs** so you can drop extra swarms into later levels—you can even give a second swarm your **Fast Enemy** prefab.
+
+</Steps>
+
+In Play mode, a **smaller** `Time Between` spawns enemies more often and raises the difficulty: `1.2` spawns roughly 6 enemies over seven seconds with wide gaps to dodge through, while `0.3` spawns roughly 24 enemies and forces constant movement.
+
+## Wrap up
+
+Before you close Unity, press **Ctrl+S** and choose **Skynest > Back Up Project** to save a dated backup zip on this PC.
+
+<CheckYourself
+  question="Why does Swarm.cs add Time.deltaTime to timer instead of adding 1 every frame?"
+  choices={[
+    { text: "Different computers run at different frame rates, so Time.deltaTime keeps the spawn pace steady in real seconds", correct: true, why: "Adding Time.deltaTime counts real seconds at both 60 FPS and 144 FPS." },
+    { text: "Unity refuses to compile if you add 1 inside Update()", why: "Adding 1 compiles fine, but it ties your game speed to the monitor's frame rate." },
+    { text: "Time.deltaTime automatically deletes enemies when they leave the screen", why: "RemoveOffscreen handles cleanup; Time.deltaTime only measures frame duration." },
+  ]}
+/>
+
+<CheckYourself
+  question="A Swarm has Time Between set to 0.5 and slides down the screen for about 7 seconds. Roughly how many enemies will it spawn?"
+  choices={[
+    { text: "About 14 enemies", correct: true, why: "7 seconds divided by 0.5 seconds between spawns is 14 enemies." },
+    { text: "About 3 or 4 enemies", why: "That would be 7 seconds divided by 2 seconds, not 0.5 seconds." },
+    { text: "Over 400 enemies", why: "A working 0.5-second timer spawns two enemies per second, not one per frame." },
+  ]}
+/>
+
+<CheckYourself
+  question="Your Swarm spawns one enemy every single frame after the first half second. Which line is most likely missing?"
+  choices={[
+    { text: "timer = 0f; inside the if block", correct: true, why: "Without resetting timer, timer > timeBetween stays true on every frame." },
+    { text: "using UnityEngine; at the top of the file", why: "Missing using UnityEngine; causes a compile error before Play mode can start." },
+    { text: "RemoveOffscreen on the Swarm object", why: "RemoveOffscreen goes on the Enemy prefab, not the Swarm, and doesn't control spawn rate." },
+  ]}
+/>
+
+### Reflection
+
+Answer both questions in your **1-12-send-in-a-swarm** Google Doc (start one if you haven't), then submit it:
+
+1. Compare how `Time Between = 1.2` and `Time Between = 0.3` felt to dodge. Which value did you choose for Level 1, and why? *(If you stopped before comparing rates, predict how changing `0.5` to `0.3` and `1.2` would change the feel of Level 1.)*
+2. Why does the **Enemy** prefab need **Remove Offscreen** once a swarm is spawning copies of it?

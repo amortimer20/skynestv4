@@ -159,3 +159,13 @@ terms:
     term: tag
     definition: A short label on a GameObject, such as Enemy or Bullet, that scripts check with CompareTag.
     group: Unity terms
+
+  # Activity 1.12: Send in a Swarm
+  - id: timer
+    term: timer
+    definition: A variable that counts elapsed time so an action happens on a schedule instead of every frame.
+    group: Code terms
+  - id: delta-time
+    term: Time.deltaTime
+    definition: The fraction of a second since the last frame, used to keep timers and movement steady on any computer.
+    group: Code terms

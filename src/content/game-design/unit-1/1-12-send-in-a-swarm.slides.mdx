@@ -1,0 +1,179 @@
+---
+title: Send in a Swarm
+---
+
+<Slide>
+
+<div class="sn-label">Game Design · 1.12</div>
+
+# Send in a Swarm
+
+</Slide>
+
+<Slide>
+
+## Spawning on a Schedule
+
+- `Update()` runs once per **frame**—60 times a second on one PC, 144 on another.
+- Spawning every frame floods the screen in half a second.
+- To spawn on a steady schedule, we count **real seconds** with a **timer**.
+
+<Notes>Ask students what would happen if a game counted 60 frames instead of 1 second, then ran on a 144 Hz monitor. The game would run more than twice as fast.</Notes>
+
+</Slide>
+
+<Slide>
+
+## How `Time.deltaTime` Works
+
+```text title="Value Trace"
+Frame 1:  timer = 0.000 + 0.017 = 0.017
+Frame 2:  timer = 0.017 + 0.017 = 0.034
+...
+Frame 30: timer = 0.510  >  timeBetween (0.5)
+```
+
+<Fragment>
+
+```text title="Value Trace"
+          → SpawnEnemy()
+          → timer = 0f   (start over!)
+```
+
+</Fragment>
+
+- `Time.deltaTime` is the fraction of a second since the last frame.
+- `timer += Time.deltaTime;` adds it to `timer` each frame.
+
+<Notes>Pause before revealing the Fragment and ask what the script should do once timer passes 0.5. Leave "what happens if you forget timer = 0f;?" for students to predict on the page.</Notes>
+
+</Slide>
+
+<Slide morph restart>
+
+## Building `Swarm.cs`
+
+```csharp title="Swarm.cs"
+using UnityEngine;
+
+public class Swarm : MonoBehaviour
+{
+    public GameObject enemyPrefab;
+    public float timeBetween = 0.5f;
+
+    float timer = 0f;
+}
+```
+
+- `enemyPrefab` and `timeBetween` are `public`, so you set them in the Inspector.
+- `timer` has no `public`—only the script needs to track it.
+
+<Notes>Point out that `GameObject` is a new variable type for holding a prefab slot, just like `Rigidbody2D` held a component slot in 1.6.</Notes>
+
+</Slide>
+
+<Slide morph>
+
+## Building `Swarm.cs`
+
+```csharp title="Swarm.cs" ins={10-19}
+using UnityEngine;
+
+public class Swarm : MonoBehaviour
+{
+    public GameObject enemyPrefab;
+    public float timeBetween = 0.5f;
+
+    float timer = 0f;
+
+    void Update()
+    {
+        timer += Time.deltaTime;
+
+        if (timer > timeBetween)
+        {
+            SpawnEnemy();
+            timer = 0f;
+        }
+    }
+}
+```
+
+<Notes>Highlight the three parts of every timer: count up (`timer += Time.deltaTime`), check the limit (`if (timer > timeBetween)`), and reset (`timer = 0f`). Students will reuse this exact pattern in 1.14 for fire rate.</Notes>
+
+</Slide>
+
+<Slide morph>
+
+## Building `Swarm.cs`
+
+```csharp title="Swarm.cs" ins={21-25}
+using UnityEngine;
+
+public class Swarm : MonoBehaviour
+{
+    public GameObject enemyPrefab;
+    public float timeBetween = 0.5f;
+
+    float timer = 0f;
+
+    void Update()
+    {
+        timer += Time.deltaTime;
+
+        if (timer > timeBetween)
+        {
+            SpawnEnemy();
+            timer = 0f;
+        }
+    }
+
+    void SpawnEnemy()
+    {
+        Vector3 position = new Vector3(Random.Range(-3.5f, 3.5f), 6f, 0f);
+        Instantiate(enemyPrefab, position, Quaternion.identity);
+    }
+}
+```
+
+<Notes>Read `SpawnEnemy()` together without asking students to memorize `Quaternion.identity`: `Random.Range(-3.5f, 3.5f)` picks a random X between the walls, Y = 6 is just above the top edge, and `Instantiate` spawns a copy of `enemyPrefab` there.</Notes>
+
+</Slide>
+
+<Slide>
+
+## Demo: Cleanup and Yellow Swarm Box
+
+1. Open **Playground** with a **Level** strip and a falling rock prefab.
+2. Add a **Swarm** child inside **Level** so its yellow wire box appears on the strip.
+3. Click **Play** without **Remove Offscreen** and watch clones pile up in the **Hierarchy**.
+4. Add **Remove Offscreen** to the prefab, replay, and watch clones clean themselves up.
+
+<Notes>Keep the demo on a falling rock in Playground so students still wire their own Enemy prefab in Level 1. Show how Level.cs draws the yellow wire box for any child without a SpriteRenderer.</Notes>
+
+</Slide>
+
+<Slide>
+
+## Tuning Difficulty with `Time Between`
+
+- Every swarm stays active for about **7 seconds** as it slides down the strip.
+- Today you will test two values—`1.2` and `0.3`—and predict which feels harder before you press Play.
+- Then choose the pace that fits your **Level 1**.
+
+<Notes>Do not label 1.2 as slow or 0.3 as fast here—let students make their prediction in the Google Doc first.</Notes>
+
+</Slide>
+
+<Slide>
+
+## Your Turn
+
+1. Open **Send in a Swarm** on SkyNest and in **Skynest > Open Tour**.
+2. Add **Remove Offscreen** to your **Enemy** prefab.
+3. Write `Swarm.cs` and place a **Swarm** on your **Level 1** strip.
+4. Compare `Time Between = 1.2` and `0.3`, pick your pace, and back up your project.
+
+<Notes>Remind students that Checkpoint 1 (Quiz 1 covering 1.1–1.12) comes next—saving a clean Level 1 with a working Swarm completes the dodging half of Space Shooter.</Notes>
+
+</Slide>
