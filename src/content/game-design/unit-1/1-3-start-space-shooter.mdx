@@ -26,18 +26,7 @@ Create your Unity project first so Unity can finish setting it up while you play
 
 </Steps>
 
-Download the starter package while Unity loads:
-
 ![Unity Hub New project dialog with Editor version 6000.7.1f1 LTS and Universal 2D selected](./img/1-3-unity-hub-new.png)
-
-<ProjectDownload
-  file="space-shooter-starter.unitypackage"
-  kind="package"
-  size="265 KB"
-  unity="Unity 6.7 LTS"
->
-  Import into your new Universal 2D project and click Import Anyway.
-</ProjectDownload>
 
 Play the finished game below for two or three minutes. Start a Google Doc named **1-3-start-space-shooter** and record what you find.
 
@@ -72,7 +61,16 @@ A <Term id="mechanic">mechanic</Term> is something the player or game can do. A 
 
 ## Open Space Shooter and place your ship
 
-Switch to Unity now that **space-shooter** is open, and import your starter package.
+Switch to Unity now that **space-shooter** is open, then download and import your starter package.
+
+<ProjectDownload
+  file="space-shooter-starter.unitypackage"
+  kind="package"
+  size="265 KB"
+  unity="Unity 6.7 LTS"
+>
+  Import into your new Universal 2D project and click Import Anyway.
+</ProjectDownload>
 
 <Steps>
 
@@ -132,13 +130,13 @@ In Play mode, the ship stays near the bottom while the stars scroll past it.
 
 ## Move, turn and resize GameObjects
 
-You can type numbers into the **Transform** fields, or drag directly in the Scene window with a tool. Follow the **Skynest Tour** panel in Unity. Click a GameObject in the Scene window, then press a key:
+You can type numbers into the **Transform** fields, or drag directly in the Scene window with a tool. Follow the **Skynest Tour** panel in Unity. Click a GameObject in the Scene window, then pick a tool (or press its shortcut):
 
-| Key | Changes | What to drag |
-|---|---|---|
-| **W** | Position | The arrows |
-| **E** | Rotation | The blue circle |
-| **R** | Scale | The center square |
+| Tool | Shortcut | Changes | What to drag |
+|---|---|---|---|
+| **Move** | **W** | Position | The arrows |
+| **Rotate** | **E** | Rotation | The blue circle |
+| **Scale** | **R** | Scale | The center square |
 
 ![Three examples: Position X 2, Y 1 moves a ship right 2 and up 1. Rotation Z 90 turns it counterclockwise. Scale X 2, Y 2 makes it twice as big.](./img/1-3-transform.png)
 
@@ -148,15 +146,15 @@ You can type numbers into the **Transform** fields, or drag directly in the Scen
 <Steps>
 
 1. Drag **Big Obstacle** from **Assets > Sprites > Arcade** into the scene.
-2. Try **W**, **E** and **R** on it while watching the Transform numbers update in the Inspector.
-3. Press **Ctrl+D** to duplicate it, then press **W** and drag the copy away.
+2. Try the **Move** (**W**), **Rotate** (**E**), and **Scale** (**R**) tools on it while watching the Transform numbers update in the Inspector.
+3. Press **Ctrl+D** to duplicate it, then select the **Move** tool (**W**) and drag the copy away.
 4. Press **Ctrl+S** to save.
 
 </Steps>
 
 </details>
 
-![Using the W, E, and R tools on Big Obstacle to move, rotate, and scale it while Transform updates in the Inspector](./img/1-3-transform-tools.webp)
+![Using the Move (W), Rotate (E), and Scale (R) tools on Big Obstacle to move, rotate, and scale it while Transform updates in the Inspector](./img/1-3-transform-tools.webp)
 
 Press **Ctrl+Z** to undo. If you lose an object off-screen, double-click its name in the Hierarchy to jump straight to it. If class is almost over after you save here, you can stop and go straight to **Wrap up**.
 
