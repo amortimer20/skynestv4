@@ -59,8 +59,8 @@ In-editor tours are a core teaching surface alongside the slide deck and SkyNest
 | Level | Where | What the tour gives |
 |---|---|---|
 | **Guided** | `1.2–1.5`, `2.1`, `2.9` | Every click, **Show me** highlights, and live checks |
-| **Goals** | Most other lessons | Full steps for new skills; one-line goals for familiar ones |
-| **Checklist** | Level-building and playtest labs | Requirements only |
+| **Goals** | Most other lessons (`1.6–1.15`, etc.) | Full steps for new skills; one-line goals for familiar ones; **Show me** hidden so students navigate Unity on their own |
+| **Checklist** | Level-building and playtest labs (`1.16–1.17`, etc.) | Requirements only; **Show me** hidden |
 | **None** | Group projects | Backup menu only |
 
 ### Checks and guardrails
